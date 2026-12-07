@@ -47,6 +47,86 @@ static parsec_key_fn_t dtt_lapack_key_fns = {
 parsec_hash_table_t *dplasma_datatypes_lapack_helper = NULL;
 
 /*************************************************************/
+/* Per-thread cache of the lookups.                          */
+/*************************************************************/
+
+/*
+ * The bodies of the tasks look up the LAPACK information of the copies they
+ * get (LDA and the reshaping macros of dplasmajdf_lapack_dtt.h), several times
+ * per task. All the tiles of a collection share one datatype, so these lookups
+ * all go to one entry, in one bucket of the table, under one lock: with small
+ * tiles, the workers spend more time waiting for that lock than computing.
+ *
+ * While tasks run, the table is only read: its entries are added when a
+ * taskpool is created and removed when it is destroyed. So each thread keeps
+ * the entries it found, with the generation of the table at the time, and the
+ * removal of any entry starts a new generation. An entry a thread has cached
+ * lives as long as the taskpool it belongs to, as the pointers into it that
+ * the lookups have always returned do; the generation only makes sure that a
+ * key reused by a later taskpool (a collection allocated at the same address)
+ * does not find the entry of an earlier one.
+ */
+static volatile int32_t dplasma_adtt_generation = 1;
+
+#if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
+#define DPLASMA_ADTT_TLS _Thread_local
+#elif defined(__GNUC__)
+#define DPLASMA_ADTT_TLS __thread
+#endif
+
+#if defined(DPLASMA_ADTT_TLS)
+#define DPLASMA_ADTT_CACHE_SIZE 8
+typedef struct {
+    int32_t generation;             /* 0 for an empty slot */
+    const dplasma_data_collection_t *dc;
+    intptr_t key[4];                /* dtt, -1, -1, -1 or -1, loc, shape, layout */
+    dplasma_datatype_lapack_helper_t *entry;
+} dplasma_adtt_cache_slot_t;
+
+static DPLASMA_ADTT_TLS dplasma_adtt_cache_slot_t dplasma_adtt_cache[DPLASMA_ADTT_CACHE_SIZE];
+static DPLASMA_ADTT_TLS int dplasma_adtt_cache_next = 0;
+
+static inline dplasma_datatype_lapack_helper_t *
+dplasma_adtt_cache_find(int32_t generation, const dplasma_data_collection_t *dc, const intptr_t key[4])
+{
+    for( int i = 0; i < DPLASMA_ADTT_CACHE_SIZE; i++ ) {
+        dplasma_adtt_cache_slot_t *slot = &dplasma_adtt_cache[i];
+        if( (slot->generation == generation) && (slot->dc == dc) &&
+            (slot->key[0] == key[0]) && (slot->key[1] == key[1]) &&
+            (slot->key[2] == key[2]) && (slot->key[3] == key[3]) )
+            return slot->entry;
+    }
+    return NULL;
+}
+
+static inline void
+dplasma_adtt_cache_store(int32_t generation, const dplasma_data_collection_t *dc, const intptr_t key[4],
+                         dplasma_datatype_lapack_helper_t *entry)
+{
+    dplasma_adtt_cache_slot_t *slot = &dplasma_adtt_cache[dplasma_adtt_cache_next];
+    dplasma_adtt_cache_next = (dplasma_adtt_cache_next + 1) % DPLASMA_ADTT_CACHE_SIZE;
+    slot->generation = generation;
+    slot->dc = dc;
+    for( int i = 0; i < 4; i++ ) slot->key[i] = key[i];
+    slot->entry = entry;
+}
+#else
+static inline dplasma_datatype_lapack_helper_t *
+dplasma_adtt_cache_find(int32_t generation, const dplasma_data_collection_t *dc, const intptr_t key[4])
+{
+    (void)generation; (void)dc; (void)key;
+    return NULL;
+}
+
+static inline void
+dplasma_adtt_cache_store(int32_t generation, const dplasma_data_collection_t *dc, const intptr_t key[4],
+                         dplasma_datatype_lapack_helper_t *entry)
+{
+    (void)generation; (void)dc; (void)key; (void)entry;
+}
+#endif  /* defined(DPLASMA_ADTT_TLS) */
+
+/*************************************************************/
 /* Static helper functions that are not protected.           */
 /*************************************************************/
 
@@ -55,6 +135,8 @@ static void dplasma_datatypes_lapack_helper_release(void *item, void*cb_data)
     (void)cb_data;
     dplasma_datatype_lapack_helper_t * dtt_entry = (dplasma_datatype_lapack_helper_t *)item;
     assert(dplasma_datatypes_lapack_helper != NULL);
+    /* The entries cached by the threads may be this one: start a new generation */
+    (void)parsec_atomic_fetch_inc_int32(&dplasma_adtt_generation);
     parsec_hash_table_nolock_remove(dplasma_datatypes_lapack_helper, dtt_entry->ht_item.key);
     free(((char*)dtt_entry->ht_item.key));
     free(dtt_entry);
@@ -173,16 +255,23 @@ int dplasma_get_info_from_datatype( const dplasma_data_collection_t *dc, parsec_
                                     const parsec_arena_datatype_t **adt)
 {
     dplasma_datatype_lapack_helper_t * dtt_entry = NULL;
-    char static_desc[LAPACK_ADT_KEY_STR_SZ];
-    snprintf( static_desc, LAPACK_ADT_KEY_STR_SZ, "%p|%"PRIxPTR"|-1|-1|-1", dc, (intptr_t)dtt);
-    parsec_key_t k = (uint64_t)static_desc;
-    assert(dplasma_datatypes_lapack_helper!= NULL);
-    parsec_hash_table_lock_bucket(dplasma_datatypes_lapack_helper, k);  /* protect access to the hash table */
-    dtt_entry = (dplasma_datatype_lapack_helper_t *)parsec_hash_table_nolock_find(dplasma_datatypes_lapack_helper, k);
-    assert(dtt_entry != NULL);
+    const intptr_t cache_key[4] = { (intptr_t)dtt, -1, -1, -1 };
+    int32_t generation = dplasma_adtt_generation;  /* before the lookup: a removal during it invalidates what it finds */
+
+    dtt_entry = dplasma_adtt_cache_find(generation, dc, cache_key);
+    if( NULL == dtt_entry ) {
+        char static_desc[LAPACK_ADT_KEY_STR_SZ];
+        snprintf( static_desc, LAPACK_ADT_KEY_STR_SZ, "%p|%"PRIxPTR"|-1|-1|-1", dc, (intptr_t)dtt);
+        parsec_key_t k = (uint64_t)static_desc;
+        assert(dplasma_datatypes_lapack_helper!= NULL);
+        parsec_hash_table_lock_bucket(dplasma_datatypes_lapack_helper, k);  /* protect access to the hash table */
+        dtt_entry = (dplasma_datatype_lapack_helper_t *)parsec_hash_table_nolock_find(dplasma_datatypes_lapack_helper, k);
+        parsec_hash_table_unlock_bucket(dplasma_datatypes_lapack_helper, k);
+        assert(dtt_entry != NULL);
+        dplasma_adtt_cache_store(generation, dc, cache_key, dtt_entry);
+    }
     *info = &dtt_entry->info;
     *adt  = &dtt_entry->adt;
-    parsec_hash_table_unlock_bucket(dplasma_datatypes_lapack_helper, k);
     return 0;
 }
 
@@ -191,16 +280,23 @@ int dplasma_get_datatype_from_info( const dplasma_data_collection_t *dc,
                                     const parsec_arena_datatype_t **adt)
 {
     dplasma_datatype_lapack_helper_t * dtt_entry = NULL;
-    char static_desc[LAPACK_ADT_KEY_STR_SZ];
-    snprintf( static_desc, LAPACK_ADT_KEY_STR_SZ, "%p|-1|%d|%d|%d", dc, info->loc, info->shape, info->layout);
-    parsec_key_t k = (uint64_t)static_desc;
-    assert(dplasma_datatypes_lapack_helper!= NULL);
-    parsec_hash_table_lock_bucket(dplasma_datatypes_lapack_helper, k);  /* protect access to the hash table */
-    dtt_entry = (dplasma_datatype_lapack_helper_t *)parsec_hash_table_nolock_find(dplasma_datatypes_lapack_helper, k);
-    assert(dtt_entry != NULL);
+    const intptr_t cache_key[4] = { -1, info->loc, info->shape, info->layout };
+    int32_t generation = dplasma_adtt_generation;  /* before the lookup: a removal during it invalidates what it finds */
+
+    dtt_entry = dplasma_adtt_cache_find(generation, dc, cache_key);
+    if( NULL == dtt_entry ) {
+        char static_desc[LAPACK_ADT_KEY_STR_SZ];
+        snprintf( static_desc, LAPACK_ADT_KEY_STR_SZ, "%p|-1|%d|%d|%d", dc, info->loc, info->shape, info->layout);
+        parsec_key_t k = (uint64_t)static_desc;
+        assert(dplasma_datatypes_lapack_helper!= NULL);
+        parsec_hash_table_lock_bucket(dplasma_datatypes_lapack_helper, k);  /* protect access to the hash table */
+        dtt_entry = (dplasma_datatype_lapack_helper_t *)parsec_hash_table_nolock_find(dplasma_datatypes_lapack_helper, k);
+        parsec_hash_table_unlock_bucket(dplasma_datatypes_lapack_helper, k);
+        assert(dtt_entry != NULL);
+        dplasma_adtt_cache_store(generation, dc, cache_key, dtt_entry);
+    }
     *info = dtt_entry->info;
     *adt = &dtt_entry->adt;
-    parsec_hash_table_unlock_bucket(dplasma_datatypes_lapack_helper, k);
     return 0;
 }
 

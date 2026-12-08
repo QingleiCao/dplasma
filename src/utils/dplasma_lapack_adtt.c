@@ -57,14 +57,14 @@ parsec_hash_table_t *dplasma_datatypes_lapack_helper = NULL;
  * all go to one entry, in one bucket of the table, under one lock: with small
  * tiles, the workers spend more time waiting for that lock than computing.
  *
- * While tasks run, the table is only read: its entries are added when a
- * taskpool is created and removed when it is destroyed. So each thread keeps
- * the entries it found, with the generation of the table at the time, and the
- * removal of any entry starts a new generation. An entry a thread has cached
- * lives as long as the taskpool it belongs to, as the pointers into it that
- * the lookups have always returned do; the generation only makes sure that a
- * key reused by a later taskpool (a collection allocated at the same address)
- * does not find the entry of an earlier one.
+ * The table only grows while the PaRSEC context lives: an entry is added when
+ * a taskpool sets up the datatypes of a collection, it is never replaced (a
+ * later setup of the same key keeps it), and all the entries are removed when
+ * the context is finalized. So a lookup always finds the same entry for the
+ * same key, and each thread can keep the entries it found. It tags them with
+ * the generation of the table at the time, and removing an entry starts a new
+ * generation, so that no thread uses an entry once it has been removed (after
+ * the context is finalized, or if entries are ever removed earlier).
  */
 static volatile int32_t dplasma_adtt_generation = 1;
 

@@ -19,6 +19,33 @@ if [ "$DEVICE" = "gpu_nvidia" ]; then
    CUDA=ON
 elif [ "$DEVICE" = "gpu_amd" ];then
    HIP=ON
+   # rocBLAS only ships Tensile kernels for some GPU architectures, and the
+   # runner's ROCm may not cover its card (the Radeon VII, gfx906, is missing
+   # from ROCm 6.4). Its first call then aborts with "Cannot read
+   # .../TensileLibrary.dat ... for GPU arch", and the GPU preflight declares
+   # the runner unusable. In that case, look in the cluster's spack trees for
+   # the same rocBLAS version built for the card, and point rocBLAS at its
+   # kernels: Tensile files only work with the rocBLAS version that produced
+   # them. The newest matching tree wins, and a value set by the runner is kept.
+   SPACK_TREES=/apps/spacks
+   GPU_ARCH=$(grep -v -m1 -x gfx000 <<< "$(/opt/rocm/bin/rocm_agent_enumerator 2>/dev/null)" || true)
+   ROCBLAS_VERSION=$(cut -d- -f1 /opt/rocm/.info/version 2>/dev/null || true)
+   if [ -z "$ROCBLAS_TENSILE_LIBPATH" ] && [ -n "$GPU_ARCH" ] && [ -n "$ROCBLAS_VERSION" ] \
+      && ! compgen -G "/opt/rocm/lib/rocblas/library/*$GPU_ARCH*" > /dev/null; then
+      # Sorted by path, that is by tree date first, so the last match is the newest.
+      for dir in $(printf '%s\n' \
+                     $SPACK_TREES/*/opt/spack/*/rocblas-$ROCBLAS_VERSION-*/lib*/rocblas/library \
+                     $SPACK_TREES/*/opt/spack/*/*/rocblas-$ROCBLAS_VERSION-*/lib*/rocblas/library | sort); do
+         if compgen -G "$dir/*$GPU_ARCH*" > /dev/null; then
+            export ROCBLAS_TENSILE_LIBPATH=$dir
+         fi
+      done
+      if [ -n "$ROCBLAS_TENSILE_LIBPATH" ]; then
+         echo "rocBLAS $ROCBLAS_VERSION has no $GPU_ARCH kernels; using $ROCBLAS_TENSILE_LIBPATH"
+      else
+         echo "rocBLAS $ROCBLAS_VERSION has no $GPU_ARCH kernels, and no rocBLAS $ROCBLAS_VERSION built for $GPU_ARCH was found under $SPACK_TREES"
+      fi
+   fi
 fi
 
 # Errors that mean the runner itself cannot execute GPU kernels, as opposed to a

@@ -1,0 +1,52 @@
+\paragraph{The paced GPU GEMM.}
+\code{dplasma\_zgemm\_New\_ex} picks \code{dplasma\_zgemm\_gpu\_new} (JDF \code{zgemm\_NN\_gpu.jdf})
+for \code{NoTrans}/\code{NoTrans} products on block-cyclic matrices when the tiles a GPU would have to
+keep active do not fit in its memory (more than 95\,\% of it).
+It cuts $C$ into compute blocks.
+On a $P\times Q$ process grid, a block gives every process $b$ rows and $c$ columns of tiles of $C$,
+so a block spans $bP\times cQ$ tiles.
+For each block, the GPUs stream the matching rows of $A$ and columns of $B$ in panels of depth $d$
+tiles along $K$.
+Barriers between blocks (\code{LOCAL\_BARRIER}/\code{GLOBAL\_BARRIER}) keep a process from starting
+more than \code{LOOK\_AHEAD} blocks ahead, so that the GPU memory is not overrun.
+Within a block, \code{READ\_C} gives each local tile column of $C$ to one GPU, round robin over the
+local column index: GPU $g=(n/Q) \bmod n_{\mathrm{gpu}}$ (Figure~\ref{fig:block}).
+
+\paragraph{Sizing.}
+With $T$ the number of tiles that fit on one GPU, $m_t$, $n_t$, $k_t$ the tile counts of $M$, $N$, $K$,
+and $\gamma=0.75$ the share of memory meant for $C$, the wrapper computes
+\begin{align*}
+f &= \text{the first } f=1,2,\dots \text{ with } \Bigl\lfloor \tfrac{\lfloor m_t/f\rfloor\,\lfloor n_t/f\rfloor}{P\,Q\,n_{\mathrm{gpu}}}\Bigr\rfloor \le \gamma T
+     \text{ or } f=\min(m_t,n_t),\\
+b &= \lfloor m_t/(Pf) \rfloor,\qquad c=\lfloor n_t/(Qf)\rfloor,\qquad
+c_g=\lfloor c/n_{\mathrm{gpu}}\rfloor,\qquad
+d=\min\Bigl(k_t,\ \max\bigl(1,\ \bigl\lfloor\tfrac{T-b\,c_g}{b+c_g}\bigr\rfloor-1\bigr)\Bigr).
+\end{align*}
+Users can override $b$, $c$ and $d$ through the info keys \code{DPLASMA:GEMM:GPU:b}, \code{:c}, \code{:d}.
+Since ICLDisco/dplasma\#172, $b$ and $c$ are then widened until the last block of a dimension either
+disappears or reaches every process row (column), because a process with no tile in a block would own
+a barrier that is never reached.
+
+\paragraph{Problems before this PR.}
+\begin{enumerate}
+\item \textbf{Division by zero.} On a matrix much longer in one dimension than the other, $f$ grows
+  past the short dimension and $b$ or $c$ is $0$.
+  \code{dplasma\_gemm\_gpu\_block\_reaching\_every\_rank} then divides by $Pb$ (or $Qc$).
+  \code{testing\_dgemm -M 960 -N 19200 -K 960} and \code{-M 19200 -N 960 -K 960} on 4 ranks die of
+  SIGFPE, in release builds too, and did so before \#172.
+\item \textbf{Stale assertion.} Since \#172 the widening can end in one block that covers the whole
+  dimension and reaches past it (7 tile rows on 2 process rows take $b=4$, as $b=3$ would leave a last
+  block of one row). The result is right, but \code{assert(b*p <= A->mt)}, which predates the widening,
+  aborts every build with assertions, e.g.\ ctest \code{dplasma\_dgemm\_2gpu\_cuda\_lowmem\_mpi}.
+\end{enumerate}
+CI never met either problem: its GPU jobs run \code{ctest -E lowmem}, and no other test reaches the
+paced GEMM on such shapes.
+
+\paragraph{The review.}
+The reviewer (GitHub user \code{bosilca}) approved the first commit (\code{9debf96a}) with three comments:
+(1) when the clamp gives $c=1$ on two or more GPUs, $c_g=c/n_{\mathrm{gpu}}=0$, so the estimate of $d$
+ignores the tiles of $C$ and can come out too large, and clamping $c_g$ to at least 1 would be more
+conservative;
+(2) the validation of \code{DPLASMA:GEMM:GPU:c} compares $cQ$ with \code{A->nt}, but the tile columns
+of $C$ are \code{C->nt} (a pre-existing bug, which could also be fixed separately);
+(3) a cheap ctest case for the thin shapes would stop the regression from coming back.

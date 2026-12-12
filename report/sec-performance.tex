@@ -1,0 +1,40 @@
+\label{sec:perf}
+\paragraph{Which configurations can change.}
+Commit~1 only acts where $b$ or $c$ was $0$, i.e.\ where the GEMM crashed; commit~3 only on a
+user-supplied \code{DPLASMA:GEMM:GPU:c}; commit~4 only adds tests. Commit~2 changes $d$, and only where
+$c<n_{\mathrm{gpu}}$: one column of $C$ per process in a block and two or more GPUs per process.
+Wherever it acts, it lowers $d$ or keeps it; $b$ and $c$ never change. A smaller $d$ means shallower
+$A$ and $B$ panels, so more panels per block, against a working set that fits in the GPU's memory.
+
+\paragraph{Model.}
+Table~\ref{tab:model} applies the sizing formulas of Section~2 to the two configurations of the two-GPU
+job. The last column counts the tiles that the busiest GPU holds for one block (tiles/block): $b\,c_1$ tiles of $C$,
+a $b\times d$ panel of $A$ and a $d\times c_1$ panel of $B$, with $c_1=\max(1,c_g)$ the columns it
+actually holds. Look-ahead (\code{LOOK\_AHEAD}, 1 in both configurations according to gdb) is not
+counted, so this is a lower bound of the GPU's working set, not a measurement.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Sizing of the paced GEMM for the configurations of the two-GPU job (320$\times$320 double tiles,
+512\,KiB GPU memory blocks, $n_{\mathrm{gpu}}=2$). All columns but ``$d$, measured'' are computed from
+the formulas. ``$d$, measured'' is the argument of \code{parsec\_dgemm\_NN\_gpu\_new} read with gdb on two
+A100 GPUs per process (job 77148), before and after commit~2.
+$^{*}$The widening then sets $c=2$, one column per GPU (gdb shows $c=2$).}
+\label{tab:model}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & $P\times Q$ & $M\times N\times K$ & blocks/GPU & $T$ & $b$, $c$ & $c_g$ & $d$, model & $d$, measured & tiles/block\\
+\midrule
+A & $1\times1$ & $6400\times320\times12800$ & 201 & 100 & 20, 1 & $0\to1$ & $4\to2$ & $4\to2$ & $104\to62$ \\
+B & $2\times2$ & $3200\times960\times12800$ & 41  & 20  & 5, 1$^{*}$ & $0\to1$ & $3\to1$ & $3\to1$ & $23\to11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before commit~2, one block alone needs more tiles than the GPU holds ($104>100$, $23>20$), so PaRSEC
+has to evict tiles of the block it is working on and read them again; after it, a block fits.
+The expected effect is less host-to-device traffic and fewer evictions, and a time that may go either
+way: fewer transfers against more, smaller panel steps.
+
+\paragraph{Measurements.}
+\PerfMeasured

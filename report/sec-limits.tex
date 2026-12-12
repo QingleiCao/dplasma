@@ -1,0 +1,16 @@
+\label{sec:limits}
+\paragraph{Not changed by this PR (reported for a separate decision).}
+\begin{itemize}
+\item \emph{Uneven column split.} For $c>n_{\mathrm{gpu}}$ with $c \bmod n_{\mathrm{gpu}}\neq 0$, the busiest GPU
+  holds $\lceil c/n_{\mathrm{gpu}}\rceil$ columns, but the estimate still counts
+  $\lfloor c/n_{\mathrm{gpu}}\rfloor$ (Figure~\ref{fig:block}a), so $d$ can still be too large there.
+  Using the ceiling would fix it but changes $d$ for configurations that work today.
+\item \emph{$d$ is sized before the widening.} $b$ and $c$ are widened after $d$ is computed, so a
+  widened block holds more tiles than the estimate assumed. This predates the PR.
+\item \emph{Assertion builds and PaRSEC.} On the PaRSEC that DPLASMA master pins (\code{98debcdef}), every
+  low-memory GPU test aborts in assertion builds on PaRSEC's \code{OWNED} assertion in
+  \code{parsec\_device\_kernel\_pop\_task}; the two new tests are low-memory tests and do the same.
+  ICLDisco/parsec\#895 fixes that assertion; with it, the new tests pass with assertions on
+  (Section~\ref{sec:correctness}). CI runs its GPU tests in Release builds, where the assertion is
+  compiled out.
+\end{itemize}

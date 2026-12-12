@@ -1,0 +1,83 @@
+The PR is four commits; all code changes are in \code{src/zgemm\_wrapper.c}
+(\code{dplasma\_zgemm\_gpu\_new}) and \code{tests/Testings.cmake}.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_block.pdf}
+\caption{One compute block of the paced GPU GEMM on one process (schematic, not data).
+Each local tile column of the $C$ block goes to one GPU, round robin.
+(b)~With fewer columns than GPUs, $c_g=\lfloor c/n_{\mathrm{gpu}}\rfloor=0$, and the estimate of $d$
+counts neither the $b$ tiles of $C$ nor the $d$ tiles of $B$ that GPU~0 holds (dashed); commit~2 counts
+one column.
+(a)~When $c>n_{\mathrm{gpu}}$ does not divide evenly, the busiest GPU still holds
+$\lceil c/n_{\mathrm{gpu}}\rceil$ columns while the estimate counts $\lfloor c/n_{\mathrm{gpu}}\rfloor$;
+this PR leaves that case as it is (Section~\ref{sec:limits}).}
+\label{fig:block}
+\end{figure}
+
+\paragraph{Commit 1, \code{9debf96a}: keep $b$ and $c$ in range.}
+$b$ and $c$ start at one tile when $f$ outgrows the short dimension, and the stale assertion is replaced
+by what the widening guarantees: a block is never wider than it takes to cover the dimension at once.
+\begin{lstlisting}
+     b = mt/(p*fact);
+     c = nt/(q*fact);
++    if( b < 1 ) b = 1;
++    if( c < 1 ) c = 1;
+ ...
+-    assert( b*p <= A->mt );
+-    assert( c*q <= C->nt );
++    assert( b >= 1 && (b-1)*p < A->mt );
++    assert( c >= 1 && (c-1)*q < C->nt );
+\end{lstlisting}
+Clamping to one tile is the smallest block the JDF supports, and the widening that follows still makes
+every process take part in every block, so the barrier chain is unchanged.
+
+\paragraph{Commit 2, \code{6d32314b}: count at least one column of $C$ per GPU (review comment 1).}
+In \code{dplasma\_zgemm\_gpu\_new}:
+\begin{lstlisting}
+     int c_per_gpu = c / nbgpu;
++    if( c_per_gpu < 1 ) c_per_gpu = 1;
+     int maxd = (nb_tile_per_gpu - b*c_per_gpu)/(b+c_per_gpu) - 1;
+\end{lstlisting}
+With $c<n_{\mathrm{gpu}}$, the GPUs that get a column of the block hold its $b$ tiles of $C$ and $d$ tiles
+of $B$, but $c_g=0$ removed both terms, so $d$ was sized as if the GPU held only the $b\times d$ panel of
+$A$ (Figure~\ref{fig:block}b). This could happen before the PR whenever $\lfloor n_t/(Qf)\rfloor=1$;
+commit~1 adds the long, thin matrices whose $c$ was $0$.
+The change only affects configurations with $c<n_{\mathrm{gpu}}$; there it lowers $d$ or leaves it
+unchanged, and it never changes $b$ or $c$.
+
+\paragraph{Commit 3, \code{78479cab}: check \code{DPLASMA:GEMM:GPU:c} against $C$ (review comment 2).}
+In the validation of the info key:
+\begin{lstlisting}
+-        if(c <= 0 || c*q > A->nt) {
++        if(c <= 0 || c*q > C->nt) {
+             dplasma_error(..., "... c*Q less or equal to C.nt");
+\end{lstlisting}
+\code{A->nt} is $k_t$, unrelated to $c$: a valid $c$ was refused when $K<N$, and a $c$ too large for $C$
+was accepted when $K>N$. Only user-supplied values go through this check.
+
+\paragraph{Commit 4, \code{\TestsSha}: regression tests (review comment 3).}
+Two ctest cases per GPU backend (CUDA, HIP), in every precision, next to the existing lowmem GEMM test and with the same memory limit
+(21 blocks of 512\,KiB per device, i.e.\ 10 tiles of $320\times320$ doubles), on 4 processes, $P=2$,
+\code{-g 2}:
+\code{dplasma\_\{s,d,c,z\}gemm\_2gpu\_\{cuda,hip\}\_wide\_mpi} (\code{-M 960 -N 19200 -K 960}, $m_t=3$, so
+$b=0$ before commit~1) and \code{\_tall\_mpi} (\code{-M 19200 -N 960 -K 960}, $c=0$ before commit~1, and
+$c=1<n_{\mathrm{gpu}}$ after it with two or more GPUs per process, which is the path of commit~2).
+They are deliberately not named \code{lowmem}: the CI GPU jobs run \code{ctest -L '\^{}gpu\$' -E lowmem},
+so a \code{lowmem} name would keep them out of CI.
+Like the other GEMM tests they run with \code{-x -v=5}, so each run checks the result of the four
+(real) or nine (complex) transpose combinations against a reference; only $(N,N)$ goes through the paced
+GEMM, the others through the SUMMA GEMM.
+
+\paragraph{Alternatives considered.}
+\begin{itemize}
+\item \emph{$c_g=\lceil c/n_{\mathrm{gpu}}\rceil$ instead of $\max(1,\lfloor c/n_{\mathrm{gpu}}\rfloor)$.}
+  The ceiling is the exact number of columns the busiest GPU holds, and it would also cover
+  Figure~\ref{fig:block}a. It changes $d$ for configurations the review did not raise and that work
+  today, so it is left for a separate decision (Section~\ref{sec:limits}).
+\item \emph{Size $d$ after the widening.} $d$ is computed from $b$ and $c$ before they are widened, so a
+  widened block can hold more tiles than the estimate assumed. This predates the PR and is also listed
+  in Section~\ref{sec:limits}.
+\item \emph{Rename or re-enable the lowmem tests in CI.} Out of scope; the new tests give CI coverage
+  of the paced GEMM on its own.
+\end{itemize}

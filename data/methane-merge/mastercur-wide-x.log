@@ -1,0 +1,89 @@
+[1797088204.631469] [methane:3316664:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088204.633570] [methane:3316665:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088204.633781] [methane:3316662:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088204.666801] [methane:3316663:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1;37;43mW@00003[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00000[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00002[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00001[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[   2] TIME(s)      0.78547 : PaRSEC initialized
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 1 (4+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 960 x 19200 x 960
+#+++++ LDA , LDB , LDC      : 960 , 960 , 960
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      0.78648 : PaRSEC initialized
+[   3] TIME(s)      0.79147 : PaRSEC initialized
+[   1] TIME(s)      0.79144 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... Compute ... ... Compute ... ... Compute ... ... [methane:3316664:0:3316664] Caught signal 8 (Floating point exception: integer divide by zero)
+[methane:3316665:0:3316665] Caught signal 8 (Floating point exception: integer divide by zero)
+[methane:3316663:0:3316663] Caught signal 8 (Floating point exception: integer divide by zero)
+[methane:3316662:0:3316662] Caught signal 8 (Floating point exception: integer divide by zero)
+==== backtrace (tid:3316663) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7eff944e27e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7eff944e299c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7eff944e2daa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7effe0e24b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b69c]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7effe0e0f610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7effe0e0f6c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+==== backtrace (tid:3316665) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7f3fb3f877e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7f3fb3f8799c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7f3fb3f87daa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7f40008c9b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b69c]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7f40008b4610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7f40008b46c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+==== backtrace (tid:3316662) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7f11bf7c07e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7f11bf7c099c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7f11bf7c0daa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7f120c102b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b69c]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7f120c0ed610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7f120c0ed6c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+==== backtrace (tid:3316664) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7f7c937fa7e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7f7c937fa99c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7f7c937fadaa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7f7ce013cb30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b69c]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7f7ce0127610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7f7ce01276c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+--------------------------------------------------------------------------
+prterun noticed that process rank 3 with PID 3316665 on node methane exited on
+signal 8 (Floating point exception).
+--------------------------------------------------------------------------

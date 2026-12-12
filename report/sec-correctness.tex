@@ -1,0 +1,59 @@
+\label{sec:correctness}
+\paragraph{Invariants.}
+After sizing, $b\ge1$ and $c\ge1$ (commit~1); after the widening, $(b-1)P<m_t$ and $(c-1)Q<n_t$
+(the new assertions); $1\le d\le k_t$; every process owns a tile of every block, so every barrier is
+reached (the widening of \#172, unchanged); and the estimate of $d$ counts the $b$ tiles of $C$ and the
+$d$ tiles of $B$ of every GPU that holds a column of the block (commit~2).
+Commits 2 and 3 change no data flow: commit~2 only changes the value of $d$, which the JDF already
+takes as a parameter, and commit~3 only which user values are accepted.
+
+\paragraph{What was tested.}
+CI tests a pull request merged into the current master, and so did this evaluation: the PR head
+\code{\EvalSha} merged into master \code{025f3a36} (merge tree \code{210628c6}), with master's PaRSEC
+\code{98debcdef}. (The PR branch itself is based on \code{5b2137e6}, which predates \#170; see
+Section~\ref{sec:repro} on why the branch alone is not built against master's PaRSEC.)
+\code{testing\_dgemm -x} regenerates $A$, $B$, $C$ from their seeds, computes a reference product with
+\code{cblas\_zgemm} on rank~0, and passes a run when
+$\lVert R\rVert_{\max}/\bigl((\lVert A\rVert_\infty+\lVert B\rVert_\infty+\lVert C\rVert_\infty)\max(M,N)\,\varepsilon\bigr)\le10$;
+it runs the four transpose combinations (nine in complex precisions), of which only $(N,N)$ takes the
+paced GEMM.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{GPU tests on methane (one A100, the host of the CI NVIDIA runner; 4 processes share the GPU,
+so $n_{\mathrm{gpu}}=1$ per process). ``ok'' means every transpose combination passed the check.
+All builds use PaRSEC \code{98debcdef} except the last column.}
+\label{tab:methane}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & master & \multicolumn{3}{c}{PR merged into master} \\
+\cmidrule(l){3-5}
+ & \code{025f3a36} & no assertions & assertions & assertions, PaRSEC \#895 \\
+\midrule
+\code{-M 960 -N 19200 -K 960 -x} (wide)  & SIGFPE & ok & \code{OWNED} assert & ok \\
+\code{-M 19200 -N 960 -K 960 -x} (tall)  & SIGFPE & ok & \code{OWNED} assert & ok \\
+\code{-N 1940 -x} (existing lowmem test) & ok     & ok & \code{OWNED} assert & ok \\
+\code{ctest -L gpu}, double precision    & 28/28  & 30/30 & 26/30 & 30/30 \\
+\code{ctest -L gpu}, all four precisions & ---    & \AllPrecResult & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The tests catch the bug.}
+On master, the two new shapes die of SIGFPE in \code{dplasma\_gemm\_gpu\_block\_reaching\_every\_rank}
+(Table~\ref{tab:methane}, first column); with the PR they pass, with the numerical check, in every
+precision. \code{ctest -L gpu} counts 30 tests in double precision with the PR, the 28 of master plus
+the two new ones.
+
+\paragraph{Assertion builds.}
+With master's PaRSEC \code{98debcdef}, assertion builds abort under low GPU memory on PaRSEC's
+\code{assert(PARSEC\_DATA\_COHERENCY\_OWNED == gpu\_copy->coherency\_state)} in
+\code{parsec\_device\_kernel\_pop\_task}: the four failures of the third column are the two new tests
+and the two existing lowmem tests, including \code{dpotrf\_1gpu\_cuda\_lowmem\_shm}, which does not use
+the GEMM this PR changes. On master, the lowmem GEMM test stops earlier, on the stale assertion that
+commit~1 replaces. The PaRSEC assertion is fixed by ICLDisco/parsec\#895: the same tree built against
+PaRSEC \code{9ae52c665} (the merge of \#895) passes all 30 GPU tests with assertions on (last column).
+CI builds its GPU tests in Release, where neither assertion exists.
+
+\paragraph{Two GPUs per process.}
+\TwoGPUCorrectness

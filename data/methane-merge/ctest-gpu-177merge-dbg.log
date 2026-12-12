@@ -1,0 +1,371 @@
+Test project /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg
+      Start 257: dplasma_blas_threadsafety
+ 1/30 Test #257: dplasma_blas_threadsafety ...............   Passed    0.31 sec
+      Start 291: dplasma_dgemm_gpuprobe_cuda_shm
+ 2/30 Test #291: dplasma_dgemm_gpuprobe_cuda_shm .........   Passed    3.61 sec
+      Start 292: dplasma_dpotrf_1gpu_cuda_shm
+ 3/30 Test #292: dplasma_dpotrf_1gpu_cuda_shm ............   Passed    2.27 sec
+      Start 293: dplasma_dpotrf_1gpu_cuda_lowmem_shm
+ 4/30 Test #293: dplasma_dpotrf_1gpu_cuda_lowmem_shm .....Subprocess aborted***Exception:   0.59 sec
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+#+++++ cores detected       : 36
+#+++++ nodes x cores + gpu  : 1 x 36 + 1 (36+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ LDA                  : 3200
+#+++++ MB x NB              : 320 x 320
+testing_dpotrf: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3331837] *** Process received signal ***
+[methane:3331837] Signal: Aborted (6)
+[methane:3331837] Signal code:  (-6)
+[methane:3331837] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f954cfd4b30]
+[methane:3331837] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f954d02234c]
+[methane:3331837] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f954cfd4a86]
+[methane:3331837] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f954cfbe873]
+[methane:3331837] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f954cfbe79b]
+[methane:3331837] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f954cfcd7c6]
+[methane:3331837] [ 6] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5af82e]
+[methane:3331837] [ 7] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5b1fbd]
+[methane:3331837] [ 8] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5abefc]
+[methane:3331837] [ 9] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5b2f89]
+[methane:3331837] [10] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x420657]
+[methane:3331837] [11] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x58d81c]
+[methane:3331837] [12] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x58e6b7]
+[methane:3331837] [13] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x58efb3]
+[methane:3331837] [14] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x57fa22]
+[methane:3331837] [15] /lib64/libc.so.6(+0x8b529)[0x7f954d020529]
+[methane:3331837] [16] /lib64/libc.so.6(+0x110a30)[0x7f954d0a5a30]
+[methane:3331837] *** End of error message ***
+
+      Start 294: dplasma_dpotrf_1gpu_cuda_~knb_shm
+ 5/30 Test #294: dplasma_dpotrf_1gpu_cuda_~knb_shm .......   Passed    1.78 sec
+      Start 295: dplasma_dpotrf_2gpu_cuda_shm
+ 6/30 Test #295: dplasma_dpotrf_2gpu_cuda_shm ............   Passed    2.67 sec
+      Start 296: dplasma_dgemm_1gpu_cuda_shm
+ 7/30 Test #296: dplasma_dgemm_1gpu_cuda_shm .............   Passed    2.35 sec
+      Start 297: dplasma_dgemm_1gpu_cuda_~knb_shm
+ 8/30 Test #297: dplasma_dgemm_1gpu_cuda_~knb_shm ........   Passed    3.81 sec
+      Start 298: dplasma_dgemm_2gpu_cuda_shm
+ 9/30 Test #298: dplasma_dgemm_2gpu_cuda_shm .............   Passed    3.37 sec
+      Start 299: dplasma_dtrsm_1gpu_cuda_shm
+10/30 Test #299: dplasma_dtrsm_1gpu_cuda_shm .............   Passed    4.01 sec
+      Start 300: dplasma_dtrsm_2gpu_cuda_shm
+11/30 Test #300: dplasma_dtrsm_2gpu_cuda_shm .............   Passed    3.26 sec
+      Start 301: dplasma_dpotrf_2gpu_cuda_evennb_shm
+12/30 Test #301: dplasma_dpotrf_2gpu_cuda_evennb_shm .....   Passed    1.00 sec
+      Start 302: dplasma_dposv_1gpu_cuda_shm
+13/30 Test #302: dplasma_dposv_1gpu_cuda_shm .............   Passed    5.94 sec
+      Start 303: dplasma_dposv_2gpu_cuda_shm
+14/30 Test #303: dplasma_dposv_2gpu_cuda_shm .............   Passed    6.20 sec
+      Start 304: dplasma_dtrsm_1gpu_cuda_nrhs1_shm
+15/30 Test #304: dplasma_dtrsm_1gpu_cuda_nrhs1_shm .......   Passed    3.53 sec
+      Start 305: dplasma_dtrsm_2gpu_cuda_nrhs1_shm
+16/30 Test #305: dplasma_dtrsm_2gpu_cuda_nrhs1_shm .......   Passed    3.39 sec
+      Start 306: dplasma_dpotrf_dtd_1gpu_cuda_shm
+17/30 Test #306: dplasma_dpotrf_dtd_1gpu_cuda_shm ........   Passed    1.82 sec
+      Start 307: dplasma_dgemm_dtd_1gpu_cuda_shm
+18/30 Test #307: dplasma_dgemm_dtd_1gpu_cuda_shm .........   Passed    3.95 sec
+      Start 308: dplasma_dgemm_dtd_2gpu_cuda_shm
+19/30 Test #308: dplasma_dgemm_dtd_2gpu_cuda_shm .........   Passed    1.58 sec
+      Start 309: dplasma_dtrsm_1gpu_cuda_hostsolve_shm
+20/30 Test #309: dplasma_dtrsm_1gpu_cuda_hostsolve_shm ...   Passed    2.75 sec
+      Start 345: dplasma_dpotrf_1gpu_cuda_mpi
+21/30 Test #345: dplasma_dpotrf_1gpu_cuda_mpi ............   Passed    3.38 sec
+      Start 346: dplasma_dpotrf_1gpu_cuda_~knb_mpi
+22/30 Test #346: dplasma_dpotrf_1gpu_cuda_~knb_mpi .......   Passed    2.05 sec
+      Start 347: dplasma_dpotrf_2gpu_cuda_mpi
+23/30 Test #347: dplasma_dpotrf_2gpu_cuda_mpi ............   Passed    4.29 sec
+      Start 348: dplasma_dgemm_2gpu_cuda_mpi
+24/30 Test #348: dplasma_dgemm_2gpu_cuda_mpi .............   Passed    6.16 sec
+      Start 349: dplasma_dgemm_2gpu_cuda_lowmem_mpi
+25/30 Test #349: dplasma_dgemm_2gpu_cuda_lowmem_mpi ......***Failed    2.53 sec
+[1797088663.980953] [methane:3337124:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088663.986938] [methane:3337125:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088663.996821] [methane:3337126:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088663.999484] [methane:3337127:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[1;37;43mW@00001[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00003[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00002[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00000[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[   1] TIME(s)      0.67495 : PaRSEC initialized
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 1 (4+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 1940 x 1940 x 1940
+#+++++ LDA , LDB , LDC      : 1940 , 1940 , 1940
+#+++++ MB x NB              : 320 x 320
+[   3] TIME(s)      0.69193 : PaRSEC initialized
+[   0] TIME(s)      0.69196 : PaRSEC initialized
+[   2] TIME(s)      0.69293 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337124] *** Process received signal ***
+[methane:3337124] Signal: Aborted (6)
+[methane:3337124] Signal code:  (-6)
+[methane:3337124] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f63401deb30]
+[methane:3337124] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f634022c34c]
+[methane:3337124] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f63401dea86]
+[methane:3337124] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f63401c8873]
+[methane:3337124] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f63401c879b]
+[methane:3337124] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f63401d77c6]
+[methane:3337124] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337124] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337124] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337124] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337124] [10] ./testing_dgemm[0x4a616c]
+[methane:3337124] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337124] [12] ./testing_dgemm[0x4e0186]
+[methane:3337124] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337124] [14] ./testing_dgemm[0x4e1028]
+[methane:3337124] [15] ./testing_dgemm[0x408a84]
+[methane:3337124] [16] /lib64/libc.so.6(+0x2a610)[0x7f63401c9610]
+[methane:3337124] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f63401c96c0]
+[methane:3337124] [18] ./testing_dgemm[0x405d85]
+[methane:3337124] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337125] *** Process received signal ***
+[methane:3337125] Signal: Aborted (6)
+[methane:3337125] Signal code:  (-6)
+[methane:3337125] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f181116db30]
+[methane:3337125] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f18111bb34c]
+[methane:3337125] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f181116da86]
+[methane:3337125] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f1811157873]
+[methane:3337125] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f181115779b]
+[methane:3337125] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f18111667c6]
+[methane:3337125] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337125] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337125] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337125] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337125] [10] ./testing_dgemm[0x4a616c]
+[methane:3337125] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337125] [12] ./testing_dgemm[0x4e0186]
+[methane:3337125] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337125] [14] ./testing_dgemm[0x4e1028]
+[methane:3337125] [15] ./testing_dgemm[0x408a84]
+[methane:3337125] [16] /lib64/libc.so.6(+0x2a610)[0x7f1811158610]
+[methane:3337125] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f18111586c0]
+[methane:3337125] [18] ./testing_dgemm[0x405d85]
+[methane:3337125] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 3337124 on node methane exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+      Start 350: dplasma_dgemm_2gpu_cuda_wide_mpi
+26/30 Test #350: dplasma_dgemm_2gpu_cuda_wide_mpi ........***Failed    3.05 sec
+[1797088666.473269] [methane:3337190:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088666.481003] [methane:3337191:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088666.486559] [methane:3337188:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088666.495770] [methane:3337189:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[1;37;43mW@00002[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00001[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00003[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00000[0m User requested 2 CUDA devices, but only 1 are available on methane.
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 1 (4+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 960 x 19200 x 960
+#+++++ LDA , LDB , LDC      : 960 , 960 , 960
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      0.84292 : PaRSEC initialized
+[   1] TIME(s)      0.84368 : PaRSEC initialized
+[   2] TIME(s)      0.84476 : PaRSEC initialized
+[   3] TIME(s)      0.84775 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337191] *** Process received signal ***
+[methane:3337191] Signal: Aborted (6)
+[methane:3337191] Signal code:  (-6)
+[methane:3337191] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7ff0d4e6bb30]
+[methane:3337191] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7ff0d4eb934c]
+[methane:3337191] [ 2] /lib64/libc.so.6(raise+0x16)[0x7ff0d4e6ba86]
+[methane:3337191] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7ff0d4e55873]
+[methane:3337191] [ 4] /lib64/libc.so.6(+0x2979b)[0x7ff0d4e5579b]
+[methane:3337191] [ 5] /lib64/libc.so.6(+0x387c6)[0x7ff0d4e647c6]
+[methane:3337191] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337191] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337191] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337191] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337191] [10] ./testing_dgemm[0x4a616c]
+[methane:3337191] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337191] [12] ./testing_dgemm[0x4e0186]
+[methane:3337191] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337191] [14] ./testing_dgemm[0x4e1028]
+[methane:3337191] [15] ./testing_dgemm[0x408a84]
+[methane:3337191] [16] /lib64/libc.so.6(+0x2a610)[0x7ff0d4e56610]
+[methane:3337191] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7ff0d4e566c0]
+[methane:3337191] [18] ./testing_dgemm[0x405d85]
+[methane:3337191] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337188] *** Process received signal ***
+[methane:3337188] Signal: Aborted (6)
+[methane:3337188] Signal code:  (-6)
+[methane:3337188] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7ff6aa337b30]
+[methane:3337188] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7ff6aa38534c]
+[methane:3337188] [ 2] /lib64/libc.so.6(raise+0x16)[0x7ff6aa337a86]
+[methane:3337188] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7ff6aa321873]
+[methane:3337188] [ 4] /lib64/libc.so.6(+0x2979b)[0x7ff6aa32179b]
+[methane:3337188] [ 5] /lib64/libc.so.6(+0x387c6)[0x7ff6aa3307c6]
+[methane:3337188] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337188] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337188] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337188] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337188] [10] ./testing_dgemm[0x4a616c]
+[methane:3337188] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337188] [12] ./testing_dgemm[0x4e0186]
+[methane:3337188] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337188] [14] ./testing_dgemm[0x4e1028]
+[methane:3337188] [15] ./testing_dgemm[0x408a84]
+[methane:3337188] [16] /lib64/libc.so.6(+0x2a610)[0x7ff6aa322610]
+[methane:3337188] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7ff6aa3226c0]
+[methane:3337188] [18] ./testing_dgemm[0x405d85]
+[methane:3337188] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 3 with PID 3337191 on node methane exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+      Start 351: dplasma_dgemm_2gpu_cuda_tall_mpi
+27/30 Test #351: dplasma_dgemm_2gpu_cuda_tall_mpi ........***Failed    3.63 sec
+[1797088669.346619] [methane:3337322:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088669.357033] [methane:3337323:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088669.364288] [methane:3337321:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1797088669.366547] [methane:3337324:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[1;37;43mW@00002[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00001[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00000[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[1;37;43mW@00003[0m User requested 2 CUDA devices, but only 1 are available on methane.
+[   1] TIME(s)      0.61262 : PaRSEC initialized
+[   2] TIME(s)      0.62261 : PaRSEC initialized
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 1 (4+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 19200 x 960 x 960
+#+++++ LDA , LDB , LDC      : 19200 , 960 , 19200
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      0.63258 : PaRSEC initialized
+[   3] TIME(s)      0.63655 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337324] *** Process received signal ***
+[methane:3337324] Signal: Aborted (6)
+[methane:3337324] Signal code:  (-6)
+[methane:3337324] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f5f94945b30]
+[methane:3337324] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f5f9499334c]
+[methane:3337324] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f5f94945a86]
+[methane:3337324] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f5f9492f873]
+[methane:3337324] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f5f9492f79b]
+[methane:3337324] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f5f9493e7c6]
+[methane:3337324] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337324] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337324] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337324] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337324] [10] ./testing_dgemm[0x4a616c]
+[methane:3337324] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337324] [12] ./testing_dgemm[0x4e0186]
+[methane:3337324] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337324] [14] ./testing_dgemm[0x4e1028]
+[methane:3337324] [15] ./testing_dgemm[0x408a84]
+[methane:3337324] [16] /lib64/libc.so.6(+0x2a610)[0x7f5f94930610]
+[methane:3337324] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f5f949306c0]
+[methane:3337324] [18] ./testing_dgemm[0x405d85]
+[methane:3337324] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337322] *** Process received signal ***
+[methane:3337322] Signal: Aborted (6)
+[methane:3337322] Signal code:  (-6)
+[methane:3337322] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f9fef218b30]
+[methane:3337322] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f9fef26634c]
+[methane:3337322] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f9fef218a86]
+[methane:3337322] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f9fef202873]
+[methane:3337322] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f9fef20279b]
+[methane:3337322] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f9fef2117c6]
+[methane:3337322] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337322] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337322] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337322] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337322] [10] ./testing_dgemm[0x4a616c]
+[methane:3337322] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337322] [12] ./testing_dgemm[0x4e0186]
+[methane:3337322] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337322] [14] ./testing_dgemm[0x4e1028]
+[methane:3337322] [15] ./testing_dgemm[0x408a84]
+[methane:3337322] [16] /lib64/libc.so.6(+0x2a610)[0x7f9fef203610]
+[methane:3337322] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f9fef2036c0]
+[methane:3337322] [18] ./testing_dgemm[0x405d85]
+[methane:3337322] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[methane:3337323] *** Process received signal ***
+[methane:3337323] Signal: Aborted (6)
+[methane:3337323] Signal code:  (-6)
+[methane:3337323] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f60fb771b30]
+[methane:3337323] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f60fb7bf34c]
+[methane:3337323] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f60fb771a86]
+[methane:3337323] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f60fb75b873]
+[methane:3337323] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f60fb75b79b]
+[methane:3337323] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f60fb76a7c6]
+[methane:3337323] [ 6] ./testing_dgemm[0x5012fd]
+[methane:3337323] [ 7] ./testing_dgemm[0x503a8c]
+[methane:3337323] [ 8] ./testing_dgemm[0x4fd9cb]
+[methane:3337323] [ 9] ./testing_dgemm[0x504a58]
+[methane:3337323] [10] ./testing_dgemm[0x4a616c]
+[methane:3337323] [11] ./testing_dgemm[0x4df2eb]
+[methane:3337323] [12] ./testing_dgemm[0x4e0186]
+[methane:3337323] [13] ./testing_dgemm[0x4e0a82]
+[methane:3337323] [14] ./testing_dgemm[0x4e1028]
+[methane:3337323] [15] ./testing_dgemm[0x408a84]
+[methane:3337323] [16] /lib64/libc.so.6(+0x2a610)[0x7f60fb75c610]
+[methane:3337323] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f60fb75c6c0]
+[methane:3337323] [18] ./testing_dgemm[0x405d85]
+[methane:3337323] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 3 with PID 3337324 on node methane exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+      Start 352: dplasma_dgemm_dtd_2gpu_cuda_mpi
+28/30 Test #352: dplasma_dgemm_dtd_2gpu_cuda_mpi .........   Passed    4.40 sec
+      Start 353: dplasma_dtrsm_1gpu_cuda_mpi
+29/30 Test #353: dplasma_dtrsm_1gpu_cuda_mpi .............   Passed    4.25 sec
+      Start 354: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi
+30/30 Test #354: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi ...   Passed    3.59 sec
+
+87% tests passed, 4 tests failed out of 30
+
+Label Time Summary:
+dplasma     =  95.51 sec*proc (30 tests)
+gpu         =  95.20 sec*proc (29 tests)
+gpuprobe    =   3.61 sec*proc (1 test)
+mpi         =  37.32 sec*proc (10 tests)
+shm         =  54.28 sec*proc (18 tests)
+
+Total Test time (real) =  95.59 sec
+
+The following tests FAILED:
+	293 - dplasma_dpotrf_1gpu_cuda_lowmem_shm (Subprocess aborted)
+	349 - dplasma_dgemm_2gpu_cuda_lowmem_mpi (Failed)
+	350 - dplasma_dgemm_2gpu_cuda_wide_mpi (Failed)
+	351 - dplasma_dgemm_2gpu_cuda_tall_mpi (Failed)
+Errors while running CTest

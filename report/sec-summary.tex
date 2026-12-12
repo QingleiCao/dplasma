@@ -1,0 +1,35 @@
+\paragraph{What changed and why.}
+The paced GPU GEMM (\code{dplasma\_zgemm\_gpu\_new}), which DPLASMA uses for $C=\alpha AB+\beta C$
+without transposes when the operands do not fit in GPU memory, sized its compute blocks with $b=0$ or
+$c=0$ tiles on long, thin matrices and died of a division by zero; since \#172, an assertion that the
+new widening outgrew also aborted assertion builds. Commit~1 (\code{9debf96a}, approved in the first
+round) keeps $b,c\ge1$ and replaces the assertion. The review asked for three more changes, all of which
+this PR now makes:
+\begin{enumerate}
+\item \textbf{Commit 2} counts at least one tile column of $C$ per GPU when sizing the panel depth $d$.
+  With fewer columns in a block than GPUs, $\lfloor c/n_{\mathrm{gpu}}\rfloor=0$ dropped the tiles of $C$
+  and $B$ from the estimate, so $d$ was too large for the memory.
+\item \textbf{Commit 3} checks a user-supplied \code{DPLASMA:GEMM:GPU:c} against the tile columns of
+  $C$ instead of those of $A$.
+\item \textbf{Commit 4} adds ctest cases for a wide and a tall matrix under the memory limit of the
+  lowmem GEMM test, named so that CI runs them, with the numerical check.
+\end{enumerate}
+
+\paragraph{Findings.}
+\begin{itemize}
+\item \emph{Correctness (measured, methane, one A100).} On master, the new tests die of SIGFPE; with the
+  PR merged into master they pass, with every transpose checked, in all four precisions; the GPU suite
+  passes 117/117 (30/30 in double precision, lowmem tests included).
+\item \emph{Assertion builds.} With master's PaRSEC \code{98debcdef}, the new tests abort on a PaRSEC
+  assertion under low GPU memory, as the existing lowmem tests do; with ICLDisco/parsec\#895 all 30
+  double-precision GPU tests pass with assertions on. CI builds its GPU tests without assertions.
+\item \emph{Effect of commit 2 (model).} In the two configurations studied, $d$ drops from 4 to 2 and from
+  3 to 1, and one block of the busiest GPU goes from more tiles than the GPU holds to fewer
+  (Table~\ref{tab:model}). \TwoGPUSummary
+\item \emph{CI cost.} The two new double-precision tests take about 8\,s each on methane under load.
+\end{itemize}
+
+\paragraph{Limitations.}
+The estimate still counts $\lfloor c/n_{\mathrm{gpu}}\rfloor$ columns when $c>n_{\mathrm{gpu}}$ does not
+divide evenly, and $d$ is still sized before the widening (Section~\ref{sec:limits}); both predate the
+PR and are left for a separate decision.

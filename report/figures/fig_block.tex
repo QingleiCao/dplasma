@@ -1,0 +1,72 @@
+% Schematic (not data): one compute block of the paced GPU GEMM on one process,
+% and what the memory estimate counts. Compile: tectonic -X compile fig_block.tex
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage{fontspec}\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}\setmathfont{texgyretermes-math.otf}
+\usetikzlibrary{positioning,calc,decorations.pathreplacing}
+\definecolor{cGPUa}{HTML}{0072B2}
+\definecolor{cGPUb}{HTML}{D55E00}
+\definecolor{cPanel}{gray}{0.80}
+\definecolor{cMiss}{HTML}{CC79A7}
+\tikzset{
+  tile/.style={draw=black!70, line width=0.3pt, minimum size=4.2mm, inner sep=0pt},
+  brace/.style={decorate, decoration={brace, amplitude=3pt}, line width=0.4pt},
+  lab/.style={font=\scriptsize},
+}
+% \blockfig{origin}{b}{d}{list of GPU colours for the c columns}{title}
+\newcommand{\tilegrid}[5]{% x0 y0 rows cols fill
+  \foreach \i in {1,...,#3} \foreach \j in {1,...,#4}
+    \node[tile, fill=#5] at ($(#1,#2)+(\j*4.2mm-4.2mm,-\i*4.2mm+4.2mm)$) {};
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  %% ---------- (a) c = 3 columns, 2 GPUs ----------
+  \node[font=\small, anchor=west] at (-4,30) {(a) $c=3$ columns per block, 2 GPUs};
+  % B panel: d x c, above C
+  \tilegrid{18}{20}{3}{3}{cPanel}
+  % A panel: b x d, left of C
+  \tilegrid{0}{2.5}{4}{3}{cPanel}
+  % C block: b x c, columns by GPU (local column index mod 2)
+  \foreach \i in {1,...,4} {
+    \node[tile, fill=cGPUa!45] at ($(18,2.5)+(0,-\i*4.2mm+4.2mm)$) {};
+    \node[tile, fill=cGPUb!45] at ($(18,2.5)+(4.2mm,-\i*4.2mm+4.2mm)$) {};
+    \node[tile, fill=cGPUa!45] at ($(18,2.5)+(8.4mm,-\i*4.2mm+4.2mm)$) {};
+  }
+  \draw[brace] (-2.4,-12.2) -- (-2.4,4.6) node[midway, left=3pt, lab] {$b$};
+  \draw[brace] (-2.1,4.9) -- (10.5,4.9) node[midway, above=2pt, lab] {$d$};
+  \draw[brace] (15.9,22.4) -- (28.5,22.4) node[midway, above=2pt, lab] {$c$};
+  \node[lab, anchor=west] at (30,15.8) {B panel, $d\times c$};
+  \node[lab, anchor=west] at (30,-3.8) {C block, $b\times c$};
+  \node[lab] at (4.2,-19) {A panel, $b\times d$};
+  \node[lab, text=cGPUa, anchor=west] at (16,-19) {\rule{2mm}{2mm} GPU 0: 2 columns};
+  \node[lab, text=cGPUb, anchor=west] at (16,-23) {\rule{2mm}{2mm} GPU 1: 1 column};
+  \node[lab, anchor=west, align=left] at (-4,-29) {estimate: $c_g=\lfloor c/n_{\mathrm{gpu}}\rfloor = 1$};
+
+  %% ---------- (b) c = 1 column, 2 GPUs ----------
+  \begin{scope}[xshift=62mm]
+  \node[font=\small, anchor=west] at (-4,30) {(b) $c=1$ column per block, 2 GPUs};
+  \tilegrid{18}{20}{3}{1}{cPanel}
+  \tilegrid{0}{2.5}{4}{3}{cPanel}
+  \foreach \i in {1,...,4}
+    \node[tile, fill=cGPUa!45] at ($(18,2.5)+(0,-\i*4.2mm+4.2mm)$) {};
+  \draw[brace] (-2.4,-12.2) -- (-2.4,4.6) node[midway, left=3pt, lab] {$b$};
+  \draw[brace] (-2.1,4.9) -- (10.5,4.9) node[midway, above=2pt, lab] {$d$};
+  \node[lab, anchor=west] at (22,15.8) {B panel, $d\times 1$};
+  \node[lab, anchor=west] at (22,-3.8) {C block, $b\times 1$};
+  \node[lab] at (4.2,-19) {A panel, $b\times d$};
+  \node[lab, text=cGPUa, anchor=west] at (16,-19) {\rule{2mm}{2mm} GPU 0: the column};
+  \node[lab, anchor=west] at (16,-23) {GPU 1: no column};
+  \draw[cMiss, line width=0.9pt, dashed, rounded corners=1pt] (15.5,22.5) rectangle (20.5,-12.6);
+  \node[lab, text=cMiss, anchor=west, align=left] at (22,6.5) {not counted\\before the fix};
+  \node[lab, anchor=west, align=left] at (-4,-29)
+    {before: $c_g=\lfloor 1/2\rfloor=0$, C and B not counted\\
+     after:\phantom{e} $c_g=\max(1,\lfloor c/n_{\mathrm{gpu}}\rfloor)=1$};
+  \end{scope}
+
+  %% ---------- shared estimate ----------
+  \node[font=\small, anchor=west] at (-4,-40)
+    {$d=\min\!\left(k_t,\ \max\!\left(1,\ \left\lfloor\dfrac{T-b\,c_g}{b+c_g}\right\rfloor-1\right)\right)$,
+     \quad $T$ = tiles that fit on one GPU, $k_t$ = tile columns of A};
+\end{tikzpicture}
+\end{document}

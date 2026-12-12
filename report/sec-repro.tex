@@ -1,0 +1,58 @@
+\paragraph{Hardware.}
+\emph{methane}: 2$\times$18-core Xeon Gold 6140, one NVIDIA A100-PCIE-40GB, shared with other
+jobs (load average 60--95 during the runs), so its timings are not used for performance claims.
+\HWTwoGPU
+
+\paragraph{Software.}
+CUDA 12.6 (nvcc 12.6.77), GCC 11.5.0 (system), Open MPI 5.0.5, Intel oneAPI MKL 2024.2.2 (spack tree \code{/apps/spacks/2025-04-15}),
+CMake 3.30.5, Ninja 1.12.1. PaRSEC built from source inside each DPLASMA build
+(\code{-DDPLASMA\_FORCE\_INTERNAL\_PARSEC=ON}).
+
+\paragraph{Builds.}
+All builds are configured with
+\begin{lstlisting}
+cmake -G Ninja <src> -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=OFF \
+  "-DDPLASMA_PRECISIONS=<list>" -DDPLASMA_FORCE_INTERNAL_PARSEC=ON \
+  -DDPLASMA_GPU_WITH_CUDA=ON -DPARSEC_GPU_WITH_CUDA=ON "-DCMAKE_CUDA_ARCHITECTURES=70;80" \
+  -DDPLASMA_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_LEVEL_ZERO=OFF
+\end{lstlisting}
+RelWithDebInfo is \code{-O2 -g -DNDEBUG}; CI's GPU jobs use Release (\code{-O3 -DNDEBUG}).
+``Assertion'' builds override the flags to \code{-O2 -g} and add \code{-DPARSEC\_DEBUG\_PARANOID=ON}.
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Build & DPLASMA & Merge tree & PaRSEC & Precisions, assertions\\
+\midrule
+\code{mastercur}        & master \code{025f3a36}               & ---             & \code{98debcdef} & d, no\\
+\code{177prevmerge}     & \code{9debf96a} into \code{025f3a36} & \code{87c9fa5a} & \code{98debcdef} & d, no\\
+\code{177merge}         & \code{\EvalSha} into \code{025f3a36} & \code{210628c6} & \code{98debcdef} & s, d, c, z, no\\
+\code{177merge-dbg}     & \code{\EvalSha} into \code{025f3a36} & \code{210628c6} & \code{98debcdef} & d, yes\\
+\code{177merge-895-dbg} & \code{\EvalSha} into \code{025f3a36} & \code{210628c6} & \code{9ae52c665} (\#895) & d, yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Merge trees were made with \code{git merge-tree --write-tree icl/master <commit>}, exported with
+\code{git archive}, and given a \code{parsec} directory pointing at a PaRSEC worktree at the listed commit.
+
+\label{sec:repro}
+\paragraph{Why the PR branch is not built on its own.}
+The branch is based on \code{5b2137e6}, which pins PaRSEC \code{d5212212}; master has since moved to
+PaRSEC \code{98debcdef} together with DPLASMA changes to the stage-in of tiles (\#170). A first set of
+builds of this review round combined the branch's own tree with PaRSEC \code{98debcdef}; that mixture
+matches neither the branch nor master, and it computed wrong results for the transposed products under
+low memory, on the branch and on \code{5b2137e6} alike. Those builds are not used in this report;
+every result here comes from the merge trees above, which are what CI builds.
+
+\paragraph{Commands.}
+Tests: \code{ctest -R 'dgemm\_2gpu\_cuda\_(wide|tall)\_mpi\$'}, \code{ctest -L gpu}, and as in CI,
+\code{ctest -L '\^{}gpu\$' -E lowmem}. Direct runs:
+\code{mpiexec -n <np> --bind-to none ./testing\_dgemm -t 320 -g 2 -M <M> -N <N> -K <K> -P <P> [-x -v=5]
+-- --mca device\_cuda\_memory\_number\_of\_blocks <blocks>}; GPU traffic with
+\code{PARSEC\_MCA\_device\_show\_statistics=1}; $b$, $c$, $d$ read from the arguments of
+\code{parsec\_dgemm\_NN\_gpu\_new} with a gdb breakpoint.
+
+\paragraph{Data and scripts.}
+The report branch \code{pr177-report} of \href{https://github.com/QingleiCao/dplasma}{QingleiCao/dplasma}
+holds this report's source, the figure scripts, the raw logs and the job scripts
+(\code{build3.sh}, \code{run-177merge-methane.sh}, \code{job-177merge.sh}).

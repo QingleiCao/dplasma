@@ -4,7 +4,7 @@ from matplotlib import cm, colors
 from common import *
 from trace_stats import load
 kern = sys.argv[1]; title = {"dsyrk": "SYRK", "dsyr2k": "SYR2K", "dsymm": "SYMM"}[kern]
-builds = [("base", "master"), ("pr", "this PR")]
+builds = [tuple(x.split(":")) for x in os.environ["BUILDS"].split(",")] if "BUILDS" in os.environ else [("base", "master"), ("pr", "this PR")]
 RUN = os.environ.get("RUN", ""); E = {b: load(f"{RUN}{kern}-{b}") for b, _ in builds}
 def prep(e):
     task = e[e.name.str.contains("::") & ~e.name.str.startswith("PARSEC RUNTIME")].copy()
@@ -26,8 +26,8 @@ for col, (b, lab) in enumerate(builds):
         verts = [[(x0, i - 0.4), (x0, i + 0.4), (x1, i + 0.4), (x1, i - 0.4)] for x0, x1 in zip(g.begin_s, g.end_s)]
         pc = PolyCollection(verts, facecolors=cmap(norm(g.k.fillna(0).values)), edgecolors="none", rasterized=True)
         ax.add_collection(pc)
-    ax.set_ylim(-0.6, len(streams) - 0.4); ax.set_yticks(range(len(streams)), [str(i) for i in range(len(streams))])
-    ax.set_title(f"({'ab'[col]}) {lab}: {title}, rank 0 compute threads (colour = k step)", loc="left")
+    ax.set_ylim(-0.6, len(streams) - 0.4); st = max(1, len(streams) // 8); ax.set_yticks(range(0, len(streams), st), [str(i) for i in range(0, len(streams), st)])
+    ax.set_title(f"({'ab'[col]}) {lab}: {title}, rank 0 compute threads", loc="left")
     ax.grid(False)
     if col == 0: ax.set_ylabel("thread")
     # in-flight incoming payload per rank
@@ -37,7 +37,7 @@ for col, (b, lab) in enumerate(builds):
     for r, rr in rcv.groupby("node_id"):
         ev = pd.concat([pd.DataFrame({"t": rr.begin_s, "d": rr.msg_size}), pd.DataFrame({"t": rr.end_s, "d": -rr.msg_size})]).sort_values("t")
         y = ev.d.cumsum() / 2**30; peak = max(peak, y.max())
-        ax.step(ev.t, y, where="post", lw=1.1 if r == 0 else 0.8, color=(BASE if b == "base" else PR) if r == 0 else ("0.82" if b == "base" else "#9cc9e6"),
+        ax.step(ev.t, y, where="post", lw=1.1 if r == 0 else 0.8, color=(BASE if b == builds[0][0] else PR) if r == 0 else ("0.82" if b == builds[0][0] else "#9cc9e6"),
                 label="rank 0" if r == 0 else ("other ranks" if r == 1 else None), zorder=3 if r == 0 else 2)
     ax.set_title(f"({'cd'[col]}) {lab}: incoming transfers in flight, peak {peak*1024:.0f} MB", loc="left")
     ax.legend(loc="upper right")

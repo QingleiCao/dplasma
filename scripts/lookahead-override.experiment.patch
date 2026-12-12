@@ -1,0 +1,14 @@
+diff --git a/src/dplasmaaux.c b/src/dplasmaaux.c
+index 8b0615bf..769bac7a 100644
+--- a/src/dplasmaaux.c
++++ b/src/dplasmaaux.c
+@@ -150,6 +150,9 @@ dplasma_aux_getGEMMLookahead( parsec_tiled_matrix_t *A )
+         return dplasma_imax( A->mt, A->nt );
+     }
+     else {
++        /* EXPERIMENT ONLY (not part of PR #10): override the window from the environment */
++        const char *lk = getenv("DPLASMA_LOOKAHEAD");
++        if( NULL != lk && atoi(lk) > 0 ) return atoi(lk);
+         /* Look ahaed of at least 2, and that provides 3 tiles per computational units */
+         return dplasma_imax( ceil( alpha ), 2 );
+     }

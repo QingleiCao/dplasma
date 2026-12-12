@@ -1,0 +1,28 @@
+== IB osu_bw / osu_bibw (MB/s)
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+4194304             16725.47
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+4194304             18419.72
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+8                       1.44
+== SHM osu_bw / osu_bibw (MB/s)
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+== IB transport selection, small dsyrk
+      1 [****] TIME(s)      0.09449 : dsyrk	PxQxg=   1 2   0 NB=  320 N=    4000 :     677.455776 gflops
+      1 [1797041750.942052] [guyot:418208:0]      ucp_worker.c:1855 UCX  INFO    0x27f0d5a0 self cfg#0 tag(self/memory rc_mlx5/mlx5_5:1)
+      1 [1797041750.942053] [guyot:418207:0]      ucp_worker.c:1855 UCX  INFO    0x18a8a630 self cfg#0 tag(self/memory rc_mlx5/mlx5_5:1)
+      1 [1797041750.954522] [guyot:418207:0]      ucp_worker.c:1855 UCX  INFO    0x18a8a630 intra-node cfg#1 tag(rc_mlx5/mlx5_5:1)
+      1 [1797041750.954695] [guyot:418208:0]      ucp_worker.c:1855 UCX  INFO    0x27f0d5a0 intra-node cfg#1 tag(rc_mlx5/mlx5_5:1)
+      1 [guyot:418172] Rank 0 bound to package[0][core:0-31]
+      1 [guyot:418172] Rank 1 bound to package[1][core:64-95]
+== IB counters during a full-size run (port_xmit_data is in 4-byte words)
+[****] TIME(s)      6.05743 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1320.759150 gflops
+xmit_GB=0 rcv_GB=6

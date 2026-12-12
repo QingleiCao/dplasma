@@ -1,0 +1,14 @@
+trace ib dsyrk base r1: [****] TIME(s)      6.22944 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1284.287878 gflops
+untraced ib dsyrk base r1: [****] TIME(s)      6.46613 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1237.277008 gflops
+trace ib dsyrk pr r1: [****] TIME(s)      4.96289 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1612.043849 gflops
+untraced ib dsyrk pr r1: [****] TIME(s)      4.93975 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1619.595340 gflops
+trace ib dsyrk pr r2: [****] TIME(s)      5.11374 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1564.491325 gflops
+untraced ib dsyrk pr r2: [****] TIME(s)      4.75981 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1680.824229 gflops
+trace ib dsyrk base r2: [****] TIME(s)      6.15278 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1300.290678 gflops
+untraced ib dsyrk base r2: [****] TIME(s)      6.38835 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1252.341495 gflops
+trace ib dsyrk base r3: [****] TIME(s)      6.40390 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1249.301152 gflops
+untraced ib dsyrk base r3: [****] TIME(s)      6.30341 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1269.218404 gflops
+trace ib dsyrk pr r3: [****] TIME(s)      4.83922 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1653.241383 gflops
+untraced ib dsyrk pr r3: [****] TIME(s)      4.93430 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1621.386473 gflops
+8.0K	$BENCH_DIR/multinode/tracesib_U
+TRACE DONE Sat Dec 12 03:17:36 UTC 2026

@@ -1,0 +1,38 @@
+== guyot Sat Dec 12 02:18:34 UTC 2026
+Model name:                              AMD EPYC 7742 64-Core Processor
+== correctness (-x), both builds, both transports
+ib base dsyrk: pass=4 fail=0 err=0
+ib base dsyr2k: pass=4 fail=0 err=0
+ib base dsymm: pass=4 fail=0 err=0
+ib base zherk: pass=4 fail=0 err=0
+ib base zher2k: pass=4 fail=0 err=0
+ib base zhemm: pass=4 fail=0 err=0
+ib pr dsyrk: pass=4 fail=0 err=0
+ib pr dsyr2k: pass=4 fail=0 err=0
+ib pr dsymm: pass=4 fail=0 err=0
+ib pr zherk: pass=4 fail=0 err=0
+ib pr zher2k: pass=4 fail=0 err=0
+ib pr zhemm: pass=4 fail=0 err=0
+shm base dsyrk: pass=4 fail=0 err=0
+shm base dsyr2k: pass=4 fail=0 err=0
+shm base dsymm: pass=4 fail=0 err=0
+shm base zherk: pass=4 fail=0 err=0
+shm base zher2k: pass=4 fail=0 err=0
+shm base zhemm: pass=4 fail=0 err=0
+shm pr dsyrk: pass=4 fail=0 err=0
+shm pr dsyr2k: pass=4 fail=0 err=0
+shm pr dsymm: pass=4 fail=0 err=0
+shm pr zherk: pass=4 fail=0 err=0
+shm pr zher2k: pass=4 fail=0 err=0
+shm pr zhemm: pass=4 fail=0 err=0
+[guyot:426850] Rank 0 bound to package[0][core:0-31]
+[guyot:426850] Rank 1 bound to package[1][core:64-95]
+[1797042011.241219] [guyot:426934:0]      ucp_worker.c:1855 UCX  INFO    0x2ab5b730 intra-node cfg#1 tag(rc_mlx5/mlx5_5:1)
+[1797042011.241428] [guyot:426935:0]      ucp_worker.c:1855 UCX  INFO    0x327e6a0 intra-node cfg#1 tag(rc_mlx5/mlx5_5:1)
+== timing sweep Sat Dec 12 02:20:12 UTC 2026
+== sweep done Sat Dec 12 02:56:59 UTC 2026
+trace ib dsyrk base r1: [****] TIME(s)     31.51038 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :     253.897247 gflops
+trace ib dsyrk pr r1: [****] TIME(s)     26.25763 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :     304.688603 gflops
+trace ib dsyr2k base r1: [****] TIME(s)     23.04476 : dsyr2k	PxQxg=   1 2   0 NB=  320 N=   16000 :     355.482121 gflops
+trace ib dsyr2k pr r1: [****] TIME(s)     25.04598 : dsyr2k	PxQxg=   1 2   0 NB=  320 N=   16000 :     327.078482 gflops
+slurmstepd: error: *** JOB 76945 ON guyot CANCELLED AT 2026-12-12T03:08:56 ***

@@ -16,3 +16,16 @@ Builds: upstream ICLDisco/dplasma 025f3a36 ("base") and the same commit plus the
 of #10 ("pr"), both against PaRSEC 98debcde, Release, MKL sequential, CPU only.
 Tracing: `-DPARSEC_PROF_TRACE=ON`, run with `PARSEC_MCA_mca_pins=task_profiler`
 and `PARSEC_MCA_profile_filename=<prefix>`, read with PaRSEC's `pbt2ptt`.
+
+## Two ranks over InfiniBand (guyot), added 2026-12-12
+
+- `figures/fig_perfib.*`, `fig_breakdown_ib.*`, `fig_profile_ib_dsyrk.*` (`-u L`), `fig_profile_ibU_dsyrk.*` (`-u U`).
+- `data/guyot_ib/resultsib.csv` – every timed run: 2 ranks on guyot (AMD EPYC 7742, one rank per socket,
+  32 cores each, 1x2 grid), 6 kernels x L/U x 5 runs, `net=ib` (UCX `rc_x` on `mlx5_5:1`, no shared memory,
+  so all rank-to-rank traffic goes through the HCA in loopback) and `net=shm` (control: ob1 + sm).
+  `ib_rcv_mb` is the HCA's `port_rcv_data` delta per run.
+- `data/guyot_ib/trace_stats_ib*.csv` – per-trace statistics (3 traces per case; traces written to node-local /tmp).
+- `data/guyot_ib/logs/` – Slurm job logs (correctness checks, transport selection, OSU bandwidth, traced vs untraced times).
+- `scripts/sweepib.sh`, `traceib.sh`, `traceibU.sh`, `ibcheck.sh` (Slurm jobs), `stats_ib.py`, `fig_perfib.py`.
+  Plot the IB breakdown with `STATS=trace_stats_ib.csv CORES=64 STEM=fig_breakdown_ib XMAX=520 python fig_breakdown.py`
+  and the timelines with `TRACE_DIR=<tracesib> NTHREADS=32 RUN=r2/ STEM=fig_profile_ib python fig_profile.py dsyrk`.

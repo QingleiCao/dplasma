@@ -1,6 +1,6 @@
 import pbt2ptt, glob, numpy as np, pandas as pd, sys, json, os, warnings
 warnings.filterwarnings("ignore")
-import os; TR = os.environ.get("TRACE_DIR", "traces")
+TR = os.environ.get("TRACE_DIR", "traces")
 def load(tag):
     cache = f"{TR}/{tag}.pkl"
     if os.path.exists(cache): return pd.read_pickle(cache)
@@ -10,7 +10,7 @@ def load(tag):
     keep = e.name.str.contains("::") | e.name.str.startswith("RDEP_DATA_PLD") | e.name.str.startswith("PARSEC RUNTIME")
     e = e[keep][[c for c in ["node_id","stream_id","name","begin","end","m","n","k","msg_size","src","dst"] if c in e.columns]]
     e.to_pickle(cache); return e
-def stats(tag, nthreads=9):
+def stats(tag, nthreads=int(os.environ.get("NTHREADS", 9))):
     e = load(tag); out = {}
     task = e[e.name.str.contains("::") & ~e.name.str.startswith("PARSEC RUNTIME")]
     comp = task[~task.name.str.contains("in_data|read_")]

@@ -7,7 +7,7 @@ def load(tag):
     t = pbt2ptt.read(sorted(glob.glob(f"{TR}/{tag}-*.prof")))
     inv = {v: k for k, v in t.event_types.items()}
     e = t.events.copy(); e["name"] = e.type.map(inv)
-    keep = e.name.str.contains("::") | e.name.str.startswith("RDEP_DATA_PLD") | e.name.str.startswith("PARSEC RUNTIME")
+    keep = e.name.str.contains("::") | e.name.str.startswith("RDEP_DATA_PLD") | (e.name == "RDEP_ACTIVATE") | e.name.str.startswith("PARSEC RUNTIME")
     e = e[keep][[c for c in ["node_id","stream_id","name","begin","end","m","n","k","msg_size","src","dst"] if c in e.columns]]
     e.to_pickle(cache); return e
 def stats(tag, nthreads=int(os.environ.get("NTHREADS", 9))):
@@ -33,7 +33,7 @@ def stats(tag, nthreads=int(os.environ.get("NTHREADS", 9))):
                 gemm_ms=(gemm.end-gemm.begin).median()/1e6, ngemm=len(gemm),
                 nrcv=int(per.nrcv.sum()), rcv_gb=per.rcv_mb.sum()/1024,
                 rcv_lat_ms=float(rcv.pipe(lambda r: (r.end-r.begin).median()/1e6)) if len(rcv) else 0,
-                inflight_mb=per.inflight_mb.max())
+                inflight_mb=per.inflight_mb.max(), nact=int((e.name == "RDEP_ACTIVATE").sum()))
 if __name__ == "__main__":
     rows = [stats(t) for t in sys.argv[1:]]
     print(pd.DataFrame(rows).to_string(float_format=lambda v: f"{v:.3f}"))

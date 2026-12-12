@@ -1,0 +1,375 @@
+diff --git a/src/dplasmaaux.c b/src/dplasmaaux.c
+index 8b0615bf..769bac7a 100644
+--- a/src/dplasmaaux.c
++++ b/src/dplasmaaux.c
+@@ -150,6 +150,9 @@ dplasma_aux_getGEMMLookahead( parsec_tiled_matrix_t *A )
+         return dplasma_imax( A->mt, A->nt );
+     }
+     else {
++        /* EXPERIMENT ONLY (not part of PR #10): override the window from the environment */
++        const char *lk = getenv("DPLASMA_LOOKAHEAD");
++        if( NULL != lk && atoi(lk) > 0 ) return atoi(lk);
+         /* Look ahaed of at least 2, and that provides 3 tiles per computational units */
+         return dplasma_imax( ceil( alpha ), 2 );
+     }
+diff --git a/src/zsyrk_LN.jdf b/src/zsyrk_LN.jdf
+index 2d4211f5..c2d3c4f2 100644
+--- a/src/zsyrk_LN.jdf
++++ b/src/zsyrk_LN.jdf
+@@ -9,6 +9,22 @@ extern "C" %{
+  */
+ #include "dplasmajdf.h"
+ #include "parsec/data_dist/matrix/matrix.h"
++#include "parsec/data_dist/matrix/two_dim_rectangle_cyclic.h"
++#include "parsec/data_dist/matrix/sym_two_dim_rectangle_cyclic.h"
++
++/* EXPERIMENT ONLY (rank-local gate prototype, not part of PR #10): process grid of C */
++static inline int rl_grid(const parsec_tiled_matrix_t *d, int rows)
++{
++    if( d->dtype & parsec_matrix_sym_block_cyclic_type ) {
++        const parsec_matrix_sym_block_cyclic_t *s = (const parsec_matrix_sym_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    if( d->dtype & parsec_matrix_block_cyclic_type ) {
++        const parsec_matrix_block_cyclic_t *s = (const parsec_matrix_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    return 1;
++}
+ 
+ %}
+ 
+@@ -21,6 +37,9 @@ descC     [type = "parsec_tiled_matrix_t*"]
+ 
+ /* Look ahead on both dimensions */
+ lookX  [type = "int" hidden=on default="dplasma_aux_getGEMMLookahead(descC)"]
++/* Process grid of C: one gate per (tile, k, destination process row/column) */
++PG  [type = "int" hidden=on default="rl_grid(descC, 1)"]
++QG  [type = "int" hidden=on default="rl_grid(descC, 0)"]
+ 
+ 
+ zsyrk(n, k) [ flops = inline_c %{ return FLOPS_ZSYRK(CLEAN_NB(descC, n), CLEAN_NB(descA, k)); %} ]
+@@ -84,15 +103,15 @@ zgemm(n, m, k) [ flops = inline_c %{ return FLOPS_ZGEMM(CLEAN_MB(descC, m), CLEA
+   /* Locality */
+   : descC(m,n)
+ 
+-  READ  A    <- A zgemm_in_data_A0(m, k)
+-  READ  B    <- B zgemm_in_data_A1(n, k)
++  READ  A    <- A zgemm_send_A0(m, k, n % QG)
++  READ  B    <- B zgemm_send_A1(n, k, (m-n-1) % PG)
+   RW    C    <- ((0==k)) ? descC(m,n)
+              <- ((k>=1)) ? C zgemm(n, m, k-1)
+              -> ((descA->nt==(k+1))) ? descC(m,n)
+              -> ((descA->nt>=(k+2))) ? C zgemm(n, m, k+1)
+ 
+-  CTL ctla -> (k < (descA->nt-lookX)) ? ctla zgemm_in_data_A0(m, k+lookX)
+-  CTL ctlb -> (k < (descA->nt-lookX)) ? ctlb zgemm_in_data_A1(n, k+lookX)
++  CTL ctla -> (k < (descA->nt-lookX)) ? ctla zgemm_gate_A0(m, k+lookX, n % QG)
++  CTL ctlb -> (k < (descA->nt-lookX)) ? ctlb zgemm_gate_A1(n, k+lookX, (m-n-1) % PG)
+ 
+ BODY
+   {
+@@ -115,17 +134,18 @@ BODY
+ }
+ END
+ 
+-zgemm_in_data_A1(n, k) [profile = off]
+-  /* Execution Space */
+-  n = 0..(descC->mt-2)
+-  k = 0..(descA->nt-1)
++/* Rank-local gate: one instance per (tile, k, destination j). It runs where the
++ * consumers of destination j run and waits only for their step k-lookX, so the
++ * send of A(m,k) to one rank never waits for another rank's progress. */
++zgemm_gate_A0(m, k, j) [profile = off]
++  m = 1..(descC->mt-1)
++  k = lookX..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(QG, m)-1; %}
+ 
+-  /* Locality */
+-  : descA(n,k)
++  : descC(m, j)
+ 
+-  READ  B    <- descA(n,k)
+-             -> B zgemm(n, (n+1)..(descC->mt-1), k)
+-  CTL ctlb   <- (k >= lookX) ? ctlb zgemm(n, (n+1) .. (descC->mt-1), k-lookX)
++  CTL ctla   <- ctla zgemm(j..(m-1)..QG, m, k-lookX)
++  CTL ctls   -> ctls zgemm_send_A0(m, k, j)
+ 
+ BODY
+ {
+@@ -133,17 +153,52 @@ BODY
+ }
+ END
+ 
+-zgemm_in_data_A0(m, k) [profile = off]
+-  /* Execution Space */
+-  m = 1..(descC->mt-1) /* tight bound is (n+1)..(descC->mt-1) */
++zgemm_send_A0(m, k, j) [profile = off]
++  m = 1..(descC->mt-1)
+   k = 0..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(QG, m)-1; %}
+ 
+-  /* Locality */
+   : descA(m,k)
+ 
+   READ  A    <- descA(m,k)
+-             -> A zgemm(0..(descC->mt-2), m, k)
+-  CTL ctla   <- (k >= lookX) ? ctla zgemm(0 .. (m-1), m, k-lookX)
++             -> A zgemm(j..(m-1)..QG, m, k)
++  CTL ctls   <- (k >= lookX) ? ctls zgemm_gate_A0(m, k, j)
++
++BODY
++{
++    /* nothing */
++}
++END
++
++/* Rank-local gate: one instance per (tile, k, destination j). It runs where the
++ * consumers of destination j run and waits only for their step k-lookX, so the
++ * send of A(n,k) to one rank never waits for another rank's progress. */
++zgemm_gate_A1(n, k, j) [profile = off]
++  n = 0..(descC->mt-2)
++  k = lookX..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(PG, descC->mt-1-n)-1; %}
++
++  : descC(n+1+j, n)
++
++  CTL ctlb   <- ctlb zgemm(n, (n+1+j)..(descC->mt-1)..PG, k-lookX)
++  CTL ctls   -> ctls zgemm_send_A1(n, k, j)
++
++BODY
++{
++    /* nothing */
++}
++END
++
++zgemm_send_A1(n, k, j) [profile = off]
++  n = 0..(descC->mt-2)
++  k = 0..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(PG, descC->mt-1-n)-1; %}
++
++  : descA(n,k)
++
++  READ  B    <- descA(n,k)
++             -> B zgemm(n, (n+1+j)..(descC->mt-1)..PG, k)
++  CTL ctls   <- (k >= lookX) ? ctls zgemm_gate_A1(n, k, j)
+ 
+ BODY
+ {
+diff --git a/src/zsyrk_LT.jdf b/src/zsyrk_LT.jdf
+index 02b837f8..c6860177 100644
+--- a/src/zsyrk_LT.jdf
++++ b/src/zsyrk_LT.jdf
+@@ -9,6 +9,22 @@ extern "C" %{
+  */
+ #include "dplasmajdf.h"
+ #include "parsec/data_dist/matrix/matrix.h"
++#include "parsec/data_dist/matrix/two_dim_rectangle_cyclic.h"
++#include "parsec/data_dist/matrix/sym_two_dim_rectangle_cyclic.h"
++
++/* EXPERIMENT ONLY (rank-local gate prototype, not part of PR #10): process grid of C */
++static inline int rl_grid(const parsec_tiled_matrix_t *d, int rows)
++{
++    if( d->dtype & parsec_matrix_sym_block_cyclic_type ) {
++        const parsec_matrix_sym_block_cyclic_t *s = (const parsec_matrix_sym_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    if( d->dtype & parsec_matrix_block_cyclic_type ) {
++        const parsec_matrix_block_cyclic_t *s = (const parsec_matrix_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    return 1;
++}
+ 
+ %}
+ 
+@@ -21,6 +37,9 @@ descC     [type = "parsec_tiled_matrix_t*"]
+ 
+ /* Look ahead on both dimensions */
+ lookX  [type = "int" hidden=on default="dplasma_aux_getGEMMLookahead(descC)"]
++/* Process grid of C: unused here, keeps the taskpool layout of zsyrk_LN (see zsyrk_wrapper.c) */
++PG  [type = "int" hidden=on default="rl_grid(descC, 1)"]
++QG  [type = "int" hidden=on default="rl_grid(descC, 0)"]
+ 
+ 
+ zsyrk(n, k) [ flops = inline_c %{ return FLOPS_ZSYRK(CLEAN_NB(descC, n), CLEAN_MB(descA, k)); %} ]
+diff --git a/src/zsyrk_UN.jdf b/src/zsyrk_UN.jdf
+index ab56628f..500d03fd 100644
+--- a/src/zsyrk_UN.jdf
++++ b/src/zsyrk_UN.jdf
+@@ -9,6 +9,22 @@ extern "C" %{
+  */
+ #include "dplasmajdf.h"
+ #include "parsec/data_dist/matrix/matrix.h"
++#include "parsec/data_dist/matrix/two_dim_rectangle_cyclic.h"
++#include "parsec/data_dist/matrix/sym_two_dim_rectangle_cyclic.h"
++
++/* EXPERIMENT ONLY (rank-local gate prototype, not part of PR #10): process grid of C */
++static inline int rl_grid(const parsec_tiled_matrix_t *d, int rows)
++{
++    if( d->dtype & parsec_matrix_sym_block_cyclic_type ) {
++        const parsec_matrix_sym_block_cyclic_t *s = (const parsec_matrix_sym_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    if( d->dtype & parsec_matrix_block_cyclic_type ) {
++        const parsec_matrix_block_cyclic_t *s = (const parsec_matrix_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    return 1;
++}
+ 
+ %}
+ 
+@@ -21,6 +37,9 @@ descC     [type = "parsec_tiled_matrix_t*"]
+ 
+ /* Look ahead on both dimensions */
+ lookX  [type = "int" hidden=on default="dplasma_aux_getGEMMLookahead(descC)"]
++/* Process grid of C: one gate per (tile, k, destination process row/column) */
++PG  [type = "int" hidden=on default="rl_grid(descC, 1)"]
++QG  [type = "int" hidden=on default="rl_grid(descC, 0)"]
+ 
+ 
+ zsyrk(n, k) [ flops = inline_c %{ return FLOPS_ZSYRK(CLEAN_NB(descC, n), CLEAN_NB(descA, k)); %} ]
+@@ -83,15 +102,15 @@ zgemm(n, m, k) [ flops = inline_c %{ return FLOPS_ZGEMM(CLEAN_NB(descC, n), CLEA
+   /* Locality */
+   : descC(n,m)
+ 
+-  READ  A    <- A zgemm_in_data_A0(n, k)
+-  READ  B    <- B zgemm_in_data_A1(m, k)
++  READ  A    <- A zgemm_send_A0(n, k, (m-n-1) % QG)
++  READ  B    <- B zgemm_send_A1(m, k, n % PG)
+   RW    C    <- ((0==k)) ? descC(n,m)
+              <- ((k>=1)) ? C zgemm(n, m, k-1)
+              -> ((descA->nt>=(k+2))) ? C zgemm(n, m, k+1)
+              -> ((descA->nt==(k+1))) ? descC(n,m)
+ 
+-  CTL ctla -> (k < (descA->nt-lookX)) ? ctla zgemm_in_data_A1(m, k+lookX)
+-  CTL ctlb -> (k < (descA->nt-lookX)) ? ctlb zgemm_in_data_A0(n, k+lookX)
++  CTL ctla -> (k < (descA->nt-lookX)) ? ctla zgemm_gate_A1(m, k+lookX, n % PG)
++  CTL ctlb -> (k < (descA->nt-lookX)) ? ctlb zgemm_gate_A0(n, k+lookX, (m-n-1) % QG)
+ 
+ BODY
+ {
+@@ -114,17 +133,18 @@ BODY
+ }
+ END
+ 
+-zgemm_in_data_A1(m, k) [profile = off]
+-  /* Execution Space */
+-  m = 1..(descC->mt-1) /* tight bound is (n+1)..(descC->mt-1) */
+-  k = 0..(descA->nt-1)
++/* Rank-local gate: one instance per (tile, k, destination j). It runs where the
++ * consumers of destination j run and waits only for their step k-lookX, so the
++ * send of A(n,k) to one rank never waits for another rank's progress. */
++zgemm_gate_A0(n, k, j) [profile = off]
++  n = 0..(descC->mt-2)
++  k = lookX..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(QG, descC->mt-1-n)-1; %}
+ 
+-  /* Locality */
+-  : descA(m,k)
++  : descC(n, n+1+j)
+ 
+-  READ  B    <- descA(m,k)
+-             -> B zgemm(0..(descC->mt-2), m, k)
+-  CTL ctla   <- (k >= lookX) ? ctla zgemm(0 .. (m-1), m, k-lookX)
++  CTL ctlb   <- ctlb zgemm(n, (n+1+j)..(descC->mt-1)..QG, k-lookX)
++  CTL ctls   -> ctls zgemm_send_A0(n, k, j)
+ 
+ BODY
+ {
+@@ -132,17 +152,52 @@ BODY
+ }
+ END
+ 
+-zgemm_in_data_A0(n, k) [profile = off]
+-  /* Execution Space */
++zgemm_send_A0(n, k, j) [profile = off]
+   n = 0..(descC->mt-2)
+   k = 0..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(QG, descC->mt-1-n)-1; %}
+ 
+-  /* Locality */
+   : descA(n,k)
+ 
+   READ  A    <- descA(n,k)
+-             -> A zgemm(n, (n+1)..(descC->mt-1), k)
+-  CTL ctlb   <- (k >= lookX) ? ctlb zgemm(n, (n+1) .. (descC->mt-1), k-lookX)
++             -> A zgemm(n, (n+1+j)..(descC->mt-1)..QG, k)
++  CTL ctls   <- (k >= lookX) ? ctls zgemm_gate_A0(n, k, j)
++
++BODY
++{
++    /* nothing */
++}
++END
++
++/* Rank-local gate: one instance per (tile, k, destination j). It runs where the
++ * consumers of destination j run and waits only for their step k-lookX, so the
++ * send of A(m,k) to one rank never waits for another rank's progress. */
++zgemm_gate_A1(m, k, j) [profile = off]
++  m = 1..(descC->mt-1)
++  k = lookX..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(PG, m)-1; %}
++
++  : descC(j, m)
++
++  CTL ctla   <- ctla zgemm(j..(m-1)..PG, m, k-lookX)
++  CTL ctls   -> ctls zgemm_send_A1(m, k, j)
++
++BODY
++{
++    /* nothing */
++}
++END
++
++zgemm_send_A1(m, k, j) [profile = off]
++  m = 1..(descC->mt-1)
++  k = 0..(descA->nt-1)
++  j = 0 .. %{ return dplasma_imin(PG, m)-1; %}
++
++  : descA(m,k)
++
++  READ  B    <- descA(m,k)
++             -> B zgemm(j..(m-1)..PG, m, k)
++  CTL ctls   <- (k >= lookX) ? ctls zgemm_gate_A1(m, k, j)
+ 
+ BODY
+ {
+diff --git a/src/zsyrk_UT.jdf b/src/zsyrk_UT.jdf
+index d0d89717..75866e42 100644
+--- a/src/zsyrk_UT.jdf
++++ b/src/zsyrk_UT.jdf
+@@ -9,6 +9,22 @@ extern "C" %{
+  */
+ #include "dplasmajdf.h"
+ #include "parsec/data_dist/matrix/matrix.h"
++#include "parsec/data_dist/matrix/two_dim_rectangle_cyclic.h"
++#include "parsec/data_dist/matrix/sym_two_dim_rectangle_cyclic.h"
++
++/* EXPERIMENT ONLY (rank-local gate prototype, not part of PR #10): process grid of C */
++static inline int rl_grid(const parsec_tiled_matrix_t *d, int rows)
++{
++    if( d->dtype & parsec_matrix_sym_block_cyclic_type ) {
++        const parsec_matrix_sym_block_cyclic_t *s = (const parsec_matrix_sym_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    if( d->dtype & parsec_matrix_block_cyclic_type ) {
++        const parsec_matrix_block_cyclic_t *s = (const parsec_matrix_block_cyclic_t*)d;
++        return rows ? s->grid.rows : s->grid.cols;
++    }
++    return 1;
++}
+ 
+ %}
+ 
+@@ -21,6 +37,9 @@ descC     [type = "parsec_tiled_matrix_t*"]
+ 
+ /* Look ahead on both dimensions */
+ lookX  [type = "int" hidden=on default="dplasma_aux_getGEMMLookahead(descC)"]
++/* Process grid of C: unused here, keeps the taskpool layout of zsyrk_LN (see zsyrk_wrapper.c) */
++PG  [type = "int" hidden=on default="rl_grid(descC, 1)"]
++QG  [type = "int" hidden=on default="rl_grid(descC, 0)"]
+ 
+ 
+ zsyrk(n, k) [ flops = inline_c %{ return FLOPS_ZSYRK(CLEAN_NB(descC, n), CLEAN_MB(descA, k)); %} ]

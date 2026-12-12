@@ -1,0 +1,7 @@
+== guyot Sat Dec 12 14:25:15 UTC 2026
+== correctness (-x) with forced windows
+rl lookx=1 dsyrk: pass=4 fail=0 err=0
+rl lookx=2 dsyrk: pass=4 fail=0 err=0
+rl lookx=3 dsyrk: pass=4 fail=0 err=0
+== timing Sat Dec 12 14:25:20 UTC 2026
+ALL DONE Sat Dec 12 14:35:14 UTC 2026

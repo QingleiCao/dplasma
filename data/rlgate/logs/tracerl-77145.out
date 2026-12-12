@@ -1,0 +1,11 @@
+trace lk lookx=2 r1: [****] TIME(s)      6.44966 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1240.436607 gflops
+trace rl lookx=2 r1: [****] TIME(s)      5.52660 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1447.618025 gflops
+trace rl lookx=3 r1: [****] TIME(s)      5.93873 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1347.155649 gflops
+trace rl lookx=2 r2: [****] TIME(s)      5.79053 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1381.634899 gflops
+trace rl lookx=3 r2: [****] TIME(s)      5.69180 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1405.600697 gflops
+trace lk lookx=2 r2: [****] TIME(s)      6.37180 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1255.595528 gflops
+trace rl lookx=3 r3: [****] TIME(s)      5.58780 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1431.761329 gflops
+trace lk lookx=2 r3: [****] TIME(s)      5.55992 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1438.941463 gflops
+trace rl lookx=2 r3: [****] TIME(s)      5.51325 : dsyrk	PxQxg=   1 2   0 NB=  320 N=   20000 :    1451.121062 gflops
+130M	$BENCH_DIR/multinode/tracesib_rl
+TRACE DONE Sat Dec 12 14:37:22 UTC 2026

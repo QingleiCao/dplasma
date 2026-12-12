@@ -1,0 +1,18 @@
+== methane Sat Dec 12 15:09:44 UTC 2026
+Model name:                              Intel(R) Xeon(R) Gold 6140 CPU @ 2.30GHz
+== timing Sat Dec 12 15:09:44 UTC 2026
+TIMING DONE Sat Dec 12 15:35:36 UTC 2026
+trace 2x2 lk r1: [****] TIME(s)      5.90234 : dsyrk	PxQxg=   2 2   0 NB=  320 N=   20000 :    1355.462240 gflops
+trace 2x2 rl r1: [****] TIME(s)      5.61902 : dsyrk	PxQxg=   2 2   0 NB=  320 N=   20000 :    1423.806591 gflops
+trace 1x4 lk r1: [****] TIME(s)      5.72495 : dsyrk	PxQxg=   1 4   0 NB=  320 N=   20000 :    1397.461607 gflops
+trace 1x4 rl r1: [****] TIME(s)      5.66534 : dsyrk	PxQxg=   1 4   0 NB=  320 N=   20000 :    1412.165602 gflops
+trace 2x2 rl r2: [****] TIME(s)      6.08321 : dsyrk	PxQxg=   2 2   0 NB=  320 N=   20000 :    1315.160641 gflops
+trace 2x2 lk r2: [****] TIME(s)      5.97330 : dsyrk	PxQxg=   2 2   0 NB=  320 N=   20000 :    1339.360304 gflops
+trace 1x4 rl r2: [****] TIME(s)      6.04485 : dsyrk	PxQxg=   1 4   0 NB=  320 N=   20000 :    1323.507274 gflops
+trace 1x4 lk r2: [****] TIME(s)      5.68955 : dsyrk	PxQxg=   1 4   0 NB=  320 N=   20000 :    1406.155692 gflops
+trace 2x2 lk r3: [****] TIME(s)      5.64995 : dsyrk	PxQxg=   2 2   0 NB=  320 N=   20000 :    1416.011781 gflops
+trace 2x2 rl r3: [****] TIME(s)      5.67645 : dsyrk	PxQxg=   2 2   0 NB=  320 N=   20000 :    1409.402255 gflops
+trace 1x4 lk r3: [****] TIME(s)      6.06838 : dsyrk	PxQxg=   1 4   0 NB=  320 N=   20000 :    1318.375731 gflops
+trace 1x4 rl r3: [****] TIME(s)      5.81376 : dsyrk	PxQxg=   1 4   0 NB=  320 N=   20000 :    1376.113757 gflops
+26K	$BENCH_DIR/multinode/tracesrl4
+ALL DONE Sat Dec 12 15:37:50 UTC 2026

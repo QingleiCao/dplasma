@@ -1,0 +1,90 @@
+[1797102134.161710] [guyot:1317404:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797102134.200685] [guyot:1317402:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797102134.204173] [guyot:1317405:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797102134.208994] [guyot:1317403:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[****] TIME(s)      0.55100 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     142.726921 gflops - ENQ&PROG&DEST      1.08400 :      72.549313 gflops - ENQ      0.41599 - DEST      0.11700
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       553 |  57.91 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       241 |  25.24 |   336.03MB |     134.47MB( 40.02)  |       7.03MB(  2.09)  |   187.53MB |     4.72MB(  2.52)  |          91  | cuda(0)
+|  Dev  2 |       161 |  16.86 |   217.28MB |      86.81MB( 39.95)  |      23.44MB( 10.79)  |   125.03MB |     3.16MB(  2.52)  |          68  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       955 | 100.00 |   553.31MB |     221.28MB( 39.99)  |      30.47MB(  5.51)  |   312.56MB |     7.88MB(  2.52)  |         159  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1          2 
+   0        -          4.72MB     3.16MB
+   1      134.47MB     -          7.03MB
+   2       86.81MB    23.44MB     -     
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   2 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       533 |  57.01 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       241 |  25.78 |   300.88MB |     123.53MB( 41.06)  |       9.38MB(  3.12)  |   187.53MB |    12.53MB(  6.68)  |          99  | cuda(0)
+|  Dev  2 |       161 |  17.22 |   221.97MB |      70.41MB( 31.72)  |      42.19MB( 19.01)  |   125.03MB |     3.16MB(  2.52)  |          66  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       935 | 100.00 |   522.84MB |     193.94MB( 37.09)  |      51.56MB(  9.86)  |   312.56MB |    15.69MB(  5.02)  |         165  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1          2 
+   0        -         12.53MB     3.16MB
+   1      123.53MB     -          9.38MB
+   2       70.41MB    42.19MB     -     
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   1 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       458 |  69.39 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       121 |  18.33 |   131.34MB |      93.06MB( 70.85)  |       2.34MB(  1.78)  |    93.78MB |     2.38MB(  2.53)  |          64  | cuda(0)
+|  Dev  2 |        81 |  12.27 |   108.69MB |      54.78MB( 50.40)  |      22.66MB( 20.85)  |    62.53MB |     1.59MB(  2.55)  |          43  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       660 | 100.00 |   240.03MB |     147.84MB( 61.59)  |      25.00MB( 10.42)  |   156.31MB |     3.97MB(  2.54)  |         107  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1          2 
+   0        -          2.38MB     1.59MB
+   1       93.06MB     -          2.34MB
+   2       54.78MB    22.66MB     -     
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   3 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       458 |  69.39 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       121 |  18.33 |   152.44MB |      99.31MB( 65.15)  |       4.69MB(  3.08)  |    93.78MB |     2.38MB(  2.53)  |          64  | cuda(0)
+|  Dev  2 |        81 |  12.27 |   111.81MB |      63.38MB( 56.68)  |      17.19MB( 15.37)  |    62.53MB |     1.59MB(  2.55)  |          42  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       660 | 100.00 |   264.25MB |     162.69MB( 61.57)  |      21.88MB(  8.28)  |   156.31MB |     3.97MB(  2.54)  |         106  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1          2 
+   0        -          2.38MB     1.59MB
+   1       99.31MB     -          4.69MB
+   2       63.38MB    17.19MB     -     
+rc=0

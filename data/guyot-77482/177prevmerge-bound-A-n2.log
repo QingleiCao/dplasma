@@ -1,0 +1,13 @@
+[1797105998.194918] [guyot:1348474:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[****] TIME(s)      0.04612 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1136.694415 gflops - ENQ&PROG&DEST      0.33535 :     156.341945 gflops - ENQ      0.23026 - DEST      0.05896
+[****] TIME(s)      0.03157 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1660.667107 gflops - ENQ&PROG&DEST      0.25837 :     202.922115 gflops - ENQ      0.16798 - DEST      0.05882
+[****] TIME(s)      0.03140 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1669.934362 gflops - ENQ&PROG&DEST      0.25944 :     202.086577 gflops - ENQ      0.16936 - DEST      0.05868
+[****] TIME(s)      0.03152 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1663.499399 gflops - ENQ&PROG&DEST      0.25908 :     202.361479 gflops - ENQ      0.16877 - DEST      0.05880
+[****] TIME(s)      0.03194 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1641.516111 gflops - ENQ&PROG&DEST      0.26015 :     201.535524 gflops - ENQ      0.16948 - DEST      0.05873
+[****] TIME(s)      0.03148 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1665.686707 gflops - ENQ&PROG&DEST      0.25877 :     202.606162 gflops - ENQ      0.16869 - DEST      0.05861
+[****] TIME(s)      0.03141 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1669.082642 gflops - ENQ&PROG&DEST      0.25871 :     202.652360 gflops - ENQ      0.16855 - DEST      0.05875
+[****] TIME(s)      0.03128 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1675.934544 gflops - ENQ&PROG&DEST      0.25896 :     202.455977 gflops - ENQ      0.16884 - DEST      0.05884
+[****] TIME(s)      0.03158 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1660.026514 gflops - ENQ&PROG&DEST      0.25955 :     201.995926 gflops - ENQ      0.16899 - DEST      0.05898
+[****] TIME(s)      0.03136 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1672.090641 gflops - ENQ&PROG&DEST      0.25854 :     202.789023 gflops - ENQ      0.16851 - DEST      0.05867
+[****] TIME(s)      0.03097 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :    1693.041048 gflops - ENQ&PROG&DEST      0.25842 :     202.884037 gflops - ENQ      0.16866 - DEST      0.05879
+rc=0

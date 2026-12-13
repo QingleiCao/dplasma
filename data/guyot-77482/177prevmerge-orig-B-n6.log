@@ -1,0 +1,36 @@
+[1797106904.998959] [guyot:1395385:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797106904.999042] [guyot:1395384:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797106905.014585] [guyot:1395383:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797106905.014594] [guyot:1395386:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[****] TIME(s)      1.08101 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :      72.749956 gflops - ENQ&PROG&DEST      2.34600 :      33.522292 gflops - ENQ      0.42399 - DEST      0.84100
+[****] TIME(s)      0.53601 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     146.720976 gflops - ENQ&PROG&DEST      1.03501 :      75.982787 gflops - ENQ      0.36700 - DEST      0.13200
+[****] TIME(s)      0.63104 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     124.624794 gflops - ENQ&PROG&DEST      1.35056 :      58.229866 gflops - ENQ      0.39552 - DEST      0.32401
+[****] TIME(s)      0.59001 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     133.291664 gflops - ENQ&PROG&DEST      2.34501 :      33.536398 gflops - ENQ      0.31900 - DEST      1.43600
+[****] TIME(s)      0.66501 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     118.258678 gflops - ENQ&PROG&DEST      1.12209 :      70.086470 gflops - ENQ      0.36101 - DEST      0.09607
+[****] TIME(s)      0.60400 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     130.203597 gflops - ENQ&PROG&DEST      1.66195 :      47.319928 gflops - ENQ      0.76694 - DEST      0.29100
+[****] TIME(s)      0.53001 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     148.381438 gflops - ENQ&PROG&DEST      1.97302 :      39.859221 gflops - ENQ      0.47801 - DEST      0.96500
+[****] TIME(s)      0.66701 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     117.904821 gflops - ENQ&PROG&DEST      1.13698 :      69.168352 gflops - ENQ      0.38600 - DEST      0.08397
+[****] TIME(s)      0.56800 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     138.456502 gflops - ENQ&PROG&DEST      1.33396 :      58.954519 gflops - ENQ      0.63296 - DEST      0.13300
+[****] TIME(s)      0.55300 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     142.211431 gflops - ENQ&PROG&DEST      2.18401 :      36.008606 gflops - ENQ      0.35001 - DEST      1.28100
+[****] TIME(s)      0.55400 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     141.956447 gflops - ENQ&PROG&DEST      1.36402 :      57.655583 gflops - ENQ      0.66301 - DEST      0.14701
+rc=0

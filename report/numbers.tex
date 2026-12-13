@@ -1,33 +1,19 @@
 \newcommand{\EvalSha}{0747e007}
 \newcommand{\TestsSha}{0747e007}
 \newcommand{\ReportDate}{2026-12-12}
-\newcommand{\ReportRev}{1}
+\newcommand{\ReportRev}{2}
 \newcommand{\AllPrecResult}{117/117}
 \newcommand{\TwoJob}{77156}
-\newcommand{\HWTwoGPU}{\emph{guyot}: 8$\times$ NVIDIA A100-SXM4-80GB; job 77148 ran with two of them
-(\code{CUDA\_VISIBLE\_DEVICES=0,1}) and gave the measured $d$ of Table~\ref{tab:model}. The other two-GPU
-runs, Slurm job \TwoJob{} (\code{job-177merge.sh}), are queued for \emph{hexane} (two NVIDIA GPUs) and
-had not started when this revision was written.}
-\newcommand{\TwoGPUCorrectness}{Commit~2 only acts with two or more GPUs per process. Methane, like the
-CI runner, has one GPU, so there $n_{\mathrm{gpu}}=1\le c$ and the tall test covers commit~1 but not the
-path of commit~2. The two-GPU runs of the merged tree ($b$, $c$, $d$ read with gdb, the \code{-x} checks
-of configurations A and B of Section~\ref{sec:perf}, the 11-shape sweep of the first round, and
-\code{ctest -L gpu} with assertions and in all precisions) are queued as Slurm job \TwoJob{} and are
-\textbf{not yet part of this revision}. In the first round of this PR, the code of \code{9debf96a} on
-master \code{711cda2a} with PaRSEC \#895 passed the same sweep (22 runs, with and without assertions) on
-leconte with two V100 per process (job 74939); commits 2--4 were not part of it. Commit~2 only lowers
-$d$, to a value a user can already request with \code{DPLASMA:GEMM:GPU:d}.}
-\newcommand{\PerfMeasured}{\emph{Measured so far:} $d$, with gdb, on two A100 GPUs per process (job 77148, Table~\ref{tab:model}):
-$4\to2$ for A and $3\to1$ for B, as the model predicts, with $b$, $c$ and \code{LOOK\_AHEAD} unchanged.
-That job built the PR's own tree with PaRSEC \code{98debcdef} (Section~\ref{sec:repro}) and was stopped
-after this step; the values still hold for the merge tree, since \code{zgemm\_wrapper.c} and
-\code{zgemm\_NN\_gpu.jdf} are the same on master as on \code{5b2137e6}, and master's only change to
-\code{dplasmaaux.c} adds functions the sizing does not call.
-\emph{Not measured yet:} host-to-device traffic, evictions and time for A and B, before
-(\code{177prevmerge}) and after (\code{177merge}); they come from job \TwoJob{}, which had not run when
-this revision was written. Methane's timings are not used: it has one GPU, so commit~2 does not act there,
-and its load (60--95) makes its timings noisy. To complete: \code{sbatch job-177merge.sh}, then
-\code{scripts/collect.py <results dir> data} and \code{scripts/fig\_dsize.py data figures}.}
-\newcommand{\TwoGPUSummary}{Read with gdb on two A100s per process, $d$ is $4\to2$ and $3\to1$, as the
-model predicts; GPU traffic, time, and the two-GPU tests of the merged tree (job \TwoJob) are not yet in
-this revision.}
+\newcommand{\TimingJob}{77385}
+\newcommand{\NrunsJob}{77482}
+\newcommand{\HWTwoGPU}{\emph{guyot}: 2 sockets $\times$ 64 cores $\times$ 2 threads (x86-64; CPU model not recorded), 2\,TB of memory, 8$\times$ NVIDIA A100-SXM4-80GB, shared with
+other jobs through Slurm. Jobs 77148, \TwoJob, \TimingJob{} and \NrunsJob{} each ran with two of the GPUs
+(\code{CUDA\_VISIBLE\_DEVICES=0,1}) and all processes of a run on this one node; the first three had 4
+tasks of 2 cores, job \NrunsJob{} 4 tasks of 4 cores (cores 0--15 and their hardware threads).}
+\newcommand{\TwoGPUSummary}{Measured on two A100s per process, it changes neither the tiles copied into
+GPU memory beyond their run-to-run spread nor the evictions (Figure~\ref{fig:dsize}, 4 runs each); in
+configuration A the traffic is already the minimum, every tile once. It costs time. Timed as 6 launches
+of 10 GEMMs per version (job \NrunsJob), B is $7.7\,\%$ slower in the median with each rank on cores of
+its own (95\,\% CI $4.7$--$11.7\,\%$, slower in all 6 launch pairs) and $3.1\,\%$ with the ranks sharing
+cores (CI $-1.2$ to $+6.9\,\%$). In A, 5 of the 12 launches after it run every GEMM about $22\,\%$
+slower, which none of the 12 launches before it does; the other 7 match the time before.}

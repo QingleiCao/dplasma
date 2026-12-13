@@ -1,0 +1,3 @@
+[1797101182.728789] [guyot:1277833:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[****] TIME(s)      0.09059 : dgemm	PxQxg=   1 1   2 NB=  320 N=     320 :     578.765111 gflops - ENQ&PROG&DEST      0.88366 :      59.331361 gflops - ENQ      0.71925 - DEST      0.07382
+rc=0

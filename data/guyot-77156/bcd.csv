@@ -1,0 +1,5 @@
+variant,cfg,b,c,d,P,Q,look_ahead,ngpu,ranks
+177merge,A,20,1,2,1,1,1,2,1
+177merge,B,5,2,1,2,2,1,2,4
+177prevmerge,A,20,1,4,1,1,1,2,1
+177prevmerge,B,5,2,3,2,2,1,2,4

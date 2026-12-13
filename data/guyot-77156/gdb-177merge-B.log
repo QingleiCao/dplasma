@@ -1,0 +1,198 @@
+Breakpoint 1 at 0x4aca98: file /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c, line 12113.
+Breakpoint 1 at 0x4aca98: file /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c, line 12113.
+Breakpoint 1 at 0x4aca98: file /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c, line 12113.
+Breakpoint 1 at 0x4aca98: file /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c, line 12113.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[New Thread 0x7fffa4d10000 (LWP 990957)]
+[New Thread 0x7fffa4d10000 (LWP 990958)]
+[New Thread 0x7fffa4d10000 (LWP 990959)]
+[New Thread 0x7fffa4d10000 (LWP 990960)]
+[New Thread 0x7fff9f07d000 (LWP 990962)]
+[New Thread 0x7fff9f07d000 (LWP 990963)]
+[New Thread 0x7fff9f07d000 (LWP 990964)]
+[New Thread 0x7fff9f07d000 (LWP 990965)]
+[New Thread 0x7fff91fff000 (LWP 990966)]
+[Thread 0x7fff91fff000 (LWP 990966) exited]
+[New Thread 0x7fff91fff000 (LWP 990967)]
+[Thread 0x7fff91fff000 (LWP 990967) exited]
+[New Thread 0x7fff91fff000 (LWP 990968)]
+[Thread 0x7fff91fff000 (LWP 990968) exited]
+[New Thread 0x7fff91fff000 (LWP 990969)]
+[Thread 0x7fff91fff000 (LWP 990969) exited]
+[New Thread 0x7fff91fff000 (LWP 990970)]
+[Thread 0x7fff91fff000 (LWP 990970) exited]
+[New Thread 0x7fff91fff000 (LWP 990971)]
+[Thread 0x7fff91fff000 (LWP 990971) exited]
+[New Thread 0x7fff91fff000 (LWP 990972)]
+[Thread 0x7fff91fff000 (LWP 990972) exited]
+[New Thread 0x7fff91fff000 (LWP 990973)]
+[Thread 0x7fff91fff000 (LWP 990973) exited]
+[New Thread 0x7fff91fff000 (LWP 990974)]
+[Thread 0x7fff91fff000 (LWP 990974) exited]
+[New Thread 0x7fff91fff000 (LWP 990975)]
+[Thread 0x7fff91fff000 (LWP 990975) exited]
+[1797093394.290707] [guyot:990944:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[New Thread 0x7fff91fff000 (LWP 990976)]
+[New Thread 0x7fff91fff000 (LWP 990977)]
+[Thread 0x7fff91fff000 (LWP 990977) exited]
+[New Thread 0x7fff91fff000 (LWP 990978)]
+[New Thread 0x7fff91fff000 (LWP 990979)]
+[Thread 0x7fff91fff000 (LWP 990978) exited]
+[Thread 0x7fff91fff000 (LWP 990979) exited]
+[New Thread 0x7fff91fff000 (LWP 990980)]
+[Thread 0x7fff91fff000 (LWP 990976) exited]
+[Thread 0x7fff91fff000 (LWP 990980) exited]
+[New Thread 0x7fff91fff000 (LWP 990981)]
+[New Thread 0x7fff91fff000 (LWP 990982)]
+[Thread 0x7fff91fff000 (LWP 990981) exited]
+[Thread 0x7fff91fff000 (LWP 990982) exited]
+[New Thread 0x7fff91fff000 (LWP 990983)]
+[Thread 0x7fff91fff000 (LWP 990983) exited]
+[New Thread 0x7fff91fff000 (LWP 990984)]
+[New Thread 0x7fff91fff000 (LWP 990985)]
+[Thread 0x7fff91fff000 (LWP 990984) exited]
+[Thread 0x7fff91fff000 (LWP 990985) exited]
+[New Thread 0x7fff91fff000 (LWP 990986)]
+[Thread 0x7fff91fff000 (LWP 990986) exited]
+[New Thread 0x7fff91fff000 (LWP 990987)]
+[New Thread 0x7fff91fff000 (LWP 990988)]
+[Thread 0x7fff91fff000 (LWP 990987) exited]
+[Thread 0x7fff91fff000 (LWP 990988) exited]
+[New Thread 0x7fff91fff000 (LWP 990989)]
+[Thread 0x7fff91fff000 (LWP 990989) exited]
+[New Thread 0x7fff91fff000 (LWP 990990)]
+[New Thread 0x7fff91fff000 (LWP 990991)]
+[Thread 0x7fff91fff000 (LWP 990990) exited]
+[Thread 0x7fff91fff000 (LWP 990991) exited]
+[New Thread 0x7fff91fff000 (LWP 990992)]
+[Thread 0x7fff91fff000 (LWP 990992) exited]
+[New Thread 0x7fff91fff000 (LWP 990993)]
+[New Thread 0x7fff91fff000 (LWP 990994)]
+[Thread 0x7fff91fff000 (LWP 990993) exited]
+[Thread 0x7fff91fff000 (LWP 990994) exited]
+[New Thread 0x7fff91fff000 (LWP 990995)]
+[Thread 0x7fff91fff000 (LWP 990995) exited]
+[New Thread 0x7fff91fff000 (LWP 990997)]
+[New Thread 0x7fff91fff000 (LWP 990996)]
+[Thread 0x7fff91fff000 (LWP 990997) exited]
+[Thread 0x7fff91fff000 (LWP 990996) exited]
+[New Thread 0x7fff91fff000 (LWP 990998)]
+[Thread 0x7fff91fff000 (LWP 990998) exited]
+[New Thread 0x7fff91fff000 (LWP 990999)]
+[New Thread 0x7fff91fff000 (LWP 991000)]
+[Thread 0x7fff91fff000 (LWP 990999) exited]
+[Thread 0x7fff91fff000 (LWP 991000) exited]
+[New Thread 0x7fff91fff000 (LWP 991001)]
+[Thread 0x7fff91fff000 (LWP 991001) exited]
+[New Thread 0x7fff91fff000 (LWP 991002)]
+[New Thread 0x7fff91fff000 (LWP 991003)]
+[Thread 0x7fff91fff000 (LWP 991002) exited]
+[Thread 0x7fff91fff000 (LWP 991003) exited]
+[New Thread 0x7fff91fff000 (LWP 991004)]
+[Thread 0x7fff91fff000 (LWP 991004) exited]
+[1797093394.628146] [guyot:990946:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[New Thread 0x7fff91fff000 (LWP 991005)]
+[New Thread 0x7fff91fff000 (LWP 991006)]
+[New Thread 0x7fff91fff000 (LWP 991007)]
+[Thread 0x7fff91fff000 (LWP 991007) exited]
+[Thread 0x7fff91fff000 (LWP 991006) exited]
+[1797093394.636287] [guyot:990947:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797093394.636287] [guyot:990945:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[New Thread 0x7fff91fff000 (LWP 991008)]
+[New Thread 0x7fff91fff000 (LWP 991009)]
+[Thread 0x7fff91fff000 (LWP 991005) exited]
+[Thread 0x7fff91fff000 (LWP 991008) exited]
+[Thread 0x7fff91fff000 (LWP 991009) exited]
+[New Thread 0x7fff91fff000 (LWP 991010)]
+[New Thread 0x7fff91fff000 (LWP 991013)]
+[New Thread 0x7fff91fff000 (LWP 991012)]
+[New Thread 0x7fff91fff000 (LWP 991011)]
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[New Thread 0x7fff8d7fe000 (LWP 991014)]
+[New Thread 0x7fff8d7fe000 (LWP 991015)]
+[New Thread 0x7fff8d7fe000 (LWP 991016)]
+[New Thread 0x7fff8d7fe000 (LWP 991017)]
+[New Thread 0x7fff8cffd000 (LWP 991018)]
+[New Thread 0x7fff8cffd000 (LWP 991019)]
+[New Thread 0x7fff8cffd000 (LWP 991020)]
+[New Thread 0x7fff8cffd000 (LWP 991021)]
+[New Thread 0x7fff84ddb000 (LWP 991022)]
+[New Thread 0x7fff84ddb000 (LWP 991023)]
+[New Thread 0x7fff60dde000 (LWP 991024)]
+[New Thread 0x7fff60dde000 (LWP 991025)]
+[New Thread 0x7fff3fffc000 (LWP 991026)]
+[New Thread 0x7fff3fffc000 (LWP 991027)]
+[New Thread 0x7fff84ddb000 (LWP 991028)]
+[New Thread 0x7fff84ddb000 (LWP 991029)]
+[New Thread 0x7fff60dde000 (LWP 991030)]
+[New Thread 0x7fff60dde000 (LWP 991031)]
+[New Thread 0x7fff3fffc000 (LWP 991032)]
+[New Thread 0x7fff3fffc000 (LWP 991033)]
+
+Thread 1 "testing_dgemm" hit Breakpoint 1, parsec_dgemm_NN_gpu_new (transA=transA@entry=111, transB=transB@entry=111, alpha=alpha@entry=0.51000000000000001, beta=beta@entry=-0.41999999999999998, ddescA=ddescA@entry=0x3891c80, ddescB=ddescB@entry=0x88dab0, ddescC=ddescC@entry=0x31ffc10, tB=tB@entry=5, tC=2, tD=1, tP=2, tQ=2, LOOK_AHEAD=1, nb_gpu_devices=2, gpu_device_index=0x9e1140) at /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c:12113
+12113	{
+
+Thread 1 "testing_dgemm" hit Breakpoint 1, parsec_dgemm_NN_gpu_new (transA=transA@entry=111, transB=transB@entry=111, alpha=alpha@entry=0.51000000000000001, beta=beta@entry=-0.41999999999999998, ddescA=ddescA@entry=0xc728b0, ddescB=ddescB@entry=0xdcc5d0, ddescC=ddescC@entry=0xdcaa40, tB=tB@entry=5, tC=2, tD=1, tP=2, tQ=2, LOOK_AHEAD=1, nb_gpu_devices=2, gpu_device_index=0xa0ae60) at /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c:12113
+12113	{
+
+Thread 1 "testing_dgemm" hit Breakpoint 1, parsec_dgemm_NN_gpu_new (transA=transA@entry=111, transB=transB@entry=111, alpha=alpha@entry=0.51000000000000001, beta=beta@entry=-0.41999999999999998, ddescA=ddescA@entry=0xc71c60, ddescB=ddescB@entry=0xdcc5d0, ddescC=ddescC@entry=0xdcaa40, tB=tB@entry=5, tC=2, tD=1, tP=2, tQ=2, LOOK_AHEAD=1, nb_gpu_devices=2, gpu_device_index=0x9ef350) at /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c:12113
+12113	{
+
+Thread 1 "testing_dgemm" hit Breakpoint 1, parsec_dgemm_NN_gpu_new (transA=transA@entry=111, transB=transB@entry=111, alpha=alpha@entry=0.51000000000000001, beta=beta@entry=-0.41999999999999998, ddescA=ddescA@entry=0xc72060, ddescB=ddescB@entry=0xdcc5d0, ddescC=ddescC@entry=0xdcaa40, tB=tB@entry=5, tC=2, tD=1, tP=2, tQ=2, LOOK_AHEAD=1, nb_gpu_devices=2, gpu_device_index=0xa0ae60) at /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c:12113
+12113	{
+Exception ignored in: <module 'threading' from '/usr/lib64/python3.9/threading.py'>
+Traceback (most recent call last):
+  File "/usr/lib64/python3.9/threading.py", line 1428, in _shutdown
+    def _shutdown():
+KeyboardInterrupt: 
+--------------------------------------------------------------------------
+prterun has exited due to process rank 2 with PID 990906 on node guyot exiting
+improperly. There are three reasons this could occur:
+
+1. this process did not call "init" before exiting, but others in the
+job did. This can cause a job to hang indefinitely while it waits for
+all processes to call "init". By rule, if one process calls "init",
+then ALL processes must call "init" prior to termination.
+
+2. this process called "init", but exited without calling "finalize".
+By rule, all processes that call "init" MUST call "finalize" prior to
+exiting or it will be considered an "abnormal termination"
+
+3. this process called "MPI_Abort" or "prte_abort" and the mca
+parameter prte_create_session_dirs is set to false. In this case, the
+run-time cannot detect that the abort call was an abnormal
+termination. Hence, the only error message you will receive is this
+one.
+
+This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+
+You can avoid this message by specifying -quiet on the prterun command
+line.
+--------------------------------------------------------------------------

@@ -1,0 +1,21 @@
+variant,shape,passed,failed,error
+177merge-895-dbg,np4-P2-N2580-r1,4,0,
+177merge-895-dbg,np4-P2-N2580-r10,4,0,
+177merge-895-dbg,np4-P2-N2580-r2,4,0,
+177merge-895-dbg,np4-P2-N2580-r3,4,0,
+177merge-895-dbg,np4-P2-N2580-r4,4,0,
+177merge-895-dbg,np4-P2-N2580-r5,4,0,
+177merge-895-dbg,np4-P2-N2580-r6,4,0,
+177merge-895-dbg,np4-P2-N2580-r7,4,0,
+177merge-895-dbg,np4-P2-N2580-r8,0,0,Assertion `this_task->data[i].data_out->data_transfer_status != PARSEC_DATA_STATUS_UNDER_TRANSFER' failed
+177merge-895-dbg,np4-P2-N2580-r9,4,0,
+mastercur-895-dbg,np4-P2-N2580-r1,4,0,
+mastercur-895-dbg,np4-P2-N2580-r10,4,0,
+mastercur-895-dbg,np4-P2-N2580-r2,4,0,
+mastercur-895-dbg,np4-P2-N2580-r3,4,0,
+mastercur-895-dbg,np4-P2-N2580-r4,4,0,
+mastercur-895-dbg,np4-P2-N2580-r5,4,0,
+mastercur-895-dbg,np4-P2-N2580-r6,4,0,
+mastercur-895-dbg,np4-P2-N2580-r7,4,0,
+mastercur-895-dbg,np4-P2-N2580-r8,4,0,
+mastercur-895-dbg,np4-P2-N2580-r9,0,0,Assertion `this_task->data[i].data_out->data_transfer_status != PARSEC_DATA_STATUS_UNDER_TRANSFER' failed

@@ -1,0 +1,61 @@
+Breakpoint 1 at 0x4aca98: file /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c, line 12113.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[New Thread 0x7fffa4d10000 (LWP 990872)]
+[New Thread 0x7fff9f07d000 (LWP 990873)]
+[New Thread 0x7fff91fff000 (LWP 990874)]
+[Thread 0x7fff91fff000 (LWP 990874) exited]
+[New Thread 0x7fff91fff000 (LWP 990875)]
+[Thread 0x7fff91fff000 (LWP 990875) exited]
+[New Thread 0x7fff91fff000 (LWP 990876)]
+[Thread 0x7fff91fff000 (LWP 990876) exited]
+[New Thread 0x7fff91fff000 (LWP 990877)]
+[Thread 0x7fff91fff000 (LWP 990877) exited]
+[New Thread 0x7fff91fff000 (LWP 990878)]
+[Thread 0x7fff91fff000 (LWP 990878) exited]
+[New Thread 0x7fff91fff000 (LWP 990879)]
+[Thread 0x7fff91fff000 (LWP 990879) exited]
+[New Thread 0x7fff91fff000 (LWP 990880)]
+[Thread 0x7fff91fff000 (LWP 990880) exited]
+[New Thread 0x7fff91fff000 (LWP 990881)]
+[Thread 0x7fff91fff000 (LWP 990881) exited]
+[New Thread 0x7fff91fff000 (LWP 990882)]
+[Thread 0x7fff91fff000 (LWP 990882) exited]
+[New Thread 0x7fff91fff000 (LWP 990883)]
+[Thread 0x7fff91fff000 (LWP 990883) exited]
+[1797093389.060673] [guyot:990868:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[New Thread 0x7fff91fff000 (LWP 990884)]
+[Thread 0x7fff91fff000 (LWP 990884) exited]
+[New Thread 0x7fff91fff000 (LWP 990885)]
+[New Thread 0x7fff6dffc000 (LWP 990886)]
+[New Thread 0x7fff61ffc000 (LWP 990887)]
+[New Thread 0x7fff617fb000 (LWP 990888)]
+[New Thread 0x7fff60ffa000 (LWP 990889)]
+
+Thread 1 "testing_dgemm" hit Breakpoint 1, parsec_dgemm_NN_gpu_new (transA=transA@entry=111, transB=transB@entry=111, alpha=alpha@entry=0.51000000000000001, beta=beta@entry=-0.41999999999999998, ddescA=ddescA@entry=0x38d3230, ddescB=ddescB@entry=0x88af10, ddescC=ddescC@entry=0x3240a20, tB=tB@entry=20, tC=1, tD=2, tP=1, tQ=1, LOOK_AHEAD=1, nb_gpu_devices=2, gpu_device_index=0xa003a0) at /home/qcao3/dplasma/build-pr175/cuda-177merge/src/dgemm_NN_gpu.c:12113
+12113	{
+--------------------------------------------------------------------------
+prterun has exited due to process rank 0 with PID 990858 on node guyot exiting
+improperly. There are three reasons this could occur:
+
+1. this process did not call "init" before exiting, but others in the
+job did. This can cause a job to hang indefinitely while it waits for
+all processes to call "init". By rule, if one process calls "init",
+then ALL processes must call "init" prior to termination.
+
+2. this process called "init", but exited without calling "finalize".
+By rule, all processes that call "init" MUST call "finalize" prior to
+exiting or it will be considered an "abnormal termination"
+
+3. this process called "MPI_Abort" or "prte_abort" and the mca
+parameter prte_create_session_dirs is set to false. In this case, the
+run-time cannot detect that the abort call was an abnormal
+termination. Hence, the only error message you will receive is this
+one.
+
+This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+
+You can avoid this message by specifying -quiet on the prterun command
+line.
+--------------------------------------------------------------------------

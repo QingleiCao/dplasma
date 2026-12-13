@@ -1,0 +1,16 @@
+[1797106615.175920] [guyot:1380731:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797106615.212007] [guyot:1380733:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797106615.220355] [guyot:1380730:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797106615.220356] [guyot:1380732:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[****] TIME(s)      1.24201 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :      63.319103 gflops - ENQ&PROG&DEST      2.11979 :      37.099593 gflops - ENQ      0.34942 - DEST      0.52835
+[****] TIME(s)      0.53547 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     146.868486 gflops - ENQ&PROG&DEST      0.81131 :      96.933796 gflops - ENQ      0.19766 - DEST      0.07818
+[****] TIME(s)      0.55541 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     141.595055 gflops - ENQ&PROG&DEST      2.24564 :      35.020415 gflops - ENQ      0.17959 - DEST      1.51064
+[****] TIME(s)      0.53052 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     148.238200 gflops - ENQ&PROG&DEST      0.86544 :      90.870288 gflops - ENQ      0.17452 - DEST      0.16040
+[****] TIME(s)      0.48420 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     162.420061 gflops - ENQ&PROG&DEST      2.27330 :      34.594303 gflops - ENQ      0.20189 - DEST      1.58721
+[****] TIME(s)      0.58655 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     134.077619 gflops - ENQ&PROG&DEST      0.83354 :      94.348513 gflops - ENQ      0.18742 - DEST      0.05957
+[****] TIME(s)      0.59382 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     132.436856 gflops - ENQ&PROG&DEST      2.24720 :      34.996024 gflops - ENQ      0.17700 - DEST      1.47639
+[****] TIME(s)      0.55201 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     142.467349 gflops - ENQ&PROG&DEST      0.79688 :      98.688567 gflops - ENQ      0.19854 - DEST      0.04634
+[****] TIME(s)      0.59037 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     133.209209 gflops - ENQ&PROG&DEST      2.21653 :      35.480393 gflops - ENQ      0.15974 - DEST      1.46641
+[****] TIME(s)      0.56135 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     140.097469 gflops - ENQ&PROG&DEST      0.80583 :      97.592248 gflops - ENQ      0.18846 - DEST      0.05603
+[****] TIME(s)      0.53638 : dgemm	PxQxg=   2 2   2 NB=  320 N=     960 :     146.618341 gflops - ENQ&PROG&DEST      2.23734 :      35.150288 gflops - ENQ      0.16224 - DEST      1.53873
+rc=0

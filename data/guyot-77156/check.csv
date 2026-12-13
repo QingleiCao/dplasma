@@ -1,0 +1,5 @@
+variant,cfg,passed,failed,rc
+177merge,A,4,0,0
+177merge,B,4,0,0
+177prevmerge,A,4,0,0
+177prevmerge,B,4,0,0

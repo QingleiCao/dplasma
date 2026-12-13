@@ -1,0 +1,68 @@
+[1797107264.833303] [guyot:1427879:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797107264.869333] [guyot:1427878:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797107264.879743] [guyot:1427881:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797107264.887446] [guyot:1427880:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[   1] TIME(s)      3.12975 : PaRSEC initialized
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 2 (16+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 2580 x 2580 x 2580
+#+++++ LDA , LDB , LDC      : 2580 , 2580 , 2580
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      3.14250 : PaRSEC initialized
+[   3] TIME(s)      3.15034 : PaRSEC initialized
+[   2] TIME(s)      3.16356 : PaRSEC initialized
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge-895/parsec/parsec/mca/device/device_gpu.c:5382: parsec_device_kernel_exec: Assertion `this_task->data[i].data_out->data_transfer_status != PARSEC_DATA_STATUS_UNDER_TRANSFER' failed.
+[guyot:1427879] *** Process received signal ***
+[guyot:1427879] Signal: Aborted (6)
+[guyot:1427879] Signal code:  (-6)
+[guyot:1427879] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7faf45bf4b30]
+[guyot:1427879] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7faf45c4234c]
+[guyot:1427879] [ 2] /lib64/libc.so.6(raise+0x16)[0x7faf45bf4a86]
+[guyot:1427879] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7faf45bde873]
+[guyot:1427879] [ 4] /lib64/libc.so.6(+0x2979b)[0x7faf45bde79b]
+[guyot:1427879] [ 5] /lib64/libc.so.6(+0x387c6)[0x7faf45bed7c6]
+[guyot:1427879] [ 6] ./testing_dgemm[0x4fed5c]
+[guyot:1427879] [ 7] ./testing_dgemm[0x501cd2]
+[guyot:1427879] [ 8] ./testing_dgemm[0x508724]
+[guyot:1427879] [ 9] ./testing_dgemm[0x4a55c4]
+[guyot:1427879] [10] ./testing_dgemm[0x4e02dc]
+[guyot:1427879] [11] ./testing_dgemm[0x4e0fbd]
+[guyot:1427879] [12] ./testing_dgemm[0x4e12a2]
+[guyot:1427879] [13] ./testing_dgemm[0x4e19d4]
+[guyot:1427879] [14] ./testing_dgemm[0x4d1854]
+[guyot:1427879] [15] /lib64/libc.so.6(+0x8b529)[0x7faf45c40529]
+[guyot:1427879] [16] /lib64/libc.so.6(+0x110a30)[0x7faf45cc5a30]
+[guyot:1427879] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 1427879 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

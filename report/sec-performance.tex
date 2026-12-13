@@ -11,7 +11,8 @@ Table~\ref{tab:model} applies the sizing formulas of Section~2 to the two config
 job. The last column counts the tiles that the busiest GPU holds for one block (tiles/block): $b\,c_1$ tiles of $C$,
 a $b\times d$ panel of $A$ and a $d\times c_1$ panel of $B$, with $c_1=\max(1,c_g)$ the columns it
 actually holds. Look-ahead (\code{LOOK\_AHEAD}, 1 in both configurations according to gdb) is not
-counted, so this is a lower bound of the GPU's working set, not a measurement.
+counted. The count assumes that each GPU keeps the columns of $C$ it is assigned; the measurements
+below show that the runtime does not keep them there.
 
 \begin{table}[ht]
 \centering\small\setlength{\tabcolsep}{4pt}
@@ -31,10 +32,128 @@ B & $2\times2$ & $3200\times960\times12800$ & 41  & 20  & 5, 1$^{*}$ & $0\to1$ &
 \end{tabular}
 \end{table}
 
-Before commit~2, one block alone needs more tiles than the GPU holds ($104>100$, $23>20$), so PaRSEC
-has to evict tiles of the block it is working on and read them again; after it, a block fits.
-The expected effect is less host-to-device traffic and fewer evictions, and a time that may go either
-way: fewer transfers against more, smaller panel steps.
+Before commit~2, by this count one block alone needs more tiles than the GPU holds ($104>100$,
+$23>20$); after it, a block fits. The expectation was therefore less host-to-device traffic and fewer
+evictions, and a time that could go either way: fewer transfers against more, shallower panel steps.
 
 \paragraph{Measurements.}
-\PerfMeasured
+Jobs \TwoJob, \TimingJob{} and \NrunsJob{} measured both configurations on the merge trees, before
+(\code{9debf96a} merged into master) and after (\code{\EvalSha} merged into master), on two A100s per
+process (Table~\ref{tab:meas}, Figure~\ref{fig:dsize}). Traffic and evictions come from PaRSEC's device
+statistics (\code{PARSEC\_MCA\_device\_show\_statistics=1}), summed over the GPUs and ranks: one run per
+version and configuration in job \TwoJob, three more in job \TimingJob. Times are the GEMM time that
+\code{testing\_dgemm} reports on rank~0. Jobs \TwoJob{} and \TimingJob{} timed one GEMM per launch, 7
+and 21 launches per version and configuration, the versions alternating (ABBA in job \TimingJob); that
+GEMM includes the warm-up of the process, and their spread was large. Job \NrunsJob{} times 11 GEMMs
+per launch (\code{--nruns 11}; the tester frees GPU memory before each) and drops the first, in 6
+launches per version in ABBA order, and in two CPU layouts: \emph{taskset}, the layout of the earlier
+jobs, where all ranks run on the same 4 cores (8 hardware threads) and PaRSEC warns in B that they share
+cores; and \emph{bound}, where each rank is bound to 4 cores of its own and PaRSEC does not warn.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Commit~2 measured on two A100s per process (jobs \TwoJob, \TimingJob{} and \NrunsJob). Tiles are
+320$\times$320 doubles (800\,KiB). ``GPU kernels'': kernels each GPU ran. ``Tiles copied in'': tiles
+that entered GPU memory from the host (H2D) or from the other GPU (D2D), summed over GPUs and ranks;
+ranges over 4 runs. Times in seconds. $p$: two-sided Mann--Whitney $U$ test of the runs after against
+the runs before; ``paired'': two-sided Wilcoxon signed-rank test over the 21 launch slots, the median
+of after/before per slot. ``Fastest'': fastest run after over fastest run before. Job \NrunsJob:
+medians over 6 launches $\times$ 10 GEMMs; after/before is the ratio of the medians, with a 95\,\%
+bootstrap interval that resamples launches and then GEMMs within them; a launch pair is launch $i$ of
+each version.}
+\label{tab:meas}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{A ($1\times1$)} & \multicolumn{2}{c}{B ($2\times2$)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & before & after & before & after \\
+\midrule
+$d$ (gdb)                          & 4 & 2 & 3 & 1 \\
+GPU kernels, GPU 0\,/\,GPU 1       & 401\,/\,401 & 401\,/\,401 & 241\,/\,161; 121\,/\,81$^{*}$ & 241\,/\,161; 121\,/\,81$^{*}$ \\
+Tiles copied in, total             & 900 & 900 & 1071--1101 & 1069--1081 \\
+\quad of which D2D                 & 3--11 & 1 & 165--179 & 121--131 \\
+Evictions                          & 700 & 700 & 526, once 537 & 526 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Job \TwoJob, 7 runs each}}\\
+Time, median                       & 0.0455 & 0.0459 & 0.547 & 0.564 \\
+Time, range                        & 0.0448--0.0525 & 0.0456--0.0530 & 0.479--0.564 & 0.517--0.612 \\
+After/before medians, $p$          & \multicolumn{2}{c}{1.008, $p=0.16$} & \multicolumn{2}{c}{1.031, $p=0.44$} \\
+Fastest after/before               & \multicolumn{2}{c}{1.019} & \multicolumn{2}{c}{1.079} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Job \TimingJob, 21 runs each}}\\
+Time, median                       & 0.0566 & 0.0528 & 0.550 & 0.599 \\
+Time, range                        & 0.0450--0.194 & 0.0449--0.257 & 0.482--1.150 & 0.546--0.861 \\
+After/before medians, $p$          & \multicolumn{2}{c}{0.933, $p=0.84$} & \multicolumn{2}{c}{1.089, $p=0.03$} \\
+Paired, $p$                        & \multicolumn{2}{c}{1.039, $p=0.79$} & \multicolumn{2}{c}{1.075, $p=0.30$; after slower in 14/21} \\
+Fastest after/before               & \multicolumn{2}{c}{0.998} & \multicolumn{2}{c}{1.133} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Job \NrunsJob, 6 launches $\times$ 10 GEMMs each}}\\
+Time, median, taskset              & 0.0315 & 0.0327 & 0.574 & 0.592 \\
+Time, median, bound                & 0.0316 & 0.0349 & 0.550 & 0.592 \\
+After/before, taskset (95\,\% CI)  & \multicolumn{2}{c}{1.037 (1.003--1.232)} & \multicolumn{2}{c}{1.031 (0.988--1.069)} \\
+After/before, bound (95\,\% CI)    & \multicolumn{2}{c}{1.106 (1.006--1.228)} & \multicolumn{2}{c}{1.077 (1.047--1.117)} \\
+Launch pairs slower after          & \multicolumn{2}{c}{5/6; 5/6} & \multicolumn{2}{c}{5/6; 6/6} \\
+Launches in the slow state$^{\ddagger}$ & 0/12 & 5/12 & --- & --- \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize $^{*}$Ranks 0 and 2, which hold two columns of $C$; ranks 1 and 3, which hold one.
+$^{\ddagger}$Launch median 38.2--38.8\,ms, every GEMM but one at 36--44\,ms; all other launch medians
+of A are 31.2--32.7\,ms.
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_dsize.pdf}
+\caption{Commit~2 on two A100s per process, before (gray) and after (blue).
+(a)~$d$ read with gdb. (b)~Tiles copied into GPU memory, host to device (solid) and device to device
+(hatched), summed over GPUs and ranks; bars are medians of 4 runs (jobs \TwoJob{} and \TimingJob),
+whiskers their range; the dotted line is the number of tiles configuration A needs if each enters a
+GPU once. (c)~Every timed GEMM of job \NrunsJob{} (the first of each launch dropped) divided by the
+median before the change in the same configuration and CPU layout; the GEMMs of one launch share a
+column; bars are medians; runs above 1.6 are drawn as triangles on the edge, with their number above.
+Taskset: all ranks on the same 4 cores; bound: each rank on 4 cores of its own.}
+\label{fig:dsize}
+\end{figure}
+
+\paragraph{Result.}
+Commit~2 lowers $d$ exactly as the model predicts, but in neither configuration does it change the
+traffic beyond its run-to-run spread, nor the evictions. It does change the time, for the worse, in
+both configurations.
+\begin{itemize}
+\item \emph{A: the traffic is already the minimum.} $C$ has one tile column, so each of the 800 tiles of
+  $A$ is used by exactly one GEMM. In all 8 runs, 900 tiles enter GPU memory: the 800 tiles of $A$,
+  the 40 tiles of $B$ on each GPU, and the 20 tiles of $C$. No tile is copied twice, so a shallower panel
+  has nothing to save. The 700 evictions (350 per GPU) are the tiles each GPU must drop to make room
+  for the rest, also the same in both versions. Only the source of a few tiles changes: 3 to 11 come
+  from the other GPU before, 1 after.
+\item \emph{B: fewer tiles from the other GPU, more from the host, about the same in total.} Before,
+  165--179 tiles come from the other GPU and 906--929 from the host; after, 121--131 and 943--952. The
+  totals overlap (1071--1101 before, 1069--1081 after), and the evictions are 526 in 7 of the 8 runs.
+\item \emph{Placement differs from the model.} The model, and the comment that commit~2 adds, assume
+  that a GPU keeps the columns of $C$ assigned to it: \code{READ\_C} advises tile $C(m,n)$ to GPU
+  $\lfloor n/Q\rfloor \bmod n_{\mathrm{gpu}}$, which in A is GPU~0 for every tile and in B is GPU~0 for
+  all of ranks 1 and 3. The kernel counts show the runtime spreading them instead: 401 and 401 in A,
+  121 and 81 on ranks 1 and 3 of B, identically before and after and in every run. Each GPU then works
+  on part of a block rather than all of it, so Table~\ref{tab:model} overstates the per-GPU working set
+  of both versions (an inference from the counts, consistent with neither version re-reading tiles in
+  A). Why the advice is not followed was not investigated; it predates this PR.
+\item \emph{Time, A: some launches slower throughout.} In job \NrunsJob, 5 of the 12 launches after
+  commit~2 run every GEMM in about 38.5\,ms instead of 31.5\,ms ($+22\,\%$), from the first GEMM to the
+  last. The other 7 launches after match the 12 before (launch medians 31.2--32.7\,ms), and no launch
+  before shows the slow state (Fisher's exact test, $p=0.04$). The state lasts for the whole process,
+  its dropped first GEMM included, and occurs in both layouts (2 of 6 launches taskset, 3 of 6 bound). The one-GEMM launches of jobs
+  \TwoJob{} and \TimingJob{} could not show it: their GEMM includes the warm-up of the process (about
+  45\,ms) and varied by more than the effect; there the medians moved in opposite directions
+  ($+0.8\,\%$, $-6.7\,\%$). What the slow launches do differently was not measured: job \NrunsJob{} did
+  not collect device statistics.
+\item \emph{Time, B: slower after.} With each rank on cores of its own, every launch after is slower
+  than every launch before (launch medians 0.581--0.602\,s against 0.525--0.561\,s); the median rises by
+  $7.7\,\%$ (95\,\% CI 4.7--11.7\,\%). With the ranks sharing cores, it rises by $3.1\,\%$ (CI $-1.2$ to
+  $+6.9\,\%$; 5 of 6 launch pairs slower), in line with the $+3.1\,\%$ and $+8.9\,\%$ of jobs \TwoJob{}
+  and \TimingJob. Binding the ranks speeds up the version before (median 0.574 to 0.550\,s) but not the
+  version after (0.592\,s in both layouts), so the cost does not come from ranks sharing cores, the
+  hypothesis after job \TimingJob. A smaller $d$ means more panel steps along $K$, each closed by a
+  \code{LOCAL\_BARRIER}: 20 instead of 10 in A, 40 instead of 14 in B, each with less work to hide the
+  transfers of the next. That is the remaining hypothesis for the cost, not a measurement
+  (Section~\ref{sec:limits}).
+\end{itemize}

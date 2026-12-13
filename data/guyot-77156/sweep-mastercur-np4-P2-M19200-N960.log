@@ -1,0 +1,105 @@
+[1797095084.730032] [guyot:996520:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095084.747866] [guyot:996521:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095084.751472] [guyot:996518:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095084.761624] [guyot:996519:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[   1] TIME(s)      1.11941 : PaRSEC initialized
+[   2] TIME(s)      1.12411 : PaRSEC initialized
+[   3] TIME(s)      1.14443 : PaRSEC initialized
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 2 (16+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 19200 x 960 x 960
+#+++++ LDA , LDB , LDC      : 19200 , 960 , 19200
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      1.14452 : PaRSEC initialized
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... [guyot:996518:0:996518] Caught signal 8 (Floating point exception: integer divide by zero)
+==== backtrace (tid: 996518) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7f1e57eb07e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7f1e57eb099c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7f1e57eb0daa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7f1ea47f2b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b6b7]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7f1ea47dd610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7f1ea47dd6c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+Compute ... ... [guyot:996521:0:996521] Caught signal 8 (Floating point exception: integer divide by zero)
+==== backtrace (tid: 996521) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7f92cddaf7e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7f92cddaf99c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7f92cddafdaa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7f931a6f1b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b6b7]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7f931a6dc610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7f931a6dc6c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+Compute ... ... [guyot:996520:0:996520] Caught signal 8 (Floating point exception: integer divide by zero)
+==== backtrace (tid: 996520) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7fbcba1367e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7fbcba13699c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7fbcba136daa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7fbd06a78b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b6b7]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7fbd06a63610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7fbd06a636c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+Compute ... ... [guyot:996519:0:996519] Caught signal 8 (Floating point exception: integer divide by zero)
+==== backtrace (tid: 996519) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7fc812fbf7e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7fc812fbf99c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fdaa) [0x7fc812fbfdaa]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7fc85f901b30]
+ 4  ./testing_dgemm() [0x409a99]
+ 5  ./testing_dgemm() [0x40b6b7]
+ 6  ./testing_dgemm() [0x40bf30]
+ 7  ./testing_dgemm() [0x40bfa6]
+ 8  ./testing_dgemm() [0x4089a6]
+ 9  /lib64/libc.so.6(+0x2a610) [0x7fc85f8ec610]
+10  /lib64/libc.so.6(__libc_start_main+0x80) [0x7fc85f8ec6c0]
+11  ./testing_dgemm() [0x405d75]
+=================================
+--------------------------------------------------------------------------
+prterun noticed that process rank 3 with PID 996521 on node guyot exited on
+signal 8 (Floating point exception).
+--------------------------------------------------------------------------

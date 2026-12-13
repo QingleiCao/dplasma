@@ -56,4 +56,52 @@ PaRSEC \code{9ae52c665} (the merge of \#895) passes all 30 GPU tests with assert
 CI builds its GPU tests in Release, where neither assertion exists.
 
 \paragraph{Two GPUs per process.}
-\TwoGPUCorrectness
+Commit~2 only acts with two or more GPUs per process. Methane, like the CI runner, has one GPU, so there
+$n_{\mathrm{gpu}}=1\le c$ and the tall test covers commit~1 but not commit~2. Jobs \TwoJob{} and \TimingJob{} ran the
+merge trees on guyot with two A100s per process (Table~\ref{tab:guyot}). There the tall test does take
+the path of commit~2 ($n_t=3$, $Q=2$, so $c=1<n_{\mathrm{gpu}}=2$), and so do configurations A and B of
+Section~\ref{sec:perf}.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Two A100 GPUs per process on guyot (jobs \TwoJob{} and \TimingJob). ``ok'' means every
+transpose combination passed the check. The sweep is the one of the first round: 11 shapes,
+\code{-t 320}, 21 GPU memory blocks, \code{-x}; 2 or 4 processes. ``assert.'': assertion build.}
+\label{tab:guyot}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & master & \code{9debf96a} merged & \multicolumn{2}{c}{PR merged into master} \\
+\cmidrule(l){4-5}
+PaRSEC & \code{98debcdef} & \code{98debcdef} & \code{98debcdef} & \#895 \\
+ & & & no assert.\,/\,assert. & assert. \\
+\midrule
+Configurations A and B, \code{-x}         & ---    & ok, ok & ok, ok\,/\,---               & --- \\
+Sweep, 9 square-ish shapes, \code{-x}     & ---    & ---    & 9/9 ok\,/\,1/9, 8 \code{OWNED} & 8/9 ok, 1 abort$^{\dagger}$ \\
+Sweep, wide and tall shapes, \code{-x}    & SIGFPE & ---    & 2/2 ok\,/\,2 \code{OWNED}      & 2/2 ok \\
+\code{ctest -L gpu}, double precision     & ---    & ---    & 30/30\,/\,26/30                & 30/30 \\
+\code{ctest -L gpu}, all four precisions  & ---    & ---    & 117/117\,/\,---                & --- \\
+\midrule
+Job                                       & \TwoJob & \TwoJob & \TwoJob & \TimingJob \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize $^{\dagger}$PaRSEC's \code{UNDER\_TRANSFER} assertion, $N=2580$. Repeated 10 times in job
+\NrunsJob: one abort with the PR, one on master with \#895; see the text.
+\end{table}
+
+Without assertions, every two-GPU run passes. With assertions and PaRSEC \code{98debcdef}, 10 of the 11
+sweep runs and the same four ctest cases as on methane abort on the \code{OWNED} assertion. With PaRSEC
+\#895 (job \TimingJob), \code{ctest -L gpu} passes 30/30 with assertions, the four included, and the
+sweep passes 10 of 11 shapes. The eleventh, $N=2580$ on 4 processes, aborted once on a different PaRSEC
+assertion, \code{data\_out->data\_transfer\_status != PARSEC\_DATA\_STATUS\_UNDER\_TRANSFER} in
+\code{parsec\_device\_kernel\_exec} (\code{device\_gpu.c:5382}): a task's output was still in transfer
+when its kernel was started. For this shape $b=c=2$, so $\lfloor c/n_{\mathrm{gpu}}\rfloor=1$ and
+commits~2--4 leave $b$, $c$ and $d$ as \code{9debf96a} computes them (from the code, not read with gdb);
+the first round's job 74939 passed the same shape with \code{9debf96a} on master \code{711cda2a} and
+PaRSEC \#895, with assertions, on leconte (two V100 per process). Job \NrunsJob{} repeated the shape 10
+times on the PR and 10 times on master \code{025f3a36}, both with PaRSEC \#895 and assertions, the two
+alternating. Each aborted once on the same assertion (run 8 of the PR, run 9 of master); the other 9
+runs of each passed the check, and none hung. Both aborts have the same call path, symbolized with
+\code{addr2line}: the CUDA hook of the paced GEMM's \code{GEMM} task, \code{parsec\_device\_kernel\_scheduler},
+\code{parsec\_device\_progress\_stream}, \code{parsec\_device\_kernel\_exec}. The abort is a rare event on
+master too (2 of 11 runs with the PR, 1 of 10 on master; Fisher's exact test $p=1$), not one the
+PR introduces; it was not investigated further.

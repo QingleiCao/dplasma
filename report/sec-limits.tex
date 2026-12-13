@@ -7,10 +7,37 @@
   Using the ceiling would fix it but changes $d$ for configurations that work today.
 \item \emph{$d$ is sized before the widening.} $b$ and $c$ are widened after $d$ is computed, so a
   widened block holds more tiles than the estimate assumed. This predates the PR.
+\item \emph{Placement of the GEMMs.} \code{READ\_C} advises each tile of $C$ to the GPU of its column,
+  and the estimate of $d$ assumes that GPU keeps it, but the measured kernel counts show the runtime
+  spreading a column's GEMMs over both GPUs (Section~\ref{sec:perf}). The cause was not investigated.
+  Until it is, the estimate describes the design rather than what a GPU holds, in this PR as before it.
 \item \emph{Assertion builds and PaRSEC.} On the PaRSEC that DPLASMA master pins (\code{98debcdef}), every
   low-memory GPU test aborts in assertion builds on PaRSEC's \code{OWNED} assertion in
   \code{parsec\_device\_kernel\_pop\_task}; the two new tests are low-memory tests and do the same.
-  ICLDisco/parsec\#895 fixes that assertion; with it, the new tests pass with assertions on
-  (Section~\ref{sec:correctness}). CI runs its GPU tests in Release builds, where the assertion is
-  compiled out.
+  ICLDisco/parsec\#895 fixes that assertion; with it, the new tests pass with assertions on, with one
+  GPU and with two per process (Section~\ref{sec:correctness}). With two GPUs per process and \#895, the
+  $N=2580$ sweep shape now and then aborts on PaRSEC's \code{UNDER\_TRANSFER} assertion in
+  \code{parsec\_device\_kernel\_exec}: in 2 of 11 runs with the PR and in 1 of 10 on master, on the same
+  call path. The PR does not cause it; it was not investigated further. CI runs its GPU tests in Release
+  builds, where these assertions are compiled out.
 \end{itemize}
+
+\paragraph{Open questions.}
+Job \NrunsJob{} measured that commit~2 costs time, not why. In B, the hypothesis is the extra panel
+steps along $K$, each closed by a barrier (40 instead of 14); a PaRSEC trace of both versions
+(\code{PARSEC\_MCA\_mca\_pins=task\_profiler}) would show whether the GPUs wait at the barriers. In A,
+what decides at start-up that a process runs every GEMM about 22\,\% slower is not known: job \NrunsJob{}
+did not collect device statistics. To check, run configuration A after the change a dozen times with
+\code{--nruns 11} and \code{PARSEC\_MCA\_device\_show\_statistics=1}, and compare the traffic and the
+kernels per GPU of the slow and the fast launches. Neither is needed if commit~2 is dropped.
+
+\paragraph{Conclusions.}
+The crash on long, thin matrices is fixed and covered by two CI tests that fail on master and pass with
+the PR, on one GPU and on two per process. Commits 2 and 3 correct the estimate and the validation that
+the review pointed out. Commit~2 lowers $d$ where the model says it should, but in the two
+configurations measured it changes neither traffic nor evictions, and it costs time: in B $3$--$8\,\%$
+in the median, depending on the CPU layout, and in A about $22\,\%$ in 5 of 12 launches. The case for
+commit~2 rests on the estimate being right in principle, which matters where a too-large $d$ makes a GPU
+evict and re-read tiles; in neither configuration measured here does the larger $d$ add traffic or
+evictions. Whether to keep commit~2 is a
+decision for the review. It does not change results: no run with it failed the numerical check.

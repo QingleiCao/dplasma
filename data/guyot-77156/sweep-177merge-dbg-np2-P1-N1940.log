@@ -1,0 +1,87 @@
+[1797094915.414774] [guyot:995122:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797094915.414774] [guyot:995123:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 2 x 4 + 2 (8+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 2 (2/2)
+#+++++ M x N x K|NRHS       : 1940 x 1940 x 1940
+#+++++ LDA , LDB , LDC      : 1940 , 1940 , 1940
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      0.65320 : PaRSEC initialized
+[   1] TIME(s)      0.65371 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... +---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   1 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       170 |  53.63 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |        84 |  26.50 |   125.00MB |      81.25MB( 65.00)  |      12.50MB( 10.00)  |    65.62MB |     9.38MB( 14.29)  |          90  | cuda(0)
+|  Dev  2 |        63 |  19.87 |    96.88MB |      62.50MB( 64.52)  |       5.47MB(  5.65)  |    49.22MB |     7.03MB( 14.29)  |          61  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       317 | 100.00 |   221.88MB |     143.75MB( 64.79)  |      17.97MB(  8.10)  |   114.84MB |    16.41MB( 14.29)  |         151  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+Done
+Compute ... ... [****] TIME(s)      0.09989 : dgemm	PxQxg=   1 2   2 NB=  320 N=    1940 :     146.185891 gflops - ENQ&PROG&DEST      0.20018 :      72.946607 gflops - ENQ      0.08057 - DEST      0.01972
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       254 |  56.44 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       112 |  24.89 |   176.56MB |     100.00MB( 56.64)  |      16.41MB(  9.29)  |    87.50MB |    12.50MB( 14.29)  |         122  | cuda(0)
+|  Dev  2 |        84 |  18.67 |   131.25MB |      76.56MB( 58.33)  |       4.69MB(  3.57)  |    65.62MB |     9.38MB( 14.29)  |          82  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       450 | 100.00 |   307.81MB |     176.56MB( 57.36)  |      21.09MB(  6.85)  |   153.12MB |    21.88MB( 14.29)  |         204  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+146.186
+</DartMeasurement>
+Done
+  ||A||_inf = 5.057751e+02, ||B||_inf = 5.082737e+02, ||C||_inf = 5.056838e+02
+  ||lapack(a*A*B+b*C)||_inf = 3.135142e+03, ||dplasma(a*A*B+b*C)||_inf = 3.135142e+03, ||R||_m = 3.463896e-14
+ ---- TESTING DGEMM (N, N) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (N, T) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:995122] *** Process received signal ***
+[guyot:995122] Signal: Aborted (6)
+[guyot:995122] Signal code:  (-6)
+[guyot:995122] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7efd38afcb30]
+[guyot:995122] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7efd38b4a34c]
+[guyot:995122] [ 2] /lib64/libc.so.6(raise+0x16)[0x7efd38afca86]
+[guyot:995122] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7efd38ae6873]
+[guyot:995122] [ 4] /lib64/libc.so.6(+0x2979b)[0x7efd38ae679b]
+[guyot:995122] [ 5] /lib64/libc.so.6(+0x387c6)[0x7efd38af57c6]
+[guyot:995122] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:995122] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:995122] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:995122] [ 9] ./testing_dgemm[0x504a58]
+[guyot:995122] [10] ./testing_dgemm[0x4816cd]
+[guyot:995122] [11] ./testing_dgemm[0x4df2eb]
+[guyot:995122] [12] ./testing_dgemm[0x4e0186]
+[guyot:995122] [13] ./testing_dgemm[0x4e0a82]
+[guyot:995122] [14] ./testing_dgemm[0x4d14f1]
+[guyot:995122] [15] /lib64/libc.so.6(+0x8b529)[0x7efd38b48529]
+[guyot:995122] [16] /lib64/libc.so.6(+0x110a30)[0x7efd38bcda30]
+[guyot:995122] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 995122 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

@@ -1,0 +1,52 @@
+[1797094910.150868] [guyot:995064:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797094910.151363] [guyot:995065:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 2 x 4 + 2 (8+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 1 (2/2)
+#+++++ M x N x K|NRHS       : 1940 x 1940 x 1940
+#+++++ LDA , LDB , LDC      : 1940 , 1940 , 1940
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      0.64812 : PaRSEC initialized
+[   1] TIME(s)      0.67226 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:995065] *** Process received signal ***
+[guyot:995065] Signal: Aborted (6)
+[guyot:995065] Signal code:  (-6)
+[guyot:995065] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7ff35c081b30]
+[guyot:995065] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7ff35c0cf34c]
+[guyot:995065] [ 2] /lib64/libc.so.6(raise+0x16)[0x7ff35c081a86]
+[guyot:995065] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7ff35c06b873]
+[guyot:995065] [ 4] /lib64/libc.so.6(+0x2979b)[0x7ff35c06b79b]
+[guyot:995065] [ 5] /lib64/libc.so.6(+0x387c6)[0x7ff35c07a7c6]
+[guyot:995065] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:995065] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:995065] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:995065] [ 9] ./testing_dgemm[0x504a58]
+[guyot:995065] [10] ./testing_dgemm[0x4a616c]
+[guyot:995065] [11] ./testing_dgemm[0x4df2eb]
+[guyot:995065] [12] ./testing_dgemm[0x4e0186]
+[guyot:995065] [13] ./testing_dgemm[0x4e0a82]
+[guyot:995065] [14] ./testing_dgemm[0x4d14f1]
+[guyot:995065] [15] /lib64/libc.so.6(+0x8b529)[0x7ff35c0cd529]
+[guyot:995065] [16] /lib64/libc.so.6(+0x110a30)[0x7ff35c152a30]
+[guyot:995065] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 995065 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

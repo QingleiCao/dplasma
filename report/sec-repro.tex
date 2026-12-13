@@ -29,6 +29,7 @@ Build & DPLASMA & Merge tree & PaRSEC & Precisions, assertions\\
 \code{177merge}         & \code{\EvalSha} into \code{025f3a36} & \code{210628c6} & \code{98debcdef} & s, d, c, z, no\\
 \code{177merge-dbg}     & \code{\EvalSha} into \code{025f3a36} & \code{210628c6} & \code{98debcdef} & d, yes\\
 \code{177merge-895-dbg} & \code{\EvalSha} into \code{025f3a36} & \code{210628c6} & \code{9ae52c665} (\#895) & d, yes\\
+\code{mastercur-895-dbg} & master \code{025f3a36}              & ---             & \code{9ae52c665} (\#895) & d, yes\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -52,7 +53,23 @@ Tests: \code{ctest -R 'dgemm\_2gpu\_cuda\_(wide|tall)\_mpi\$'}, \code{ctest -L g
 \code{PARSEC\_MCA\_device\_show\_statistics=1}; $b$, $c$, $d$ read from the arguments of
 \code{parsec\_dgemm\_NN\_gpu\_new} with a gdb breakpoint.
 
+\paragraph{Jobs.}
+\code{run-177merge-methane.sh} (methane, Table~\ref{tab:methane}); \code{job-177merge.sh}, Slurm job
+\TwoJob{} on guyot (\code{sbatch -w guyot job-177merge.sh}): gdb read-out of $b$, $c$, $d$, the \code{-x}
+checks and device statistics of configurations A and B, 7 alternating timed runs, the sweep, and
+\code{ctest -L gpu} (Tables~\ref{tab:guyot}--\ref{tab:meas}, Figure~\ref{fig:dsize});
+\code{job-177timing.sh}, job \TimingJob{} on guyot: 21 alternating timed runs, 3 more statistics runs,
+and the sweep and \code{ctest -L gpu} with assertions and PaRSEC \#895 (Tables~\ref{tab:guyot}--\ref{tab:meas},
+Figure~\ref{fig:dsize}); \code{job-177c.sh}, job \NrunsJob{} on guyot: 11 GEMMs per launch in 6 ABBA launches per
+version, configuration and CPU layout, and 10 runs of the $N=2580$ sweep shape on \code{177merge-895-dbg}
+and \code{mastercur-895-dbg} (Tables~\ref{tab:guyot}--\ref{tab:meas}, Figure~\ref{fig:dsize}).
+Pin GPU jobs to a node with \code{-w}: a first submission of \code{job-177timing.sh} without it started
+on a node without a GPU driver and was cancelled.
+
 \paragraph{Data and scripts.}
 The report branch \code{pr177-report} of \href{https://github.com/QingleiCao/dplasma}{QingleiCao/dplasma}
-holds this report's source, the figure scripts, the raw logs and the job scripts
-(\code{build3.sh}, \code{run-177merge-methane.sh}, \code{job-177merge.sh}).
+holds this report's source, the figure scripts (\code{scripts/collect.py}, \code{scripts/fig\_dsize.py}),
+the job scripts (\code{build3.sh}, \code{run-177merge-methane.sh}, \code{job-177merge.sh},
+\code{job-177timing.sh}, \code{job-177c.sh}), the raw logs (\code{data/methane-merge}, \code{data/guyot-77148},
+\code{data/guyot-\TwoJob}, \code{data/guyot-\TimingJob}, \code{data/guyot-\NrunsJob}) and the CSV files
+derived from them.

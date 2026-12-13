@@ -1,0 +1,12 @@
+variant,shape,passed,failed,error
+177merge-895-dbg,np2-P1-N1940,4,0,
+177merge-895-dbg,np2-P2-N1940,4,0,
+177merge-895-dbg,np4-P2-M19200-N960,4,0,
+177merge-895-dbg,np4-P2-M960-N19200,4,0,
+177merge-895-dbg,np4-P2-N1300,4,0,
+177merge-895-dbg,np4-P2-N1620,4,0,
+177merge-895-dbg,np4-P2-N1940,4,0,
+177merge-895-dbg,np4-P2-N2260,4,0,
+177merge-895-dbg,np4-P2-N2580,0,0,Assertion `this_task->data[i].data_out->data_transfer_status != PARSEC_DATA_STATUS_UNDER_TRANSFER' failed
+177merge-895-dbg,np4-P2-N3200,4,0,
+177merge-895-dbg,np4-P2-N960,4,0,

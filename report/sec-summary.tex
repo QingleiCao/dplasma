@@ -17,19 +17,27 @@ this PR now makes:
 
 \paragraph{Findings.}
 \begin{itemize}
-\item \emph{Correctness (measured, methane, one A100).} On master, the new tests die of SIGFPE; with the
-  PR merged into master they pass, with every transpose checked, in all four precisions; the GPU suite
-  passes 117/117 (30/30 in double precision, lowmem tests included).
+\item \emph{Correctness (measured).} On master, the new tests die of SIGFPE; with the PR merged into
+  master they pass, with every transpose checked, in all four precisions. The GPU suite passes 117/117
+  (30/30 in double precision, lowmem tests included) on methane with one A100, and again on guyot with two
+  A100s per process, where commit~2 acts; the 11-shape sweep of the first round passes there too.
 \item \emph{Assertion builds.} With master's PaRSEC \code{98debcdef}, the new tests abort on a PaRSEC
   assertion under low GPU memory, as the existing lowmem tests do; with ICLDisco/parsec\#895 all 30
-  double-precision GPU tests pass with assertions on. CI builds its GPU tests without assertions.
-\item \emph{Effect of commit 2 (model).} In the two configurations studied, $d$ drops from 4 to 2 and from
-  3 to 1, and one block of the busiest GPU goes from more tiles than the GPU holds to fewer
-  (Table~\ref{tab:model}). \TwoGPUSummary
+  double-precision GPU tests pass with assertions on, on methane (one GPU) and on guyot (two GPUs per
+  process. On guyot, one sweep shape ($N=2580$) now and then aborts on another PaRSEC assertion
+  (\code{UNDER\_TRANSFER}): in 2 of 11 runs with the PR and in 1 of 10 on master, at the same place in
+  the paced GEMM's GPU task, so it predates the PR. CI builds its GPU tests without assertions.
+\item \emph{Effect of commit 2 (measured, two A100s per process).} In the two configurations studied,
+  $d$ drops from 4 to 2 and from 3 to 1, as the model predicts (Table~\ref{tab:model}). \TwoGPUSummary{}
+  Commit~2 makes the estimate count what the code means to put on a GPU, but in these two
+  configurations it saves no traffic and costs time.
 \item \emph{CI cost.} The two new double-precision tests take about 8\,s each on methane under load.
 \end{itemize}
 
 \paragraph{Limitations.}
 The estimate still counts $\lfloor c/n_{\mathrm{gpu}}\rfloor$ columns when $c>n_{\mathrm{gpu}}$ does not
-divide evenly, and $d$ is still sized before the widening (Section~\ref{sec:limits}); both predate the
-PR and are left for a separate decision.
+divide evenly, and $d$ is still sized before the widening; the runtime does not keep a column of $C$ on
+the GPU it is advised to, so the estimate does not describe the per-GPU working set in either version
+(Section~\ref{sec:limits}). All three predate the PR and are left for a separate decision. Why a
+smaller $d$ costs time was not measured; the extra barrier steps along $K$ are a hypothesis. Whether to
+keep commit~2 is left to the review.

@@ -1,0 +1,127 @@
+[1797094900.305161] [guyot:994966:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797094900.325501] [guyot:994965:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797094900.325728] [guyot:994968:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797094900.339053] [guyot:994967:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[   3] TIME(s)      1.11476 : PaRSEC initialized
+[   2] TIME(s)      1.14388 : PaRSEC initialized
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 2 (16+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 3200
+#+++++ LDA , LDB , LDC      : 3200 , 3200 , 3200
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      1.15296 : PaRSEC initialized
+[   1] TIME(s)      1.15933 : PaRSEC initialized
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... [****] TIME(s)      0.51900 : dgemm	PxQxg=   2 2   2 NB=  320 N=    3200 :     126.273024 gflops - ENQ&PROG&DEST      0.68793 :      95.266033 gflops - ENQ      0.12592 - DEST      0.04300
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       357 |  58.81 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       150 |  24.71 |   240.62MB |     178.12MB( 74.03)  |      17.97MB(  7.47)  |   117.19MB |    11.72MB( 10.00)  |         127  | cuda(0)
+|  Dev  2 |       100 |  16.47 |   158.59MB |     127.34MB( 80.30)  |       1.56MB(  0.99)  |    78.12MB |     7.81MB( 10.00)  |          82  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       607 | 100.00 |   399.22MB |     305.47MB( 76.52)  |      19.53MB(  4.89)  |   195.31MB |    19.53MB( 10.00)  |         209  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+126.273
+</DartMeasurement>
+Done
+Compute ... ... +---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   2 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       267 |  51.64 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       150 |  29.01 |   203.91MB |     114.06MB( 55.94)  |      57.03MB( 27.97)  |   117.19MB |    11.72MB( 10.00)  |         126  | cuda(0)
+|  Dev  2 |       100 |  19.34 |   124.22MB |      91.41MB( 73.58)  |       9.38MB(  7.55)  |    78.12MB |     7.81MB( 10.00)  |          81  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       517 | 100.00 |   328.12MB |     205.47MB( 62.62)  |      66.41MB( 20.24)  |   195.31MB |    19.53MB( 10.00)  |         207  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+Done
+Compute ... ... +---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   3 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       267 |  51.64 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       150 |  29.01 |   232.81MB |     158.59MB( 68.12)  |      32.81MB( 14.09)  |   117.19MB |    11.72MB( 10.00)  |         126  | cuda(0)
+|  Dev  2 |       100 |  19.34 |   147.66MB |     118.75MB( 80.42)  |     800.00KB(  0.53)  |    78.12MB |     7.81MB( 10.00)  |          81  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       517 | 100.00 |   380.47MB |     277.34MB( 72.90)  |      33.59MB(  8.83)  |   195.31MB |    19.53MB( 10.00)  |         207  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+Done
+Compute ... ... +---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   1 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       267 |  51.64 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       150 |  29.01 |   194.53MB |     112.50MB( 57.83)  |      53.91MB( 27.71)  |   117.19MB |    11.72MB( 10.00)  |         126  | cuda(0)
+|  Dev  2 |       100 |  19.34 |   114.06MB |      93.75MB( 82.19)  |       3.91MB(  3.42)  |    78.12MB |     7.81MB( 10.00)  |          81  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       517 | 100.00 |   308.59MB |     206.25MB( 66.84)  |      57.81MB( 18.73)  |   195.31MB |    19.53MB( 10.00)  |         207  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+Done
+  ||A||_inf = 8.295995e+02, ||B||_inf = 8.256850e+02, ||C||_inf = 8.293473e+02
+  ||lapack(a*A*B+b*C)||_inf = 6.448071e+03, ||dplasma(a*A*B+b*C)||_inf = 6.448071e+03, ||R||_m = 5.684342e-14
+ ---- TESTING DGEMM (N, N) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (N, T) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:994967] *** Process received signal ***
+[guyot:994967] Signal: Aborted (6)
+[guyot:994967] Signal code:  (-6)
+[guyot:994967] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f49b8ed1b30]
+[guyot:994967] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f49b8f1f34c]
+[guyot:994967] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f49b8ed1a86]
+[guyot:994967] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f49b8ebb873]
+[guyot:994967] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f49b8ebb79b]
+[guyot:994967] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f49b8eca7c6]
+[guyot:994967] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:994967] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:994967] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:994967] [ 9] ./testing_dgemm[0x504a58]
+[guyot:994967] [10] ./testing_dgemm[0x4816cd]
+[guyot:994967] [11] ./testing_dgemm[0x4df2eb]
+[guyot:994967] [12] ./testing_dgemm[0x4e0186]
+[guyot:994967] [13] ./testing_dgemm[0x4e0a82]
+[guyot:994967] [14] ./testing_dgemm[0x4d14f1]
+[guyot:994967] [15] /lib64/libc.so.6(+0x8b529)[0x7f49b8f1d529]
+[guyot:994967] [16] /lib64/libc.so.6(+0x110a30)[0x7f49b8fa2a30]
+[guyot:994967] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 2 with PID 994967 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

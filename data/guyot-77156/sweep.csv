@@ -1,0 +1,25 @@
+variant,shape,passed,failed,error
+177merge-dbg,np2-P1-N1940,1,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np2-P2-N1940,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-M19200-N960,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-M960-N19200,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N1300,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N1620,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N1940,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N2260,1,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N2580,0,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N3200,1,0,Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed
+177merge-dbg,np4-P2-N960,4,0,
+177merge,np2-P1-N1940,4,0,
+177merge,np2-P2-N1940,4,0,
+177merge,np4-P2-M19200-N960,4,0,
+177merge,np4-P2-M960-N19200,4,0,
+177merge,np4-P2-N1300,4,0,
+177merge,np4-P2-N1620,4,0,
+177merge,np4-P2-N1940,4,0,
+177merge,np4-P2-N2260,4,0,
+177merge,np4-P2-N2580,4,0,
+177merge,np4-P2-N3200,4,0,
+177merge,np4-P2-N960,4,0,
+mastercur,np4-P2-M19200-N960,0,0,Floating point exception
+mastercur,np4-P2-M960-N19200,0,0,Floating point exception

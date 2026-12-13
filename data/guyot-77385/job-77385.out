@@ -1,0 +1,23 @@
+node guyot, CUDA_VISIBLE_DEVICES=0,1
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-207798b0-3a6d-bb1c-1a5d-54e286cfceb6)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-814d478a-4812-e10b-2f51-f0b1075b2530)
+GPU 2: NVIDIA A100-SXM4-80GB (UUID: GPU-3d799825-4c40-9c56-1876-50f35586fbd6)
+GPU 3: NVIDIA A100-SXM4-80GB (UUID: GPU-bccec09f-da80-c541-d9d4-9a389eb91c66)
+GPU 4: NVIDIA A100-SXM4-80GB (UUID: GPU-41199a9a-97e1-7329-386f-bc52ac35ee5e)
+GPU 5: NVIDIA A100-SXM4-80GB (UUID: GPU-093ecf53-8603-e193-250b-fdecf40408c8)
+GPU 6: NVIDIA A100-SXM4-80GB (UUID: GPU-ef74c201-9f88-9db6-ecd1-02b95f26cc7b)
+GPU 7: NVIDIA A100-SXM4-80GB (UUID: GPU-8b9e31ab-11db-a805-a48b-4b945691a21c)
+84 /home/qcao3/dplasma/build-pr175/results/177timing-77385/timing.txt
+177merge-895-dbg np4-P2-N960            rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-N1300           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-N1620           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-N1940           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-N2260           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-N2580           rc=134 PASSED=0 FAILED=0 Assertion `this_task->data[i].data_out->data_transfer_status != PARSEC_DATA_STATUS_UNDER_TRANSFER' failed
+177merge-895-dbg np4-P2-N3200           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np2-P2-N1940           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np2-P1-N1940           rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-M960-N19200     rc=0   PASSED=4 FAILED=0 
+177merge-895-dbg np4-P2-M19200-N960     rc=0   PASSED=4 FAILED=0 
+100% tests passed, 0 tests failed out of 30
+=== 19:06:13 done

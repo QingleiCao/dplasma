@@ -1,0 +1,383 @@
+Test project /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg
+      Start 257: dplasma_blas_threadsafety
+ 1/30 Test #257: dplasma_blas_threadsafety ...............   Passed    2.24 sec
+      Start 291: dplasma_dgemm_gpuprobe_cuda_shm
+ 2/30 Test #291: dplasma_dgemm_gpuprobe_cuda_shm .........   Passed    2.64 sec
+      Start 292: dplasma_dpotrf_1gpu_cuda_shm
+ 3/30 Test #292: dplasma_dpotrf_1gpu_cuda_shm ............   Passed    7.35 sec
+      Start 293: dplasma_dpotrf_1gpu_cuda_lowmem_shm
+ 4/30 Test #293: dplasma_dpotrf_1gpu_cuda_lowmem_shm .....Subprocess aborted***Exception:   2.84 sec
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 1 x 4 + 1 (4+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ LDA                  : 3200
+#+++++ MB x NB              : 320 x 320
+testing_dpotrf: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:996670] *** Process received signal ***
+[guyot:996670] Signal: Aborted (6)
+[guyot:996670] Signal code:  (-6)
+[guyot:996670] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7fd6810c1b30]
+[guyot:996670] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7fd68110f34c]
+[guyot:996670] [ 2] /lib64/libc.so.6(raise+0x16)[0x7fd6810c1a86]
+[guyot:996670] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7fd6810ab873]
+[guyot:996670] [ 4] /lib64/libc.so.6(+0x2979b)[0x7fd6810ab79b]
+[guyot:996670] [ 5] /lib64/libc.so.6(+0x387c6)[0x7fd6810ba7c6]
+[guyot:996670] [ 6] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5af82e]
+[guyot:996670] [ 7] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5b1fbd]
+[guyot:996670] [ 8] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5abefc]
+[guyot:996670] [ 9] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x5b2f89]
+[guyot:996670] [10] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x420657]
+[guyot:996670] [11] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x58d81c]
+[guyot:996670] [12] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x58e6b7]
+[guyot:996670] [13] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x58efb3]
+[guyot:996670] [14] /home/qcao3/dplasma/build-pr175/cuda-177merge-dbg/tests/testing_dpotrf[0x57fa22]
+[guyot:996670] [15] /lib64/libc.so.6(+0x8b529)[0x7fd68110d529]
+[guyot:996670] [16] /lib64/libc.so.6(+0x110a30)[0x7fd681192a30]
+[guyot:996670] *** End of error message ***
+
+      Start 294: dplasma_dpotrf_1gpu_cuda_~knb_shm
+ 5/30 Test #294: dplasma_dpotrf_1gpu_cuda_~knb_shm .......   Passed    2.25 sec
+      Start 295: dplasma_dpotrf_2gpu_cuda_shm
+ 6/30 Test #295: dplasma_dpotrf_2gpu_cuda_shm ............   Passed    3.61 sec
+      Start 296: dplasma_dgemm_1gpu_cuda_shm
+ 7/30 Test #296: dplasma_dgemm_1gpu_cuda_shm .............   Passed    4.09 sec
+      Start 297: dplasma_dgemm_1gpu_cuda_~knb_shm
+ 8/30 Test #297: dplasma_dgemm_1gpu_cuda_~knb_shm ........   Passed    3.92 sec
+      Start 298: dplasma_dgemm_2gpu_cuda_shm
+ 9/30 Test #298: dplasma_dgemm_2gpu_cuda_shm .............   Passed    5.21 sec
+      Start 299: dplasma_dtrsm_1gpu_cuda_shm
+10/30 Test #299: dplasma_dtrsm_1gpu_cuda_shm .............   Passed    4.67 sec
+      Start 300: dplasma_dtrsm_2gpu_cuda_shm
+11/30 Test #300: dplasma_dtrsm_2gpu_cuda_shm .............   Passed    3.75 sec
+      Start 301: dplasma_dpotrf_2gpu_cuda_evennb_shm
+12/30 Test #301: dplasma_dpotrf_2gpu_cuda_evennb_shm .....   Passed    4.13 sec
+      Start 302: dplasma_dposv_1gpu_cuda_shm
+13/30 Test #302: dplasma_dposv_1gpu_cuda_shm .............   Passed   13.94 sec
+      Start 303: dplasma_dposv_2gpu_cuda_shm
+14/30 Test #303: dplasma_dposv_2gpu_cuda_shm .............   Passed    5.96 sec
+      Start 304: dplasma_dtrsm_1gpu_cuda_nrhs1_shm
+15/30 Test #304: dplasma_dtrsm_1gpu_cuda_nrhs1_shm .......   Passed    3.38 sec
+      Start 305: dplasma_dtrsm_2gpu_cuda_nrhs1_shm
+16/30 Test #305: dplasma_dtrsm_2gpu_cuda_nrhs1_shm .......   Passed    4.16 sec
+      Start 306: dplasma_dpotrf_dtd_1gpu_cuda_shm
+17/30 Test #306: dplasma_dpotrf_dtd_1gpu_cuda_shm ........   Passed    4.63 sec
+      Start 307: dplasma_dgemm_dtd_1gpu_cuda_shm
+18/30 Test #307: dplasma_dgemm_dtd_1gpu_cuda_shm .........   Passed    3.86 sec
+      Start 308: dplasma_dgemm_dtd_2gpu_cuda_shm
+19/30 Test #308: dplasma_dgemm_dtd_2gpu_cuda_shm .........   Passed    3.66 sec
+      Start 309: dplasma_dtrsm_1gpu_cuda_hostsolve_shm
+20/30 Test #309: dplasma_dtrsm_1gpu_cuda_hostsolve_shm ...   Passed    3.89 sec
+      Start 345: dplasma_dpotrf_1gpu_cuda_mpi
+21/30 Test #345: dplasma_dpotrf_1gpu_cuda_mpi ............   Passed    4.66 sec
+      Start 346: dplasma_dpotrf_1gpu_cuda_~knb_mpi
+22/30 Test #346: dplasma_dpotrf_1gpu_cuda_~knb_mpi .......   Passed    5.16 sec
+      Start 347: dplasma_dpotrf_2gpu_cuda_mpi
+23/30 Test #347: dplasma_dpotrf_2gpu_cuda_mpi ............   Passed    6.47 sec
+      Start 348: dplasma_dgemm_2gpu_cuda_mpi
+24/30 Test #348: dplasma_dgemm_2gpu_cuda_mpi .............   Passed    6.89 sec
+      Start 349: dplasma_dgemm_2gpu_cuda_lowmem_mpi
+25/30 Test #349: dplasma_dgemm_2gpu_cuda_lowmem_mpi ......***Failed    5.98 sec
+[1797095231.418532] [guyot:997452:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095231.456823] [guyot:997451:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095231.457444] [guyot:997453:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095231.461153] [guyot:997450:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[   3] TIME(s)      1.11865 : PaRSEC initialized
+[   1] TIME(s)      1.12781 : PaRSEC initialized
+[   2] TIME(s)      1.12892 : PaRSEC initialized
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 2 (4+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 1940 x 1940 x 1940
+#+++++ LDA , LDB , LDC      : 1940 , 1940 , 1940
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      1.13108 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997450] *** Process received signal ***
+[guyot:997450] Signal: Aborted (6)
+[guyot:997450] Signal code:  (-6)
+[guyot:997450] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7fa62fa8fb30]
+[guyot:997450] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7fa62fadd34c]
+[guyot:997450] [ 2] /lib64/libc.so.6(raise+0x16)[0x7fa62fa8fa86]
+[guyot:997450] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7fa62fa79873]
+[guyot:997450] [ 4] /lib64/libc.so.6(+0x2979b)[0x7fa62fa7979b]
+[guyot:997450] [ 5] /lib64/libc.so.6(+0x387c6)[0x7fa62fa887c6]
+[guyot:997450] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997450] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997450] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997450] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997450] [10] ./testing_dgemm[0x4a616c]
+[guyot:997450] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997450] [12] ./testing_dgemm[0x4e0186]
+[guyot:997450] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997450] [14] ./testing_dgemm[0x4e1028]
+[guyot:997450] [15] ./testing_dgemm[0x408a84]
+[guyot:997450] [16] /lib64/libc.so.6(+0x2a610)[0x7fa62fa7a610]
+[guyot:997450] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7fa62fa7a6c0]
+[guyot:997450] [18] ./testing_dgemm[0x405d85]
+[guyot:997450] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997452] *** Process received signal ***
+[guyot:997452] Signal: Aborted (6)
+[guyot:997452] Signal code:  (-6)
+[guyot:997452] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7fb446497b30]
+[guyot:997452] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7fb4464e534c]
+[guyot:997452] [ 2] /lib64/libc.so.6(raise+0x16)[0x7fb446497a86]
+[guyot:997452] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7fb446481873]
+[guyot:997452] [ 4] /lib64/libc.so.6(+0x2979b)[0x7fb44648179b]
+[guyot:997452] [ 5] /lib64/libc.so.6(+0x387c6)[0x7fb4464907c6]
+[guyot:997452] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997452] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997452] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997452] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997452] [10] ./testing_dgemm[0x4a616c]
+[guyot:997452] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997452] [12] ./testing_dgemm[0x4e0186]
+[guyot:997452] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997452] [14] ./testing_dgemm[0x4e1028]
+[guyot:997452] [15] ./testing_dgemm[0x408a84]
+[guyot:997452] [16] /lib64/libc.so.6(+0x2a610)[0x7fb446482610]
+[guyot:997452] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7fb4464826c0]
+[guyot:997452] [18] ./testing_dgemm[0x405d85]
+[guyot:997452] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997451] *** Process received signal ***
+[guyot:997451] Signal: Aborted (6)
+[guyot:997451] Signal code:  (-6)
+[guyot:997451] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f3411977b30]
+[guyot:997451] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f34119c534c]
+[guyot:997451] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f3411977a86]
+[guyot:997451] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f3411961873]
+[guyot:997451] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f341196179b]
+[guyot:997451] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f34119707c6]
+[guyot:997451] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997451] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997451] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997451] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997451] [10] ./testing_dgemm[0x4a616c]
+[guyot:997451] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997451] [12] ./testing_dgemm[0x4e0186]
+[guyot:997451] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997451] [14] ./testing_dgemm[0x4e1028]
+[guyot:997451] [15] ./testing_dgemm[0x408a84]
+[guyot:997451] [16] /lib64/libc.so.6(+0x2a610)[0x7f3411962610]
+[guyot:997451] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f34119626c0]
+[guyot:997451] [18] ./testing_dgemm[0x405d85]
+[guyot:997451] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 997451 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+      Start 350: dplasma_dgemm_2gpu_cuda_wide_mpi
+26/30 Test #350: dplasma_dgemm_2gpu_cuda_wide_mpi ........***Failed    5.06 sec
+[1797095237.548721] [guyot:997537:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095237.556625] [guyot:997536:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095237.557094] [guyot:997535:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095237.559313] [guyot:997534:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[   3] TIME(s)      1.10742 : PaRSEC initialized
+[   2] TIME(s)      1.10764 : PaRSEC initialized
+[   1] TIME(s)      1.11044 : PaRSEC initialized
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 2 (4+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 960 x 19200 x 960
+#+++++ LDA , LDB , LDC      : 960 , 960 , 960
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      1.11074 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997536] *** Process received signal ***
+[guyot:997536] Signal: Aborted (6)
+[guyot:997536] Signal code:  (-6)
+[guyot:997536] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7fd4fab56b30]
+[guyot:997536] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7fd4faba434c]
+[guyot:997536] [ 2] /lib64/libc.so.6(raise+0x16)[0x7fd4fab56a86]
+[guyot:997536] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7fd4fab40873]
+[guyot:997536] [ 4] /lib64/libc.so.6(+0x2979b)[0x7fd4fab4079b]
+[guyot:997536] [ 5] /lib64/libc.so.6(+0x387c6)[0x7fd4fab4f7c6]
+[guyot:997536] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997536] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997536] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997536] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997536] [10] ./testing_dgemm[0x4a616c]
+[guyot:997536] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997536] [12] ./testing_dgemm[0x4e0186]
+[guyot:997536] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997536] [14] ./testing_dgemm[0x4e1028]
+[guyot:997536] [15] ./testing_dgemm[0x408a84]
+[guyot:997536] [16] /lib64/libc.so.6(+0x2a610)[0x7fd4fab41610]
+[guyot:997536] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7fd4fab416c0]
+[guyot:997536] [18] ./testing_dgemm[0x405d85]
+[guyot:997536] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997537] *** Process received signal ***
+[guyot:997537] Signal: Aborted (6)
+[guyot:997537] Signal code:  (-6)
+[guyot:997537] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f27a9ff2b30]
+[guyot:997537] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f27aa04034c]
+[guyot:997537] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f27a9ff2a86]
+[guyot:997537] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f27a9fdc873]
+[guyot:997537] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f27a9fdc79b]
+[guyot:997537] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f27a9feb7c6]
+[guyot:997537] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997537] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997537] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997537] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997537] [10] ./testing_dgemm[0x4a616c]
+[guyot:997537] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997537] [12] ./testing_dgemm[0x4e0186]
+[guyot:997537] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997537] [14] ./testing_dgemm[0x4e1028]
+[guyot:997537] [15] ./testing_dgemm[0x408a84]
+[guyot:997537] [16] /lib64/libc.so.6(+0x2a610)[0x7f27a9fdd610]
+[guyot:997537] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f27a9fdd6c0]
+[guyot:997537] [18] ./testing_dgemm[0x405d85]
+[guyot:997537] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997534] *** Process received signal ***
+[guyot:997534] Signal: Aborted (6)
+[guyot:997534] Signal code:  (-6)
+[guyot:997534] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7ff8975b6b30]
+[guyot:997534] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7ff89760434c]
+[guyot:997534] [ 2] /lib64/libc.so.6(raise+0x16)[0x7ff8975b6a86]
+[guyot:997534] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7ff8975a0873]
+[guyot:997534] [ 4] /lib64/libc.so.6(+0x2979b)[0x7ff8975a079b]
+[guyot:997534] [ 5] /lib64/libc.so.6(+0x387c6)[0x7ff8975af7c6]
+[guyot:997534] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997534] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997534] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997534] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997534] [10] ./testing_dgemm[0x4a616c]
+[guyot:997534] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997534] [12] ./testing_dgemm[0x4e0186]
+[guyot:997534] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997534] [14] ./testing_dgemm[0x4e1028]
+[guyot:997534] [15] ./testing_dgemm[0x408a84]
+[guyot:997534] [16] /lib64/libc.so.6(+0x2a610)[0x7ff8975a1610]
+[guyot:997534] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7ff8975a16c0]
+[guyot:997534] [18] ./testing_dgemm[0x405d85]
+[guyot:997534] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 2 with PID 997536 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+      Start 351: dplasma_dgemm_2gpu_cuda_tall_mpi
+27/30 Test #351: dplasma_dgemm_2gpu_cuda_tall_mpi ........***Failed    5.31 sec
+[1797095244.490035] [guyot:997616:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095244.500126] [guyot:997618:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095244.501293] [guyot:997617:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1797095244.501729] [guyot:997615:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp226s0'(tcp), 'ibp148s0'(tcp), 'lo'(tcp), 'mlx5_5:1'(ib)
+[1;37;43mW@00000[0m /!\ DEBUG LEVEL WILL PROBABLY REDUCE THE PERFORMANCE OF THIS RUN /!\.
+[   1] TIME(s)      1.12350 : PaRSEC initialized
+[   3] TIME(s)      1.12969 : PaRSEC initialized
+[   2] TIME(s)      1.13626 : PaRSEC initialized
+#+++++ cores detected       : 1
+#+++++ nodes x cores + gpu  : 4 x 1 + 2 (4+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 19200 x 960 x 960
+#+++++ LDA , LDB , LDC      : 19200 , 960 , 19200
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      1.13694 : PaRSEC initialized
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997615] *** Process received signal ***
+[guyot:997615] Signal: Aborted (6)
+[guyot:997615] Signal code:  (-6)
+[guyot:997615] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7f8b985c8b30]
+[guyot:997615] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7f8b9861634c]
+[guyot:997615] [ 2] /lib64/libc.so.6(raise+0x16)[0x7f8b985c8a86]
+[guyot:997615] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7f8b985b2873]
+[guyot:997615] [ 4] /lib64/libc.so.6(+0x2979b)[0x7f8b985b279b]
+[guyot:997615] [ 5] /lib64/libc.so.6(+0x387c6)[0x7f8b985c17c6]
+[guyot:997615] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997615] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997615] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997615] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997615] [10] ./testing_dgemm[0x4a616c]
+[guyot:997615] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997615] [12] ./testing_dgemm[0x4e0186]
+[guyot:997615] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997615] [14] ./testing_dgemm[0x4e1028]
+[guyot:997615] [15] ./testing_dgemm[0x408a84]
+[guyot:997615] [16] /lib64/libc.so.6(+0x2a610)[0x7f8b985b3610]
+[guyot:997615] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7f8b985b36c0]
+[guyot:997615] [18] ./testing_dgemm[0x405d85]
+[guyot:997615] *** End of error message ***
+testing_dgemm: /home/qcao3/dplasma/build-pr175/src-177merge/parsec/parsec/mca/device/device_gpu.c:5251: parsec_device_kernel_pop_task: Assertion `PARSEC_DATA_COHERENCY_OWNED == gpu_copy->coherency_state' failed.
+[guyot:997617] *** Process received signal ***
+[guyot:997617] Signal: Aborted (6)
+[guyot:997617] Signal code:  (-6)
+[guyot:997617] [ 0] /lib64/libc.so.6(+0x3fb30)[0x7efd97851b30]
+[guyot:997617] [ 1] /lib64/libc.so.6(+0x8d34c)[0x7efd9789f34c]
+[guyot:997617] [ 2] /lib64/libc.so.6(raise+0x16)[0x7efd97851a86]
+[guyot:997617] [ 3] /lib64/libc.so.6(abort+0xd3)[0x7efd9783b873]
+[guyot:997617] [ 4] /lib64/libc.so.6(+0x2979b)[0x7efd9783b79b]
+[guyot:997617] [ 5] /lib64/libc.so.6(+0x387c6)[0x7efd9784a7c6]
+[guyot:997617] [ 6] ./testing_dgemm[0x5012fd]
+[guyot:997617] [ 7] ./testing_dgemm[0x503a8c]
+[guyot:997617] [ 8] ./testing_dgemm[0x4fd9cb]
+[guyot:997617] [ 9] ./testing_dgemm[0x504a58]
+[guyot:997617] [10] ./testing_dgemm[0x4a616c]
+[guyot:997617] [11] ./testing_dgemm[0x4df2eb]
+[guyot:997617] [12] ./testing_dgemm[0x4e0186]
+[guyot:997617] [13] ./testing_dgemm[0x4e0a82]
+[guyot:997617] [14] ./testing_dgemm[0x4e1028]
+[guyot:997617] [15] ./testing_dgemm[0x408a84]
+[guyot:997617] [16] /lib64/libc.so.6(+0x2a610)[0x7efd9783c610]
+[guyot:997617] [17] /lib64/libc.so.6(__libc_start_main+0x80)[0x7efd9783c6c0]
+[guyot:997617] [18] ./testing_dgemm[0x405d85]
+[guyot:997617] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 997615 on node guyot exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+      Start 352: dplasma_dgemm_dtd_2gpu_cuda_mpi
+28/30 Test #352: dplasma_dgemm_dtd_2gpu_cuda_mpi .........   Passed    6.04 sec
+      Start 353: dplasma_dtrsm_1gpu_cuda_mpi
+29/30 Test #353: dplasma_dtrsm_1gpu_cuda_mpi .............   Passed    5.11 sec
+      Start 354: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi
+30/30 Test #354: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi ...   Passed    4.66 sec
+
+87% tests passed, 4 tests failed out of 30
+
+Label Time Summary:
+dplasma     = 145.53 sec*proc (30 tests)
+gpu         = 143.29 sec*proc (29 tests)
+gpuprobe    =   2.64 sec*proc (1 test)
+mpi         =  55.35 sec*proc (10 tests)
+shm         =  85.30 sec*proc (18 tests)
+
+Total Test time (real) = 177.80 sec
+
+The following tests FAILED:
+	293 - dplasma_dpotrf_1gpu_cuda_lowmem_shm (Subprocess aborted)
+	349 - dplasma_dgemm_2gpu_cuda_lowmem_mpi (Failed)
+	350 - dplasma_dgemm_2gpu_cuda_wide_mpi (Failed)
+	351 - dplasma_dgemm_2gpu_cuda_tall_mpi (Failed)
+Errors while running CTest

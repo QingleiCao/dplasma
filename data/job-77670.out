@@ -1,0 +1,49 @@
+=== 23:25:47 node histamine0, 32 cpus:  0-31
+base run 1 rc=0 Solution with b is CORRECT
+base run 2 rc=0 Solution with b is CORRECT
+base run 3 rc=0 Solution with b is CORRECT
+base run 4 rc=0 Solution with b is CORRECT
+base run 5 rc=0 Solution with b is CORRECT
+base run 6 still running after 60 s: capturing
+/var/spool/slurm/d/job77670/slurm_script: line 14: 2425707 Killed                  $MPIEXEC -n 4 --bind-to none $B -N 378 -t 19 -i 7 -P 1 -x -g 0 -c 16 > $L 2>&1
+base run 7 rc=0 Solution with b is CORRECT
+base run 8 rc=0 Solution with b is CORRECT
+base run 9 rc=0 Solution with b is CORRECT
+base run 10 rc=0 Solution with b is CORRECT
+base run 11 rc=0 Solution with b is CORRECT
+base run 12 rc=0 Solution with b is CORRECT
+base run 13 rc=0 Solution with b is CORRECT
+base run 14 rc=0 Solution with b is CORRECT
+base run 15 still running after 60 s: capturing
+/var/spool/slurm/d/job77670/slurm_script: line 14: 2427014 Killed                  $MPIEXEC -n 4 --bind-to none $B -N 378 -t 19 -i 7 -P 1 -x -g 0 -c 16 > $L 2>&1
+SUMMARY base: runs=15 finished_correct=13 hung=2
+fixb run 1 rc=0 Solution with b is CORRECT
+fixb run 2 rc=0 Solution with b is CORRECT
+fixb run 3 rc=0 Solution with b is CORRECT
+fixb run 4 rc=0 Solution with b is CORRECT
+fixb run 5 rc=0 Solution with b is CORRECT
+fixb run 6 rc=0 Solution with b is CORRECT
+fixb run 7 rc=0 Solution with b is CORRECT
+fixb run 8 rc=0 Solution with b is CORRECT
+fixb run 9 rc=0 Solution with b is CORRECT
+fixb run 10 rc=0 Solution with b is CORRECT
+fixb run 11 rc=0 Solution with b is CORRECT
+fixb run 12 rc=0 Solution with b is CORRECT
+fixb run 13 rc=0 Solution with b is CORRECT
+fixb run 14 rc=0 Solution with b is CORRECT
+fixb run 15 rc=0 Solution with b is CORRECT
+fixb run 16 rc=0 Solution with b is CORRECT
+fixb run 17 rc=0 Solution with b is CORRECT
+fixb run 18 still running after 60 s: capturing
+/var/spool/slurm/d/job77670/slurm_script: line 14: 2429519 Killed                  $MPIEXEC -n 4 --bind-to none $B -N 378 -t 19 -i 7 -P 1 -x -g 0 -c 16 > $L 2>&1
+fixb run 19 rc=0 Solution with b is CORRECT
+fixb run 20 rc=0 Solution with b is CORRECT
+fixb run 21 rc=0 Solution with b is CORRECT
+fixb run 22 rc=0 Solution with b is CORRECT
+fixb run 23 rc=0 Solution with b is CORRECT
+fixb run 24 rc=0 Solution with b is CORRECT
+fixb run 25 rc=0 Solution with b is CORRECT
+fixb run 26 still running after 60 s: capturing
+/var/spool/slurm/d/job77670/slurm_script: line 14: 2430689 Killed                  $MPIEXEC -n 4 --bind-to none $B -N 378 -t 19 -i 7 -P 1 -x -g 0 -c 16 > $L 2>&1
+SUMMARY fixb: runs=26 finished_correct=24 hung=2
+=== 23:30:51 done

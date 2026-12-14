@@ -1,0 +1,22 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 0 (8+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 378 x 378 x 1
+#+++++ LDA , LDB            : 378 , 378
+#+++++ MB x NB , IB         : 19 x 19 , 40
+[1797203232.460114] [caffeine:3193381:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[   0] TIME(s)      0.00798 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Computing getrf ... [****] TIME(s)      0.02254 : dgetrf_1d	PxQxg=   1 1   0 NB=   19 N=     378 :       1.594395 gflops - ENQ&PROG&DEST      0.02337 :       1.537937 gflops - ENQ      0.00074 - DEST      0.00009
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+1.59439
+</DartMeasurement>
+Done.
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 1.025373e+02, ||X||_oo = 6.656923e+02, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 1.142300e+03
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 3.987675e+11 
+-- Solution is suspicious ! 

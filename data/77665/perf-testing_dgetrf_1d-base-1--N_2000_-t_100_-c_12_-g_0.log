@@ -1,0 +1,7 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+[1797204391.962359] [caffeine:3222517:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[****] TIME(s)      0.04173 : dgetrf_1d	PxQxg=   1 1   0 NB=  100 N=    2000 :     127.750400 gflops - ENQ&PROG&DEST      0.04258 :     125.221608 gflops - ENQ      0.00074 - DEST      0.00010
+[****] TIME(s)      0.03286 : dgetrf_1d	PxQxg=   1 1   0 NB=  100 N=    2000 :     162.228258 gflops - ENQ&PROG&DEST      0.03302 :     161.442567 gflops - ENQ      0.00006 - DEST      0.00010
+[****] TIME(s)      0.03283 : dgetrf_1d	PxQxg=   1 1   0 NB=  100 N=    2000 :     162.386177 gflops - ENQ&PROG&DEST      0.03300 :     161.568071 gflops - ENQ      0.00006 - DEST      0.00010
+[****] TIME(s)      0.03250 : dgetrf_1d	PxQxg=   1 1   0 NB=  100 N=    2000 :     164.053969 gflops - ENQ&PROG&DEST      0.03266 :     163.239116 gflops - ENQ      0.00006 - DEST      0.00010
+[****] TIME(s)      0.03269 : dgetrf_1d	PxQxg=   1 1   0 NB=  100 N=    2000 :     163.103009 gflops - ENQ&PROG&DEST      0.03285 :     162.302784 gflops - ENQ      0.00006 - DEST      0.00010

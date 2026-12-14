@@ -1,0 +1,9 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 0 (8+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 378 x 378 x 1
+#+++++ MB x NB , IB         : 19 x 19 , 40
+[****] TIME(s)      0.01176 : dgetrf_1d	PxQxg=   1 1   0 NB=   19 N=     378 :       3.056607 gflops - ENQ&PROG&DEST      0.01282 :       2.802716 gflops - ENQ      0.00099 - DEST      0.00008
+-- Solution is CORRECT ! 

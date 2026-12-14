@@ -1,0 +1,475 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,enumitem,float}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\definecolor{cMaster}{HTML}{D55E00}\definecolor{cFix}{HTML}{0072B2}
+\definecolor{cAdd}{HTML}{009E73}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,frame=lines,framesep=3pt,
+        xleftmargin=0pt,breaklines=true,showstringspaces=false}
+\lstdefinelanguage{udiff}{morecomment=[f][\color{cAdd}]{+},morecomment=[f][\color{cMaster}]{-},
+        morecomment=[f][\color{black!55}]{@@}}
+\DeclareRobustCommand{\code}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
+\setlength{\emergencystretch}{3em}
+\input{numbers.tex}
+
+\title{\vspace{-1.5em}LU panel of \code{getrf\_1d} and \code{getrf\_qrf}: released before all its threads are done\\[2pt]
+\large Technical report for QingleiCao/dplasma\#\PRnum{} (fixes ICLDisco/dplasma\#18)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Pull request & \href{https://github.com/QingleiCao/dplasma/pull/\PRnum}{QingleiCao/dplasma\#\PRnum}, branch
+  \code{fix/getrf-panel-join}, into the fork's \code{master} (= ICLDisco/dplasma master \code{\BaseSha})\\
+Evaluated commit & \code{\EvalSha}: \code{\FixSha} (the fix) and \code{\TestSha} (two tests), on \code{\BaseSha}\\
+Baseline & ICLDisco/dplasma master \code{\BaseSha}\\
+PaRSEC & \code{\ParsecSha} (the submodule commit of \code{\BaseSha}), for every build\\
+Report revision & \ReportDate, revision \ReportRev\\
+\end{tabularx}
+\end{center}
+
+%% ===================================================================
+\section{Executive summary}
+\label{sec:summary}
+
+\paragraph{What changed and why.}
+\code{getrf\_1d} and \code{getrf\_qrf} factor each panel with one call of the PLASMA kernel
+\code{CORE\_zgetrf\_rectil} (tile layout) or \code{CORE\_zgetrf\_reclap} (LAPACK layout), shared by several
+PTG tasks whose threads meet at rendezvous inside the kernel. Only the task of thread~0 has outgoing
+dependencies, so the panel is handed to the rest of the factorization when thread~0 returns. The other threads
+still write their part of the panel after the last rendezvous, and nothing makes thread~0 wait for them. A
+helper thread that is delayed past thread~0's return lets the \code{swptrsm} and \code{gemm} tasks read
+an unfinished column of $L$, and the solution is wrong. This is the intermittent
+``Solution is suspicious'' failure of \code{dplasma\_dgetrf\_1d\_mpi} in CI (ICLDisco/dplasma\#18), last seen
+in CI run 49063348949. The PR adds one closing \code{CORE\_zbarrier\_thread} at the end of both kernels, so
+that no thread returns before all of them are done, and two tests that run the factorizations with four
+threads on one core.
+
+\paragraph{Main findings (all measured; Sections~\ref{sec:correctness}--\ref{sec:profiling}).}
+\begin{itemize}
+\item \emph{Cause shown, not inferred.} With the panel threads on cores of their own, master is correct;
+  delaying only the helper threads by 2\,ms before their last writes (test-only instrumentation) makes every
+  master run wrong (10/10, \code{getrf\_1d} and \code{getrf\_qrf}) and leaves every fixed run correct.
+  Timestamps in the kernel show that, with the threads on one core, a helper writes after thread~0's return in
+  every multi-threaded panel on master (160/160; median 20\,ms later, at most 82\,ms). On cores of their own, thread~0
+  finishes last, by about 3\,\textmu s (median) at $N=378$: master is correct there by a margin of microseconds.
+\item \emph{Fixed.} With the threads of a process on one core, master is wrong in every run
+  (\code{getrf\_1d} and \code{getrf\_qrf} at $N=20$ and $378$, LAPACK layout at $N=378$); the fix is correct
+  in all 180 such runs. In a CI-like run (4 ranks, 16 threads each, on 16 CPUs) master is
+  wrong in 13 of 60 runs, the fix in none of 60. Correct \code{getrf\_1d} runs of both versions print the same
+  scaled residual, digit for digit. The two new tests fail 10/10 on master and pass 10/10 with the fix. CI's non-GPU test
+  set passes 71/71 on both.
+\item \emph{Cost.} With the threads on their own cores, thread~0 waits 1.0--1.3\,\textmu s (median) in the
+  new barrier, at most 0.31\,\% of the panel time. Factorization speed is within 0.6\,\% of master
+  (fix/master 0.994--1.002), inside the run-to-run spread.
+\end{itemize}
+
+\paragraph{Limitations.}
+Only double precision and CPU-only builds were run, on single nodes; the GPU CI jobs build this kernel
+unchanged. \code{getrf\_qrf} with 4 ranks of 16 threads on one node sometimes hangs, on master and with the fix
+alike; it is a separate distributed problem, not caused or fixed by this PR (Section~\ref{sec:limits}).
+
+%% ===================================================================
+\section{Background and motivation}
+\label{sec:background}
+
+\paragraph{The multi-threaded panel.}
+Both algorithms factor panel $k$ (tile column $k$, rows $k$ to $\mathit{mt}-1$) with the recursive LU kernel of
+PLASMA. In \code{src/zgetrf\_1d.jdf}, the panel is the task class \code{getrf(k, t)},
+$t = 0,\dots,\mathit{nbthreads}(k)$, with
+\[
+\mathit{nbthreads}(k) = \min\bigl(\lfloor(\mathit{mt}-k+3)/4\rfloor,\ \mathit{nbmaxthrd}\bigr) - 1,\qquad
+\mathit{nbmaxthrd} = \max\bigl(1, \min(\mathit{vp\_threads}-1, 48)\bigr),
+\]
+so a panel uses up to one thread per four tile rows and at most one fewer than the compute threads of the
+process. All tasks of panel $k$ call the same kernel on the same tiles with their own index \code{thidx}$\,=t$ and
+the count \code{thcnt}. The kernel splits the tile rows among the threads; for every column, the threads
+meet in \code{CORE\_zamax1\_thread} to agree on the pivot, and in \code{CORE\_zbarrier\_thread} between steps.
+These rendezvous spin on shared, volatile counters (\code{CORE\_zgetrf\_data\_t}, allocated once per
+factorization), with release/acquire fences. \code{getrf\_qrf} uses the same kernels in its LU step,
+\code{zlufacto(k, t)} in \code{src/zgetrf\_qrf.jdf}.
+
+\paragraph{Only thread 0 publishes the panel.}
+Every outgoing dependency of \code{getrf(k, t)} is guarded by \code{t == 0}: the panel and the pivots go to
+\code{swptrsm(k, n)} and \code{swpback(k, n)}, the control flow to \code{GEMM\_A\_in(k, m)}, which feeds
+\code{gemm(k, m, n)} (lines 147--157 of the JDF). In \code{zlufacto}, likewise, only \code{t == 0} sends to
+\code{selector(k, k, k)} and \code{reduce\_norm(k, 0)}. The runtime therefore releases the panel when
+\code{getrf(k, 0)} completes and knows nothing about the other threads (Figure~\ref{fig:panel}a).
+
+\paragraph{The failure.}
+ICLDisco/dplasma\#18 reports wrong results of \code{getrf\_1d} and \code{getrf\_qrf} when PaRSEC threads share
+a core. In CI the symptom is an intermittent ``Solution is suspicious'' of \code{dplasma\_dgetrf\_1d\_mpi}
+(4 ranks, $N=378$, $nb=19$, $1\times4$ grid), most recently in the \code{Release Shared=ON gpu\_nvidia} job of run
+49063348949 with a scaled residual of $1.48\cdot10^{11}$ (the check fails above 60). The CI launches the MPI
+tests with \code{--bind-to none --oversubscribe} (\code{.github/workflows/env\_setup.sh}) and no \code{-c}, so the
+four ranks' compute threads share the runner's cores.
+
+\paragraph{Objective.}
+When the task that publishes panel $k$ completes, every element of panel $k$ and of its pivot vector must be
+final, whatever the scheduling of the panel's threads, at no measurable cost when they run on cores of their own.
+
+%% ===================================================================
+\section{Design and implementation}
+\label{sec:design}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_panel.pdf}
+\caption{Schematic, not data: durations are illustrative (measured values in Figure~\ref{fig:trace}).
+(a)~The panel's tasks in \code{getrf\_1d}: four tasks run one kernel call on the same tiles, and only
+\code{getrf(k,0)} has outgoing dependencies. (b)~On master, thread~0 returns after the last rendezvous without
+waiting; a helper thread that lost its core still writes its tiles after the successors started to read them.
+(c)~With the fix, every thread waits in a closing barrier, and the panel is released only when the last one is done.}
+\label{fig:panel}
+\end{figure}
+
+\paragraph{Root cause.}
+The last rendezvous of a panel is not the end of the threads' work (Figure~\ref{fig:panel}b).
+\begin{itemize}
+\item In \code{CORE\_zgetrf\_rectil} (tile layout), the recursion ends with the last column
+  (\code{width == 1}, \code{column == min(A.m, A.n)-1}): after the barrier at line~677 every thread scales its own
+  tiles of that column of $L$ by the inverse pivot (lines~680--758). Thread~0 additionally performs the swaps
+  to the left on its way out of the recursion (line~614); no helper waits for it, and it waits for no helper.
+\item In \code{CORE\_zgetrf\_reclap} (LAPACK layout), each thread swaps its share of columns to the left on the way
+  out of every recursion level (\code{CORE\_zlaswap1}, line~414), after the last rendezvous of that level.
+\end{itemize}
+On cores of their own, the threads end within microseconds and thread~0, which has the most work at the end,
+is normally the last (Section~\ref{sec:profiling}), so the race rarely shows. When a helper is descheduled
+(several threads per core, or a busy machine), its last writes move by up to a time slice and land after
+thread~0 has returned, while \code{swptrsm} and \code{gemm} read the column.
+
+\paragraph{The change.}
+Both kernels end with one more \code{CORE\_zbarrier\_thread} (Listing~\ref{lst:diff}; the same 11 lines are
+added to \code{core\_zgetrf\_reclap.c}, with ``the last swap to the left'' in the comment). The barrier is
+\code{CORE\_zamax1\_thread} with dummy values: thread~0 spins until every helper has posted its step (each
+helper issues a release fence before posting), issues an acquire fence, and then lets the helpers go. Every
+write a helper makes before the barrier therefore happens before thread~0 returns, and the completion of
+\code{getrf(k, 0)} publishes them to the successors with the runtime's own ordering
+(Figure~\ref{fig:panel}c). The two tests run \code{testing\_dgetrf\_1d} and \code{testing\_dgetrf\_qrf} with
+four compute threads bound to core~0 (\code{--mca bind\_map 0,0,0,0}), which makes the race certain on master
+(Section~\ref{sec:correctness}).
+
+\begin{lstlisting}[language=udiff,caption={The change to \code{src/cores/core\_zgetrf\_rectil.c} and
+\code{tests/Testings.cmake} (\code{git diff \BaseSha..\EvalSha}); \code{core\_zgetrf\_reclap.c} receives the same
+two hunks.},label=lst:diff,captionpos=b]
+@@ -55,6 +55,9 @@ CORE_zgetrf_rectil_update(CORE_zgetrf_data_t *data,
++static inline void
++CORE_zbarrier_thread(CORE_zgetrf_data_t *data,
++                     int thidx, int thcnt);
+@@ -175,6 +178,14 @@ int CORE_zgetrf_rectil(CORE_zgetrf_data_t *data,
++    /*
++     * Only the caller with thidx 0 publishes the panel to the rest of the
++     * factorization, but every thread writes its own tiles until the end
++     * (the last column of L is scaled after the last rendezvous). Do not
++     * return before all of them are done.
++     */
++    CORE_zbarrier_thread( data, thidx, thcnt );
++
+     return info[0];
+@@ -157,6 +157,10 @@ foreach(prec ${DPLASMA_PRECISIONS} )
++    # Four threads on one core: the threads that share a panel then finish far
++    # apart, and the panel must not be used before the last one is done.
++    dplasma_add_test(getrf_1d  gemm onecore_shm -N 20 -t 2 -c 4 ${OPTIONS} -- --mca bind_map 0,0,0,0)
++    dplasma_add_test(getrf_qrf gemm onecore_shm -N 20 -t 2 -c 4 ${OPTIONS} -- --mca bind_map 0,0,0,0)
+\end{lstlisting}
+
+\paragraph{Progress and safety of the new barrier.}
+\begin{itemize}
+\item \emph{No new co-scheduling requirement.} Every call already contains rendezvous that need all
+  \code{thcnt} threads at once; the closing barrier needs the same threads at the end of the same call.
+\item \emph{Every counted thread reaches it.} Threads with \code{thidx >= thcnt} return before the first
+  rendezvous and are not counted. The early returns inside the recursion (\code{*info != 0}, zero pivot) depend
+  only on values all threads share (a zero broadcast pivot sets \code{*info} on every thread), so either every
+  thread takes them or none does; all then reach the closing barrier.
+\item \emph{Leaving the barrier.} After thread~0 releases the helpers it returns; a helper may still be spinning
+  until it sees the release. It writes nothing afterwards, and the counter it watches leaves the released value
+  again only while every thread of a later panel is inside a rendezvous, and returns to it at the end of that
+  rendezvous. Every earlier rendezvous of the call exits the same way on master.
+\end{itemize}
+
+\paragraph{Alternatives considered.}
+(i) Giving every \code{getrf(k, t)} an outgoing control dependency to the panel's successors would let the
+runtime wait for all threads, but needs JDF changes in both algorithms (and in the \code{selector} logic of
+\code{getrf\_qrf}) and adds $\mathit{nbthreads}(k)$ edges per successor. (ii) Moving the last scaling and swaps to
+thread~0 would change the kernel's work split and leave the next reader of the code with the same hidden
+assumption. (iii) A single-threaded panel removes the race and the panel's parallelism. The barrier keeps the
+task graph and the work split as they are, costs one rendezvous per panel, and sits in the only place both
+algorithms and both layouts share.
+
+\paragraph{Files and code paths.}
+\code{src/cores/core\_zgetrf\_rectil.c} and \code{src/cores/core\_zgetrf\_reclap.c} (the fix),
+\code{tests/Testings.cmake} (tests). The kernels are called only from \code{src/zgetrf\_1d.jdf}
+(\code{getrf(k, t)}, lines 193 and 198) and \code{src/zgetrf\_qrf.jdf} (\code{zlufacto(k, t)}, lines 800 and 807);
+\code{getrf\_nopiv}, \code{getrf\_incpiv} and \code{getrf\_ptgpanel} use other kernels and are unaffected.
+
+%% ===================================================================
+\section{Correctness and numerical accuracy}
+\label{sec:correctness}
+
+\paragraph{Requirement and check.}
+The requirement is the invariant of Section~\ref{sec:background}. The testers solve $Ax=b$ with the computed
+factors and report the scaled residual $\|Ax-b\|_\infty / \bigl((\|A\|_\infty\|x\|_\infty+\|b\|_\infty)\,N\,\varepsilon\bigr)$,
+flagging the run as ``suspicious'' above 60 or on NaN/Inf. Each configuration was run alternately or in
+blocks on master and the fix, with the same binaries otherwise, on the nodes of Section~\ref{sec:repro}.
+
+\paragraph{Causality.}
+A test-only build (never part of the PR) delays the helper threads by \code{GETRF\_HELPER\_DELAY\_US} right
+before their writes after the last rendezvous in \code{CORE\_zgetrf\_rectil}. With 8 threads on cores of their
+own ($N=378$, $nb=19$), master is correct without the delay (10/10) and wrong in every run with 2\,ms (10/10,
+for \code{getrf\_1d} and \code{getrf\_qrf}); the fix is correct in all four cases (Figure~\ref{fig:correctness},
+Table~\ref{tab:residuals}). The delay changes nothing but the timing of the helpers' last writes, so these writes
+are what master gets wrong.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_correctness.pdf}
+\caption{Share of runs with a wrong result (scaled residual above 60), master (solid) and fix (hatched), with
+the counts. ``1 core'': the compute threads of the process are bound to core~0 with \code{--mca bind\_map}.
+``CI'': 4 ranks with 16 compute threads each, unbound, on a 16-CPU allocation (job 77672). Controls show where
+master is also correct. Jobs 77665, 77666, 77671, 77672.}
+\label{fig:correctness}
+\end{figure}
+
+\paragraph{Threads sharing a core.}
+Binding all compute threads of a process to one core makes the race certain on master: every run is wrong for
+\code{getrf\_1d} and \code{getrf\_qrf}, at $N=20$ ($nb=2$) and $N=378$ ($nb=19$), and for the LAPACK layout
+(\code{reclap}, through a test-only switch that stores $A$ in LAPACK layout). The fix is correct in all 180 of
+these runs (130 in job 77665, 20 in 77666, 20 of the new tests in 77671, 10 in 77684). At $N=20$, $nb=2$ the LAPACK-layout panel passes on master too, because at that width the helpers have
+nothing left to swap after the last rendezvous; the race needs a panel at least a few columns wide.
+
+\paragraph{CI-like runs.}
+Four ranks of \code{testing\_dgetrf\_1d} with 16 compute threads each, unbound, on 16 CPUs of one node (job
+77672, the CI test's arguments): master is wrong in 13 of 60 runs (1--4 per block of 10), the fix in 0 of 60.
+The same launch on 28 CPUs (job 77665) is correct on both (40/40 each); there the threads rarely lose their
+core at the wrong moment, which is why the CI failure is intermittent.
+
+\paragraph{Numerical accuracy.}
+The fix changes no arithmetic: when master is correct it computes the same factors. Every correct run of a
+configuration, on either version, prints the same scaled residual to all seven printed digits
+(Table~\ref{tab:residuals}), e.g.\ $8.549793\cdot10^{-3}$ for $N=378$, $nb=19$; wrong runs are 12 to 15 orders of
+magnitude larger, as in the CI failure. \code{getrf\_qrf} at $N=378$ prints only its verdict, not the residual.
+
+\begin{table}[t]
+\centering\small
+\caption{Scaled residuals per configuration: wrong runs and runs, the residual of the correct runs (identical in
+all of them) and the range of the wrong ones. $^\dagger$The per-run logs of the fix's six blocks in job 77672
+overwrote one another (a labelling slip in the job script, since fixed); the job's own per-block counts give
+0 wrong in 60 runs, and the 10 logs that remain give the residual shown.}
+\label{tab:residuals}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tab_residuals.tex}
+\end{table}
+
+\paragraph{Regression tests.}
+The two new tests, \code{dplasma\_dgetrf\_1d\_onecore\_shm} and \code{dplasma\_dgetrf\_qrf\_onecore\_shm}, fail
+10/10 on master with the tests added and pass 10/10 with the fix (job 77671). CI's CPU test set
+(\code{ctest -R 'launcher|dplasma' -E lowmem -LE '\^{}gpu\$'}) passes 71/71 on master and with the fixed kernels
+(job 77665, run before the two tests were added to the builds). On one core PaRSEC warns ``Local oversubscription'' for each extra thread, as
+intended.
+
+\paragraph{Measured race window.}
+Timestamps taken in a test-only build at each thread's entry, at the end of its writes and at its return
+(Figure~\ref{fig:trace}a, Table~\ref{tab:trace}) show the race directly. With the threads of a process on one
+core, in all 160 multi-threaded panels on master a helper finished writing after thread~0 had returned: 20\,ms
+later in the median, up to 82\,ms, longer than the whole panel computation on a core of its own (about
+0.2\,ms). On cores of their own, every helper finished first, by 1.3--3\,\textmu s at $N=378$ and by
+22--111\,\textmu s at $N=4000$; this margin, not any synchronization, is what kept master correct there. With
+the fix, all 400 traced panels ended with every helper done before thread~0 returned.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_trace.pdf}
+\caption{Measured per-panel timing (job 77684, \emph{histamine0}, one rank, 5 launches per version and
+configuration, \code{getrf\_1d} and \code{getrf\_qrf} pooled; panels with one thread excluded).
+(a)~Master: time from thread~0's return, when the panel is released, to the last write of any helper
+(symmetric-log axis); positive values (shaded) are the race window. Markers: medians.
+(b)~Fix: time thread~0 spends in the closing barrier, and its share of the summed panel time.}
+\label{fig:trace}
+\end{figure}
+
+\paragraph{Supported configurations and edge cases.}
+Single-thread panels (\code{thcnt} $=1$, e.g.\ the last panels, or one compute thread) pass the barrier
+immediately. Threads with \code{thidx >= thcnt} return before it. Matrices whose panel ends in a zero pivot return
+through \code{*info != 0} on every thread and then meet in the barrier. Both data layouts and both algorithms were
+run; only double precision was built (the four precisions are generated from the same \code{z} source).
+
+%% ===================================================================
+\section{Performance evaluation}
+\label{sec:perf}
+
+\paragraph{Method.}
+One rank with 12 compute threads on \emph{caffeine} (exclusive allocation), PaRSEC's default binding, no check.
+For each case, 3 launches per version, alternating master and fix, each timing 5 factorizations
+(\code{--nruns 5}); the first factorization of a launch is a warm-up and is excluded, leaving 12 timings per
+version and case. Builds as in Section~\ref{sec:repro} (RelWithDebInfo, \code{-O2}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_perf.pdf}
+\caption{GFlop/s of every timed factorization (job 77665, \emph{caffeine}, 12 threads, one rank).
+Filled: runs 2--5 of each launch; hollow: the first run of each launch (warm-up, excluded); bars and labels:
+medians of the filled points.}
+\label{fig:perf}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{GFlop/s, median and range of 12 timed factorizations per version and case (Figure~\ref{fig:perf}).}
+\label{tab:perf}
+\input{tab_perf.tex}
+\end{table}
+
+\paragraph{Results.}
+The medians differ by at most 0.6\,\% (Table~\ref{tab:perf}), in both directions, and each difference is smaller than
+the spread of either version (1.5\,\% to 6.6\,\% from min to max). A model gives the expected size: the fix adds one
+rendezvous per panel, about 1\,\textmu s on cores of their own (Section~\ref{sec:profiling}), i.e.\ about
+40\,\textmu s over the 40 panels of $N=8000$, $nb=200$, against about 1.1\,s per factorization ($\approx
+4\cdot10^{-5}$). No change in speed is expected or measured.
+Strong or weak scaling and GPU runs were not measured. The change is confined to the panel kernel, so its cost per
+panel is not expected to depend on the number of processes; this was not measured.
+
+%% ===================================================================
+\section{Profiling and bottleneck analysis}
+\label{sec:profiling}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Per-panel timing (job 77684), multi-threaded panels only. Master: last helper write minus thread~0's
+return (negative: all helpers done before the panel was released) and the number of panels where it is positive.
+Fix: thread~0's time in the closing barrier and the sum of those times over the summed panel time.}
+\label{tab:trace}
+\input{tab_trace.tex}
+\end{table}
+
+\paragraph{Where the panel's time goes.}
+On cores of their own, a panel at $N=378$ takes about 0.2\,ms (\code{getrf\_1d}, 5 threads) and thread~0's
+closing barrier costs it 1.0--1.3\,\textmu s in the median, at most 1.9\,\textmu s: 0.27--0.31\,\% of the panel
+time at $N=378$ and 0.03\,\% at $N=4000$ (Table~\ref{tab:trace}, Figure~\ref{fig:trace}b). That is the cost of
+one rendezvous, since the helpers were already done. That thread~0 finishes last is explained by the code, where it
+alone performs the swaps to the left on the way out of the recursion (Section~\ref{sec:design}); this explanation
+is inferred, not measured separately.
+
+With the threads of a process on one core, a panel takes about 140\,ms on either version: the spin-waiting
+rendezvous need a time slice each, so a panel of $N=378$ costs about 700 times more than on cores of its own.
+That is the price of oversubscription, on master as with the fix. In this setting the fix makes thread~0 wait
+1.8\,ms in the median (1.3\,\% of the panel time) for the helpers whose writes master would have lost.
+
+\paragraph{Remaining bottleneck.}
+The spin-waiting rendezvous of the panel kernel are cheap on dedicated cores and very slow when threads share a
+core. That is unchanged by this PR; a blocking or yielding wait inside the kernel would address it and is
+outside its scope.
+
+\paragraph{Instrumentation overhead.}
+The test-only timestamps are three \code{clock\_gettime} calls per thread and panel and a record write; they were
+used only for Figure~\ref{fig:trace} and Table~\ref{tab:trace}, never for the timings of Section~\ref{sec:perf}.
+
+%% ===================================================================
+\section{Experimental reproducibility}
+\label{sec:repro}
+
+\paragraph{Hardware.}
+\emph{caffeine}: one Intel Xeon E5-2660 v4 (14 cores, 2 hardware threads each, 35\,MB L3), 62\,GB.
+\emph{histamine0}: one AMD EPYC 7302 (16 cores, 2 hardware threads each), 62\,GB.
+\emph{serotonin}: 16 cores, one socket (Slurm's description; CPU model not recorded). All Linux, Slurm, shared with
+other users unless the allocation was exclusive (jobs 77665, 77670, 77684).
+
+\paragraph{Software.}
+GCC 11.5.0 (system \code{cc}), Open MPI 5.0.5, Intel oneAPI MKL 2024.2.2, from the spack tree
+\code{/apps/spacks/2025-04-15}; CMake 3.30.5, Ninja 1.12.1; PaRSEC \code{\ParsecSha}, built inside each DPLASMA
+build.
+
+\paragraph{Builds.}
+All builds are static, CPU-only, double precision:
+\begin{lstlisting}
+cmake -G Ninja <src> -DCMAKE_BUILD_TYPE=RelWithDebInfo -DDPLASMA_PRECISIONS=d -DBUILD_SHARED_LIBS=OFF \
+  -DDPLASMA_FORCE_INTERNAL_PARSEC=ON -DDPLASMA_GPU_WITH_CUDA=OFF -DPARSEC_GPU_WITH_CUDA=OFF \
+  -DDPLASMA_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_LEVEL_ZERO=OFF
+\end{lstlisting}
+RelWithDebInfo is \code{-O2 -g -DNDEBUG}.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Build & Source & Used for\\
+\midrule
+\code{base}   & \code{git archive \BaseSha} (+ tests for 77671) & master\\
+\code{fixb}   & \code{base} + the two kernel files of \code{\EvalSha} (+ tests for 77671) & the PR\\
+\code{dly}, \code{fixdly} & \code{base}, \code{fixb} + \code{add\_delay.py} & helper delay, LAPACK layout\\
+\code{trbase}, \code{trfix} & \code{dly}, \code{fixdly} + \code{add\_trace.py} & timestamps\\
+\bottomrule
+\end{tabular}
+\end{center}
+\code{add\_delay.py} adds the environment variables \code{GETRF\_HELPER\_DELAY\_US} (delay of the helpers before their
+last writes in \code{rectil}) and \code{GETRF\_TEST\_LAPACK} (the tester stores $A$ in LAPACK layout).
+\code{add\_trace.py} adds \code{GETRF\_TRACE\_DIR}. Both patches are in \code{scripts/} and are test-only. The
+\code{fixb} kernel and test files were checked identical to the commits.
+
+\paragraph{Runs.}
+Compute threads are set with \code{-c}; ``1 core'' adds \code{-- --mca bind\_map 0,0,0,0} (or the same list in a
+file); MPI runs use \code{mpiexec -n 4 --bind-to none} like CI, or \code{--map-by slot:PE=3 --bind-to core -c 3}
+for ranks on cores of their own. The \code{getrf\_1d} runs use CI's arguments, \code{-N 378 -t 19 -P 1 -x -v=5},
+plus \code{-g 0}.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Job & Node, allocation & Script (in \code{scripts/}) and content\\
+\midrule
+77664 & caffeine, 16 CPUs & \code{job-repro.sh}: first reproduction on master\\
+77665 & caffeine, exclusive & \code{job-verify.sh}: delay, LAPACK layout, 1 core, MPI, CI ctest, timing\\
+77666 & serotonin, 8 CPUs & \code{job-inline.sh}: \code{bind\_map} given inline\\
+77670 & histamine0, exclusive & \code{job-hang.sh}: \code{getrf\_qrf} MPI hang, gdb stacks\\
+77671 & serotonin, 8 CPUs & \code{job-regress.sh}: the new ctests, 10 runs each\\
+77672 & caffeine, 16 CPUs & \code{job-mpi16.sh}: CI-like runs, alternating blocks\\
+77684 & histamine0, exclusive & \code{job-trace.sh}: timestamps, master vs fix\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every script sources \code{common.sh} (environment, \code{rep}: run $n$ times and count the verdicts).
+
+\paragraph{Data and scripts.}
+The report branch \code{pr\PRnum-report} of the fork holds this PDF, its sources, \code{data/} (the Slurm output
+\code{job-<id>.out} and the per-run logs of every job above, the timestamp files of job 77684) and
+\code{scripts/}: the job scripts, the instrumentation patches, \code{collect.py} and \code{trace.py} (logs to CSV),
+\code{tables.py} (Tables~\ref{tab:residuals}--\ref{tab:trace}) and \code{fig\_*.py} (Figures~\ref{fig:correctness}--\ref{fig:perf};
+Figure~\ref{fig:panel} is \code{figures/fig\_panel.tex}). To regenerate from the data:
+\begin{lstlisting}
+python3 scripts/collect.py data && python3 scripts/trace.py data/trace-77684 data/trace_panels.csv
+python3 scripts/tables.py data report && for f in correctness trace perf; do python3 scripts/fig_$f.py data figures; done
+(cd figures && tectonic -X compile fig_panel.tex) && (cd report && tectonic -X compile report.tex)
+\end{lstlisting}
+
+%% ===================================================================
+\section{Limitations and conclusions}
+\label{sec:limits}
+
+\paragraph{Not covered.}
+Only double precision was built and only CPU builds were run, on single nodes. The GPU CI jobs, where the
+failure was seen, build this CPU kernel unchanged. \code{serotonin}'s CPU model was not recorded. The CI-like
+contrast (13/60 against 0/60) was obtained on a 16-CPU allocation; on 28 CPUs the same launch did not fail on
+master in 40 runs.
+
+\paragraph{Found along the way, not changed by this PR.}
+\code{testing\_dgetrf\_qrf} with 4 ranks of 16 threads on one node, unbound, sometimes hangs: 2 of 20 runs on
+both versions on 28 CPUs (job 77665), 2 of 15 (master) and 2 of 26 (fix) on \emph{histamine0} (job 77670), 6 of 10
+and 4 of 10 on 16 CPUs (job 77672). In the hung runs, gdb shows every readable rank idle in
+\code{parsec\_context\_wait} or already at the final \code{MPI\_Barrier}, its communication thread idle, and no thread
+in the panel kernel: a lost message or a termination-detection problem in the distributed \code{getrf\_qrf}, not
+the panel. No finished run of either version gave a wrong result. It needs its own investigation and issue.
+
+\paragraph{Conclusions.}
+The wrong results of \#18 come from the panel kernel: thread~0 returns, and with it the runtime releases the
+panel, while helper threads may still be writing it. One barrier at the end of the kernel removes
+them in every configuration tested, keeps the results identical to master's correct runs, and costs about a
+microsecond per panel when the threads have their own cores.
+
+\end{document}

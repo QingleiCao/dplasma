@@ -1,0 +1,107 @@
+% Schematic (not data): the multi-threaded panel of getrf_1d, its task-graph fragment, and the timeline of
+% one panel call on master and with the fix. Durations are illustrative; the measured ones are in Figure 3.
+% Compile: tectonic -X compile fig_panel.tex
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage{fontspec}\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\usepackage{unicode-math}\setmathfont{texgyretermes-math.otf}
+\usetikzlibrary{positioning,calc,patterns,patterns.meta,decorations.pathreplacing,arrows.meta,fit}
+\definecolor{cMaster}{HTML}{D55E00}
+\definecolor{cFix}{HTML}{0072B2}
+\colorlet{cWork}{black!22}
+\tikzset{
+  task/.style={draw=black!75, line width=0.4pt, rounded corners=1.2pt, minimum height=4.6mm, inner xsep=2pt, font=\footnotesize\ttfamily},
+  dep/.style={-{Latex[length=1.6mm,width=1.2mm]}, line width=0.45pt},
+  work/.style={fill=cWork, draw=black!55, line width=0.25pt},
+  late/.style={draw=cMaster, line width=0.4pt, pattern={Lines[angle=45,distance=1.4pt,line width=0.45pt]}, pattern color=cMaster},
+  away/.style={draw=black!45, dashed, line width=0.3pt},
+  wait/.style={fill=cFix!25, draw=cFix, line width=0.35pt},
+  rdv/.style={black!60, densely dotted, line width=0.45pt},
+  succ/.style={fill=white, draw=black!70, line width=0.35pt},
+  lab/.style={font=\footnotesize},
+  brace/.style={decorate, decoration={brace, amplitude=2.5pt}, line width=0.4pt},
+}
+% \seg{row}{x0}{x1}{style}: one bar of the timeline on thread row #1 (row 0 on top), in the current scope
+\newcommand{\seg}[4]{\draw[#4] (#2,-#1*5.2-1.7) rectangle (#3,-#1*5.2+1.7);}
+% \timeline{title}{colour}{fix?}: draws the common part, the caller adds the tail
+\newcommand{\common}{%
+  \foreach \t in {0,1,2,3} \node[lab, anchor=east] at (-1,-\t*5.2) {$t=\t$};
+  \foreach \t/\a/\b/\c in {0/11/30/48, 1/9/27/45, 2/10/29/46, 3/8/28/47} {
+    \seg{\t}{0}{\a}{work} \seg{\t}{14}{\b}{work} \seg{\t}{34}{\c}{work} }
+  \foreach \x in {12.5, 32, 50.5} \draw[rdv] (\x,2.6) -- (\x,-18.3);
+  \node[lab, anchor=south, black!60] at (12.5,2.4) {rendezvous};
+  \node[lab, anchor=south, black!60] at (32,2.4) {$\cdots$};
+  \node[lab, anchor=south, black!60] at (50.5,2.4) {last rendezvous};
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+%% ---------------- (a) task-graph fragment ----------------
+\begin{scope}[shift={(0,0)}]
+  \node[lab, anchor=west] at (-3,12.2) {(a) task-graph fragment, step $k$};
+  \node[task] (g0) at (6,0)    {getrf(k,0)};
+  \node[task] (g1) at (6,-7)   {getrf(k,1)};
+  \node[task] (g2) at (6,-14)  {getrf(k,2)};
+  \node[task] (g3) at (6,-21)  {getrf(k,3)};
+  \node[draw=black!50, dashed, rounded corners=2pt, inner sep=2.2pt, fit=(g0)(g1)(g2)(g3)] (box) {};
+  \node[lab, align=center, anchor=north] at (box.south) {one call of\\\texttt{CORE\_zgetrf\_rectil},\\threads share the tiles\\of panel column $k$};
+  \node[task] (s1) at (31,6)   {swptrsm(k,n)};
+  \node[task] (s2) at (31,-1)  {GEMM\_A\_in(k,m)};
+  \node[task, draw=black!40, text=black!60] (s3) at (31,-8) {gemm(k,m,n)};
+  \draw[dep] (g0.east) -- (s1.west);
+  \draw[dep] (g0.east) -- (s2.west);
+  \draw[dep, black!45] (s2.south) -- (s3.north);
+  \node[lab, align=left, anchor=north west] at (19.5,-13) {only $t=0$ has outgoing\\dependencies: the panel\\is released when\\\texttt{getrf(k,0)} returns};
+\end{scope}
+
+%% ---------------- (b) master ----------------
+\begin{scope}[shift={(58,4)}]
+  \node[lab, anchor=west, text=cMaster] at (-9,8.2) {(b) master 93f94d24: no join};
+  \common
+  % tail: thread 0 finishes and returns, helpers 1 and 3 finish, helper 2 loses its core and writes late
+  \seg{0}{52}{60}{work}
+  \seg{1}{52}{57}{work}
+  \seg{3}{52}{58}{work}
+  \seg{2}{52}{53.5}{work}
+  \seg{2}{53.5}{75}{away}  \node[lab, black!55, fill=white, inner sep=0.4pt] at (66,-10.4) {descheduled};
+  \seg{2}{75}{84}{late}
+  \draw[-{Latex[length=1.4mm]}, line width=0.5pt] (60,-1.8) -- (60,-22.5);
+  \node[lab, anchor=west, align=left] at (60.6,4.2) {\texttt{getrf(k,0)} returns:\\panel released};
+  % successors
+  \draw[succ] (61,-23.7) rectangle (102,-20.3);
+  \node[lab, anchor=west] at (62,-22) {successors read $L(:,k)$};
+  \node[lab, anchor=east] at (-1,-22) {succ.};
+  \fill[cMaster, opacity=0.18] (75,-23.7) rectangle (84,-8.7);
+  \draw[brace, cMaster] (84,-25) -- node[below=1.5pt, lab, text=cMaster] {race: read before written} (75,-25);
+\end{scope}
+
+%% ---------------- (c) fix ----------------
+\begin{scope}[shift={(58,-40)}]
+  \node[lab, anchor=west, text=cFix] at (-9,8.2) {(c) fix f409652f: closing barrier};
+  \common
+  \seg{0}{52}{60}{work}
+  \seg{0}{60}{85}{wait}  \node[lab, text=cFix] at (72.5,0) {waits for the helpers};
+  \seg{1}{52}{57}{work}  \seg{1}{57}{85}{wait}
+  \seg{3}{52}{58}{work}  \seg{3}{58}{85}{wait}
+  \seg{2}{52}{53.5}{work}
+  \seg{2}{53.5}{75}{away}  \node[lab, black!55] at (64.2,-10.4) {descheduled};
+  \seg{2}{75}{84}{work}
+  \draw[cFix, line width=0.7pt] (85,2.6) -- (85,-18.3);
+  \node[lab, anchor=south, text=cFix] at (85,2.4) {closing barrier};
+  \draw[-{Latex[length=1.4mm]}, line width=0.5pt] (86,-1.8) -- (86,-22.5);
+  \node[lab, anchor=west] at (86.6,-15.6) {returns};
+  \draw[succ] (87,-23.7) rectangle (119,-20.3);
+  \node[lab, anchor=west] at (88,-22) {successors read $L(:,k)$};
+  \node[lab, anchor=east] at (-1,-22) {succ.};
+\end{scope}
+
+%% legend
+\begin{scope}[shift={(0,-58)}]
+  \draw[work] (0,-1.5) rectangle (5,1.5); \node[lab, anchor=west] at (6,0) {thread writes its part of the panel};
+  \draw[late] (0,-7.5) rectangle (5,-4.5); \node[lab, anchor=west] at (6,-6) {writes after the release};
+  \draw[away] (0,-13.5) rectangle (5,-10.5); \node[lab, anchor=west] at (6,-12) {runnable, not on a core};
+  \draw[wait] (0,-19.5) rectangle (5,-16.5); \node[lab, anchor=west] at (6,-18) {waits in the closing barrier};
+  \node[lab, anchor=west, black!55, align=left] at (0,-26) {schematic, durations illustrative;\\measured values: Figure 3};
+\end{scope}
+\end{tikzpicture}
+\end{document}

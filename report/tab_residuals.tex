@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrlrl@{}}
+\toprule
+ & \multicolumn{2}{c}{master \code{93f94d24}} & \multicolumn{2}{c}{fix \code{f409652f}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Configuration ($N$=378, $nb$=19 unless noted) & wrong/runs & residual & wrong/runs & residual\\
+\midrule
+getrf\_1d, 4 threads on 1 core & 10/10 & $4.0\cdot10^{11}$--$7.5\cdot10^{11}$ & 0/30 & 8.549793e-3\\
+getrf\_1d, LAPACK layout, 4 threads on 1 core & 10/10 & $6.1\cdot10^{11}$--$1.1\cdot10^{12}$ & 0/10 & 8.613880e-3\\
+getrf\_1d, own cores, 2\,ms helper delay & 10/10 & $3.6\cdot10^{11}$--$6.3\cdot10^{11}$ & 0/10 & 8.549793e-3\\
+getrf\_1d, own cores, no delay & 0/10 & 8.549793e-3 & 0/10 & 8.549793e-3\\
+dgetrf\_1d\_mpi as in CI, 4 ranks on 16 CPUs$^\dagger$ & 13/60 & 8.549793e-3; $1.5\cdot10^{10}$--$3.8\cdot10^{11}$ & 0/10 & 8.549793e-3\\
+dgetrf\_1d\_mpi, 4 ranks on 28 CPUs & 0/40 & 8.549793e-3 & 0/40 & 8.549793e-3\\
+getrf\_1d, $N$=20, \code{bind\_map 0,0,0,0} & 10/10 & $5.5\cdot10^{13}$--$7.1\cdot10^{13}$ & 0/10 & 2.126799e-2\\
+getrf\_qrf, $N$=20, \code{bind\_map 0,0,0,0} & 10/10 & $2.5\cdot10^{13}$--$5.7\cdot10^{13}$ & 0/10 & 2.126799e-2\\
+\bottomrule
+\end{tabular}

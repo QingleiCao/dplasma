@@ -1,0 +1,13 @@
+Test project /home/qcao3/dplasma/build-getrf18/cpu-fixb
+    Start 168: dplasma_blas_threadsafety
+1/2 Test #168: dplasma_blas_threadsafety ........   Passed    0.22 sec
+    Start 197: dplasma_dgetrf_1d_onecore_shm
+2/2 Test #197: dplasma_dgetrf_1d_onecore_shm ....   Passed    0.37 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+dplasma    =   0.58 sec*proc (2 tests)
+shm        =   0.37 sec*proc (1 test)
+
+Total Test time (real) =   0.80 sec

@@ -1,0 +1,52 @@
+=== 01:32:12 node histamine0, 32 cpus:  0-31
+1d-own-378 trbase launch=1 rc=0 Solution is CORRECT records=60
+1d-own-378 trfix launch=1 rc=0 Solution is CORRECT records=60
+1d-own-378 trbase launch=2 rc=0 Solution is CORRECT records=60
+1d-own-378 trfix launch=2 rc=0 Solution is CORRECT records=60
+1d-own-378 trbase launch=3 rc=0 Solution is CORRECT records=60
+1d-own-378 trfix launch=3 rc=0 Solution is CORRECT records=60
+1d-own-378 trbase launch=4 rc=0 Solution is CORRECT records=60
+1d-own-378 trfix launch=4 rc=0 Solution is CORRECT records=60
+1d-own-378 trbase launch=5 rc=0 Solution is CORRECT records=60
+1d-own-378 trfix launch=5 rc=0 Solution is CORRECT records=60
+1d-one-378 trbase launch=1 rc=1 Solution is suspicious records=48
+1d-one-378 trfix launch=1 rc=0 Solution is CORRECT records=48
+1d-one-378 trbase launch=2 rc=1 Solution is suspicious records=48
+1d-one-378 trfix launch=2 rc=0 Solution is CORRECT records=48
+1d-one-378 trbase launch=3 rc=1 Solution is suspicious records=48
+1d-one-378 trfix launch=3 rc=0 Solution is CORRECT records=48
+1d-one-378 trbase launch=4 rc=1 Solution is suspicious records=48
+1d-one-378 trfix launch=4 rc=0 Solution is CORRECT records=48
+1d-one-378 trbase launch=5 rc=1 Solution is suspicious records=48
+1d-one-378 trfix launch=5 rc=0 Solution is CORRECT records=48
+1d-own-4000 trbase launch=1 rc=0 Solution is CORRECT records=60
+1d-own-4000 trfix launch=1 rc=0 Solution is CORRECT records=60
+1d-own-4000 trbase launch=2 rc=0 Solution is CORRECT records=60
+1d-own-4000 trfix launch=2 rc=0 Solution is CORRECT records=60
+1d-own-4000 trbase launch=3 rc=0 Solution is CORRECT records=60
+1d-own-4000 trfix launch=3 rc=0 Solution is CORRECT records=60
+1d-own-4000 trbase launch=4 rc=0 Solution is CORRECT records=60
+1d-own-4000 trfix launch=4 rc=0 Solution is CORRECT records=60
+1d-own-4000 trbase launch=5 rc=0 Solution is CORRECT records=60
+1d-own-4000 trfix launch=5 rc=0 Solution is CORRECT records=60
+qrf-own-378 trbase launch=1 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trfix launch=1 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trbase launch=2 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trfix launch=2 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trbase launch=3 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trfix launch=3 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trbase launch=4 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trfix launch=4 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trbase launch=5 rc=0 Solution with b is CORRECT records=60
+qrf-own-378 trfix launch=5 rc=0 Solution with b is CORRECT records=60
+qrf-one-378 trbase launch=1 rc=1 Solution with b is suspicious records=48
+qrf-one-378 trfix launch=1 rc=0 Solution with b is CORRECT records=48
+qrf-one-378 trbase launch=2 rc=1 Solution with b is suspicious records=48
+qrf-one-378 trfix launch=2 rc=0 Solution with b is CORRECT records=48
+qrf-one-378 trbase launch=3 rc=1 Solution with b is suspicious records=48
+qrf-one-378 trfix launch=3 rc=0 Solution with b is CORRECT records=48
+qrf-one-378 trbase launch=4 rc=1 Solution with b is suspicious records=48
+qrf-one-378 trfix launch=4 rc=0 Solution with b is CORRECT records=48
+qrf-one-378 trbase launch=5 rc=1 Solution with b is suspicious records=48
+qrf-one-378 trfix launch=5 rc=0 Solution with b is CORRECT records=48
+=== 01:33:14 done

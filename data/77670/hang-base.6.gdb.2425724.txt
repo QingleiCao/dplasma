@@ -1,0 +1,181 @@
+[New LWP 2425832]
+[New LWP 2425830]
+[New LWP 2425828]
+[New LWP 2425827]
+[New LWP 2425825]
+[New LWP 2425822]
+[New LWP 2425820]
+[New LWP 2425819]
+[New LWP 2425817]
+[New LWP 2425816]
+[New LWP 2425815]
+[New LWP 2425812]
+[New LWP 2425810]
+[New LWP 2425808]
+[New LWP 2425807]
+[New LWP 2425775]
+[New LWP 2425771]
+[New LWP 2425734]
+[New LWP 2425728]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+
+Thread 20 (Thread 0x7f0374847000 (LWP 2425728) "testing_dgetrf_"):
+#0  0x00007f03814b106e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007f037a61e2a4 in epoll_dispatch (base=0x360373b0, tv=<optimized out>) at epoll.c:465
+#2  0x00007f037a614b15 in event_base_loop (base=0x360373b0, flags=1) at event.c:1992
+#3  0x00007f037a6e8799 in progress_engine () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 19 (Thread 0x7f036eee2000 (LWP 2425734) "cuda00004400012"):
+#0  0x00007f03814a453f in poll () from /lib64/libc.so.6
+#1  0x00007f0374b8d107 in ?? () from /lib64/libcuda.so.1
+#2  0x00007f0374c7c617 in ?? () from /lib64/libcuda.so.1
+#3  0x00007f0374b78c33 in ?? () from /lib64/libcuda.so.1
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 18 (Thread 0x7f036e6e1000 (LWP 2425771) "async"):
+#0  0x00007f03814b106e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007f037a8f2c30 in ucs_event_set_wait (event_set=<optimized out>, num_events=num_events@entry=0x7f036e6dd8bc, timeout_ms=<optimized out>, event_set_handler=event_set_handler@entry=0x7f037a8d5010 <ucs_async_thread_ev_handler>, arg=arg@entry=0x7f036e6dd8c0) at sys/event_set.c:198
+#2  0x00007f037a8d56ac in ucs_async_thread_func (arg=0x360f2d80) at async/thread.c:131
+#3  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#4  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 17 (Thread 0x7f03659fe000 (LWP 2425775) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x000000000059eddc in remote_dep_dequeue_nothread_progress (es=es@entry=0x665b20 <parsec_comm_es>, cycles=cycles@entry=-1) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/remote_dep_comm.c:1385
+#3  0x000000000059efe5 in remote_dep_dequeue_main (context=0x364300f0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/remote_dep_comm.c:585
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 16 (Thread 0x7f03651fd000 (LWP 2425807) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f035c000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120a90) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 15 (Thread 0x7f03649fc000 (LWP 2425808) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0350000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120ab0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 14 (Thread 0x7f0357fff000 (LWP 2425810) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0348000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120ad0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 13 (Thread 0x7f03577fe000 (LWP 2425812) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0340000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120af0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 12 (Thread 0x7f0356ffd000 (LWP 2425815) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0344000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120b10) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 11 (Thread 0x7f03567fc000 (LWP 2425816) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0338000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120b30) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 10 (Thread 0x7f0355ffb000 (LWP 2425817) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f033c000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120b50) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 9 (Thread 0x7f03557fa000 (LWP 2425819) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0330000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120b70) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 8 (Thread 0x7f0354ff9000 (LWP 2425820) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0328000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120b90) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 7 (Thread 0x7f034ffff000 (LWP 2425822) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f032c000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120bb0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 6 (Thread 0x7f034f7fe000 (LWP 2425825) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0320000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120bd0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 5 (Thread 0x7f034effd000 (LWP 2425827) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0324000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 4 (Thread 0x7f034e7fc000 (LWP 2425828) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0318000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120c10) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 3 (Thread 0x7f034dffb000 (LWP 2425830) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f031c000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120c30) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7f034d7fa000 (LWP 2425832) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=es@entry=0x7f0310000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x000000000058e072 in __parsec_thread_init (startup=0x36120c50) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#4  0x00007f038142c529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f03814b1a30 in clone3 () from /lib64/libc.so.6
+
+Thread 1 (Thread 0x7f037a4a9000 (LWP 2425724) "testing_dgetrf_"):
+#0  0x00007f0381476b65 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007f038147b617 in nanosleep () from /lib64/libc.so.6
+#2  0x0000000000598ad3 in __parsec_context_wait (es=0x360c6060) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:876
+#3  0x0000000000598e4f in parsec_context_wait (context=context@entry=0x364300f0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:1093
+#4  0x0000000000407adf in main (argc=<optimized out>, argv=<optimized out>) at /home/qcao3/dplasma/build-getrf18/cpu-base/tests/testing_dgetrf_qrf.c:107
+[Inferior 1 (process 2425724) detached]

@@ -1,0 +1,13 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+[1;37;43mW@00000[0m Local oversubscription for thread 1 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 2 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 3 on core 0 detected
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 1 x 4 + 0 (4+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 20 x 20 x 1
+#+++++ MB x NB , IB         : 2 x 2 , 40
+[1797203243.350254] [caffeine:3194591:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[****] TIME(s)      0.25766 : dgetrf_1d	PxQxg=   1 1   0 NB=    2 N=      20 :       0.000020 gflops - ENQ&PROG&DEST      0.25835 :       0.000020 gflops - ENQ      0.00063 - DEST      0.00006
+-- Solution is CORRECT ! 

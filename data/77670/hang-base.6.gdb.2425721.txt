@@ -1,0 +1,195 @@
+[New LWP 2425804]
+[New LWP 2425802]
+[New LWP 2425800]
+[New LWP 2425798]
+[New LWP 2425796]
+[New LWP 2425793]
+[New LWP 2425791]
+[New LWP 2425789]
+[New LWP 2425787]
+[New LWP 2425785]
+[New LWP 2425784]
+[New LWP 2425782]
+[New LWP 2425780]
+[New LWP 2425778]
+[New LWP 2425777]
+[New LWP 2425774]
+[New LWP 2425769]
+[New LWP 2425729]
+[New LWP 2425725]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x00007f083a9f8826 in opal_progress () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+
+Thread 20 (Thread 0x7f0834825000 (LWP 2425725) "testing_dgetrf_"):
+#0  0x00007f084148f06e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007f083a5fc2a4 in epoll_dispatch (base=0x28ef3b0, tv=<optimized out>) at epoll.c:465
+#2  0x00007f083a5f2b15 in event_base_loop (base=0x28ef3b0, flags=1) at event.c:1992
+#3  0x00007f083a6c6799 in progress_engine () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2
+#4  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 19 (Thread 0x7f082eec0000 (LWP 2425729) "cuda00004400012"):
+#0  0x00007f084148253f in poll () from /lib64/libc.so.6
+#1  0x00007f0834b6b107 in ?? () from /lib64/libcuda.so.1
+#2  0x00007f0834c5a617 in ?? () from /lib64/libcuda.so.1
+#3  0x00007f0834b56c33 in ?? () from /lib64/libcuda.so.1
+#4  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#5  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 18 (Thread 0x7f082e6bf000 (LWP 2425769) "async"):
+#0  0x00007f084148f06e in epoll_wait () from /lib64/libc.so.6
+#1  0x00007f083a8d0c30 in ucs_event_set_wait (event_set=<optimized out>, num_events=num_events@entry=0x7f082e6bb8bc, timeout_ms=<optimized out>, event_set_handler=event_set_handler@entry=0x7f083a8b3010 <ucs_async_thread_ev_handler>, arg=arg@entry=0x7f082e6bb8c0) at sys/event_set.c:198
+#2  0x00007f083a8b36ac in ucs_async_thread_func (arg=0x29aaa70) at async/thread.c:131
+#3  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#4  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 17 (Thread 0x7f08259fe000 (LWP 2425774) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x000000000059f00a in remote_dep_dequeue_main (context=0x2d65ca0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/remote_dep_comm.c:561
+#3  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#4  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 16 (Thread 0x7f08251fd000 (LWP 2425777) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f081c000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bb30) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 15 (Thread 0x7f08249fc000 (LWP 2425778) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f0810000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bb50) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 14 (Thread 0x7f0817fff000 (LWP 2425780) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f0808000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bb70) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 13 (Thread 0x7f08177fe000 (LWP 2425782) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f080c000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bb90) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 12 (Thread 0x7f0816ffd000 (LWP 2425784) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f0800000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bbb0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 11 (Thread 0x7f08167fc000 (LWP 2425785) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f0804000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bbd0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 10 (Thread 0x7f0815ffb000 (LWP 2425787) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07f8000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bbf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 9 (Thread 0x7f08157fa000 (LWP 2425789) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07fc000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bc10) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 8 (Thread 0x7f0814ff9000 (LWP 2425791) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07f0000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bc30) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 7 (Thread 0x7f07f7fff000 (LWP 2425793) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07e8000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bc50) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 6 (Thread 0x7f07f77fe000 (LWP 2425796) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07ec000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bc70) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 5 (Thread 0x7f07f6ffd000 (LWP 2425798) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07e0000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bc90) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 4 (Thread 0x7f07f67fc000 (LWP 2425800) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07e4000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bcb0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 3 (Thread 0x7f07f5ffb000 (LWP 2425802) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07d8000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bcd0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7f07f57fa000 (LWP 2425804) "testing_dgetrf_"):
+#0  0x00007f084140750a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007f0841409af2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000005bd922 in parsec_barrier_wait (barrier=barrier@entry=0x2d65cc0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/barrier.c:45
+#3  0x00000000005988b6 in __parsec_context_wait (es=es@entry=0x7f07dc000bf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/scheduling.c:847
+#4  0x000000000058e072 in __parsec_thread_init (startup=0x298bcf0) at /home/qcao3/dplasma/build-getrf18/src-base/parsec/parsec/parsec.c:378
+#5  0x00007f084140a529 in start_thread () from /lib64/libc.so.6
+#6  0x00007f084148fa30 in clone3 () from /lib64/libc.so.6
+
+Thread 1 (Thread 0x7f083a487000 (LWP 2425721) "testing_dgetrf_"):
+#0  0x00007f083a9f8826 in opal_progress () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+#1  0x00007f083af9b415 in ompi_request_default_wait_all () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+#2  0x00007f083b014c99 in ompi_coll_base_barrier_intra_basic_linear () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+#3  0x00007f083afb0636 in PMPI_Barrier () from /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+#4  0x0000000000407af1 in main (argc=<optimized out>, argv=<optimized out>) at /home/qcao3/dplasma/build-getrf18/cpu-base/tests/testing_dgetrf_qrf.c:107
+[Inferior 1 (process 2425721) detached]

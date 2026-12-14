@@ -1,0 +1,10 @@
+=== 23:04:49 node caffeine, 16 cpus:  0-7,14-21
+=== 23:04:49 issue reproducer, 1 rank, N=20 t=2, 4 threads
+base-1d-onecore                    correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+base-1d-unbound                    correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+base-qrf-onecore                   correct= 0 suspicious= 0 other=10  rc: 1 1 1 1 1 1 1 1 1 1
+base-qrf-unbound                   correct= 0 suspicious= 0 other=10  rc: 0 0 0 0 0 0 0 0 0 0
+=== 23:05:00 CI test dgetrf_1d_mpi (-N 378 -t 19 -P 1 -x -v=5), 4 ranks
+base-1d-mpi-shared                 correct=17 suspicious= 3 other= 0  rc: 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+base-1d-mpi-ownCores               correct= 0 suspicious= 0 other=20  rc: 213 213 213 213 213 213 213 213 213 213 213 213 213 213 213 213 213 213 213 213
+=== 23:05:18 done

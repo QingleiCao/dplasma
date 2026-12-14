@@ -1,0 +1,57 @@
+=== 23:07:09 node caffeine, 28 cpus:  0-27
+=== 23:07:09 A. causality: threads on their own cores, helper delay injected (rectil)
+A-dly-delay0                       correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+A-dly-delay2ms                     correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+A-fixdly-delay0                    correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+A-fixdly-delay2ms                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+A-dly-qrf-delay2ms                 correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+A-fixdly-qrf-delay2ms              correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+=== 23:07:20 B. LAPACK layout (reclap), 4 threads on one core
+B-dly-lap-unbound                  correct= 5 suspicious= 0 other= 0  rc: 0 0 0 0 0
+B-fixdly-lap-unbound               correct= 5 suspicious= 0 other= 0  rc: 0 0 0 0 0
+B-dly-lap-onecore                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+B-fixdly-lap-onecore               correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+B-dly-lap-CI-onecore               correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+B-fixdly-lap-CI-onecore            correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+=== 23:08:36 C. pristine builds: base vs fix
+C-base-1d-onecore                  correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+C-fixb-1d-onecore                  correct=30 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+C-base-qrf-onecore                 correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+C-fixb-qrf-onecore                 correct=30 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+C-base-1d-CI-onecore               correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+C-fixb-1d-CI-onecore               correct=30 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+C-base-qrf-CI-onecore              correct= 0 suspicious=10 other= 0  rc: 1 1 1 1 1 1 1 1 1 1
+C-fixb-qrf-CI-onecore              correct=30 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+C-base-1d-mpi-shared               correct=40 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+C-fixb-1d-mpi-shared               correct=40 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3210468 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3210916 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+C-base-qrf-mpi-shared              correct=18 suspicious= 0 other= 2  rc: 0 0 0 0 0 0 0 0 0 0 0 0 137 0 0 137 0 0 0 0
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3212921 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3213995 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+C-fixb-qrf-mpi-shared              correct=18 suspicious= 0 other= 2  rc: 0 0 0 0 0 0 0 0 0 0 137 0 0 0 0 0 0 0 137 0
+C-base-1d-mpi-ownCores             correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+C-fixb-1d-mpi-ownCores             correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+=== 23:25:29 D. CI's non-GPU ctest, base then fixb
+ctest base rc=0 : 100% tests passed, 0 tests failed out of 71
+ctest fixb rc=0 : 100% tests passed, 0 tests failed out of 71
+=== 23:26:31 E. performance, own cores, 1 rank, no check: alternate base/fixb, 3 launches x 5 runs each
+perf testing_dgetrf_1d base launch=1 -N 2000 -t 100 -c 12 -g 0 : 127.750400 162.228258 162.386177 164.053969 163.103009 
+perf testing_dgetrf_1d fixb launch=1 -N 2000 -t 100 -c 12 -g 0 : 126.605820 160.658136 161.473925 159.548324 160.410822 
+perf testing_dgetrf_1d base launch=2 -N 2000 -t 100 -c 12 -g 0 : 129.948763 162.177675 163.030703 163.419510 166.761621 
+perf testing_dgetrf_1d fixb launch=2 -N 2000 -t 100 -c 12 -g 0 : 132.815168 161.140099 165.467807 164.023544 164.761378 
+perf testing_dgetrf_1d base launch=3 -N 2000 -t 100 -c 12 -g 0 : 132.331127 162.737778 162.482019 164.510656 162.528908 
+perf testing_dgetrf_1d fixb launch=3 -N 2000 -t 100 -c 12 -g 0 : 128.239695 158.240149 165.702636 162.356684 163.736522 
+perf testing_dgetrf_1d base launch=1 -N 8000 -t 200 -c 12 -g 0 : 302.582475 306.209890 303.776886 307.041468 296.992857 
+perf testing_dgetrf_1d fixb launch=1 -N 8000 -t 200 -c 12 -g 0 : 294.656859 304.274932 300.660434 299.383587 302.553482 
+perf testing_dgetrf_1d base launch=2 -N 8000 -t 200 -c 12 -g 0 : 294.933500 302.369508 303.749827 287.114092 305.528959 
+perf testing_dgetrf_1d fixb launch=2 -N 8000 -t 200 -c 12 -g 0 : 302.761447 305.095563 302.341972 299.339582 302.810185 
+perf testing_dgetrf_1d base launch=3 -N 8000 -t 200 -c 12 -g 0 : 299.531620 303.586916 303.462791 304.875984 303.584130 
+perf testing_dgetrf_1d fixb launch=3 -N 8000 -t 200 -c 12 -g 0 : 301.453385 305.462144 303.650579 300.213625 307.721769 
+perf testing_dgetrf_qrf base launch=1 -N 4000 -t 200 -i 40 -c 12 -g 0 : 213.932075 227.739796 225.164774 227.960111 225.722216 
+perf testing_dgetrf_qrf fixb launch=1 -N 4000 -t 200 -i 40 -c 12 -g 0 : 219.490317 225.715837 226.244462 226.603560 226.789698 
+perf testing_dgetrf_qrf base launch=2 -N 4000 -t 200 -i 40 -c 12 -g 0 : 216.474022 225.800002 225.779885 226.721211 225.810125 
+perf testing_dgetrf_qrf fixb launch=2 -N 4000 -t 200 -i 40 -c 12 -g 0 : 217.083498 223.730130 224.696282 225.385844 226.213241 
+perf testing_dgetrf_qrf base launch=3 -N 4000 -t 200 -i 40 -c 12 -g 0 : 217.082834 226.477440 225.545555 225.873334 229.272092 
+perf testing_dgetrf_qrf fixb launch=3 -N 4000 -t 200 -i 40 -c 12 -g 0 : 215.366229 226.235528 226.203862 227.124924 223.645426 
+=== 23:27:17 done

@@ -1,0 +1,26 @@
+=== 23:28:33 node caffeine, 16 cpus:  0-7,14-21
+mpi16-base-1d-r1                   correct= 7 suspicious= 3 other= 0  rc: 1 0 0 0 1 0 0 0 1 0
+mpi16-fixb-1d-r10                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+mpi16-base-1d-r2                   correct= 9 suspicious= 1 other= 0  rc: 0 0 0 0 0 0 1 0 0 0
+mpi16-fixb-1d-r10                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+mpi16-base-1d-r3                   correct= 8 suspicious= 2 other= 0  rc: 0 0 0 1 0 0 0 0 0 1
+mpi16-fixb-1d-r10                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+mpi16-base-1d-r4                   correct= 6 suspicious= 4 other= 0  rc: 0 0 0 0 0 1 1 1 1 0
+mpi16-fixb-1d-r10                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+mpi16-base-1d-r5                   correct= 8 suspicious= 2 other= 0  rc: 0 0 1 1 0 0 0 0 0 0
+mpi16-fixb-1d-r10                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+mpi16-base-1d-r6                   correct= 9 suspicious= 1 other= 0  rc: 0 0 0 0 0 0 1 0 0 0
+mpi16-fixb-1d-r10                  correct=10 suspicious= 0 other= 0  rc: 0 0 0 0 0 0 0 0 0 0
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3239399 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3239556 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3239718 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3239881 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3240156 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3240350 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+mpi16-base-qrf-r1                  correct= 4 suspicious= 0 other= 6  rc: 0 0 0 137 137 137 137 0 137 137
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3240916 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3241059 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3241607 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+/home/qcao3/dplasma/build-getrf18/common.sh: line 14: 3241772 Killed                  timeout -s KILL 180 "$@" > $R/$lab.$i.log 2>&1
+mpi16-fixb-qrf-r10                 correct= 6 suspicious= 0 other= 4  rc: 0 0 0 137 137 0 0 0 137 137
+slurmstepd: error: *** JOB 77672 ON caffeine CANCELLED AT 2026-12-14T00:00:14 ***

@@ -1,0 +1,237 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+[1797204533.851788] [caffeine:3226190:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1797204533.851792] [caffeine:3226192:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1797204533.861189] [caffeine:3226191:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1797204533.861194] [caffeine:3226189:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Requested binding 16 threads, which is more than the physical number of cores 8.
+	Oversubscribing cores is often slow. You should change the value of the `runtime_num_cores` parameter.
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 8
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 9
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 10
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 11
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 12
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 13
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 14
+, a compute resource is over-committed
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Requested binding 16 threads, which is more than the physical number of cores 8.
+	Oversubscribing cores is often slow. You should change the value of the `runtime_num_cores` parameter.
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Requested binding 16 threads, which is more than the physical number of cores 8.
+	Oversubscribing cores is often slow. You should change the value of the `runtime_num_cores` parameter.
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 15
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 8
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 9
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 10
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 8
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 9
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 10
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 11
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 12
+, a compute resource is over-committed
+[1;37;43mW@00000[0m Local oversubscription for thread 8 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 9 on core 1 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 10 on core 2 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 11 on core 3 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 12 on core 4 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 13 on core 5 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 14 on core 6 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 15 on core 7 detected
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 11
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 12
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 13
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 14
+, a compute resource is over-committed
+[1;37;43mW@00002[0m VP[0] cpuset intersects with thread 15
+, a compute resource is over-committed
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Requested binding 16 threads, which is more than the physical number of cores 8.
+	Oversubscribing cores is often slow. You should change the value of the `runtime_num_cores` parameter.
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 13
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 14
+, a compute resource is over-committed
+[1;37;43mW@00003[0m VP[0] cpuset intersects with thread 15
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 8
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 9
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 10
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 11
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 12
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 13
+, a compute resource is over-committed
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 14
+, a compute resource is over-committed
+[1;37;43mW@00002[0m Local oversubscription for thread 8 on core 0 detected
+[1;37;43mW@00002[0m Local oversubscription for thread 9 on core 1 detected
+[1;37;43mW@00002[0m Local oversubscription for thread 10 on core 2 detected
+[1;37;43mW@00002[0m Local oversubscription for thread 11 on core 3 detected
+[1;37;43mW@00002[0m Local oversubscription for thread 12 on core 4 detected
+[1;37;43mW@00001[0m VP[0] cpuset intersects with thread 15
+, a compute resource is over-committed
+[1;37;43mW@00002[0m Local oversubscription for thread 13 on core 5 detected
+[1;37;43mW@00002[0m Local oversubscription for thread 14 on core 6 detected
+[1;37;43mW@00002[0m Local oversubscription for thread 15 on core 7 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 8 on core 0 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 9 on core 1 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 8 on core 0 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 9 on core 1 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 10 on core 2 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 11 on core 3 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 10 on core 2 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 11 on core 3 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 12 on core 4 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 13 on core 5 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 12 on core 4 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 13 on core 5 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 14 on core 6 detected
+[1;37;43mW@00001[0m Local oversubscription for thread 15 on core 7 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 14 on core 6 detected
+[1;37;43mW@00003[0m Local oversubscription for thread 15 on core 7 detected
+[1;37;42mi@00002[0m Process binding [rank 2]: cpuset [ALLOWED  ]: 0x003fc0ff
+[1;37;42mi@00002[0m Process binding [rank 2]: cpuset [USED     ]: 0x000000ff
+[1;37;42mi@00002[0m Process binding [rank 2]: cpuset [FREE     ]: 0x003fc000
+[1;37;42mi@00000[0m Process binding [rank 0]: cpuset [ALLOWED  ]: 0x003fc0ff
+[1;37;42mi@00000[0m Process binding [rank 0]: cpuset [USED     ]: 0x000000ff
+[1;37;42mi@00000[0m Process binding [rank 0]: cpuset [FREE     ]: 0x003fc000
+[1;37;42mi@00003[0m Process binding [rank 3]: cpuset [ALLOWED  ]: 0x003fc0ff
+[1;37;42mi@00003[0m Process binding [rank 3]: cpuset [USED     ]: 0x000000ff
+[1;37;42mi@00003[0m Process binding [rank 3]: cpuset [FREE     ]: 0x003fc000
+[1;37;42mi@00001[0m Process binding [rank 1]: cpuset [ALLOWED  ]: 0x003fc0ff
+[1;37;42mi@00001[0m Process binding [rank 1]: cpuset [USED     ]: 0x000000ff
+[1;37;42mi@00001[0m Process binding [rank 1]: cpuset [FREE     ]: 0x003fc000
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;42mi@00002[0m Bind vp0t1 on core 1 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t1 on core 1 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t2 on core 2 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t1 on core 1 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t1 on core 1 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t2 on core 2 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t2 on core 2 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t2 on core 2 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t3 on core 3 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t4 on core 4 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t3 on core 3 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t5 on core 5 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t3 on core 3 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t5 on core 5 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t5 on core 5 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t3 on core 3 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t4 on core 4 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t4 on core 4 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t5 on core 5 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t6 on core 6 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t4 on core 4 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t6 on core 6 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t6 on core 6 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t7 on core 7 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t8 on core 0 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t7 on core 7 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t7 on core 7 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t10 on core 2 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t7 on core 7 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t8 on core 0 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t10 on core 2 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t8 on core 0 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t10 on core 2 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t8 on core 0 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t6 on core 6 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t11 on core 3 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t12 on core 4 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t13 on core 5 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t11 on core 3 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t9 on core 1 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t10 on core 2 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t9 on core 1 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t0 on core 0 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t9 on core 1 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t11 on core 3 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t9 on core 1 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t11 on core 3 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t12 on core 4 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t14 on core 6 [HT 0]
+[1;37;42mi@00001[0m Bind vp0t15 on core 7 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t12 on core 4 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t13 on core 5 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t12 on core 4 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t0 on core 0 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t13 on core 5 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t13 on core 5 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t0 on core 0 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t15 on core 7 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t14 on core 6 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t14 on core 6 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t0 on core 0 [HT 0]
+[1;37;42mi@00003[0m Bind vp0t14 on core 6 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t15 on core 7 [HT 0]
+[1;37;42mi@00002[0m Bind vp0t15 on core 7 [HT 0]
+[   1] TIME(s)      0.01187 : PaRSEC initialized
+[   2] TIME(s)      0.01218 : PaRSEC initialized
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 4 x 16 + 0 (64+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 4 (4/4)
+#+++++ M x N x K|NRHS       : 378 x 378 x 1
+#+++++ LDA , LDB            : 378 , 378
+#+++++ MB x NB , IB         : 19 x 19 , 40
+[   0] TIME(s)      0.03509 : PaRSEC initialized
+[   3] TIME(s)      0.03517 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Computing getrf ... [****] TIME(s)      0.09500 : dgetrf_1d	PxQxg=   1 4   0 NB=   19 N=     378 :       0.378262 gflops - ENQ&PROG&DEST      0.15098 :       0.238015 gflops - ENQ      0.02798 - DEST      0.02800
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+0.378262
+</DartMeasurement>
+Done.
++++ Computing getrf ... Done.
++++ Computing getrf ... Done.
++++ Computing getrf ... Done.
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 1.025373e+02, ||X||_oo = 1.662771e+00, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 6.135410e-14
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 8.549793e-03 
+-- Solution is CORRECT ! 

@@ -1,0 +1,127 @@
+[New LWP 2427135]
+[New LWP 2427132]
+[New LWP 2427129]
+[New LWP 2427128]
+[New LWP 2427125]
+[New LWP 2427120]
+[New LWP 2427113]
+[New LWP 2427110]
+[New LWP 2427108]
+[New LWP 2427104]
+[New LWP 2427102]
+[New LWP 2427094]
+[New LWP 2427092]
+[New LWP 2427088]
+[New LWP 2427084]
+[New LWP 2427083]
+[New LWP 2427076]
+[New LWP 2427036]
+[New LWP 2427035]
+
+warning: No executable has been specified, and target executable /proc/2427031/exe could not be found.  Try using the "file" command.
+
+warning: Could not load vsyscall page because no executable was specified
+0x00007fb246090b65 in ?? ()
+
+Thread 20 (LWP 2427035 "testing_dgetrf_"):
+#0  0x00007fb2460cb06e in ?? ()
+#1  0x00000000123aaa50 in ?? ()
+#2  0x00000008123993b0 in ?? ()
+#3  0x0000000012399670 in ?? ()
+#4  0x0001d47f00000020 in ?? ()
+#5  0x00007fb23f3ef990 in ?? ()
+#6  0x00007fb23f2382a4 in ?? ()
+#7  0x000000000002db2e in ?? ()
+#8  0x00000000109d4f7b in ?? ()
+#9  0x0000000000000000 in ?? ()
+
+Thread 19 (LWP 2427036 "cuda00004400012"):
+#0  0x00007fb2460be53f in ?? ()
+#1  0x0000000012436140 in ?? ()
+#2  0x0000000012434bb0 in ?? ()
+#3  0x0000000000000002 in ?? ()
+#4  0xffffffff38a88860 in ?? ()
+#5  0x0000000000000000 in ?? ()
+
+Thread 18 (LWP 2427076 "async"):
+#0  0x00007fb2460cb06e in ?? ()
+#1  0x00007fb2330798bc in ?? ()
+#2  0x000000183f4ef036 in ?? ()
+#3  0x00007fb233079770 in ?? ()
+#4  0x0000006400000010 in ?? ()
+#5  0x00007fb23f4ef010 in ?? ()
+#6  0x00007fb23f50cc30 in ?? ()
+#7  0x0000000012680b00 in ?? ()
+#8  0x00007fb23f530120 in ?? ()
+#9  0x00007fb23f52fe90 in ?? ()
+#10 0x00007fb233079830 in ?? ()
+#11 0x0000000000000000 in ?? ()
+
+Thread 17 (LWP 2427083 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 16 (LWP 2427084 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 15 (LWP 2427088 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 14 (LWP 2427092 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 13 (LWP 2427094 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 12 (LWP 2427102 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 11 (LWP 2427104 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 10 (LWP 2427108 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 9 (LWP 2427110 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 8 (LWP 2427113 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 7 (LWP 2427120 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 6 (LWP 2427125 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 5 (LWP 2427128 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 4 (LWP 2427129 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 3 (LWP 2427132 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 2 (LWP 2427135 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 1 (LWP 2427031 "testing_dgetrf_"):
+#0  0x00007fb246090b65 in ?? ()
+#1  0x0000000000000000 in ?? ()
+[Inferior 1 (process 2427031) detached]

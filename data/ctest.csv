@@ -1,0 +1,5 @@
+build,test,passed,failed
+master,dplasma_dgetrf_1d_onecore_shm,0,10
+master,dplasma_dgetrf_qrf_onecore_shm,0,10
+fix,dplasma_dgetrf_1d_onecore_shm,10,0
+fix,dplasma_dgetrf_qrf_onecore_shm,10,0

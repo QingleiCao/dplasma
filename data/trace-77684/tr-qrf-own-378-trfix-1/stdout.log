@@ -1,0 +1,11 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 0 (8+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 378 x 378 x 1
+#+++++ MB x NB , IB         : 19 x 19 , 7
+[****] TIME(s)      0.02568 : dgetrf_qrf	PxQxg=   1 1   0 NB=   19 N=     378 :       1.399274 gflops
+[0] LU/QR repartition: 20(100.00) LU / 0(0.00) QR 
+[0] lu_tab: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+-- Solution with b is CORRECT ! 

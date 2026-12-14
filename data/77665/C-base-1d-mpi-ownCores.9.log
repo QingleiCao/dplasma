@@ -1,0 +1,37 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+[1797204324.682132] [caffeine:3214952:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1797204324.682137] [caffeine:3214951:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1797204324.682139] [caffeine:3214949:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[1797204324.682140] [caffeine:3214950:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'ens9'(tcp), 'lo'(tcp)
+[   1] TIME(s)      0.01037 : PaRSEC initialized
+[   3] TIME(s)      0.01038 : PaRSEC initialized
+#+++++ cores detected       : 3
+#+++++ nodes x cores + gpu  : 4 x 3 + 0 (12+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 4 (4/4)
+#+++++ M x N x K|NRHS       : 378 x 378 x 1
+#+++++ LDA , LDB            : 378 , 378
+#+++++ MB x NB , IB         : 19 x 19 , 40
+[   2] TIME(s)      0.02237 : PaRSEC initialized
+[   0] TIME(s)      0.02238 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Computing getrf ... Done.
++++ Computing getrf ... Done.
++++ Computing getrf ... Done.
++++ Computing getrf ... [****] TIME(s)      0.02343 : dgetrf_1d	PxQxg=   1 4   0 NB=   19 N=     378 :       1.534072 gflops - ENQ&PROG&DEST      0.02430 :       1.479037 gflops - ENQ      0.00078 - DEST      0.00009
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+1.53407
+</DartMeasurement>
+Done.
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 1.025373e+02, ||X||_oo = 1.662771e+00, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 6.135410e-14
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 8.549793e-03 
+-- Solution is CORRECT ! 

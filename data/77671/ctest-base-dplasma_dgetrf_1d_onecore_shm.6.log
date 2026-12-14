@@ -1,0 +1,42 @@
+Test project /home/qcao3/dplasma/build-getrf18/cpu-base
+    Start 168: dplasma_blas_threadsafety
+1/2 Test #168: dplasma_blas_threadsafety ........   Passed    0.30 sec
+    Start 197: dplasma_dgetrf_1d_onecore_shm
+2/2 Test #197: dplasma_dgetrf_1d_onecore_shm ....***Failed    0.52 sec
+[1;37;43mW@00000[0m Local oversubscription for thread 1 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 2 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 3 on core 0 detected
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 1 x 4 + 0 (4+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 20 x 20 x 1
+#+++++ LDA , LDB            : 20 , 20
+#+++++ MB x NB , IB         : 2 x 2 , 40
+[1797204527.247385] [serotonin:1425949:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'enp8s0'(tcp), 'lo'(tcp)
+[   0] TIME(s)      0.00498 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Computing getrf ... [****] TIME(s)      0.22073 : dgetrf_1d	PxQxg=   1 1   0 NB=    2 N=      20 :       0.000023 gflops - ENQ&PROG&DEST      0.22123 :       0.000023 gflops - ENQ      0.00048 - DEST      0.00002
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+2.33314e-05
+</DartMeasurement>
+Done.
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 6.126452e+00, ||X||_oo = 1.956286e+00, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 1.911473e+00
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 6.895032e+13 
+-- Solution is suspicious ! 
+
+
+50% tests passed, 1 tests failed out of 2
+
+Label Time Summary:
+dplasma    =   0.82 sec*proc (2 tests)
+shm        =   0.52 sec*proc (1 test)
+
+Total Test time (real) =   1.46 sec
+
+The following tests FAILED:
+	197 - dplasma_dgetrf_1d_onecore_shm (Failed)
+Errors while running CTest

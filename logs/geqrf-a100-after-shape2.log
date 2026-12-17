@@ -1,0 +1,32 @@
+#+++++ cores detected       : 36
+#+++++ nodes x cores + gpu  : 1 x 36 + 1 (36+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 4096 x 4096 x 1
+#+++++ MB x NB , IB         : 256 x 256 , 32
+#+++++ KP x KQ              : 4 x 1
+[1797469406.452234] [methane:496254:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[****] TIME(s)      0.40444 : dgeqrf	PxQxg=   1 1   1 NB=  256 N=    4096 :     226.634610 gflops - ENQ&PROG&DEST      0.41482 :     220.960990 gflops - ENQ      0.00745 - DEST      0.00293
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 3.082363e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 5.915075e-03 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |     11671 |  66.05 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |      5998 |  33.95 |     5.57GB |     836.75MB( 14.68)  |       0.00 B(  0.00)  |     3.53GB |   324.97MB(  8.99)  |           0  | cuda(0)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |     17669 | 100.00 |     5.57GB |     836.75MB( 14.68)  |       0.00 B(  0.00)  |     3.53GB |   324.97MB(  8.99)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1 
+   0        -        324.97MB
+   1      836.75MB     -     

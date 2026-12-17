@@ -1,0 +1,161 @@
+# filtered from leconte-before-2gpu.log (5623956810 bytes): lines matching the two repeated warnings are counted, not kept
+# count cusolverDnSpotrf INTERNAL_ERROR lines: 19446802
+# count "falling back to another incarnation" lines: 19446801
+# declined task: 4031636 GPU[1:cuda(0)]: potrf_spotrf(0)[0[, 0][, 1]]<1000> keys = {0} {tp: 7} cannot run
+# declined task: 3937577 GPU[1:cuda(0)]: potrf_spotrf(0)[0[, 0][, 1]]<1000> keys = {0} {tp: 9} cannot run
+# declined task: 7655241 GPU[1:cuda(0)]: potrf_spotrf(0)[0[, 0][, 1]]<3375> keys = {0} {tp: 9} cannot run
+# declined task: 3822347 GPU[2:cuda(1)]: potrf_spotrf(0)[0[, 0][, 1]]<1000> keys = {0} {tp: 65} cannot run
+Test project /home/qcao3/dplasma/build-combo/cuda-before
+      Start 257: dplasma_blas_threadsafety
+ 1/31 Test #257: dplasma_blas_threadsafety .............   Passed    0.59 sec
+      Start 291: dplasma_sgemm_gpuprobe_cuda_shm
+ 2/31 Test #291: dplasma_sgemm_gpuprobe_cuda_shm .......   Passed    0.89 sec
+      Start 343: dplasma_dgemm_gpuprobe_cuda_shm
+ 3/31 Test #343: dplasma_dgemm_gpuprobe_cuda_shm .......   Passed    0.93 sec
+      Start 293: dplasma_spotrf_1gpu_cuda_lowmem_shm
+ 4/31 Test #293: dplasma_spotrf_1gpu_cuda_lowmem_shm ...***Timeout 600.10 sec
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 1 (8+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ LDA                  : 3200
+#+++++ MB x NB              : 320 x 320
+
+      Start 295: dplasma_spotrf_2gpu_cuda_shm
+ 5/31 Test #295: dplasma_spotrf_2gpu_cuda_shm ..........***Timeout 600.15 sec
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 2 (8+2)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 4600 x 4600 x 1
+#+++++ LDA                  : 4600
+#+++++ MB x NB              : 320 x 320
+
+      Start 298: dplasma_sgemm_2gpu_cuda_shm
+ 6/31 Test #298: dplasma_sgemm_2gpu_cuda_shm ...........   Passed   26.81 sec
+      Start 300: dplasma_strsm_2gpu_cuda_shm
+ 7/31 Test #300: dplasma_strsm_2gpu_cuda_shm ...........   Passed    3.01 sec
+      Start 301: dplasma_spotrf_2gpu_cuda_evennb_shm
+ 8/31 Test #301: dplasma_spotrf_2gpu_cuda_evennb_shm ...***Timeout 600.16 sec
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 2 (8+2)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ LDA                  : 3200
+#+++++ MB x NB              : 320 x 320
+
+      Start 303: dplasma_sposv_2gpu_cuda_shm
+ 9/31 Test #303: dplasma_sposv_2gpu_cuda_shm ...........***Timeout 600.16 sec
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 2 (8+2)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 320
+#+++++ LDA                  : 3200
+#+++++ MB x NB              : 320 x 320
+
+      Start 305: dplasma_strsm_2gpu_cuda_nrhs1_shm
+10/31 Test #305: dplasma_strsm_2gpu_cuda_nrhs1_shm .....   Passed   19.54 sec
+      Start 308: dplasma_sgemm_dtd_2gpu_cuda_shm
+11/31 Test #308: dplasma_sgemm_dtd_2gpu_cuda_shm .......   Passed    1.23 sec
+      Start 345: dplasma_dpotrf_1gpu_cuda_lowmem_shm
+12/31 Test #345: dplasma_dpotrf_1gpu_cuda_lowmem_shm ...   Passed    0.98 sec
+      Start 347: dplasma_dpotrf_2gpu_cuda_shm
+13/31 Test #347: dplasma_dpotrf_2gpu_cuda_shm ..........   Passed    1.33 sec
+      Start 350: dplasma_dgemm_2gpu_cuda_shm
+14/31 Test #350: dplasma_dgemm_2gpu_cuda_shm ...........   Passed    2.78 sec
+      Start 352: dplasma_dtrsm_2gpu_cuda_shm
+15/31 Test #352: dplasma_dtrsm_2gpu_cuda_shm ...........   Passed    1.48 sec
+      Start 353: dplasma_dpotrf_2gpu_cuda_evennb_shm
+16/31 Test #353: dplasma_dpotrf_2gpu_cuda_evennb_shm ...   Passed    1.27 sec
+      Start 355: dplasma_dposv_2gpu_cuda_shm
+17/31 Test #355: dplasma_dposv_2gpu_cuda_shm ...........   Passed    2.86 sec
+      Start 357: dplasma_dtrsm_2gpu_cuda_nrhs1_shm
+18/31 Test #357: dplasma_dtrsm_2gpu_cuda_nrhs1_shm .....   Passed    1.51 sec
+      Start 360: dplasma_dgemm_dtd_2gpu_cuda_shm
+19/31 Test #360: dplasma_dgemm_dtd_2gpu_cuda_shm .......   Passed    1.42 sec
+      Start 399: dplasma_spotrf_2gpu_cuda_mpi
+20/31 Test #399: dplasma_spotrf_2gpu_cuda_mpi ..........***Timeout 600.13 sec
+[1797480877.368578] [leconte:2260125:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp1s0f1'(tcp), 'lo'(tcp)
+[1797480877.370900] [leconte:2260124:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp1s0f1'(tcp), 'lo'(tcp)
+[1797480877.408230] [leconte:2260126:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp1s0f1'(tcp), 'lo'(tcp)
+[1797480877.410772] [leconte:2260127:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'enp1s0f1'(tcp), 'lo'(tcp)
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[   1] TIME(s)      1.58085 : PaRSEC initialized
+[   3] TIME(s)      1.58144 : PaRSEC initialized
+[   2] TIME(s)      1.58320 : PaRSEC initialized
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 4 x 8 + 2 (32+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 4600 x 4600 x 1
+#+++++ LDA                  : 4600
+#+++++ MB x NB              : 320 x 320
+[   0] TIME(s)      1.58334 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
+
+      Start 400: dplasma_sgemm_2gpu_cuda_mpi
+21/31 Test #400: dplasma_sgemm_2gpu_cuda_mpi ...........   Passed   25.37 sec
+      Start 401: dplasma_sgemm_2gpu_cuda_lowmem_mpi
+22/31 Test #401: dplasma_sgemm_2gpu_cuda_lowmem_mpi ....   Passed    5.40 sec
+      Start 402: dplasma_sgemm_2gpu_cuda_wide_mpi
+23/31 Test #402: dplasma_sgemm_2gpu_cuda_wide_mpi ......   Passed    8.80 sec
+      Start 403: dplasma_sgemm_2gpu_cuda_tall_mpi
+24/31 Test #403: dplasma_sgemm_2gpu_cuda_tall_mpi ......   Passed    8.73 sec
+      Start 404: dplasma_sgemm_dtd_2gpu_cuda_mpi
+25/31 Test #404: dplasma_sgemm_dtd_2gpu_cuda_mpi .......   Passed    3.98 sec
+      Start 444: dplasma_dpotrf_2gpu_cuda_mpi
+26/31 Test #444: dplasma_dpotrf_2gpu_cuda_mpi ..........   Passed    4.19 sec
+      Start 445: dplasma_dgemm_2gpu_cuda_mpi
+27/31 Test #445: dplasma_dgemm_2gpu_cuda_mpi ...........   Passed    6.41 sec
+      Start 446: dplasma_dgemm_2gpu_cuda_lowmem_mpi
+28/31 Test #446: dplasma_dgemm_2gpu_cuda_lowmem_mpi ....   Passed    6.32 sec
+      Start 447: dplasma_dgemm_2gpu_cuda_wide_mpi
+29/31 Test #447: dplasma_dgemm_2gpu_cuda_wide_mpi ......   Passed   15.69 sec
+      Start 448: dplasma_dgemm_2gpu_cuda_tall_mpi
+30/31 Test #448: dplasma_dgemm_2gpu_cuda_tall_mpi ......   Passed   14.95 sec
+      Start 449: dplasma_dgemm_dtd_2gpu_cuda_mpi
+31/31 Test #449: dplasma_dgemm_dtd_2gpu_cuda_mpi .......   Passed    4.30 sec
+
+84% tests passed, 5 tests failed out of 31
+
+Label Time Summary:
+dplasma     = 3171.48 sec*proc (31 tests)
+gpu         = 3170.89 sec*proc (30 tests)
+gpuprobe    =   1.83 sec*proc (2 tests)
+mpi         = 704.27 sec*proc (12 tests)
+shm         = 2464.79 sec*proc (16 tests)
+
+Total Test time (real) = 3192.14 sec
+
+The following tests FAILED:
+	293 - dplasma_spotrf_1gpu_cuda_lowmem_shm (Timeout)
+	295 - dplasma_spotrf_2gpu_cuda_shm (Timeout)
+	301 - dplasma_spotrf_2gpu_cuda_evennb_shm (Timeout)
+	303 - dplasma_sposv_2gpu_cuda_shm (Timeout)
+	399 - dplasma_spotrf_2gpu_cuda_mpi (Timeout)
+Errors while running CTest

@@ -1,0 +1,44 @@
+# host methane GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f) start 2026-12-17T01:03:04Z load 37.59 16.99 9.22
+nullhooks-before-set-1 rc=0 1.1s | 442.382744 gflops
+353.833916 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-before-set-2 rc=0 1.4s | 445.495118 gflops
+393.977777 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-before-set-3 rc=0 1.3s | 545.386013 gflops
+457.770640 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-before-null-1 rc=139 1.2s |  | 0 correct-lines, 0 bad-lines | [methane:495438:0:495438] Caught signal 11 (Segmentation fault: address not mapped to obje
+nullhooks-before-null-2 rc=139 1.4s |  | 0 correct-lines, 0 bad-lines | [methane:495498:0:495498] Caught signal 11 (Segmentation fault: address not mapped to obje
+nullhooks-before-null-3 rc=139 1.4s |  | 0 correct-lines, 0 bad-lines | [methane:495557:0:495557] Caught signal 11 (Segmentation fault: address not mapped to obje
+nullhooks-after-set-1 rc=0 1.5s | 515.963337 gflops
+448.644045 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-after-set-2 rc=0 1.2s | 536.302028 gflops
+461.082270 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-after-set-3 rc=0 1.5s | 466.846690 gflops
+395.675825 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-after-null-1 rc=0 1.4s | 278.632343 gflops
+277.897823 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-after-null-2 rc=0 1.2s | 285.126564 gflops
+284.019531 gflops | 2 correct-lines, 0 bad-lines | 
+nullhooks-after-null-3 rc=0 1.5s | 222.515437 gflops
+221.819670 gflops | 2 correct-lines, 0 bad-lines | 
+geqrf-a100-before-shape1 rc=250 1.1s |  | 0 correct-lines, 0 bad-lines | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+geqrf-a100-before-shape2 rc=250 1.2s |  | 0 correct-lines, 0 bad-lines | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+geqrf-a100-before-shape3 rc=250 1.2s |  | 0 correct-lines, 0 bad-lines | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+geqrf-a100-after-shape1 rc=0 1.6s | 131.424526 gflops
+117.852318 gflops | 3 correct-lines, 0 bad-lines | 
+geqrf-a100-after-shape2 rc=0 2.1s | 226.634610 gflops
+220.960990 gflops | 3 correct-lines, 0 bad-lines | 
+geqrf-a100-after-shape3 rc=0 3.2s | 253.678333 gflops
+242.834230 gflops | 3 correct-lines, 0 bad-lines | 
+onecore before : pass 10 / fail 0 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-before/tests/testing_blas_threadsafety
+onecore before : pass 0 / fail 10 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-before/tests/testing_sgetrf_1d "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore before : pass 0 / fail 10 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-before/tests/testing_sgetrf_qrf "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore before testing_dgetrf_1d: pass 0 / fail 10 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-before/tests/testing_dgetrf_1d "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore before testing_dgetrf_qrf: pass 0 / fail 10 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-before/tests/testing_dgetrf_qrf "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore after : pass 10 / fail 0 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_blas_threadsafety
+onecore after : pass 10 / fail 0 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_sgetrf_1d "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore after : pass 10 / fail 0 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_sgetrf_qrf "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore after testing_dgetrf_1d: pass 10 / fail 0 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dgetrf_1d "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+onecore after testing_dgetrf_qrf: pass 10 / fail 0 of 10 | cmd: /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dgetrf_qrf "-N" "20" "-t" "2" "-c" "4" "-x" "-v=5" "--" "--mca" "bind_map" "0,0,0,0"
+before ctest -L dplasma rc=0 100% tests passed, 0 tests failed out of 195 | Total Test time (real) = 256.84 sec | 01:09:11
+after ctest -L dplasma rc=0 100% tests passed, 0 tests failed out of 203 | Total Test time (real) = 258.33 sec | 01:13:29
+# end 2026-12-17T01:13:29Z load 18.19 18.57 13.10

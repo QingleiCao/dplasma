@@ -1,0 +1,9 @@
+-rw-r--r-- 1 qcao3 users 24535142 Dec 17 04:26 leconte-before-2gpu.log.gz
+-rw-r--r-- 1 qcao3 users 25470472 Dec 17 03:04 leconte-before-v100-1gpu.log.gz
+-rw-r--r-- 1 qcao3 users  4799778 Dec 17 03:32 leconte-before-v100-spoinv.log.gz
+-rw-r--r-- 1 qcao3 users  4839532 Dec 17 03:22 leconte-before-v100-spotrf.log.gz
+-rw-r--r-- 1 qcao3 users  4864706 Dec 17 04:39 leconte-perf-before-spotrf-N3200-r1.log.gz
+-rw-r--r-- 1 qcao3 users  5048595 Dec 17 04:59 leconte-perf-before-spotrf-N3200-r2.log.gz
+-rw-r--r-- 1 qcao3 users  1429993 Dec 17 05:13 leconte-perf-before-spotrf-N3200-r3.log.gz
+-rw-r--r-- 1 qcao3 users  4959295 Dec 17 04:49 leconte-perf-before-spotrf-N9600-r1.log.gz
+-rw-r--r-- 1 qcao3 users  4907527 Dec 17 05:10 leconte-perf-before-spotrf-N9600-r2.log.gz

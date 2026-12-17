@@ -1,0 +1,77 @@
+# CUDA_VISIBLE_DEVICES=0,1
+# host leconte start 2026-12-17T02:12:42Z nproc=16
+GPU 0: Tesla V100-SXM2-32GB (UUID: GPU-d412eb91-77c0-bf5f-662e-20bda94bfde8)
+GPU 1: Tesla V100-SXM2-32GB (UUID: GPU-bf596f1e-7612-8d82-1d5d-7a54042f898d)
+GPU 2: Tesla V100-SXM2-32GB (UUID: GPU-acb5398c-2122-424a-4e1d-186a271c0ee3)
+GPU 3: Tesla V100-SXM2-32GB (UUID: GPU-68cdfa34-ea63-268a-9b57-7a97d5b34f60)
+GPU 4: Tesla V100-SXM2-32GB (UUID: GPU-fa3048e3-c3ff-0382-b9c2-462f73bf0837)
+GPU 5: Tesla V100-SXM2-32GB (UUID: GPU-5add7311-92ba-102a-265b-4860d15fa9eb)
+GPU 6: Tesla V100-SXM2-32GB (UUID: GPU-8f544f0f-e69b-540d-eba8-9d3baedcce19)
+GPU 7: Tesla V100-SXM2-32GB (UUID: GPU-7e1be054-0534-b477-7411-53519168aa40)
+0, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+1, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+2, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+3, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+4, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+5, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+6, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+7, Tesla V100-SXM2-32GB, 0 MiB, 0 %
+Tesla V100-SXM2-32GB n=320 lower: S=136 D=68 C=68 Z=34
+Tesla V100-SXM2-32GB n=320 upper: S=64 D=48 C=48 Z=40
+== before src 0fcf0f73
+before V100 ctest -R 1gpu rc=124  | 
+before-v100-spotrf rc=124 600.4s cusolver_warnings=3838603 declines=3838603 |  |  | 
+before-v100-spoinv rc=124 600.2s cusolver_warnings=3957709 declines=3957709 |  |  | 
+before-v100-dpotrf rc=0 0.9s cusolver_warnings=0 declines=0 | 398.024336 gflops
+356.763136 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+before-v100-dpoinv rc=0 1.3s cusolver_warnings=0 declines=0 | 686.063774 gflops | -- Inversion is CORRECT !   | 
+before-v100-dgeqrf rc=250 0.8s cusolver_warnings=0 declines=0 |  |  | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+before H100+V100 ctest -R 2gpu|lowmem rc=8 84% tests passed, 5 tests failed out of 31 | Total Test time (real) = 3192.14 sec
+before-2gpu-dgeqrf-shape1 rc=250 1.1s cusolver_warnings=0 declines=0 |  |  | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+before-2gpu-dgeqrf-shape2 rc=250 1.0s cusolver_warnings=0 declines=0 |  |  | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+before-2gpu-dgeqrf-shape3 rc=250 1.2s cusolver_warnings=0 declines=0 |  |  | [1;37;41mx@00000[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac
+== after src d77c5c9e
+after V100 ctest -R 1gpu rc=0 100% tests passed, 0 tests failed out of 35 | Total Test time (real) =  46.07 sec
+after-v100-spotrf rc=0 0.8s cusolver_warnings=0 declines=0 | 507.952588 gflops
+461.188225 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+after-v100-spoinv rc=0 1.1s cusolver_warnings=0 declines=0 | 913.515724 gflops | -- Inversion is CORRECT !   | 
+after-v100-dpotrf rc=0 1.0s cusolver_warnings=0 declines=0 | 382.889952 gflops
+340.727214 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+after-v100-dpoinv rc=0 1.2s cusolver_warnings=0 declines=0 | 718.027561 gflops | -- Inversion is CORRECT !   | 
+after-v100-dgeqrf rc=0 1.1s cusolver_warnings=0 declines=0 | 116.884703 gflops
+104.035244 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+after H100+V100 ctest -R 2gpu|lowmem rc=0 100% tests passed, 0 tests failed out of 33 | Total Test time (real) = 117.40 sec
+after-2gpu-dgeqrf-shape1 rc=0 1.4s cusolver_warnings=0 declines=0 | 110.648488 gflops
+95.139529 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+after-2gpu-dgeqrf-shape2 rc=0 2.6s cusolver_warnings=0 declines=0 | 276.015930 gflops
+263.211576 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+after-2gpu-dgeqrf-shape3 rc=0 4.3s cusolver_warnings=0 declines=0 | 312.610975 gflops
+301.242902 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | 
+perf-before-spotrf-N3200-r1 rc=124 600.3s cusolver_warnings=3858677 declines=3858676 |  |  | 
+perf-after-spotrf-N3200-r1 rc=0 0.8s cusolver_warnings=0 declines=0 | 476.130891 gflops
+429.338166 gflops |  | 
+perf-before-dpotrf-N3200-r1 rc=0 0.9s cusolver_warnings=0 declines=0 | 379.866938 gflops
+331.107371 gflops |  | 
+perf-after-dpotrf-N3200-r1 rc=0 0.9s cusolver_warnings=0 declines=0 | 355.862639 gflops
+311.613190 gflops |  | 
+perf-before-spotrf-N9600-r1 rc=124 600.2s cusolver_warnings=3920139 declines=3920139 |  |  | 
+perf-after-spotrf-N9600-r1 rc=0 1.0s cusolver_warnings=0 declines=0 | 2031.705863 gflops
+1878.871134 gflops |  | 
+perf-before-dpotrf-N9600-r1 rc=0 1.2s cusolver_warnings=0 declines=0 | 1551.755111 gflops
+1385.543049 gflops |  | 
+perf-after-dpotrf-N9600-r1 rc=0 1.1s cusolver_warnings=0 declines=0 | 1532.531824 gflops
+1367.054041 gflops |  | 
+perf-before-spotrf-N3200-r2 rc=124 600.6s cusolver_warnings=4004546 declines=4004546 |  |  | 
+perf-after-spotrf-N3200-r2 rc=0 1.5s cusolver_warnings=0 declines=0 | 467.964039 gflops
+427.934082 gflops |  | 
+perf-before-dpotrf-N3200-r2 rc=0 1.4s cusolver_warnings=0 declines=0 | 356.053327 gflops
+316.615936 gflops |  | 
+perf-after-dpotrf-N3200-r2 rc=0 1.8s cusolver_warnings=0 declines=0 | 392.863309 gflops
+350.186186 gflops |  | 
+perf-before-spotrf-N9600-r2 rc=124 600.8s cusolver_warnings=3879213 declines=3879212 |  |  | 
+perf-after-spotrf-N9600-r2 rc=0 1.0s cusolver_warnings=0 declines=0 | 2040.900953 gflops
+1878.199149 gflops |  | 
+perf-before-dpotrf-N9600-r2 rc=0 1.1s cusolver_warnings=0 declines=0 | 1499.636483 gflops
+1340.908078 gflops |  | 
+perf-after-dpotrf-N9600-r2 rc=0 1.1s cusolver_warnings=0 declines=0 | 1540.030392 gflops
+1382.165771 gflops |  | 

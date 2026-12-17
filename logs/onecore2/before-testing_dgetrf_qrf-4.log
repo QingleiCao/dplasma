@@ -1,0 +1,50 @@
+[1;37;43mW@00000[0m Local oversubscription for thread 1 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 2 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 3 on core 0 detected
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 1 x 4 + 1 (4+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 20 x 20 x 1
+#+++++ LDA , LDB            : 20 , 20
+#+++++ MB x NB , IB         : 2 x 2 , 40
+[1797470169.713807] [methane:606297:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[   0] TIME(s)      0.70120 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Computing getrf_qrf ... [****] TIME(s)      0.00009 : dgetrf_qrf	DAG created
+[****] TIME(s)      0.20573 : dgetrf_qrf	PxQxg=   1 1   1 NB=    2 N=      20 :       0.000025 gflops
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       911 | 100.00 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |         0 |   0.00 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cuda(0)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       911 | 100.00 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+2.50326e-05
+</DartMeasurement>
+Done.
+[0] LU/QR repartition: 10(100.00) LU / 0(0.00) QR 
+[0] lu_tab: 1 1 1 1 1 1 1 1 1 1 
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 6.126452e+00, ||X||_oo = 3.229219e+00, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 1.993496e+00
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 4.426179e+13 
+-- Solution with b is suspicious ! 
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |      2056 |  92.99 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       155 |   7.01 |     8.59KB |       5.47KB( 63.64)  |       0.00 B(  0.00)  |     4.84KB |   640.00 B( 12.90)  |           0  | cuda(0)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |      2211 | 100.00 |     8.59KB |       5.47KB( 63.64)  |       0.00 B(  0.00)  |     4.84KB |   640.00 B( 12.90)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1 
+   0        -        640.00 B
+   1        5.47KB     -     

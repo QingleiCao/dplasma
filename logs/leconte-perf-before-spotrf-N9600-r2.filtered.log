@@ -1,0 +1,4 @@
+# filtered from leconte-perf-before-spotrf-N9600-r2.log (1124971614 bytes): lines matching the two repeated warnings are counted, not kept
+# count cusolverDnSpotrf INTERNAL_ERROR lines: 3879213
+# count "falling back to another incarnation" lines: 3879212
+# declined task: 3879212 GPU[1:cuda(0)]: potrf_spotrf(0)[0[, 0][, 1]]<27000> keys = {0} {tp: 7} cannot run

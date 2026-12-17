@@ -1,0 +1,113 @@
+%% ===================================================================
+\section{Correctness and numerical accuracy}\label{sec:correct}
+
+\textbf{Method.} Two builds were compared: \emph{master} (\code{\BaseSha}) and \emph{this PR} (\code{\EvalSha}), both Release, precisions \code{s;d}, CUDA code for the V100, A100 and H100 architectures (\code{70;80;90}), static, with PaRSEC \code{\ParsecSha} built inside each (Section~\ref{sec:repro}). For the NULL-hook case, both were rebuilt with a test-only change to \code{testing\_zpotrf.c} that sets the two hooks of the tester's matrix to NULL when \code{DPLASMA\_TEST\_NULL\_REGISTER\_HOOKS} is set; it is not part of this pull request. Each defect has a direct reproducer that fails on master; each was run on master and on this PR, and every result is a count of runs. The DPLASMA test suites were run on both builds to look for regressions. The A100 runs were made on \emph{methane} directly (one GPU, shared with other users' work; load average \MethaneLoad{} at the start), the V100 runs in a Slurm job on two V100s of \emph{leconte}. The QR shapes are the three of Table~\ref{tab:tests}.
+
+\input{gen/tab_tests.tex}
+
+\textbf{What the table shows.}
+\begin{itemize}
+\item \textbf{NULL hooks.} With the hooks set to NULL, master segfaults in every run (\NhBeforeNullSeg) when the potrf taskpool registers its collections with the GPU; this PR completes them and the tester reports the factorization correct (\NhAfterNullOk). With the hooks left as they are, both builds are correct (\NhSetOk).
+\item \textbf{The potrf workspace.} On the V100, master's \code{spotrf} and \code{spoinv} at $N=3200$ were killed by the 600\,s timeout after \VSpotrfBeforeDecl{} and \VSpoinvBeforeDecl{} declines (about \VDeclRate{} per second). Every decline names the same task, the first POTRF of the factorization (\code{potrf\_spotrf(0)}), so no other task ran; the same holds in every single-precision potrf test of the suites. With this pull request there is no decline, and both are correct in about a second. Double precision, whose query did not change, is correct on both builds. On the A100, master's single-precision POTRF does not fail: its suites pass on both builds. To see whether it overruns the smaller workspace there, \code{testing\_\{s,d\}potrf -N 960 -t 320 -g 1 -x} ran on both builds under \code{compute-sanitizer --tool memcheck} (version \SanVersion; \SanGpuKernels{} kernels on the GPU per run). It reported \SanOob{} invalid device accesses in \SanRuns{} runs, all \SanOk{} correct, and only API errors from MPI's UCX initialization and one host-memory unregistration, the same in every run. cuSOLVER on the A100 apparently needs less than its query asks for at this size; on the V100 it refuses the smaller workspace.
+\item \textbf{QR on a device.} On master every QR with a device aborts at the second \code{ztsmqr} of a stream (A100: \GqAAbort{} shapes; one V100: shape~1; two V100s: \VGqTwoAbort{} shapes). With this PR the orthogonality, factorization and solution checks pass in every run, on one device and on two.
+\item \textbf{getrf on one core.} With four threads bound to one core, master's \code{getrf\_1d} and \code{getrf\_qrf} report ``suspicious'' in every run, in single and double precision (\OcBefore); this PR is correct in every run (\OcAfter).
+\item \textbf{The suites.} On the A100 every test passes on both builds (master \CtABefore; this PR \CtAAfter). On one V100, master's run was killed after 3600\,s with \CtVBefore: the five that timed out are \code{spotrf\_1gpu\_cuda\{,\_lowmem,\_\textasciitilde knb\}\_shm}, \code{sposv\_1gpu\_cuda\_shm} and \code{spotrf\_1gpu\_cuda\_mpi}. On two V100s, master's run gives \CtTwoBefore, the five being \code{spotrf\_1gpu\_cuda\_lowmem\_shm}, \code{spotrf\_2gpu\_cuda\{,\_evennb\}\_shm}, \code{sposv\_2gpu\_cuda\_shm} and \code{spotrf\_2gpu\_cuda\_mpi}. Every other test that ran, double precision and single-precision GEMM and TRSM included, passes on master; the run on one V100 was killed during its 27th test, \code{spotrf\_1gpu\_cuda\_\textasciitilde knb\_mpi}, with seven tests not finished. This PR passes all of them (\CtVAfter; \CtTwoAfter), the new QR tests included. The 2-GPU QR test also passed on the one-GPU A100, where it runs with the one device it finds.
+\end{itemize}
+
+\textbf{Numerical accuracy.} None of the changes alters arithmetic: \#1 and \#3 change which memory is registered and how large a workspace is, \#5 changes how many scratch buffers are given back and their size (never their contents), and \#11 adds a barrier after the last write. The double-precision potrf and poinv runs, and the NULL-hook runs with the hooks set, are correct on both builds; at this verbosity the testers print their verdicts, not the residuals. QR has no master result to compare with. With this PR, its scaled orthogonality error $\|I-Q^TQ\|_\infty/(N\varepsilon)$ is 0.20--0.31 and its scaled factorization residual $\|A-QR\|_\infty/(\|A\|_\infty N\varepsilon)$ is 0.0056--0.014 over the seven QR runs on both GPUs, against the tester's threshold of 60. For getrf, every correct run prints the same scaled residual on both versions (Section~\ref{sec:reuse}).
+
+\subsection{Evidence reused from fork PR \#11}\label{sec:reuse}
+The fork pull request \#11 was evaluated on master \code{93f94d24} with PaRSEC \code{98debcdef}. Between \code{93f94d24} and \code{\BaseSha} only two commits landed (\code{53aaee86}, a check in the \code{zlange} tester, and \code{0fcf0f73}, the removal of the Fortran~77 interface); neither touches the getrf kernels, JDFs, wrappers or testers, and the PaRSEC commit is the same. The two commits of \#11 apply here with the same patch-ids. Its measurements therefore apply to this branch unchanged and are not repeated, except the one-core tests above, which were rerun on both builds. They are (from that report):
+\begin{itemize}
+\item threads of a process on one core: master wrong in every run, the fix correct in 180 of 180 runs (1d and qrf, tile and LAPACK layout, $N=20$ and 378);
+\item threads on cores of their own with a 2\,ms delay injected before the helpers' last writes (test-only build): 10 of 10 wrong on master, 0 of 10 with the fix, for both algorithms;
+\item CI-like \code{dgetrf\_1d\_mpi}, 4 ranks of 16 threads on 16 CPUs: 13 of 60 suspicious on master, 0 of 60 with the fix;
+\item every correct run prints the same scaled residual on both versions (8.549793e-3 at $N=378$);
+\item per-panel timestamps (Figure~\ref{fig:trace}): with the threads on one core, a helper wrote after thread~0 returned in 160 of 160 multi-threaded panels on master, 20\,ms later in the median; with the fix, no helper wrote after the return in 400 traced panels.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/pr11/fig_trace.pdf}
+\caption{Reused from the report of fork PR \#11 (job 77684, \emph{histamine0}, one rank, 5 launches per version and case). Per panel: time of a helper's last write relative to thread~0's return on master, and time thread~0 waits in the new barrier with the fix.}
+\label{fig:trace}
+\end{figure}
+
+%% ===================================================================
+\section{Performance evaluation}\label{sec:perf}
+
+Only one of the four changes is meant to change performance: \#3 lets single precision run its Cholesky and inversion on a V100's GPU instead of declining them to the CPU. The others add a NULL test per registration (once per collection, device and taskpool), a second push per \code{ztsmqr} (a stack operation), and a barrier per panel.
+
+\textbf{Cholesky on a V100} (Figure~\ref{fig:v100}). Master gives no single-precision result to compare with: each of its \code{spotrf} timing runs was killed at 600\,s, as in Section~\ref{sec:correct}. With this pull request, \code{spotrf} runs at \PerfAfterSpotrfSmall{} GFlop/s at $N=3200$ and \PerfAfterSpotrfLarge{} at $N=9600$ (medians). The double-precision control runs at \PerfRatioDpotrfSmall{} and \PerfRatioDpotrfLarge{} of master's speed; with \PerfReps{} runs per point, and direct runs of the same case differing by 4\,\% between builds (398 against 383 GFlop/s), these are within run-to-run variation. The series is short because master's timed-out runs used most of the job's three hours: the job ended at its time limit, after two of the five planned rounds. Only the factorization time is counted (the first GFlop/s figure the tester prints).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_v100_potrf.pdf}
+\caption{GFlop/s of \code{testing\_\{s,d\}potrf -t 320 -g 1} (no check) on one Tesla V100 (leconte, job \LeconteJob), \PerfReps{} interleaved runs per point. Each dot is one run, each bar a median, each label the ratio of the medians (this PR / master); factorization time only. Single precision is the case the change is for: master gives no result there, because every run was killed at 600\,s. Double precision is the control, whose workspace query did not change.}
+\label{fig:v100}
+\end{figure}
+
+\textbf{QR on a device.} There is no baseline: master aborts. On the A100, this PR's \code{dgeqrf} runs at \GqAPerf{} GFlop/s for the three shapes of Table~\ref{tab:tests}; these are small problems (at most $8192\times4096$) on a GPU shared with other work, and are reported only to show that the device path runs, not as a performance study. The CPU-only QR is unchanged: the change is in the CUDA and HIP bodies.
+
+\textbf{getrf.} The barrier was measured in fork PR \#11 (Section~\ref{sec:reuse}): factorization speed with 12 threads was 0.994--1.002 of master's (Table~\ref{tab:pr11perf}), within the run-to-run spread of either version.
+
+\begin{table}[t]\centering\small
+\caption{Reused from the report of fork PR \#11 (job 77665, \emph{caffeine}, exclusive, 12 compute threads, one rank, RelWithDebInfo builds): GFlop/s, median and range of 12 timed factorizations per version and case (3 alternating launches of 5, the first of each launch excluded as warm-up).}\label{tab:pr11perf}
+\input{figs/pr11/tab_perf.tex}
+\end{table}
+
+%% ===================================================================
+\section{Profiling and bottleneck analysis}\label{sec:prof}
+
+\textbf{Where the tasks ran.} PaRSEC's device statistics (\code{--mca device\_show\_statistics 1}) give the number of kernels each device executed. Table~\ref{tab:dev} lists them for the direct runs. With this pull request, \code{spotrf} and \code{spoinv} execute exactly the CPU and GPU kernel counts of \code{dpotrf} and \code{dpoinv} (1\,636 and 800; 1\,933 and 692). Single precision now takes the same path as double, with the device doing the POTRF, TRSM, SYRK and GEMM tasks. The CPU count includes the matrix generation and the checks that \code{-x} adds. On master the single-precision runs never got past the first task, so they printed no statistics. On two V100s, QR splits its device kernels almost evenly between the GPUs (170 and 168, 2\,964 and 3\,048, 6\,095 and 6\,445 for the three shapes). In QR only \code{ztsmqr}, the trailing update, has a device body, which is why most of its kernels run on the CPU; no QR run evicted data.
+
+\input{gen/tab_dev.tex}
+
+\textbf{The cost of the getrf barrier} (reused from fork PR \#11, Table~\ref{tab:pr11trace}). On cores of their own, thread~0 waits 1.0--1.3\,\textmu s in the new barrier (median), at most 0.31\,\% of the panel time; the helpers finish about 3\,\textmu s before thread~0 on master, which is why master usually passes there.
+
+\begin{table}[t]\centering\small
+\caption{Reused from the report of fork PR \#11 (job 77684): last write of a helper relative to thread~0's return on master, and thread~0's wait in the barrier with the fix; ``share'' is the wait as a share of the panel time.}\label{tab:pr11trace}
+\input{figs/pr11/tab_trace.tex}
+\end{table}
+
+%% ===================================================================
+\section{Experimental reproducibility}\label{sec:repro}
+
+\textbf{Hardware.} \emph{methane}: 2$\times$18-core Intel Xeon Gold 6140, one NVIDIA A100-PCIE-40GB; shared, runs made directly. \emph{leconte}: two-socket Intel Xeon (80 hardware threads; the model was not recorded) and eight Tesla V100-SXM2-32GB. The Slurm job (\LeconteJob, \code{-c 16 --gres=gpu:nvidia:2 -t 03:00:00}) received GPUs 0 and 1 and 16 hardware threads, on which PaRSEC found 8 cores.
+
+\textbf{Software.} GCC 11.5, Open MPI 5.0.5, CUDA 12.6.2 and Intel oneAPI MKL 2024.2.2 from the spack tree \code{/apps/spacks/2025-04-15}; CMake and Ninja from the same tree; PaRSEC \code{\ParsecSha} (a \code{git worktree} of the submodule, linked as \code{parsec} into each source tree).
+
+\textbf{Builds} (\code{build.sh}):
+\begin{lstlisting}
+cmake -G Ninja <src> -DCMAKE_BUILD_TYPE=Release "-DDPLASMA_PRECISIONS=s;d" -DBUILD_SHARED_LIBS=OFF \
+  -DDPLASMA_FORCE_INTERNAL_PARSEC=ON -DDPLASMA_GPU_WITH_CUDA=ON -DPARSEC_GPU_WITH_CUDA=ON \
+  -DDPLASMA_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_LEVEL_ZERO=OFF \
+  "-DCMAKE_CUDA_ARCHITECTURES=70;80;90" "-DMPIEXEC_PREFLAGS=--bind-to;none;--oversubscribe"
+\end{lstlisting}
+Source trees: master in \code{src-before} (\code{\BaseSha}) and this branch in \code{src-after} (\code{\EvalSha}). For the NULL-hook runs, \code{src-before-null} and \code{src-after-null} hold the same commits plus the test-only patch \code{nullhooks.\allowbreak experiment.\allowbreak patch}, and only \code{testing\_dpotrf} is built from them. Each build records its commits in \code{logs/build-*.rev}.
+
+\textbf{Runs.}
+\begin{itemize}
+\item \code{methane.sh} (A100): the NULL-hook reproducer (\code{testing\_dpotrf -N 3200 -t 320 -g 1 -x}, 3 runs per cell); \code{testing\_dgeqrf -x -g 1} with \code{-M 1940 -N 1300 -K 97 -t 320}, \code{-N 4096 -t 256 -i 32} and \code{-M 8192 -N 4096 -t 256 -i 32}; \code{ctest -L dplasma --timeout 900} on both builds. Its one-core step was replaced by \code{onecore2.sh} (below), because the first version named its logs badly.
+\item \code{onecore2.sh} (methane): \code{testing\_\{s,d\}getrf\_\{1d,qrf\} -N 20 -t 2 -c 4 -x -v=5 -- --mca bind\_map 0,0,0,0}, the command of the new ctests, 10 runs per test and build.
+\item \code{leconte.sh} (Slurm job \LeconteJob, two V100s): \code{tools/bufsize} (Table~\ref{tab:bufsize}). On one V100: \code{ctest -L dplasma -R 1gpu --timeout 600} under a 3600\,s limit, direct \code{testing\_\{s,d\}\{potrf,poinv\} -N 3200 -t 320 -g 1 -x}, and \code{testing\_dgeqrf} with shape~1. On two V100s: \code{ctest -L dplasma -R '2gpu|lowmem'} and the three QR shapes with \code{-g 2}. Then the timing series of Figure~\ref{fig:v100}, interleaved: master, then this PR, for each case and round. Direct runs have a 600\,s limit.
+\item \code{sanitize.sh} (methane): \code{compute-sanitizer --tool memcheck --leak-check no testing\_\{s,d\}potrf -N 960 -t 320 -g 1 -x} on both builds.
+\end{itemize}
+Every direct run adds \code{-- --mca device\_show\_statistics 1}. \code{report/scripts/make\_report.py} reads the logs and writes every number, table and figure of Sections~\ref{sec:correct}--\ref{sec:prof} that is not marked as reused.
+
+\textbf{Where things are.} Scripts, logs and the report sources: \ReportLocation. The figures and tables reused from fork PR \#11 are copied from its report branch (\code{QingleiCao/dplasma:pr11-report}), where its own data and scripts are.
+
+%% ===================================================================
+\section{Limitations and conclusions}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{HIP was not run.} The HIP bodies of \code{ztsmqr} get the same change as the CUDA ones, and the new HIP geqrf tests are added, but no AMD GPU run was made. The cluster's AMD GPUs are Radeon VII (gfx906), for which its rocBLAS (ROCm 6.4.3) ships no Tensile library; DPLASMA's CI skips its AMD GPU tests for the same reason.
+\item \textbf{Precisions.} Only \code{s} and \code{d} were built. The \code{c} and \code{z} files get the same changes from the generator. For a $320\times320$ tile, Table~\ref{tab:bufsize} shows that only \code{s} was short: \code{c} needs exactly the double-precision count, and \code{z} fewer elements than it was given. Other tile sizes were not queried.
+\item \textbf{MPI with devices} was not run for QR; the new tests are shared-memory. The getrf evidence covers MPI on the CPU (reused).
+\item \textbf{The NULL-hook reproducer is test-only}: no DPLASMA tester builds a collection with NULL hooks.
+\item \textbf{Tiles taller than wide.} The size change in QR comes from reading the code. With $mb>nb$, the geqrf tester's solve check crashes even without devices, on master and here, so no existing check can show the overrun or its absence. A later QR with larger tiles on the same context would still get the first one's buffers, because PaRSEC's pop never checks the size it is given.
+\item \textbf{PaRSEC's decline path.} Two PaRSEC defects remain behind any GPU task that declines its device. With master's PaRSEC commit, the task is sent back to the same device forever; ICLDisco/parsec\#843 fixes this upstream, and DPLASMA's submodule does not include it yet. With that fix, the task is rescheduled with stale list links and can crash; QingleiCao/parsec\#65 carries a fix, not yet upstream. This pull request stops the declines in single-precision potrf and poinv. It fixes neither defect, and other declines can still reach both.
+\item \textbf{Found and not addressed}: \code{getrf\_qrf} with 4 ranks of 16 threads on one node sometimes hangs, on master and with the fix alike; no thread is in the panel kernel when it does (fork PR \#11's report, Section~8).
+\end{itemize}
+
+\textbf{Conclusions.} Each of the four changes removes a failure that master shows with a direct reproducer: a segfault (NULL hooks), a factorization that never finishes on a V100 (the potrf workspace), an abort of every QR with a device (\#110), and wrong LU results when threads share a core (\#18). No test that passes on master fails with this pull request, on the A100 or the V100s. The changes do not alter arithmetic. Where speed can be compared, it is unchanged within run-to-run variation (double-precision Cholesky on the V100 and, from fork PR \#11, getrf on the CPU). Single-precision Cholesky on the V100 goes from no result to \PerfAfterSpotrfLarge{} GFlop/s at $N=9600$. The evidence does not cover HIP, the \code{c} and \code{z} precisions, QR with MPI and devices, or tiles taller than wide in QR.

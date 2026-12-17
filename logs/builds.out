@@ -1,0 +1,4 @@
+build before OK at 01:01:17: 178 testing binaries
+build after OK at 01:01:18: 178 testing binaries
+build after-null OK at 01:02:51: 2 testing binaries
+build before-null OK at 01:02:51: 2 testing binaries

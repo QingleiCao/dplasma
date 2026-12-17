@@ -1,0 +1,15 @@
+--- a/tests/testing_zpotrf.c
++++ b/tests/testing_zpotrf.c
+@@ -45,4 +45,12 @@
+                                    N, N, P, nodes/P, uplo));
+ 
++    /* TEST ONLY (not in the PR): give dcA no memory-registration hooks, as a
++     * subtile collection has, to reach the NULL-hook path of the wrapper. */
++    if( NULL != getenv("DPLASMA_TEST_NULL_REGISTER_HOOKS") ) {
++        dcA.super.super.register_memory   = NULL;
++        dcA.super.super.unregister_memory = NULL;
++        if( 0 == rank ) fprintf(stderr, "#+++ dcA register hooks set to NULL\n");
++    }
++
+     /* Advice data on device */
+ #if defined(DPLASMA_HAVE_CUDA) || defined(DPLASMA_HAVE_HIP)

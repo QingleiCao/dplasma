@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case (12 threads, 1 rank) & \multicolumn{2}{c}{master GFlop/s} & \multicolumn{2}{c}{fix GFlop/s} & fix/master\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & median & min--max & median & min--max & (medians)\\
+\midrule
+getrf\_1d, $N$=2000, $nb$=100 & 162.9 & 162.2--166.8 & 161.9 & 158.2--165.7 & 0.994\\
+getrf\_1d, $N$=8000, $nb$=200 & 303.7 & 287.1--307.0 & 302.7 & 299.3--307.7 & 0.997\\
+getrf\_qrf, $N$=4000, $nb$=200, $ib$=40 & 225.8 & 225.2--229.3 & 226.2 & 223.6--227.1 & 1.002\\
+\bottomrule
+\end{tabular}

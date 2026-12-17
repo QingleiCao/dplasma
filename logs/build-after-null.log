@@ -1,0 +1,1418 @@
+[1/1394] [FLEX][keyval_flex] Building scanner with flex 2.6.4
+[2/1394] [FLEX][show_help_flex] Building scanner with flex 2.6.4
+[3/1394] Generating dplasma_dcores.h
+[4/1394] Generating dplasma_zcores.h
+[5/1394] Generating dplasma_scores.h
+[6/1394] Generating dplasma/dplasma_d.h
+[7/1394] Generating dplasma_ccores.h
+[8/1394] Generating core_zblas.h
+[9/1394] Generating dplasma/dplasma_s.h
+[10/1394] Generating core_dblas.h
+[11/1394] Generating core_cblas.h
+[12/1394] Generating dplasma_s_dtd.h
+[13/1394] Generating dplasma_d_dtd.h
+[14/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_dequeue.c.o
+[15/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_fifo.c.o
+[16/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_list.c.o
+[17/1394] Generating core_sblas.h
+[18/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_lifo.c.o
+[19/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/process_name.c.o
+[20/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_value_array.c.o
+[21/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_rwlock.c.o
+[22/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_obj_freelist.c.o
+[23/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/colors.c.o
+[24/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_future.c.o
+[25/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/parsec_environ.c.o
+[26/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_object.c.o
+[27/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_heap.c.o
+[28/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_datacopy_future.c.o
+[29/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_rbtree.c.o
+[30/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_param_cmd_line.c.o
+[31/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/keyval_parse.c.o
+[32/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/argv.c.o
+[33/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/info.c.o
+[34/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_parse_paramfile.c.o
+[35/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/atomic_external.c.o
+[36/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/win_compat.c.o
+[37/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/os_path.c.o
+[38/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_hash_table.c.o
+[39/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/show_help.c.o
+[40/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/installdirs.c.o
+[41/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/debug.c.o
+[42/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/cmd_line.c.o
+[43/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/zone_malloc.c.o
+[44/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/output.c.o
+[45/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/keyval_lex.l.c.o
+[46/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/show_help_lex.l.c.o
+[47/1394] Building C object parsec/parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_param.c.o
+[48/1394] Linking C static library parsec/parsec/libparsec-base.a
+[49/1394] [FLEX][parsec_flex] Building scanner with flex 2.6.4
+[50/1394] [BISON][parsec_yacc] Building parser with bison 3.7.4
+[51/1394] Building C object parsec/parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/jdf_unparse.c.o
+[52/1394] Building C object parsec/parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/jdf.c.o
+[53/1394] Building C object parsec/parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/parsec.l.c.o
+[54/1394] Building C object parsec/parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/parsec.y.c.o
+[55/1394] Building C object parsec/parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/jdf2c.c.o
+[56/1394] Linking C executable parsec/parsec/interfaces/ptg/ptg-compiler/parsec-ptgpp
+[57/1394] Generating reduce_col.h, reduce_col.c
+[58/1394] Generating reduce_row.h, reduce_row.c
+[59/1394] Generating reduce.h, reduce.c
+[60/1394] Generating diag_band_to_rect.h, diag_band_to_rect.c
+[61/1394] Generating apply.h, apply.c
+[62/1394] Generating redistribute_reshuffle.h, redistribute_reshuffle.c
+[63/1394] Generating redistribute.h, redistribute.c
+[64/1394] Building Fortran preprocessed parsec/parsec/CMakeFiles/parsec.dir/fortran/parsecf.F90-pp.f90
+[65/1394] Generating Fortran dyndep file parsec/parsec/CMakeFiles/parsec.dir/Fortran.dd
+[66/1394] Generating slange_one_cyclic.jdf
+[67/1394] Generating slange_frb_cyclic.jdf
+[68/1394] Generating dlange_one_cyclic.jdf
+[69/1394] Generating slansy.jdf
+[70/1394] Generating dlansy.jdf
+[71/1394] Generating dlange_frb_cyclic.jdf
+[72/1394] Generating slanm2.jdf
+[73/1394] Generating dlanm2.jdf
+[74/1394] Generating slaswp.jdf
+[75/1394] Generating dlaswp.jdf
+[76/1394] Generating spltmg_chebvand.jdf
+[77/1394] Generating spltmg_fiedler.jdf
+[78/1394] Generating dpltmg_chebvand.jdf
+[79/1394] Generating dpltmg_fiedler.jdf
+[80/1394] Generating spltmg_hankel.jdf
+[81/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_dequeue.c.o
+[82/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_fifo.c.o
+[83/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_list.c.o
+[84/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/process_name.c.o
+[85/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_value_array.c.o
+[86/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_rwlock.c.o
+[87/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_obj_freelist.c.o
+[88/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_future.c.o
+[89/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_lifo.c.o
+[90/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_object.c.o
+[91/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_heap.c.o
+[92/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_datacopy_future.c.o
+[93/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/colors.c.o
+[94/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/info.c.o
+[95/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_rbtree.c.o
+[96/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/parsec_environ.c.o
+[97/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/argv.c.o
+[98/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/keyval_parse.c.o
+[99/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/mca_parse_paramfile.c.o
+[100/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/mca_param_cmd_line.c.o
+[101/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/os_path.c.o
+[102/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/win_compat.c.o
+[103/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/atomic_external.c.o
+[104/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/class/parsec_hash_table.c.o
+[105/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/show_help.c.o
+[106/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/installdirs.c.o
+[107/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/barrier.c.o
+[108/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/debug_marks.c.o
+[109/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/debug.c.o
+[110/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/bindthread.c.o
+[111/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/zone_malloc.c.o
+[112/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/output.c.o
+[113/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/arena.c.o
+[114/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_distribution.c.o
+[115/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/private_mempool.c.o
+[116/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/cmd_line.c.o
+[117/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mempool.c.o
+[118/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/mca_repository.c.o
+[119/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/parsec_comm_engine.c.o
+[120/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/parsec_reshape.c.o
+[121/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/datatype/datatype_module.c.o
+[122/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/keyval_lex.l.c.o
+[123/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/show_help_lex.l.c.o
+[124/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/compound.c.o
+[125/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/maxheap.c.o
+[126/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/hbbuffer.c.o
+[127/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/datarepo.c.o
+[128/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/termdet.c.o
+[129/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data.c.o
+[130/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/interfaces/interface.c.o
+[131/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/comm/mpi/comm_mpi_component.c.o
+[132/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/comm/mpi/comm_mpi_datatype.c.o
+[133/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/comm/comm.c.o
+[134/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/remote_dep.c.o
+[135/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/utils/mca_param.c.o
+[136/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/interfaces/dtd/parsec_dtd_data_flush.c.o
+[137/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/parsec_hwloc.c.o
+[138/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/interfaces/dtd/overlap_strategies.c.o
+[139/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/data_checksum/pins_data_checksum_component.c.o
+[140/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/iterators_checker/pins_iterators_checker_component.c.o
+[141/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/pins.c.o
+[142/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/device/cuda/device_cuda_component.c.o
+[143/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/data_checksum/pins_data_checksum_module.c.o
+[144/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/device/transfer_gpu.c.o
+[145/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/print_steals/pins_print_steals_component.c.o
+[146/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/pins_init.c.o
+[147/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/ptg_to_dtd/pins_ptg_to_dtd_component.c.o
+[148/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/print_steals/pins_print_steals_module.c.o
+[149/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/iterators_checker/pins_iterators_checker_module.c.o
+[150/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/vpmap.c.o
+In function 'parsec_vpmap_init_from_file',
+    inlined from 'parsec_vpmap_init' at /home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/vpmap.c:128:9:
+/home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/vpmap.c:323:13: warning: '%s' directive argument is null [-Wformat-overflow=]
+  323 |             asprintf(&next_string, "%s\n%s", local_vpmap, rest_of_line);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function 'parsec_vpmap_init_from_hardware_affinity',
+    inlined from 'parsec_vpmap_init' at /home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/vpmap.c:126:9:
+/home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/vpmap.c:251:58: warning: argument 1 range [18446744071562067968, 18446744073709551615] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  251 |         parsec_vpmap[vp_id].threads   = (vpmap_thread_t*)calloc(nbthreadspervp, sizeof(vpmap_thread_t));
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/parsec_hwloc.h:14,
+                 from /home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/vpmap.c:17:
+/home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/vpmap.c: In function 'parsec_vpmap_init':
+/usr/include/stdlib.h:542:14: note: in a call to allocation function 'calloc' declared here
+  542 | extern void *calloc (size_t __nmemb, size_t __size)
+      |              ^~~~~~
+[151/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/scheduling.c.o
+[152/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/profiling.c.o
+[153/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ap/sched_ap_component.c.o
+[154/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/gd/sched_gd_component.c.o
+[155/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/device/cuda/device_cuda_module.c.o
+[156/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ap/sched_ap_module.c.o
+[157/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ip/sched_ip_component.c.o
+[158/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/pins/ptg_to_dtd/pins_ptg_to_dtd_module.c.o
+[159/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/gd/sched_gd_module.c.o
+[160/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/lfq/sched_lfq_component.c.o
+[161/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/lhq/sched_lhq_component.c.o
+[162/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/parsec.c.o
+[163/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ip/sched_ip_module.c.o
+[164/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/comm/mpi/comm_mpi_funnelled.c.o
+[165/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/device/device.c.o
+[166/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ll/sched_ll_component.c.o
+[167/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/lfq/sched_lfq_module.c.o
+[168/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/llp/sched_llp_component.c.o
+[169/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/remote_dep_comm.c.o
+[170/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/lhq/sched_lhq_module.c.o
+[171/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/pbq/sched_pbq_component.c.o
+[172/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ltq/sched_ltq_component.c.o
+[173/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/spq/sched_spq_component.c.o
+[174/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/pbq/sched_pbq_module.c.o
+[175/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/llp/sched_llp_module.c.o
+[176/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/termdet/fourcounter/termdet_fourcounter_component.c.o
+[177/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/termdet/local/termdet_local_component.c.o
+[178/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ltq/sched_ltq_module.c.o
+[179/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/spq/sched_spq_module.c.o
+[180/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/termdet/user_trigger/termdet_user_trigger_component.c.o
+[181/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/rnd/sched_rnd_component.c.o
+[182/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/ll/sched_ll_module.c.o
+[183/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/sched/rnd/sched_rnd_module.c.o
+[184/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/termdet/user_trigger/termdet_user_trigger_module.c.o
+[185/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/termdet/local/termdet_local_module.c.o
+[186/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/termdet/fourcounter/termdet_fourcounter_module.c.o
+[187/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/interfaces/dtd/insert_function.c.o
+[188/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/matrix.c.o
+[189/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/two_dim_rectangle_cyclic_band.c.o
+[190/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/matrixtypes.c.o
+[191/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/sym_two_dim_rectangle_cyclic_band.c.o
+[192/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/grid_2Dcyclic.c.o
+[193/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/two_dim_tabular.c.o
+[194/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/map_operator.c.o
+[195/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/sym_two_dim_rectangle_cyclic.c.o
+[196/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/subtile.c.o
+[197/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/two_dim_rectangle_cyclic.c.o
+[198/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/vector_two_dim_cyclic.c.o
+[199/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/apply_wrapper.c.o
+[200/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce_wrapper.c.o
+[201/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/sbc.c.o
+[202/1394] Building Fortran object parsec/parsec/CMakeFiles/parsec.dir/fortran/parsecf.F90.o
+[203/1394] Generating spltmg_toeppd.jdf
+[204/1394] Generating dpltmg_hankel.jdf
+[205/1394] Generating dpltmg_toeppd.jdf
+[206/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/fortran/parsecf.c.o
+[207/1394] Generating sprint.jdf
+[208/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute_wrapper.c.o
+[209/1394] Generating dprint.jdf
+[210/1394] Generating sgemm_NN.jdf
+[211/1394] Generating dgemm_NN.jdf
+[212/1394] Generating sgemm_TN.jdf
+[213/1394] Generating dgemm_TN.jdf
+[214/1394] Generating sgemm_NT.jdf
+[215/1394] Generating dgemm_NT.jdf
+[216/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/hash_datadist.c.o
+[217/1394] Generating sgemm_TT.jdf
+[218/1394] Generating dgemm_TT.jdf
+[219/1394] Generating sgemm_NN_summa.jdf
+[220/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute_dtd.c.o
+[221/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce.c.o
+[222/1394] Generating dgemm_NN_summa.jdf
+[223/1394] Generating sgemm_TN_summa.jdf
+[224/1394] Generating dgemm_TN_summa.jdf
+[225/1394] Generating dgemm_NT_summa.jdf
+[226/1394] Generating sgemm_NT_summa.jdf
+[227/1394] Generating sgemm_TT_summa.jdf
+[228/1394] Generating dgemm_TT_summa.jdf
+[229/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce_col.c.o
+[230/1394] Generating sgemm_NN_gpu.jdf
+[231/1394] Generating dgemm_NN_gpu.jdf
+[232/1394] Generating ssymm.jdf
+[233/1394] Generating dsymm.jdf
+[234/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/mca/device/device_gpu.c.o
+/home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/mca/device/device_gpu.c: In function 'parsec_device_data_stage_in':
+/home/qcao3/dplasma/build-combo/src-after-null/parsec/parsec/mca/device/device_gpu.c:2533:56: warning: unused parameter 'gpu_stream' [-Wunused-parameter]
+ 2533 |                              parsec_gpu_exec_stream_t *gpu_stream,
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+[235/1394] Generating ssyr2k_LN.jdf
+[236/1394] Generating dsyr2k_LN.jdf
+[237/1394] Generating ssyr2k_LT.jdf
+[238/1394] Generating ssyr2k_UN.jdf
+[239/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce_row.c.o
+[240/1394] Generating dsyr2k_UN.jdf
+[241/1394] Generating dsyr2k_LT.jdf
+[242/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/apply.c.o
+[243/1394] Generating ssyr2k_UT.jdf
+[244/1394] Generating dsyr2k_UT.jdf
+[245/1394] Generating ssyrk_LN.jdf
+[246/1394] Generating dsyrk_LN.jdf
+[247/1394] Generating ssyrk_LT.jdf
+[248/1394] Generating dsyrk_LT.jdf
+[249/1394] Generating ssyrk_UN.jdf
+[250/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/diag_band_to_rect.c.o
+[251/1394] Generating dsyrk_UT.jdf
+[252/1394] Generating ssyrk_UT.jdf
+[253/1394] Generating dsyrk_UN.jdf
+[254/1394] Generating strmm_LLN.jdf
+[255/1394] Generating dtrmm_LLN.jdf
+[256/1394] Generating strmm_LLT.jdf
+[257/1394] Generating dtrmm_LLT.jdf
+[258/1394] Generating strmm_LUN.jdf
+[259/1394] Generating dtrmm_LUN.jdf
+[260/1394] Generating dtrmm_LUT.jdf
+[261/1394] Generating strmm_RLN.jdf
+[262/1394] Generating dtrmm_RLN.jdf
+[263/1394] Generating strmm_RLT.jdf
+[264/1394] Generating strmm_LUT.jdf
+[265/1394] Generating dtrmm_RLT.jdf
+[266/1394] Generating strmm_RUT.jdf
+[267/1394] Generating dtrmm_RUT.jdf
+[268/1394] Generating strsm_LLN.jdf
+[269/1394] Generating strmm_RUN.jdf
+[270/1394] Generating dtrsm_LLN.jdf
+[271/1394] Generating dtrmm_RUN.jdf
+[272/1394] Generating strsm_LLT.jdf
+[273/1394] Generating dtrsm_LLT.jdf
+[274/1394] Generating strsm_LUN.jdf
+[275/1394] Generating dtrsm_LUN.jdf
+[276/1394] Generating strsm_LUT.jdf
+[277/1394] Generating dtrsm_LUT.jdf
+[278/1394] Generating dtrsm_RLN.jdf
+[279/1394] Generating strsm_RLN.jdf
+[280/1394] Generating dtrsm_RLT.jdf
+[281/1394] Generating strsm_RUN.jdf
+[282/1394] Generating dtrsm_RUN.jdf
+[283/1394] Generating strsm_RUT.jdf
+[284/1394] Generating strsm_RLT.jdf
+[285/1394] Generating dtrsm_RUT.jdf
+[286/1394] Generating dger.jdf
+[287/1394] Generating sger.jdf
+[288/1394] Generating dpotrf_U.jdf
+[289/1394] Generating spotrf_L.jdf
+[290/1394] Generating spotrf_U.jdf
+[291/1394] Generating dpotrf_L.jdf
+[292/1394] Generating strtri_L.jdf
+[293/1394] Generating dtrtri_L.jdf
+[294/1394] Generating slauum_L.jdf
+[295/1394] Generating dlauum_L.jdf
+[296/1394] Generating dtrtri_U.jdf
+[297/1394] Generating dlauum_U.jdf
+[298/1394] Generating strtri_U.jdf
+[299/1394] Generating spoinv_L.jdf
+[300/1394] Generating dpoinv_L.jdf
+[301/1394] Generating slauum_U.jdf
+[302/1394] Generating spoinv_U.jdf
+[303/1394] Generating dpoinv_U.jdf
+[304/1394] Generating sgelqf.jdf
+[305/1394] Generating dgelqf.jdf
+[306/1394] Generating sgeqrf.jdf
+[307/1394] Generating dgeqrf.jdf
+[308/1394] Generating dorgqr.jdf
+[309/1394] Generating sorgqr.jdf
+[310/1394] Generating sorglq.jdf
+[311/1394] Generating dorglq.jdf
+[312/1394] Generating sormqr_LC.jdf
+[313/1394] Generating dormqr_LC.jdf
+[314/1394] Generating sormqr_LN.jdf
+[315/1394] Generating dormqr_LN.jdf
+[316/1394] Generating sormqr_RN.jdf
+[317/1394] Generating dormqr_RN.jdf
+[318/1394] Generating dormqr_RC.jdf
+[319/1394] Generating sormlq_LC.jdf
+[320/1394] Generating sormqr_RC.jdf
+[321/1394] Generating dormlq_LC.jdf
+[322/1394] Generating sormlq_LN.jdf
+[323/1394] Generating dormlq_LN.jdf
+[324/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute_reshuffle.c.o
+[325/1394] Generating sormlq_RN.jdf
+[326/1394] Generating dormlq_RN.jdf
+[327/1394] Generating sormlq_RC.jdf
+[328/1394] Generating sgeqrf_param.jdf
+[329/1394] Generating dgeqrf_param.jdf
+[330/1394] Generating dormlq_RC.jdf
+[331/1394] Generating sgelqf_param.jdf
+[332/1394] Generating dgelqf_param.jdf
+[333/1394] Generating sorgqr_param.jdf
+[334/1394] Generating dorgqr_param.jdf
+[335/1394] Generating sorglq_param.jdf
+[336/1394] Generating dorglq_param.jdf
+[337/1394] Generating sormqr_param_LC.jdf
+[338/1394] Generating dormqr_param_LC.jdf
+[339/1394] Generating dormqr_param_LN.jdf
+[340/1394] Generating sormqr_param_RN.jdf
+[341/1394] Generating dormqr_param_RN.jdf
+[342/1394] Generating sormqr_param_RC.jdf
+[343/1394] Generating dormqr_param_RC.jdf
+[344/1394] Generating sormlq_param_LC.jdf
+[345/1394] Generating sormqr_param_LN.jdf
+[346/1394] Generating dormlq_param_LC.jdf
+[347/1394] Generating sormlq_param_LN.jdf
+[348/1394] Generating sormlq_param_RN.jdf
+[349/1394] Generating dormlq_param_LN.jdf
+[350/1394] Generating dormlq_param_RN.jdf
+[351/1394] Generating sormlq_param_RC.jdf
+[352/1394] Generating sgeqrfr_geqrt.jdf
+[353/1394] Generating dgeqrfr_geqrt.jdf
+[354/1394] Generating sgeqrfr_unmqr.jdf
+[355/1394] Generating dgeqrfr_unmqr.jdf
+[356/1394] Generating dormlq_param_RC.jdf
+[357/1394] Generating sgeqrfr_tsqrt.jdf
+[358/1394] Generating dgeqrfr_tsqrt.jdf
+[359/1394] Generating sgeqrfr_tsmqr.jdf
+[360/1394] Generating dgeqrfr_tsmqr.jdf
+[361/1394] Generating sgetrf_1d.jdf
+[362/1394] Generating sgetrf_ptgpanel.jdf
+[363/1394] Generating dgetrf_incpiv.jdf
+[364/1394] Generating dgetrf_ptgpanel.jdf
+[365/1394] Generating dgetrf_1d.jdf
+[366/1394] Generating dgetrf_nopiv.jdf
+[367/1394] Generating sgetrf_qrf.jdf
+[368/1394] Generating sgetrf_nopiv.jdf
+[369/1394] Generating dgetrf_qrf.jdf
+[370/1394] Generating strsmpl_incpiv.jdf
+[371/1394] Generating dtrsmpl_incpiv.jdf
+[372/1394] Generating sgetrf_incpiv.jdf
+[373/1394] Generating strsmpl_ptgpanel.jdf
+[374/1394] Generating dtrsmpl_qrf.jdf
+[375/1394] Generating dtrsmpl_ptgpanel.jdf
+[376/1394] Generating strsmpl_qrf.jdf
+[377/1394] Generating sgebmm.jdf
+[378/1394] Generating dgebmm.jdf
+[379/1394] Generating sgebrd_ge2gb.jdf
+[380/1394] Generating sgebut.jdf
+[381/1394] Generating dgebrd_ge2gb.jdf
+[382/1394] Generating ssytrf.jdf
+[383/1394] Generating dgebut.jdf
+[384/1394] Generating ssbrdt.jdf
+[385/1394] Generating dsbrdt.jdf
+[386/1394] Generating dsybut.jdf
+[387/1394] Generating slange_frb_cyclic.h, slange_frb_cyclic.c
+[388/1394] Generating dsytrf.jdf
+[389/1394] Generating dlange_frb_cyclic.h, dlange_frb_cyclic.c
+[390/1394] Generating slange_one_cyclic.h, slange_one_cyclic.c
+[391/1394] Generating dlange_one_cyclic.h, dlange_one_cyclic.c
+[392/1394] Generating slansy.h, slansy.c
+[393/1394] Generating ssybut.jdf
+[394/1394] Generating dlansy.h, dlansy.c
+[395/1394] Generating slaswp.h, slaswp.c
+[396/1394] Generating dlaswp.h, dlaswp.c
+[397/1394] Generating spltmg_chebvand.h, spltmg_chebvand.c
+[398/1394] Generating dpltmg_chebvand.h, dpltmg_chebvand.c
+[399/1394] Generating slanm2.h, slanm2.c
+[400/1394] Generating ssyrbt_L.jdf
+[401/1394] Generating spltmg_fiedler.h, spltmg_fiedler.c
+[402/1394] Generating dsyrbt_L.jdf
+[403/1394] Generating dpltmg_fiedler.h, dpltmg_fiedler.c
+[404/1394] Generating spltmg_hankel.h, spltmg_hankel.c
+[405/1394] Generating ssytrd_h2b_L.jdf
+[406/1394] Generating dpltmg_hankel.h, dpltmg_hankel.c
+[407/1394] Generating spltmg_toeppd.h, spltmg_toeppd.c
+[408/1394] Generating dpltmg_toeppd.h, dpltmg_toeppd.c
+[409/1394] Generating dlanm2.h, dlanm2.c
+[410/1394] Generating dsytrd_h2b_L.jdf
+[411/1394] Generating sprint.h, sprint.c
+[412/1394] Generating dprint.h, dprint.c
+[413/1394] Generating ssytrd_b2s.jdf
+[414/1394] Generating dsytrd_b2s.jdf
+[415/1394] Generating dgemm_NN.h, dgemm_NN.c
+[416/1394] Generating sgemm_NN.h, sgemm_NN.c
+[417/1394] Generating sgemm_TN.h, sgemm_TN.c
+[418/1394] Generating dgemm_TN.h, dgemm_TN.c
+[419/1394] Generating sgemm_NT.h, sgemm_NT.c
+[420/1394] Generating strdsm.jdf
+[421/1394] Generating dgemm_NT.h, dgemm_NT.c
+[422/1394] Generating sgemm_TT.h, sgemm_TT.c
+[423/1394] Generating dtrdsm.jdf
+[424/1394] Generating dgemm_TT.h, dgemm_TT.c
+[425/1394] Generating sgemm_NN_summa.h, sgemm_NN_summa.c
+[426/1394] Generating sgemm_TN_summa.h, sgemm_TN_summa.c
+[427/1394] Generating dgemm_TN_summa.h, dgemm_TN_summa.c
+[428/1394] Generating strmdm.jdf
+[429/1394] Generating dgemm_NN_summa.h, dgemm_NN_summa.c
+[430/1394] Generating sgemm_NT_summa.h, sgemm_NT_summa.c
+[431/1394] Generating dgemm_NT_summa.h, dgemm_NT_summa.c
+[432/1394] Generating sgemm_TT_summa.h, sgemm_TT_summa.c
+[433/1394] Generating dgemm_TT_summa.h, dgemm_TT_summa.c
+[434/1394] Generating ssymm.h, ssymm.c
+[435/1394] Generating dsymm.h, dsymm.c
+[436/1394] Generating sgemm_NN_gpu.h, sgemm_NN_gpu.c
+[437/1394] Generating dgemm_NN_gpu.h, dgemm_NN_gpu.c
+[438/1394] Generating ssyr2k_LN.h, ssyr2k_LN.c
+[439/1394] Generating dsyr2k_LN.h, dsyr2k_LN.c
+[440/1394] Generating ssyr2k_LT.h, ssyr2k_LT.c
+[441/1394] Generating dsyr2k_LT.h, dsyr2k_LT.c
+[442/1394] Generating ssyr2k_UN.h, ssyr2k_UN.c
+[443/1394] Generating dsyr2k_UN.h, dsyr2k_UN.c
+[444/1394] Generating ssyr2k_UT.h, ssyr2k_UT.c
+[445/1394] Generating dsyr2k_UT.h, dsyr2k_UT.c
+[446/1394] Generating ssyrk_LN.h, ssyrk_LN.c
+[447/1394] Generating dsyrk_LN.h, dsyrk_LN.c
+[448/1394] Generating ssyrk_LT.h, ssyrk_LT.c
+[449/1394] Generating dsyrk_LT.h, dsyrk_LT.c
+[450/1394] Generating ssyrk_UN.h, ssyrk_UN.c
+[451/1394] Generating dsyrk_UN.h, dsyrk_UN.c
+[452/1394] Generating ssyrk_UT.h, ssyrk_UT.c
+[453/1394] Generating dsyrk_UT.h, dsyrk_UT.c
+[454/1394] Generating strmm_LLN.h, strmm_LLN.c
+[455/1394] Generating dtrmdm.jdf
+[456/1394] Generating dtrmm_LLN.h, dtrmm_LLN.c
+[457/1394] Generating strmm_LLT.h, strmm_LLT.c
+[458/1394] Generating dtrmm_LLT.h, dtrmm_LLT.c
+[459/1394] Generating strmm_LUN.h, strmm_LUN.c
+[460/1394] Generating dtrmm_LUN.h, dtrmm_LUN.c
+[461/1394] Generating strmm_LUT.h, strmm_LUT.c
+[462/1394] Generating dtrmm_LUT.h, dtrmm_LUT.c
+[463/1394] Generating strmm_RLN.h, strmm_RLN.c
+[464/1394] Generating dtrmm_RLN.h, dtrmm_RLN.c
+[465/1394] Generating strmm_RLT.h, strmm_RLT.c
+[466/1394] Generating strmm_RUN.h, strmm_RUN.c
+[467/1394] Generating dtrmm_RLT.h, dtrmm_RLT.c
+[468/1394] Generating dtrmm_RUN.h, dtrmm_RUN.c
+[469/1394] Generating dtrmm_RUT.h, dtrmm_RUT.c
+[470/1394] Generating strsm_LLN.h, strsm_LLN.c
+[471/1394] Generating strmm_RUT.h, strmm_RUT.c
+[472/1394] Generating dtrsm_LLN.h, dtrsm_LLN.c
+[473/1394] Generating strsm_LLT.h, strsm_LLT.c
+[474/1394] Generating dtrsm_LLT.h, dtrsm_LLT.c
+[475/1394] Generating strsm_LUN.h, strsm_LUN.c
+[476/1394] Generating dtrsm_LUN.h, dtrsm_LUN.c
+[477/1394] Generating strsm_LUT.h, strsm_LUT.c
+[478/1394] Generating dtrsm_LUT.h, dtrsm_LUT.c
+[479/1394] Generating strsm_RLN.h, strsm_RLN.c
+[480/1394] Generating dtrsm_RLN.h, dtrsm_RLN.c
+[481/1394] Generating strsm_RUN.h, strsm_RUN.c
+[482/1394] Generating strsm_RLT.h, strsm_RLT.c
+[483/1394] Generating dtrsm_RLT.h, dtrsm_RLT.c
+[484/1394] Generating dtrsm_RUN.h, dtrsm_RUN.c
+[485/1394] Generating strsm_RUT.h, strsm_RUT.c
+[486/1394] Generating sger.h, sger.c
+[487/1394] Generating dtrsm_RUT.h, dtrsm_RUT.c
+[488/1394] Generating dger.h, dger.c
+[489/1394] Generating spotrf_U.h, spotrf_U.c
+[490/1394] Generating spotrf_L.h, spotrf_L.c
+[491/1394] Generating dpotrf_L.h, dpotrf_L.c
+[492/1394] Generating strtri_L.h, strtri_L.c
+[493/1394] Generating dpotrf_U.h, dpotrf_U.c
+[494/1394] Generating dtrtri_L.h, dtrtri_L.c
+[495/1394] Generating strtri_U.h, strtri_U.c
+[496/1394] Generating dtrtri_U.h, dtrtri_U.c
+[497/1394] Generating slauum_L.h, slauum_L.c
+[498/1394] Generating dlauum_L.h, dlauum_L.c
+[499/1394] Generating slauum_U.h, slauum_U.c
+[500/1394] Generating dlauum_U.h, dlauum_U.c
+[501/1394] Generating sgelqf.h, sgelqf.c
+[502/1394] Generating dgelqf.h, dgelqf.c
+[503/1394] Generating spoinv_L.h, spoinv_L.c
+[504/1394] Generating dpoinv_L.h, dpoinv_L.c
+[505/1394] Generating sorgqr.h, sorgqr.c
+[506/1394] Generating spoinv_U.h, spoinv_U.c
+[507/1394] Generating sgeqrf.h, sgeqrf.c
+[508/1394] Generating dpoinv_U.h, dpoinv_U.c
+[509/1394] Generating dgeqrf.h, dgeqrf.c
+[510/1394] Generating dorgqr.h, dorgqr.c
+[511/1394] Generating sorglq.h, sorglq.c
+[512/1394] Generating dorglq.h, dorglq.c
+[513/1394] Generating sormqr_LC.h, sormqr_LC.c
+[514/1394] Generating dormqr_LC.h, dormqr_LC.c
+[515/1394] Generating sormqr_LN.h, sormqr_LN.c
+[516/1394] Generating sormqr_RN.h, sormqr_RN.c
+[517/1394] Generating dormqr_RN.h, dormqr_RN.c
+[518/1394] Generating sormqr_RC.h, sormqr_RC.c
+[519/1394] Generating dormqr_LN.h, dormqr_LN.c
+[520/1394] Generating dormqr_RC.h, dormqr_RC.c
+[521/1394] Generating sormlq_LC.h, sormlq_LC.c
+[522/1394] Generating dormlq_LC.h, dormlq_LC.c
+[523/1394] Generating sormlq_LN.h, sormlq_LN.c
+[524/1394] Generating dormlq_LN.h, dormlq_LN.c
+[525/1394] Generating sormlq_RN.h, sormlq_RN.c
+[526/1394] Generating dormlq_RN.h, dormlq_RN.c
+[527/1394] Generating sormlq_RC.h, sormlq_RC.c
+[528/1394] Generating dormlq_RC.h, dormlq_RC.c
+[529/1394] Generating sgeqrf_param.h, sgeqrf_param.c
+[530/1394] Generating sorgqr_param.h, sorgqr_param.c
+[531/1394] Generating dgeqrf_param.h, dgeqrf_param.c
+[532/1394] Generating sgelqf_param.h, sgelqf_param.c
+[533/1394] Generating dorgqr_param.h, dorgqr_param.c
+[534/1394] Generating dgelqf_param.h, dgelqf_param.c
+[535/1394] Generating sorglq_param.h, sorglq_param.c
+[536/1394] Generating dorglq_param.h, dorglq_param.c
+[537/1394] Generating sormqr_param_LC.h, sormqr_param_LC.c
+[538/1394] Generating dormqr_param_LC.h, dormqr_param_LC.c
+[539/1394] Generating sormqr_param_LN.h, sormqr_param_LN.c
+[540/1394] Generating dormqr_param_LN.h, dormqr_param_LN.c
+[541/1394] Generating sormqr_param_RN.h, sormqr_param_RN.c
+[542/1394] Generating dormqr_param_RN.h, dormqr_param_RN.c
+[543/1394] Generating sormqr_param_RC.h, sormqr_param_RC.c
+[544/1394] Generating dormqr_param_RC.h, dormqr_param_RC.c
+[545/1394] Generating sormlq_param_LC.h, sormlq_param_LC.c
+[546/1394] Generating dormlq_param_LC.h, dormlq_param_LC.c
+[547/1394] Generating dormlq_param_LN.h, dormlq_param_LN.c
+[548/1394] Generating sormlq_param_LN.h, sormlq_param_LN.c
+[549/1394] Generating sormlq_param_RN.h, sormlq_param_RN.c
+[550/1394] Generating sgeqrfr_geqrt.h, sgeqrfr_geqrt.c
+[551/1394] Generating sgeqrfr_unmqr.h, sgeqrfr_unmqr.c
+[552/1394] Generating dgeqrfr_geqrt.h, dgeqrfr_geqrt.c
+[553/1394] Generating dgeqrfr_unmqr.h, dgeqrfr_unmqr.c
+[554/1394] Generating sgeqrfr_tsqrt.h, sgeqrfr_tsqrt.c
+[555/1394] Generating dgeqrfr_tsqrt.h, dgeqrfr_tsqrt.c
+[556/1394] Generating sgeqrfr_tsmqr.h, sgeqrfr_tsmqr.c
+[557/1394] Generating dgeqrfr_tsmqr.h, dgeqrfr_tsmqr.c
+[558/1394] Generating dormlq_param_RN.h, dormlq_param_RN.c
+[559/1394] Generating sormlq_param_RC.h, sormlq_param_RC.c
+[560/1394] Generating dormlq_param_RC.h, dormlq_param_RC.c
+[561/1394] Generating sgetrf_1d.h, sgetrf_1d.c
+[562/1394] Generating dgetrf_1d.h, dgetrf_1d.c
+[563/1394] Generating sgetrf_incpiv.h, sgetrf_incpiv.c
+[564/1394] Generating dgetrf_nopiv.h, dgetrf_nopiv.c
+[565/1394] Generating strsmpl_incpiv.h, strsmpl_incpiv.c
+[566/1394] Generating sgetrf_nopiv.h, sgetrf_nopiv.c
+[567/1394] Generating dtrsmpl_incpiv.h, dtrsmpl_incpiv.c
+[568/1394] Generating dgetrf_incpiv.h, dgetrf_incpiv.c
+[569/1394] Generating dgetrf_ptgpanel.h, dgetrf_ptgpanel.c
+[570/1394] Generating sgebmm.h, sgebmm.c
+[571/1394] Generating strsmpl_ptgpanel.h, strsmpl_ptgpanel.c
+[572/1394] Generating dtrsmpl_ptgpanel.h, dtrsmpl_ptgpanel.c
+[573/1394] Generating dgebmm.h, dgebmm.c
+[574/1394] Generating sgebut.h, sgebut.c
+[575/1394] Generating dgebut.h, dgebut.c
+[576/1394] Generating sgetrf_ptgpanel.h, sgetrf_ptgpanel.c
+[577/1394] Generating strsmpl_qrf.h, strsmpl_qrf.c
+[578/1394] Generating dtrsmpl_qrf.h, dtrsmpl_qrf.c
+[579/1394] Generating ssytrf.h, ssytrf.c
+[580/1394] Generating dsytrf.h, dsytrf.c
+[581/1394] Generating sgetrf_qrf.h, sgetrf_qrf.c
+[582/1394] Generating ssbrdt.h, ssbrdt.c
+[583/1394] Generating dsbrdt.h, dsbrdt.c
+[584/1394] Generating dgetrf_qrf.h, dgetrf_qrf.c
+[585/1394] Generating ssybut.h, ssybut.c
+[586/1394] Generating dsybut.h, dsybut.c
+[587/1394] Generating strdsm.h, strdsm.c
+[588/1394] Generating dtrdsm.h, dtrdsm.c
+[589/1394] Generating strmdm.h, strmdm.c
+[590/1394] Generating ssytrd_b2s.h, ssytrd_b2s.c
+[591/1394] Generating dtrmdm.h, dtrmdm.c
+[592/1394] Generating dsytrd_b2s.h, dsytrd_b2s.c
+[593/1394] Generating map2.h, map2.c
+[594/1394] Generating dsyrbt_L.h, dsyrbt_L.c
+[595/1394] Generating ssyrbt_L.h, ssyrbt_L.c
+[596/1394] Generating dsytrd_h2b_L.h, dsytrd_h2b_L.c
+[597/1394] Generating sgebrd_ge2gb.h, sgebrd_ge2gb.c
+[598/1394] Generating ssytrd_h2b_L.h, ssytrd_h2b_L.c
+[599/1394] Generating dgebrd_ge2gb.h, dgebrd_ge2gb.c
+[600/1394] Building C object parsec/parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute.c.o
+[601/1394] Linking Fortran static library parsec/parsec/libparsec.a
+[602/1394] Generating core_dasum.c
+[603/1394] Generating core_sasum.c
+[604/1394] Generating core_damax.c
+[605/1394] Generating core_samax.c
+[606/1394] Generating core_dgeadd.c
+[607/1394] Generating core_sgeadd.c
+[608/1394] Generating core_dgelqt.c
+[609/1394] Generating core_sgelqt.c
+[610/1394] Generating core_sgemdm.c
+[611/1394] Generating core_dgemdm.c
+[612/1394] Generating core_dgemm.c
+[613/1394] Generating core_sgemm.c
+[614/1394] Generating core_dgemv.c
+[615/1394] Generating core_sgemv.c
+[616/1394] Generating core_dgeqrt.c
+[617/1394] Generating core_sgeqrt.c
+[618/1394] Generating core_dgessm.c
+[619/1394] Generating core_sgessm.c
+[620/1394] Generating core_dgessq.c
+[621/1394] Generating core_sgessq.c
+[622/1394] Generating core_dgetf2_nopiv.c
+[623/1394] Generating core_sgetf2_nopiv.c
+[624/1394] Generating core_dgetrf_incpiv.c
+[625/1394] Generating core_sgetrf_incpiv.c
+[626/1394] Generating core_dgetrf_nopiv.c
+[627/1394] Generating core_sgetrf_nopiv.c
+[628/1394] Generating core_dgetrf_reclap.c
+[629/1394] Generating core_sgetrf_reclap.c
+[630/1394] Generating core_dgetrf_rectil.c
+[631/1394] Generating core_sgetrf_rectil.c
+[632/1394] Generating core_dsybut.c
+[633/1394] Generating core_ssybut.c
+[634/1394] Generating core_dsyrfb.c
+[635/1394] Generating core_ssyrfb.c
+[636/1394] Generating core_dsydrk.c
+[637/1394] Generating core_ssydrk.c
+[638/1394] Generating core_dlacpy.c
+[639/1394] Generating core_dsytrf2_nopiv.c
+[640/1394] Generating core_ssytrf2_nopiv.c
+[641/1394] Generating core_dsytrf_nopiv.c
+[642/1394] Generating core_ssytrf_nopiv.c
+[643/1394] Generating core_slacpy.c
+[644/1394] Generating core_dlange.c
+[645/1394] Generating core_slange.c
+[646/1394] Generating core_slansy.c
+[647/1394] Generating core_dlansy.c
+[648/1394] Generating core_slantr.c
+[649/1394] Generating core_dlantr.c
+[650/1394] Generating core_dlaset.c
+[651/1394] Generating core_slaset.c
+[652/1394] Generating core_slaswp.c
+[653/1394] Generating core_slatro.c
+[654/1394] Generating core_dlatro.c
+[655/1394] Generating core_dlauum.c
+[656/1394] Generating core_dlaswp.c
+[657/1394] Generating core_slauum.c
+[658/1394] Generating core_dpamm.c
+[659/1394] Generating core_spamm.c
+[660/1394] Generating core_dparfb.c
+[661/1394] Generating core_sparfb.c
+[662/1394] Generating core_dpemv.c
+[663/1394] Generating core_dplgsy.c
+[664/1394] Generating core_splgsy.c
+[665/1394] Generating core_spemv.c
+[666/1394] Generating core_splrnt.c
+[667/1394] Generating core_dplrnt.c
+[668/1394] Generating core_dpltmg_circul.c
+[669/1394] Generating core_spltmg_chebvand.c
+[670/1394] Generating core_dpltmg.c
+[671/1394] Generating core_spltmg_circul.c
+[672/1394] Generating core_dpltmg_condex.c
+[673/1394] Generating core_spltmg_condex.c
+[674/1394] Generating core_dpltmg_fiedler.c
+[675/1394] Generating core_spltmg.c
+[676/1394] Generating core_spltmg_fiedler.c
+[677/1394] Generating core_dpltmg_hankel.c
+[678/1394] Generating core_spltmg_hankel.c
+[679/1394] Generating core_dpltmg_toeppd.c
+[680/1394] Generating core_spltmg_toeppd.c
+[681/1394] Generating core_dpltmg_chebvand.c
+[682/1394] Generating core_dpotrf.c
+[683/1394] Generating core_dssssm.c
+[684/1394] Generating core_spotrf.c
+[685/1394] Generating core_dshift.c
+[686/1394] Generating core_sshift.c
+[687/1394] Generating core_dsymm.c
+[688/1394] Generating core_sssssm.c
+[689/1394] Generating core_ssymm.c
+[690/1394] Generating core_dsyr2k.c
+[691/1394] Generating core_dsyrk.c
+[692/1394] Generating core_ssyr2k.c
+[693/1394] Generating core_ssyrk.c
+[694/1394] Generating core_ssyssq.c
+[695/1394] Generating core_dsyssq.c
+[696/1394] Generating core_dtradd.c
+[697/1394] Generating core_stradd.c
+[698/1394] Generating core_dtrasm.c
+[699/1394] Generating core_strasm.c
+[700/1394] Generating core_dtrmdm.c
+[701/1394] Generating core_strmdm.c
+[702/1394] Generating core_dtrsm.c
+[703/1394] Generating core_strsm.c
+[704/1394] Generating core_dtrdv.c
+[705/1394] Generating core_strdv.c
+[706/1394] Generating core_strmm.c
+[707/1394] Generating core_strssq.c
+[708/1394] Generating core_dtrssq.c
+[709/1394] Generating core_dtrtri.c
+[710/1394] Generating core_strtri.c
+[711/1394] Generating core_dtslqt.c
+[712/1394] Generating core_dtrmm.c
+[713/1394] Generating core_stslqt.c
+[714/1394] Generating core_dtsmlq.c
+[715/1394] Generating core_stsmlq_sytra1.c
+[716/1394] Generating core_dtsmlq_sytra1.c
+[717/1394] Generating core_dtsmqr.c
+[718/1394] Generating core_stsmlq.c
+[719/1394] Generating core_stsmqr.c
+[720/1394] Generating core_stsmqr_corner.c
+[721/1394] Generating core_dtsqrt.c
+[722/1394] Generating core_dtsmqr_sytra1.c
+[723/1394] Generating core_dtsmqr_corner.c
+[724/1394] Generating core_stsmqr_sytra1.c
+[725/1394] Generating core_dttlqt.c
+[726/1394] Generating core_ststrf.c
+[727/1394] Generating core_sttlqt.c
+[728/1394] Generating core_dtstrf.c
+[729/1394] Generating core_stsqrt.c
+[730/1394] Generating core_dttmlq.c
+[731/1394] Generating core_sttmlq.c
+[732/1394] Generating core_dttmqr.c
+[733/1394] Generating core_sttmqr.c
+[734/1394] Generating core_dttqrt.c
+[735/1394] Generating core_sttqrt.c
+[736/1394] Generating core_dormlq.c
+[737/1394] Generating core_sormqr.c
+[738/1394] Generating core_dormqr.c
+[739/1394] Generating core_cgessq.c
+[740/1394] Generating core_sormlq.c
+[741/1394] Generating core_zgessq.c
+[742/1394] Generating core_dlag2z.c
+[743/1394] Generating core_slag2c.c
+[744/1394] Generating dplasma_cuda_stsmqr.c
+[745/1394] Generating dplasma_cuda_dtsmqr.c
+[746/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/global.c.o
+[747/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgemm.c.o
+[748/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgelqt.c.o
+[749/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgemm.c.o
+[750/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/descriptor.c.o
+[751/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgelqt.c.o
+[752/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgemdm.c.o
+[753/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgeadd.c.o
+[754/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgemdm.c.o
+[755/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgeadd.c.o
+[756/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/primes.c.o
+[757/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dasum.c.o
+[758/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_damax.c.o
+[759/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sasum.c.o
+[760/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_samax.c.o
+[761/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgemv.c.o
+[762/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgemv.c.o
+[763/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgeqrt.c.o
+[764/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgessm.c.o
+[765/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgeqrt.c.o
+[766/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgessm.c.o
+[767/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgessq.c.o
+[768/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgessq.c.o
+[769/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgetrf_incpiv.c.o
+[770/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgetf2_nopiv.c.o
+[771/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgetf2_nopiv.c.o
+[772/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgetrf_nopiv.c.o
+[773/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgetrf_incpiv.c.o
+[774/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgetrf_nopiv.c.o
+[775/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/gkkleader.c.o
+[776/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssytrf2_nopiv.c.o
+[777/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsyrfb.c.o
+[778/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsytrf2_nopiv.c.o
+[779/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgetrf_reclap.c.o
+[780/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlacpy.c.o
+[781/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgetrf_reclap.c.o
+[782/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssyrfb.c.o
+[783/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slacpy.c.o
+[784/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsytrf_nopiv.c.o
+[785/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssytrf_nopiv.c.o
+[786/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsydrk.c.o
+[787/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlansy.c.o
+[788/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slange.c.o
+[789/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlange.c.o
+[790/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slansy.c.o
+[791/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlaset.c.o
+[792/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slaset.c.o
+[793/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssydrk.c.o
+[794/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlantr.c.o
+[795/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsybut.c.o
+[796/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slantr.c.o
+[797/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssybut.c.o
+[798/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlauum.c.o
+[799/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlatro.c.o
+[800/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slauum.c.o
+[801/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slatro.c.o
+[802/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlaswp.c.o
+[803/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slaswp.c.o
+[804/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dgetrf_rectil.c.o
+[805/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dparfb.c.o
+[806/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sparfb.c.o
+[807/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpamm.c.o
+[808/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spamm.c.o
+[809/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpemv.c.o
+[810/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spemv.c.o
+[811/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dplgsy.c.o
+[812/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sgetrf_rectil.c.o
+[813/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_splrnt.c.o
+[814/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_splgsy.c.o
+[815/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dplrnt.c.o
+[816/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg_circul.c.o
+[817/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg_chebvand.c.o
+[818/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg_circul.c.o
+[819/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg_condex.c.o
+[820/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg_chebvand.c.o
+[821/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg_condex.c.o
+[822/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg_hankel.c.o
+[823/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg_hankel.c.o
+[824/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spotrf.c.o
+[825/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpotrf.c.o
+[826/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg_fiedler.c.o
+[827/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg_fiedler.c.o
+[828/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg_toeppd.c.o
+[829/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg_toeppd.c.o
+[830/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sshift.c.o
+[831/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssymm.c.o
+[832/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sssssm.c.o
+[833/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsymm.c.o
+[834/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsyr2k.c.o
+[835/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dshift.c.o
+[836/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssyr2k.c.o
+[837/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssyrk.c.o
+[838/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dssssm.c.o
+[839/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsyrk.c.o
+[840/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ssyssq.c.o
+[841/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dpltmg.c.o
+[842/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stradd.c.o
+[843/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_spltmg.c.o
+[844/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dsyssq.c.o
+[845/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtradd.c.o
+[846/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strmm.c.o
+[847/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strmdm.c.o
+[848/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrmm.c.o
+[849/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrmdm.c.o
+[850/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrasm.c.o
+[851/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrsm.c.o
+[852/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strasm.c.o
+[853/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strsm.c.o
+[854/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strtri.c.o
+[855/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrtri.c.o
+[856/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strssq.c.o
+[857/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtslqt.c.o
+[858/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrssq.c.o
+[859/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stslqt.c.o
+[860/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtsmlq_sytra1.c.o
+[861/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtsmlq.c.o
+[862/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stsmlq.c.o
+[863/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stsmlq_sytra1.c.o
+[864/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stsmqr.c.o
+[865/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtsmqr.c.o
+[866/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtsmqr_sytra1.c.o
+[867/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtsqrt.c.o
+[868/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stsmqr_corner.c.o
+[869/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stsqrt.c.o
+[870/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_stsmqr_sytra1.c.o
+[871/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtsmqr_corner.c.o
+[872/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dttmlq.c.o
+[873/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dttlqt.c.o
+[874/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtrdv.c.o
+[875/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dtstrf.c.o
+[876/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sttmlq.c.o
+[877/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dttmqr.c.o
+[878/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sttmqr.c.o
+[879/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sttlqt.c.o
+[880/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dttqrt.c.o
+[881/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dormlq.c.o
+[882/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sormqr.c.o
+[883/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sttqrt.c.o
+[884/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_ststrf.c.o
+[885/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dormqr.c.o
+[886/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_strdv.c.o
+[887/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_sormlq.c.o
+[888/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_zgessq.c.o
+[889/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_slag2c.c.o
+[890/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_dlag2z.c.o
+[891/1394] Building C object src/cores/CMakeFiles/dplasma_cores.dir/core_cgessq.c.o
+[892/1394] Generating strsm.c
+[893/1394] Generating sgemm.c
+[894/1394] Generating ssyrk.c
+[895/1394] Generating dsyrk.c
+[896/1394] Generating spotrf.c
+[897/1394] Building C object src/cores/CMakeFiles/dplasma_cores_cuda.dir/dplasma_cuda_dtsmqr.c.o
+[898/1394] Generating dpotrf.c
+[899/1394] Generating dgemm.c
+[900/1394] Generating dtrsm.c
+[901/1394] Building C object src/cores/CMakeFiles/dplasma_cores_cuda.dir/dplasma_cuda_stsmqr.c.o
+[902/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/ssyrk.c.o
+[903/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/sgemm.c.o
+[904/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/dsyrk.c.o
+[905/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/dtrsm.c.o
+[906/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/strsm.c.o
+[907/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/dpotrf.c.o
+[908/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/dgemm.c.o
+[909/1394] Building C object src/dtd_wrappers/CMakeFiles/dplasma_dtd.dir/spotrf.c.o
+[910/1394] Generating dlanm2_wrapper.c
+[911/1394] Generating slansy_wrapper.c
+[912/1394] Generating slacpy_wrapper.c
+[913/1394] Generating dlacpy_wrapper.c
+[914/1394] Generating slascal_wrapper.c
+[915/1394] Generating sgeadd_wrapper.c
+[916/1394] Generating dgeadd_wrapper.c
+[917/1394] Generating dlange_wrapper.c
+[918/1394] Generating dlansy_wrapper.c
+[919/1394] Generating slantr_wrapper.c
+[920/1394] Generating dlantr_wrapper.c
+[921/1394] Generating slanm2_wrapper.c
+[922/1394] Generating dlascal_wrapper.c
+[923/1394] Generating slaset_wrapper.c
+[924/1394] Generating dlaset_wrapper.c
+[925/1394] Generating slange_wrapper.c
+[926/1394] Generating dlaswp_wrapper.c
+[927/1394] Generating splgsy_wrapper.c
+[928/1394] Generating slaswp_wrapper.c
+[929/1394] Generating dplrnt_wrapper.c
+[930/1394] Generating splrnt_wrapper.c
+[931/1394] Generating slatms_wrapper.c
+[932/1394] Generating sprint_wrapper.c
+[933/1394] Generating spltmg_wrapper.c
+[934/1394] Generating dpltmg_wrapper.c
+[935/1394] Generating dprint_wrapper.c
+[936/1394] Generating ssymm_wrapper.c
+[937/1394] Generating dsymm_wrapper.c
+[938/1394] Generating dlatms_wrapper.c
+[939/1394] Generating dgemm_wrapper.c
+[940/1394] Generating sgemm_wrapper.c
+[941/1394] Generating dplgsy_wrapper.c
+[942/1394] Generating ssyrk_wrapper.c
+[943/1394] Generating dsyrk_wrapper.c
+[944/1394] Generating dsyr2k_wrapper.c
+[945/1394] Generating dtrmm_wrapper.c
+[946/1394] Generating sposv_wrapper.c
+[947/1394] Generating dtrsm_wrapper.c
+[948/1394] Generating dger_wrapper.c
+[949/1394] Generating strsm_wrapper.c
+[950/1394] Generating spotrf_wrapper.c
+[951/1394] Generating spotrs_wrapper.c
+[952/1394] Generating dpotrf_wrapper.c
+[953/1394] Generating dpotrs_wrapper.c
+[954/1394] Generating ssyr2k_wrapper.c
+[955/1394] Generating dposv_wrapper.c
+[956/1394] Generating strmm_wrapper.c
+[957/1394] Generating sger_wrapper.c
+[958/1394] Generating strtri_wrapper.c
+[959/1394] Generating dlauum_wrapper.c
+[960/1394] Generating slauum_wrapper.c
+[961/1394] Generating dpotri_wrapper.c
+[962/1394] Generating spotri_wrapper.c
+[963/1394] Generating dpoinv_wrapper.c
+[964/1394] Generating dgelqf_wrapper.c
+[965/1394] Generating dtrtri_wrapper.c
+[966/1394] Generating spoinv_wrapper.c
+[967/1394] Generating sgelqf_wrapper.c
+[968/1394] Generating sgelqs_wrapper.c
+[969/1394] Generating dgelqs_wrapper.c
+[970/1394] Generating sgels_wrapper.c
+[971/1394] Generating sgeqrf_wrapper.c
+[972/1394] Generating dgels_wrapper.c
+[973/1394] Generating dgeqrf_wrapper.c
+[974/1394] Generating sgeqrs_wrapper.c
+[975/1394] Generating sorglq_wrapper.c
+[976/1394] Generating sorgqr_wrapper.c
+[977/1394] Generating dgeqrs_wrapper.c
+[978/1394] Generating dorglq_wrapper.c
+[979/1394] Generating dormlq_wrapper.c
+[980/1394] Generating dormqr_wrapper.c
+[981/1394] Generating sormqr_wrapper.c
+[982/1394] Generating sgeqrf_param_wrapper.c
+[983/1394] Generating dgeqrf_param_wrapper.c
+[984/1394] Generating sgeqrs_param_wrapper.c
+[985/1394] Generating dgeqrs_param_wrapper.c
+[986/1394] Generating sorgqr_param_wrapper.c
+[987/1394] Generating dorgqr_wrapper.c
+[988/1394] Generating dorgqr_param_wrapper.c
+[989/1394] Generating sormlq_wrapper.c
+[990/1394] Generating sormqr_param_wrapper.c
+[991/1394] Generating sgelqf_param_wrapper.c
+[992/1394] Generating dormqr_param_wrapper.c
+[993/1394] Generating dgelqf_param_wrapper.c
+[994/1394] Generating sgelqs_param_wrapper.c
+[995/1394] Generating dgelqs_param_wrapper.c
+[996/1394] Generating sorglq_param_wrapper.c
+[997/1394] Generating dorglq_param_wrapper.c
+[998/1394] Generating sormlq_param_wrapper.c
+[999/1394] Generating dormlq_param_wrapper.c
+[1000/1394] Generating sgesv_incpiv_wrapper.c
+[1001/1394] Generating sgesv_1d_wrapper.c
+[1002/1394] Generating dgesv_incpiv_wrapper.c
+[1003/1394] Generating dgesv_1d_wrapper.c
+[1004/1394] Generating dgetrf_incpiv_wrapper.c
+[1005/1394] Generating sgetrf_incpiv_wrapper.c
+[1006/1394] Generating sgetrf_nopiv_wrapper.c
+[1007/1394] Generating dgetrf_nopiv_wrapper.c
+[1008/1394] Generating sgetrf_ptgpanel_wrapper.c
+[1009/1394] Generating sgetrf_qrf_wrapper.c
+[1010/1394] Generating dgetrf_qrf_wrapper.c
+[1011/1394] Generating sgetrf_1d_wrapper.c
+[1012/1394] Generating sgetrs_wrapper.c
+[1013/1394] Generating dgetrs_wrapper.c
+[1014/1394] Generating dgetrf_ptgpanel_wrapper.c
+[1015/1394] Generating sgetrs_incpiv_wrapper.c
+[1016/1394] Generating dgetrf_1d_wrapper.c
+[1017/1394] Generating strsmpl_incpiv_wrapper.c
+[1018/1394] Generating dgetrs_incpiv_wrapper.c
+[1019/1394] Generating dtrsmpl_incpiv_wrapper.c
+[1020/1394] Generating strsmpl_qrf_wrapper.c
+[1021/1394] Generating dtrsmpl_qrf_wrapper.c
+[1022/1394] Generating strsmpl_ptgpanel_wrapper.c
+[1023/1394] Generating dtrsmpl_ptgpanel_wrapper.c
+[1024/1394] Generating dplasma_scheck.c
+[1025/1394] Generating dplasma_dcheck.c
+[1026/1394] Generating ssbrdt_wrapper.c
+[1027/1394] Generating sgebrd_ge2gb_wrapper.c
+[1028/1394] Generating dgebrd_ge2gb_wrapper.c
+[1029/1394] Generating dsbrdt_wrapper.c
+[1030/1394] Generating ssyrbt_wrapper.c
+[1031/1394] Generating dsyrbt_wrapper.c
+[1032/1394] Generating ssytrd_wrapper.c
+[1033/1394] Generating dsytrd_wrapper.c
+[1034/1394] Generating ssybut_wrapper.c
+[1035/1394] Generating dsybut_wrapper.c
+[1036/1394] Generating ssytrf_wrapper.c
+[1037/1394] Generating dsytrf_wrapper.c
+[1038/1394] Generating ssytrs_wrapper.c
+[1039/1394] Generating dsytrs_wrapper.c
+[1040/1394] Generating strdsm_wrapper.c
+[1041/1394] Generating dtrdsm_wrapper.c
+[1042/1394] Generating ssyev_wrapper.c
+[1043/1394] Generating dsyev_wrapper.c
+[1044/1394] Building C object src/CMakeFiles/dplasma.dir/dlansy_wrapper.c.o
+[1045/1394] Building C object src/CMakeFiles/dplasma.dir/slansy_wrapper.c.o
+[1046/1394] Building C object src/CMakeFiles/dplasma.dir/dlantr_wrapper.c.o
+[1047/1394] Building C object src/CMakeFiles/dplasma.dir/dlanm2_wrapper.c.o
+[1048/1394] Building C object src/CMakeFiles/dplasma.dir/slantr_wrapper.c.o
+[1049/1394] Building C object src/CMakeFiles/dplasma.dir/slanm2_wrapper.c.o
+[1050/1394] Building C object src/CMakeFiles/dplasma.dir/slacpy_wrapper.c.o
+[1051/1394] Building C object src/CMakeFiles/dplasma.dir/dlange_wrapper.c.o
+[1052/1394] Building C object src/CMakeFiles/dplasma.dir/slange_wrapper.c.o
+[1053/1394] Building C object src/CMakeFiles/dplasma.dir/sgeadd_wrapper.c.o
+[1054/1394] Building C object src/CMakeFiles/dplasma.dir/dlacpy_wrapper.c.o
+[1055/1394] Building C object src/CMakeFiles/dplasma.dir/dgeadd_wrapper.c.o
+[1056/1394] Building C object src/CMakeFiles/dplasma.dir/slascal_wrapper.c.o
+[1057/1394] Building C object src/CMakeFiles/dplasma.dir/dlaset_wrapper.c.o
+[1058/1394] Building C object src/CMakeFiles/dplasma.dir/dlascal_wrapper.c.o
+[1059/1394] Building C object src/CMakeFiles/dplasma.dir/slaset_wrapper.c.o
+[1060/1394] Building C object src/CMakeFiles/dplasma.dir/slaswp_wrapper.c.o
+[1061/1394] Building C object src/CMakeFiles/dplasma.dir/dlaswp_wrapper.c.o
+[1062/1394] Building C object src/CMakeFiles/dplasma.dir/slatms_wrapper.c.o
+[1063/1394] Building C object src/CMakeFiles/dplasma.dir/dlatms_wrapper.c.o
+[1064/1394] Building C object src/CMakeFiles/dplasma.dir/sprint_wrapper.c.o
+[1065/1394] Building C object src/CMakeFiles/dplasma.dir/dsymm_wrapper.c.o
+[1066/1394] Building C object src/CMakeFiles/dplasma.dir/dprint_wrapper.c.o
+[1067/1394] Building C object src/CMakeFiles/dplasma.dir/splgsy_wrapper.c.o
+[1068/1394] Building C object src/CMakeFiles/dplasma.dir/dplgsy_wrapper.c.o
+[1069/1394] Building C object src/CMakeFiles/dplasma.dir/splrnt_wrapper.c.o
+[1070/1394] Building C object src/CMakeFiles/dplasma.dir/ssymm_wrapper.c.o
+[1071/1394] Building C object src/CMakeFiles/dplasma.dir/spltmg_wrapper.c.o
+[1072/1394] Building C object src/CMakeFiles/dplasma.dir/dpltmg_wrapper.c.o
+[1073/1394] Building C object src/CMakeFiles/dplasma.dir/dplrnt_wrapper.c.o
+[1074/1394] Building C object src/CMakeFiles/dplasma.dir/ssyr2k_wrapper.c.o
+[1075/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_wrapper.c.o
+[1076/1394] Building C object src/CMakeFiles/dplasma.dir/dsyr2k_wrapper.c.o
+[1077/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_wrapper.c.o
+[1078/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrk_wrapper.c.o
+[1079/1394] Building C object src/CMakeFiles/dplasma.dir/sger_wrapper.c.o
+[1080/1394] Building C object src/CMakeFiles/dplasma.dir/dposv_wrapper.c.o
+[1081/1394] Building C object src/CMakeFiles/dplasma.dir/dger_wrapper.c.o
+[1082/1394] Building C object src/CMakeFiles/dplasma.dir/sposv_wrapper.c.o
+[1083/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrk_wrapper.c.o
+[1084/1394] Building C object src/CMakeFiles/dplasma.dir/dpotrs_wrapper.c.o
+[1085/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_wrapper.c.o
+[1086/1394] Building C object src/CMakeFiles/dplasma.dir/spotrs_wrapper.c.o
+[1087/1394] Building C object src/CMakeFiles/dplasma.dir/strtri_wrapper.c.o
+[1088/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_wrapper.c.o
+[1089/1394] Building C object src/CMakeFiles/dplasma.dir/dpotrf_wrapper.c.o
+[1090/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_wrapper.c.o
+[1091/1394] Building C object src/CMakeFiles/dplasma.dir/dtrtri_wrapper.c.o
+[1092/1394] Building C object src/CMakeFiles/dplasma.dir/spotrf_wrapper.c.o
+[1093/1394] Building C object src/CMakeFiles/dplasma.dir/spotri_wrapper.c.o
+[1094/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_wrapper.c.o
+[1095/1394] Building C object src/CMakeFiles/dplasma.dir/slauum_wrapper.c.o
+[1096/1394] Building C object src/CMakeFiles/dplasma.dir/dlauum_wrapper.c.o
+[1097/1394] Building C object src/CMakeFiles/dplasma.dir/dpotri_wrapper.c.o
+[1098/1394] Building C object src/CMakeFiles/dplasma.dir/sgelqs_wrapper.c.o
+[1099/1394] Building C object src/CMakeFiles/dplasma.dir/spoinv_wrapper.c.o
+[1100/1394] Building C object src/CMakeFiles/dplasma.dir/dpoinv_wrapper.c.o
+[1101/1394] Building C object src/CMakeFiles/dplasma.dir/dgelqf_wrapper.c.o
+[1102/1394] Building C object src/CMakeFiles/dplasma.dir/sgelqf_wrapper.c.o
+[1103/1394] Building C object src/CMakeFiles/dplasma.dir/dgels_wrapper.c.o
+[1104/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrs_wrapper.c.o
+[1105/1394] Building C object src/CMakeFiles/dplasma.dir/dgelqs_wrapper.c.o
+[1106/1394] Building C object src/CMakeFiles/dplasma.dir/sgels_wrapper.c.o
+[1107/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrs_wrapper.c.o
+[1108/1394] Building C object src/CMakeFiles/dplasma.dir/sorglq_wrapper.c.o
+[1109/1394] Building C object src/CMakeFiles/dplasma.dir/dorglq_wrapper.c.o
+[1110/1394] Building C object src/CMakeFiles/dplasma.dir/dorgqr_wrapper.c.o
+[1111/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_wrapper.c.o
+[1112/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_wrapper.c.o
+[1113/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrf_wrapper.c.o
+[1114/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_wrapper.c.o
+[1115/1394] Building C object src/CMakeFiles/dplasma.dir/sorgqr_wrapper.c.o
+[1116/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_wrapper.c.o
+[1117/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrs_param_wrapper.c.o
+[1118/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrf_wrapper.c.o
+[1119/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrs_param_wrapper.c.o
+[1120/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrf_param_wrapper.c.o
+[1121/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrf_param_wrapper.c.o
+[1122/1394] Building C object src/CMakeFiles/dplasma.dir/sorgqr_param_wrapper.c.o
+[1123/1394] Building C object src/CMakeFiles/dplasma.dir/dorgqr_param_wrapper.c.o
+[1124/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_param_wrapper.c.o
+[1125/1394] Building C object src/CMakeFiles/dplasma.dir/sgelqs_param_wrapper.c.o
+[1126/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_param_wrapper.c.o
+[1127/1394] Building C object src/CMakeFiles/dplasma.dir/dgelqs_param_wrapper.c.o
+[1128/1394] Building C object src/CMakeFiles/dplasma.dir/dgesv_incpiv_wrapper.c.o
+[1129/1394] Building C object src/CMakeFiles/dplasma.dir/dgelqf_param_wrapper.c.o
+[1130/1394] Building C object src/CMakeFiles/dplasma.dir/sgelqf_param_wrapper.c.o
+[1131/1394] Building C object src/CMakeFiles/dplasma.dir/sgesv_incpiv_wrapper.c.o
+[1132/1394] Building C object src/CMakeFiles/dplasma.dir/sorglq_param_wrapper.c.o
+[1133/1394] Building C object src/CMakeFiles/dplasma.dir/dgesv_1d_wrapper.c.o
+[1134/1394] Building C object src/CMakeFiles/dplasma.dir/sgesv_1d_wrapper.c.o
+[1135/1394] Building C object src/CMakeFiles/dplasma.dir/dorglq_param_wrapper.c.o
+[1136/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_param_wrapper.c.o
+[1137/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_param_wrapper.c.o
+[1138/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_incpiv_wrapper.c.o
+[1139/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_incpiv_wrapper.c.o
+[1140/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_nopiv_wrapper.c.o
+[1141/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_ptgpanel_wrapper.c.o
+[1142/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_nopiv_wrapper.c.o
+[1143/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_ptgpanel_wrapper.c.o
+[1144/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrs_wrapper.c.o
+[1145/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrs_incpiv_wrapper.c.o
+[1146/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrs_incpiv_wrapper.c.o
+[1147/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrs_wrapper.c.o
+[1148/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_qrf_wrapper.c.o
+[1149/1394] Building C object src/CMakeFiles/dplasma.dir/strsmpl_incpiv_wrapper.c.o
+[1150/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_qrf_wrapper.c.o
+[1151/1394] Building C object src/CMakeFiles/dplasma.dir/strsmpl_qrf_wrapper.c.o
+[1152/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_1d_wrapper.c.o
+[1153/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_1d_wrapper.c.o
+[1154/1394] Building C object src/CMakeFiles/dplasma.dir/strsmpl_ptgpanel_wrapper.c.o
+[1155/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsmpl_incpiv_wrapper.c.o
+[1156/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsmpl_ptgpanel_wrapper.c.o
+[1157/1394] Building C object src/CMakeFiles/dplasma.dir/dplasma_scheck.c.o
+[1158/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsmpl_qrf_wrapper.c.o
+[1159/1394] Building C object src/CMakeFiles/dplasma.dir/dplasma_dcheck.c.o
+[1160/1394] Building C object src/CMakeFiles/dplasma.dir/sgebrd_ge2gb_wrapper.c.o
+[1161/1394] Building C object src/CMakeFiles/dplasma.dir/dgebrd_ge2gb_wrapper.c.o
+[1162/1394] Building C object src/CMakeFiles/dplasma.dir/ssbrdt_wrapper.c.o
+[1163/1394] Building C object src/CMakeFiles/dplasma.dir/dsbrdt_wrapper.c.o
+[1164/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrbt_wrapper.c.o
+[1165/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrbt_wrapper.c.o
+[1166/1394] Building C object src/CMakeFiles/dplasma.dir/dtrdsm_wrapper.c.o
+[1167/1394] Building C object src/CMakeFiles/dplasma.dir/strdsm_wrapper.c.o
+[1168/1394] Building C object src/CMakeFiles/dplasma.dir/ssytrs_wrapper.c.o
+[1169/1394] Building C object src/CMakeFiles/dplasma.dir/dsytrd_wrapper.c.o
+[1170/1394] Building C object src/CMakeFiles/dplasma.dir/ssytrd_wrapper.c.o
+[1171/1394] Building C object src/CMakeFiles/dplasma.dir/dsytrf_wrapper.c.o
+[1172/1394] Building C object src/CMakeFiles/dplasma.dir/ssyev_wrapper.c.o
+[1173/1394] Building C object src/CMakeFiles/dplasma.dir/ssytrf_wrapper.c.o
+[1174/1394] Building C object src/CMakeFiles/dplasma.dir/dsyev_wrapper.c.o
+[1175/1394] Building C object src/CMakeFiles/dplasma.dir/dsybut_wrapper.c.o
+[1176/1394] Building C object src/CMakeFiles/dplasma.dir/dsytrs_wrapper.c.o
+[1177/1394] Building C object src/CMakeFiles/dplasma.dir/ssybut_wrapper.c.o
+[1178/1394] Building C object src/CMakeFiles/dplasma.dir/dplasmaaux.c.o
+/home/qcao3/dplasma/build-combo/src-after-null/src/dplasmaaux.c: In function 'dplasma_advise_data_on_device_ops_2D':
+/home/qcao3/dplasma/build-combo/src-after-null/src/dplasmaaux.c:194:31: warning: unused parameter '_A' [-Wunused-parameter]
+  194 |                         void *_A, parsec_matrix_uplo_t uplo,
+      |                         ~~~~~~^~
+[1179/1394] Building C object src/CMakeFiles/dplasma.dir/utils/dplasma_info.c.o
+[1180/1394] Building C object src/CMakeFiles/dplasma.dir/utils/dplasma_arena_datatype.c.o
+[1181/1394] Building C object src/CMakeFiles/dplasma.dir/butterfly_map.c.o
+[1182/1394] Building C object src/CMakeFiles/dplasma.dir/dplasma_systolic_qr.c.o
+[1183/1394] Building C object src/CMakeFiles/dplasma.dir/cuda/lapack_cuda_stage_in.c.o
+[1184/1394] Building C object src/CMakeFiles/dplasma.dir/utils/dplasma_lapack_adtt.c.o
+[1185/1394] Building C object src/CMakeFiles/dplasma.dir/map2_wrapper.c.o
+[1186/1394] Building C object src/CMakeFiles/dplasma.dir/dplasmaaux_cuda.c.o
+[1187/1394] Building C object src/CMakeFiles/dplasma.dir/dplasma_hqr_dbg.c.o
+[1188/1394] Building C object src/CMakeFiles/dplasma.dir/dplasma_hqr.c.o
+[1189/1394] Building C object src/CMakeFiles/dplasma.dir/spltmg_chebvand.c.o
+[1190/1394] Building C object src/CMakeFiles/dplasma.dir/dlaswp.c.o
+[1191/1394] Building C object src/CMakeFiles/dplasma.dir/dpltmg_chebvand.c.o
+[1192/1394] Building C object src/CMakeFiles/dplasma.dir/dpltmg_fiedler.c.o
+[1193/1394] Building C object src/CMakeFiles/dplasma.dir/spltmg_fiedler.c.o
+[1194/1394] Building C object src/CMakeFiles/dplasma.dir/slaswp.c.o
+[1195/1394] Building C object src/CMakeFiles/dplasma.dir/spltmg_hankel.c.o
+[1196/1394] Building C object src/CMakeFiles/dplasma.dir/slange_frb_cyclic.c.o
+[1197/1394] Building C object src/CMakeFiles/dplasma.dir/dlange_one_cyclic.c.o
+[1198/1394] Building C object src/CMakeFiles/dplasma.dir/dpltmg_hankel.c.o
+[1199/1394] Building C object src/CMakeFiles/dplasma.dir/dlange_frb_cyclic.c.o
+[1200/1394] Building C object src/CMakeFiles/dplasma.dir/slange_one_cyclic.c.o
+[1201/1394] Building C object src/CMakeFiles/dplasma.dir/spltmg_toeppd.c.o
+[1202/1394] Building C object src/CMakeFiles/dplasma.dir/dpltmg_toeppd.c.o
+[1203/1394] Building C object src/CMakeFiles/dplasma.dir/sprint.c.o
+[1204/1394] Building C object src/CMakeFiles/dplasma.dir/dprint.c.o
+[1205/1394] Building C object src/CMakeFiles/dplasma.dir/dlansy.c.o
+[1206/1394] Building C object src/CMakeFiles/dplasma.dir/slansy.c.o
+[1207/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_NN.c.o
+[1208/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_NN.c.o
+[1209/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_TN.c.o
+[1210/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_TN.c.o
+[1211/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_NT.c.o
+[1212/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_TT.c.o
+[1213/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_TT.c.o
+[1214/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_NT.c.o
+[1215/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_NN_summa.c.o
+[1216/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_NN_summa.c.o
+[1217/1394] Building C object src/CMakeFiles/dplasma.dir/slanm2.c.o
+[1218/1394] Building C object src/CMakeFiles/dplasma.dir/dlanm2.c.o
+[1219/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_TN_summa.c.o
+[1220/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_NT_summa.c.o
+[1221/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_TN_summa.c.o
+[1222/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_NT_summa.c.o
+[1223/1394] Building C object src/CMakeFiles/dplasma.dir/dsymm.c.o
+[1224/1394] Building C object src/CMakeFiles/dplasma.dir/ssymm.c.o
+[1225/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_TT_summa.c.o
+[1226/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_TT_summa.c.o
+[1227/1394] Building C object src/CMakeFiles/dplasma.dir/ssyr2k_LN.c.o
+[1228/1394] Building C object src/CMakeFiles/dplasma.dir/dsyr2k_LN.c.o
+[1229/1394] Building C object src/CMakeFiles/dplasma.dir/ssyr2k_LT.c.o
+[1230/1394] Building C object src/CMakeFiles/dplasma.dir/ssyr2k_UN.c.o
+[1231/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrk_LN.c.o
+[1232/1394] Building C object src/CMakeFiles/dplasma.dir/dsyr2k_UN.c.o
+[1233/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrk_LN.c.o
+[1234/1394] Building C object src/CMakeFiles/dplasma.dir/ssyr2k_UT.c.o
+[1235/1394] Building C object src/CMakeFiles/dplasma.dir/dsyr2k_LT.c.o
+[1236/1394] Building C object src/CMakeFiles/dplasma.dir/sgemm_NN_gpu.c.o
+[1237/1394] Building C object src/CMakeFiles/dplasma.dir/dsyr2k_UT.c.o
+[1238/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrk_LT.c.o
+[1239/1394] Building C object src/CMakeFiles/dplasma.dir/dgemm_NN_gpu.c.o
+[1240/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrk_LT.c.o
+[1241/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrk_UN.c.o
+[1242/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrk_UN.c.o
+[1243/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrk_UT.c.o
+[1244/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrk_UT.c.o
+[1245/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_LLN.c.o
+[1246/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_LLN.c.o
+[1247/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_LLT.c.o
+[1248/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_LUN.c.o
+[1249/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_LLT.c.o
+[1250/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_LUN.c.o
+[1251/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_LUT.c.o
+[1252/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_RLN.c.o
+[1253/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_LUT.c.o
+[1254/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_RLN.c.o
+[1255/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_RLT.c.o
+[1256/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_RLT.c.o
+[1257/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_RUN.c.o
+[1258/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_RUN.c.o
+[1259/1394] Building C object src/CMakeFiles/dplasma.dir/strmm_RUT.c.o
+[1260/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmm_RUT.c.o
+[1261/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_LLN.c.o
+[1262/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_LLT.c.o
+[1263/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_LUN.c.o
+[1264/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_LLN.c.o
+[1265/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_LUN.c.o
+[1266/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_LUT.c.o
+[1267/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_LLT.c.o
+[1268/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_LUT.c.o
+[1269/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_RLN.c.o
+[1270/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_RLT.c.o
+[1271/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_RLT.c.o
+[1272/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_RLN.c.o
+[1273/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_RUN.c.o
+[1274/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_RUN.c.o
+[1275/1394] Building C object src/CMakeFiles/dplasma.dir/sger.c.o
+[1276/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsm_RUT.c.o
+[1277/1394] Building C object src/CMakeFiles/dplasma.dir/strsm_RUT.c.o
+[1278/1394] Building C object src/CMakeFiles/dplasma.dir/dger.c.o
+[1279/1394] Building C object src/CMakeFiles/dplasma.dir/dpotrf_L.c.o
+[1280/1394] Building C object src/CMakeFiles/dplasma.dir/spotrf_U.c.o
+[1281/1394] Building C object src/CMakeFiles/dplasma.dir/spotrf_L.c.o
+[1282/1394] Building C object src/CMakeFiles/dplasma.dir/dpotrf_U.c.o
+[1283/1394] Building C object src/CMakeFiles/dplasma.dir/dtrtri_U.c.o
+[1284/1394] Building C object src/CMakeFiles/dplasma.dir/slauum_U.c.o
+[1285/1394] Building C object src/CMakeFiles/dplasma.dir/slauum_L.c.o
+[1286/1394] Building C object src/CMakeFiles/dplasma.dir/strtri_U.c.o
+[1287/1394] Building C object src/CMakeFiles/dplasma.dir/dtrtri_L.c.o
+[1288/1394] Building C object src/CMakeFiles/dplasma.dir/strtri_L.c.o
+[1289/1394] Building C object src/CMakeFiles/dplasma.dir/dlauum_L.c.o
+[1290/1394] Building C object src/CMakeFiles/dplasma.dir/dlauum_U.c.o
+[1291/1394] Building C object src/CMakeFiles/dplasma.dir/dgelqf.c.o
+[1292/1394] Building C object src/CMakeFiles/dplasma.dir/sgelqf.c.o
+[1293/1394] Building C object src/CMakeFiles/dplasma.dir/sorglq.c.o
+[1294/1394] Building C object src/CMakeFiles/dplasma.dir/dorglq.c.o
+[1295/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_LC.c.o
+[1296/1394] Building C object src/CMakeFiles/dplasma.dir/dorgqr.c.o
+[1297/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_LC.c.o
+[1298/1394] Building C object src/CMakeFiles/dplasma.dir/sorgqr.c.o
+[1299/1394] Building C object src/CMakeFiles/dplasma.dir/spoinv_L.c.o
+[1300/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_LN.c.o
+[1301/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_LN.c.o
+[1302/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrf.c.o
+[1303/1394] Building C object src/CMakeFiles/dplasma.dir/spoinv_U.c.o
+[1304/1394] Building C object src/CMakeFiles/dplasma.dir/dpoinv_L.c.o
+[1305/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrf.c.o
+[1306/1394] Building C object src/CMakeFiles/dplasma.dir/dpoinv_U.c.o
+[1307/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_RN.c.o
+[1308/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_RN.c.o
+[1309/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_RC.c.o
+[1310/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_RC.c.o
+[1311/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_LN.c.o
+[1312/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_LC.c.o
+[1313/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_LN.c.o
+[1314/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_LC.c.o
+[1315/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_RN.c.o
+[1316/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_RN.c.o
+[1317/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_RC.c.o
+[1318/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_RC.c.o
+[1319/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrf_param.c.o
+[1320/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrf_param.c.o
+[1321/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_param_RN.c.o
+[1322/1394] Building C object src/CMakeFiles/dplasma.dir/sorgqr_param.c.o
+[1323/1394] Building C object src/CMakeFiles/dplasma.dir/dgelqf_param.c.o
+[1324/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_param_LN.c.o
+[1325/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_param_LC.c.o
+[1326/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_param_LC.c.o
+[1327/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_param_LN.c.o
+[1328/1394] Building C object src/CMakeFiles/dplasma.dir/dorgqr_param.c.o
+[1329/1394] Building C object src/CMakeFiles/dplasma.dir/sgelqf_param.c.o
+[1330/1394] Building C object src/CMakeFiles/dplasma.dir/sormqr_param_RC.c.o
+[1331/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_param_RN.c.o
+[1332/1394] Building C object src/CMakeFiles/dplasma.dir/dorglq_param.c.o
+[1333/1394] Building C object src/CMakeFiles/dplasma.dir/sorglq_param.c.o
+[1334/1394] Building C object src/CMakeFiles/dplasma.dir/dormqr_param_RC.c.o
+[1335/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrfr_geqrt.c.o
+[1336/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrfr_unmqr.c.o
+[1337/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrfr_unmqr.c.o
+[1338/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrfr_geqrt.c.o
+[1339/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrfr_tsqrt.c.o
+[1340/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrfr_tsqrt.c.o
+[1341/1394] Building C object src/CMakeFiles/dplasma.dir/sgeqrfr_tsmqr.c.o
+[1342/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_param_LC.c.o
+[1343/1394] Building C object src/CMakeFiles/dplasma.dir/dgeqrfr_tsmqr.c.o
+[1344/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_param_RC.c.o
+[1345/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_param_LC.c.o
+[1346/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_param_RN.c.o
+[1347/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_param_RC.c.o
+[1348/1394] Building C object src/CMakeFiles/dplasma.dir/dormlq_param_LN.c.o
+[1349/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_param_LN.c.o
+[1350/1394] Building C object src/CMakeFiles/dplasma.dir/sormlq_param_RN.c.o
+[1351/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsmpl_incpiv.c.o
+[1352/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_nopiv.c.o
+[1353/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_nopiv.c.o
+[1354/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_incpiv.c.o
+[1355/1394] Building C object src/CMakeFiles/dplasma.dir/strsmpl_incpiv.c.o
+[1356/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_incpiv.c.o
+[1357/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_1d.c.o
+[1358/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_1d.c.o
+[1359/1394] Building C object src/CMakeFiles/dplasma.dir/sgebmm.c.o
+[1360/1394] Building C object src/CMakeFiles/dplasma.dir/dgebmm.c.o
+[1361/1394] Building C object src/CMakeFiles/dplasma.dir/dgebut.c.o
+[1362/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsmpl_ptgpanel.c.o
+[1363/1394] Building C object src/CMakeFiles/dplasma.dir/sgebut.c.o
+[1364/1394] Building C object src/CMakeFiles/dplasma.dir/strsmpl_ptgpanel.c.o
+[1365/1394] Building C object src/CMakeFiles/dplasma.dir/dtrsmpl_qrf.c.o
+[1366/1394] Building C object src/CMakeFiles/dplasma.dir/strsmpl_qrf.c.o
+[1367/1394] Building C object src/CMakeFiles/dplasma.dir/ssbrdt.c.o
+[1368/1394] Building C object src/CMakeFiles/dplasma.dir/dsbrdt.c.o
+[1369/1394] Building C object src/CMakeFiles/dplasma.dir/ssytrf.c.o
+[1370/1394] Building C object src/CMakeFiles/dplasma.dir/dsytrf.c.o
+[1371/1394] Building C object src/CMakeFiles/dplasma.dir/strdsm.c.o
+[1372/1394] Building C object src/CMakeFiles/dplasma.dir/ssybut.c.o
+[1373/1394] Building C object src/CMakeFiles/dplasma.dir/dsybut.c.o
+[1374/1394] Building C object src/CMakeFiles/dplasma.dir/ssytrd_b2s.c.o
+[1375/1394] Building C object src/CMakeFiles/dplasma.dir/dsytrd_b2s.c.o
+[1376/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_ptgpanel.c.o
+[1377/1394] Building C object src/CMakeFiles/dplasma.dir/strmdm.c.o
+[1378/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_ptgpanel.c.o
+[1379/1394] Building C object src/CMakeFiles/dplasma.dir/dtrdsm.c.o
+[1380/1394] Building C object src/CMakeFiles/dplasma.dir/dtrmdm.c.o
+[1381/1394] Building C object tests/CMakeFiles/dplasma_tests_common.dir/common.c.o
+[1382/1394] Building C object src/CMakeFiles/dplasma.dir/dgetrf_qrf.c.o
+[1383/1394] Building C object src/CMakeFiles/dplasma.dir/sgetrf_qrf.c.o
+[1384/1394] Building C object src/CMakeFiles/dplasma.dir/map2.c.o
+[1385/1394] Building C object src/CMakeFiles/dplasma.dir/ssyrbt_L.c.o
+[1386/1394] Building C object src/CMakeFiles/dplasma.dir/dsyrbt_L.c.o
+[1387/1394] Building C object src/CMakeFiles/dplasma.dir/dsytrd_h2b_L.c.o
+[1388/1394] Building C object src/CMakeFiles/dplasma.dir/ssytrd_h2b_L.c.o
+[1389/1394] Building C object src/CMakeFiles/dplasma.dir/sgebrd_ge2gb.c.o
+[1390/1394] Building C object src/CMakeFiles/dplasma.dir/dgebrd_ge2gb.c.o
+[1391/1394] Linking Fortran static library src/libdplasma.a
+[1392/1394] Generating testing_dpotrf.c
+[1393/1394] Building C object tests/CMakeFiles/testing_dpotrf.dir/testing_dpotrf.c.o
+[1394/1394] Linking Fortran executable tests/testing_dpotrf

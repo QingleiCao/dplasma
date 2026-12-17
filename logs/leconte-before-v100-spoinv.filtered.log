@@ -1,0 +1,10 @@
+# filtered from leconte-before-v100-spoinv.log (1100243356 bytes): lines matching the two repeated warnings are counted, not kept
+# count cusolverDnSpotrf INTERNAL_ERROR lines: 3957709
+# count "falling back to another incarnation" lines: 3957709
+# declined task: 3957709 GPU[1:cuda(0)]: potrf_spotrf(0)[0]<44> keys = {0} {tp: 6} cannot run
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 1 (8+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ MB x NB              : 320 x 320

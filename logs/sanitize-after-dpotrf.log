@@ -1,0 +1,137 @@
+========= COMPUTE-SANITIZER
+========= Program hit CUDA_ERROR_INVALID_CONTEXT (error 201) due to "invalid device context" on CUDA API call to cuCtxGetDevice.
+=========     Saved host backtrace up to driver entry point at error
+=========     Host Frame:cuCtxGetDevice [0x326e2f]
+=========                in /lib64/libcuda.so.1
+=========     Host Frame:uct_cuda_base_query_devices_common in base/cuda_iface.c:22 [0x6c93]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/ucx/libuct_cuda.so.0
+=========     Host Frame:uct_md_query_tl_resources in base/uct_md.c:128 [0x14601]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libuct.so.0
+=========     Host Frame:ucp_add_component_resources in core/ucp_context.c:1498 [0x24732]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucp.so.0
+=========     Host Frame:ucp_fill_resources in core/ucp_context.c:1717 [0x2608c]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucp.so.0
+=========     Host Frame:ucp_init_version in core/ucp_context.c:2161 [0x2745e]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucp.so.0
+=========     Host Frame:mca_pml_ucx_open [0x201c91]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:mca_base_framework_components_open [0x3ca71]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+=========     Host Frame:mca_pml_base_open [0x1fd716]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:mca_base_framework_open [0x3d5a4]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+=========     Host Frame:ompi_mpi_instance_init_common [0x91a5a]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_instance_init [0x92753]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_init [0x8a2a6]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:PMPI_Init_thread [0xb8edf]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:setup_parsec [0x93b0]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+=========     Host Frame:main [0x7d88]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+=========     Host Frame:__libc_start_call_main [0x2a60f]
+=========                in /lib64/libc.so.6
+=========     Host Frame:__libc_start_main [0x2a6bf]
+=========                in /lib64/libc.so.6
+=========     Host Frame:_start [0x8f04]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+========= 
+========= Program hit CUDA_ERROR_INVALID_CONTEXT (error 201) due to "invalid device context" on CUDA API call to cuCtxGetDevice.
+=========     Saved host backtrace up to driver entry point at error
+=========     Host Frame:cuCtxGetDevice [0x326e2f]
+=========                in /lib64/libcuda.so.1
+=========     Host Frame:uct_cuda_base_query_devices_common in base/cuda_iface.c:22 [0x6c93]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/ucx/libuct_cuda.so.0
+=========     Host Frame:uct_md_query_tl_resources in base/uct_md.c:128 [0x14601]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libuct.so.0
+=========     Host Frame:ucp_add_component_resources in core/ucp_context.c:1498 [0x24732]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucp.so.0
+=========     Host Frame:ucp_fill_resources in core/ucp_context.c:1717 [0x2608c]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucp.so.0
+=========     Host Frame:ucp_init_version in core/ucp_context.c:2161 [0x2745e]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucp.so.0
+=========     Host Frame:mca_pml_ucx_open [0x201c91]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:mca_base_framework_components_open [0x3ca71]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+=========     Host Frame:mca_pml_base_open [0x1fd716]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:mca_base_framework_open [0x3d5a4]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+=========     Host Frame:ompi_mpi_instance_init_common [0x91a5a]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_instance_init [0x92753]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_init [0x8a2a6]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:PMPI_Init_thread [0xb8edf]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:setup_parsec [0x93b0]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+=========     Host Frame:main [0x7d88]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+=========     Host Frame:__libc_start_call_main [0x2a60f]
+=========                in /lib64/libc.so.6
+=========     Host Frame:__libc_start_main [0x2a6bf]
+=========                in /lib64/libc.so.6
+=========     Host Frame:_start [0x8f04]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+========= 
+#+++++ cores detected       : 36
+#+++++ nodes x cores + gpu  : 1 x 36 + 1 (36+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 960 x 960 x 1
+#+++++ MB x NB              : 320 x 320
+[1797484796.382447] [methane:1477513:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[****] TIME(s)      0.05251 : dpotrf	PxQxg=   1 1   1 NB=  320 N=     960 :       5.624932 gflops - ENQ&PROG&DEST      0.05412 :       5.457980 gflops - ENQ      0.00048 - DEST      0.00112
+========= Program hit CUDA_ERROR_HOST_MEMORY_NOT_REGISTERED (error 713) due to "pointer does not correspond to a registered memory region" on CUDA API call to cuMemHostUnregister.
+=========     Saved host backtrace up to driver entry point at error
+=========     Host Frame:cuMemHostUnregister [0x32a6af]
+=========                in /lib64/libcuda.so.1
+=========     Host Frame:accelerator_cuda_finalize [0x2321]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/openmpi/mca_accelerator_cuda.so
+=========     Host Frame:opal_finalize_cleanup_domain [0x35ef9]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+=========     Host Frame:opal_finalize [0x2904e]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80
+=========     Host Frame:ompi_rte_finalize [0x8ea9a]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_instance_finalize_common [0x9140a]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_instance_finalize [0x9297c]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:ompi_mpi_finalize [0x8af5e]
+=========                in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40
+=========     Host Frame:cleanup_parsec [0xa48a]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+=========     Host Frame:main [0x8690]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+=========     Host Frame:__libc_start_call_main [0x2a60f]
+=========                in /lib64/libc.so.6
+=========     Host Frame:__libc_start_main [0x2a6bf]
+=========                in /lib64/libc.so.6
+=========     Host Frame:_start [0x8f04]
+=========                in /home/qcao3/dplasma/build-combo/cuda-after/tests/testing_dpotrf
+========= 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |       306 |  85.71 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |        51 |  14.29 |    37.81MB |      21.41MB( 56.61)  |       0.00 B(  0.00)  |    24.84MB |    14.38MB( 57.86)  |           0  | cuda(0)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |       357 | 100.00 |    37.81MB |      21.41MB( 56.61)  |       0.00 B(  0.00)  |    24.84MB |    14.38MB( 57.86)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1 
+   0        -         14.38MB
+   1       21.41MB     -     
+========= ERROR SUMMARY: 3 errors

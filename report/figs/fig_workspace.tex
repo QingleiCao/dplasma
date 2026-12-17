@@ -1,0 +1,38 @@
+% Schematic (not data): the workspace stack of one GPU stream across two ztsmqr tasks.
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=1.8mm]},
+  buf/.style={draw, minimum width=13mm, minimum height=4.2mm, inner sep=0pt, fill=black!4},
+  used/.style={buf, fill=cFix!18},
+  lost/.style={buf, draw=cMaster, fill=cMaster!12, dashed},
+  empty/.style={buf, draw=black!35, fill=white, dashed, text=black!45},
+  lbl/.style={font=\scriptsize\itshape, text=black!65, align=center},
+  stage/.style={font=\scriptsize\bfseries, align=center}]
+% column x positions
+\def\xa{0}\def\xb{2.55}\def\xc{5.1}\def\xd{7.65}\def\xe{10.2}
+%% ---------------- before ----------------
+\node[anchor=west, font=\small\bfseries, text=cMaster] at (-0.75,1.15) {(a) master: two pops, one push};
+\foreach \x/\t in {\xa/{stream starts}, \xb/{ztsmqr \#1 pops\\WORK, WORKC}, \xc/{ztsmqr \#1 pushes\\once}, \xd/{ztsmqr \#2 pops\\WORK}, \xe/{ztsmqr \#2 pops\\WORKC}}
+  \node[stage] at (\x,0.55) {\t};
+\node[buf]   at (\xa,-0.05) {buffer 2}; \node[buf] at (\xa,-0.5) {buffer 1};
+\node[empty] at (\xb,-0.05) {--}; \node[empty] at (\xb,-0.5) {--};
+\node[lbl] at (\xb,-1.0) {both in use};
+\node[empty] at (\xc,-0.05) {--}; \node[buf] at (\xc,-0.5) {buffer 2};
+\node[lbl, text=cMaster] at (\xc,-1.0) {buffer 1 never\\given back};
+\node[empty] at (\xd,-0.05) {--}; \node[empty] at (\xd,-0.5) {--};
+\node[lbl] at (\xd,-1.0) {gets buffer 2};
+\node[lost, minimum width=17mm, align=center, text width=17mm, minimum height=9mm] at (\xe,-0.28) {stack empty:\\abort};
+\foreach \p/\q in {\xa/\xb,\xb/\xc,\xc/\xd,\xd/\xe} \draw[->, black!50] (\p+0.75,-0.28) -- (\q-0.75,-0.28);
+%% ---------------- after ----------------
+\begin{scope}[yshift=-2.75cm]
+\node[anchor=west, font=\small\bfseries, text=cFix] at (-0.75,1.15) {(b) this PR: one push for each pop};
+\foreach \x/\t in {\xa/{stream starts}, \xb/{ztsmqr \#1 pops\\WORK, WORKC}, \xc/{ztsmqr \#1 pushes\\twice}, \xd/{ztsmqr \#2 pops\\WORK, WORKC}, \xe/{ztsmqr \#2 pushes\\twice}}
+  \node[stage] at (\x,0.55) {\t};
+\node[buf] at (\xa,-0.05) {buffer 2}; \node[buf] at (\xa,-0.5) {buffer 1};
+\node[empty] at (\xb,-0.05) {--}; \node[empty] at (\xb,-0.5) {--};
+\node[buf] at (\xc,-0.05) {buffer 2}; \node[buf] at (\xc,-0.5) {buffer 1};
+\node[empty] at (\xd,-0.05) {--}; \node[empty] at (\xd,-0.5) {--};
+\node[buf] at (\xe,-0.05) {buffer 2}; \node[buf] at (\xe,-0.5) {buffer 1};
+\foreach \p/\q in {\xa/\xb,\xb/\xc,\xc/\xd,\xd/\xe} \draw[->, black!50] (\p+0.75,-0.28) -- (\q-0.75,-0.28);
+\node[lbl, anchor=north west, text width=14.2cm, align=left] at (-0.75,-0.95)
+  {Both buffers are allocated at the stream's first pop, with the size that pop asks for. On master that is WORK's $ib\times nb$, while WORKC needs $mb\times ib$; this PR asks for $\max(mb,nb)\times ib$ in both pops (equal to master's size when $mb \le nb$).};
+\end{scope}
+\end{tikzpicture}

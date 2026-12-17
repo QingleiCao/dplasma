@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Path=scripts/fonts/,Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,enumitem,float,array}
+\usepackage{listings}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\definecolor{cMaster}{HTML}{D55E00}\definecolor{cFix}{HTML}{0072B2}
+\definecolor{cAdd}{HTML}{009E73}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,frame=lines,framesep=3pt,
+        xleftmargin=0pt,breaklines=true,showstringspaces=false}
+\lstdefinelanguage{udiff}{morecomment=[f][\color{cAdd}]{+},morecomment=[f][\color{cMaster}]{-},
+        morecomment=[f][\color{black!55}]{@@}}
+\DeclareRobustCommand{\code}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{gen/numbers_auto.tex}\input{numbers.tex}
+
+\title{\vspace{-1.5em}Four DPLASMA fixes from a fork: wrapped-collection hooks, the potrf workspace of each precision, QR's GPU workspaces, and the LU panel join\\[2pt]
+\large Technical report for ICLDisco/dplasma\#\PRnum{} (fixes ICLDisco/dplasma\#18 and \#110)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Pull request & \href{https://github.com/ICLDisco/dplasma/pull/\PRnum}{ICLDisco/dplasma\#\PRnum}, branch
+  \code{QingleiCao:fix/wrapper-potrf-geqrf-getrf}, into \code{master}\\
+Evaluated commit & \code{\EvalSha}: seven commits on \code{\BaseSha} (Table~\ref{tab:commits})\\
+Baseline & ICLDisco/dplasma master \code{\BaseSha} (13 December 2026)\\
+PaRSEC & \code{\ParsecSha}, the submodule commit of \code{\BaseSha}, in every build\\
+Replaces & QingleiCao/dplasma\#1, \#3, \#5 and \#11 (fork pull requests, closed in favour of this one)\\
+Report revision & \ReportDate, revision \ReportRev\\
+\end{tabularx}
+\end{center}
+
+%% ===================================================================
+\section{Executive summary}
+
+This pull request carries four independent fixes that were reviewed as separate pull requests in a fork of DPLASMA and are combined here for upstream. Each is small (the whole change is \DiffStat), and each removes a failure that unmodified master shows:
+
+\begin{enumerate}
+\item \textbf{Wrapped collections with NULL registration hooks} (\code{\ShaHooks}). \code{dplasma\_wrap\_data\_collection} forwards \code{register\_memory} and \code{unregister\_memory} without checking them, so a GPU taskpool on a collection that leaves them NULL (as \code{subtile} does) calls a NULL pointer. \NullhooksSummary
+\item \textbf{The potrf and poinv GPU workspace of each precision} (\code{\ShaPotrf}). Every precision sized its cuSOLVER workspace with the double-precision query. On a V100 the single-precision factorization then fails in cuSOLVER and every POTRF task declines the GPU. \PotrfSummary
+\item \textbf{QR's GPU workspaces} (\code{\ShaGeqrfPush}, \code{\ShaGeqrfTest}, \code{\ShaGeqrfSize}; fixes \#110). The CUDA and HIP bodies of \code{ztsmqr} take two workspaces from the stream and give one back, so the second \code{ztsmqr} on a stream aborts. \GeqrfSummary
+\item \textbf{The LU panel join} (\code{\ShaJoin}, \code{\ShaJoinTest}; fixes \#18). The multi-threaded panel of \code{getrf\_1d} and \code{getrf\_qrf} is released when its thread~0 returns, while the other threads may still be writing it. \GetrfSummary
+\end{enumerate}
+
+\textbf{Evidence.} Every fix was tested on this branch against master, with master's PaRSEC, on an A100 (methane) and on V100s (leconte). \SuiteSummary{} The getrf results of the fork pull request are reused, because neither the files involved nor the PaRSEC commit changed between its base and this one (Section~\ref{sec:reuse}).
+
+\textbf{Limitations.} \LimitsSummary
+
+%% ===================================================================
+\section{Background and motivation}\label{sec:background}
+
+The four defects are independent: they share no code, and they are combined only to reduce review overhead. Table~\ref{tab:commits} lists the commits and the fork pull requests they come from, each of which had its own description and, for \#11, a technical report.
+
+\input{gen/tab_commits.tex}
+
+\textbf{Wrapped collections.} DPLASMA's LAPACK-layout support wraps a user's collection (\code{src/\allowbreak utils/\allowbreak dplasma\_lapack\_adtt.c}) so that the PTG taskpools of gemm, geqrf, getrf, potrf, trmm and trsm see one interface. The wrapper's hooks forward to the original collection. PaRSEC treats a NULL \code{register\_memory} as ``nothing to register'': the code that \code{jdf2c} generates tests the pointer before calling it. The wrapper does not, so it calls through NULL when a taskpool registers its collections with a device.
+
+\textbf{The potrf workspace.} \code{zpotrf\_wrapper.c} and \code{zpoinv\_wrapper.c} ask cuSOLVER for the workspace size of the POTRF kernel when the taskpool is created on a CUDA device. They call \code{cusolverDnDpotrf\_bufferSize}. DPLASMA's precision generator rewrites only names that contain the \code{z} precision (\code{Zpotrf} becomes \code{Spotrf}, \code{Dpotrf}, \code{Cpotrf}), so every precision received the double-precision size. Table~\ref{tab:bufsize} shows that the sizes differ: single precision needs more elements than double. On an A100 the smaller workspace happens to work: the factorization is correct, and \code{compute-sanitizer} finds no access outside the workspace (Section~\ref{sec:correct}). On a V100 \code{cusolverDnSpotrf} returns \code{CUSOLVER\_STATUS\_INTERNAL\_ERROR}, and the CUDA body returns \code{PARSEC\_HOOK\_RETURN\_DISABLE}, asking PaRSEC to run the task elsewhere. With master's PaRSEC commit the task never gets there. PaRSEC clears the declined incarnation from the task's \code{chore\_mask} but leaves \code{selected\_device} set, and \code{parsec\_select\_best\_device} sends a task that already names a device straight back to that device without reading \code{chore\_mask}. So the same POTRF task declines again and again, and the factorization does not progress (Table~\ref{tab:tests}). Upstream PaRSEC fixed this in ICLDisco/parsec\#843 (merged 2 December 2026, after master's PaRSEC commit). With that fix the task does reach the CPU, where another PaRSEC defect can crash the run: the declined task is rescheduled with stale list links (found in the report for QingleiCao/dplasma\#13; QingleiCao/parsec\#65 carries a fix). Neither PaRSEC change is part of this pull request. With it, the single-precision POTRF task does not decline in the first place.
+
+\input{gen/tab_bufsize.tex}
+
+\textbf{QR's GPU workspaces.} A PaRSEC GPU stream keeps a stack of \code{PARSEC\_GPU\_MAX\_WORKSPACE} (2) scratch buffers. \code{parsec\_device\_pop\_workspace} takes one, \code{parsec\_device\_push\_workspace} gives one back, and since 2023 an empty pop is fatal in every build type. \code{ztsmqr}, the trailing update of \code{zgeqrf}, is the only DPLASMA device body that uses the stack. It pops two buffers (\code{WORK} and \code{WORKC}) and pushes one, so every stream that runs a second \code{ztsmqr} aborts with ``user requested more than 2 GPU workspaces'' (Figure~\ref{fig:workspace}a). Issue \#110 read the message as QR needing more than two buffers; it never needs more than two at a time. No test ran QR with devices enabled, which is why this went unnoticed.
+
+\textbf{The LU panel join.} Issue \#18 reports that \code{getrf\_1d} and \code{getrf\_qrf} give wrong results when several threads of a process share a core; in CI it is the intermittent ``Solution is suspicious'' of \code{dplasma\_dgetrf\_1d\_mpi}. The panel of step $k$ is one call of \code{CORE\_zgetrf\_rectil} (tile layout) or \code{CORE\_zgetrf\_reclap} (LAPACK layout), shared by the tasks \code{getrf(k, 0..nbthreads(k))} (\code{zlufacto(k, t)} in \code{getrf\_qrf}). Their threads meet at rendezvous inside the kernel. Only the task with $t=0$ has outgoing dependencies, so the panel is released when thread~0 returns. The other threads still write after the last rendezvous: in \code{rectil} each scales its own tiles of the last column of $L$, in \code{reclap} each does its share of the last swaps to the left (Figure~\ref{fig:panel}).
+
+%% ===================================================================
+\section{Design and implementation}\label{sec:design}
+
+\subsection{Wrapped collections: skip a NULL hook (\code{\ShaHooks})}
+Both forwarding hooks return \code{PARSEC\_SUCCESS} when the original collection's hook is NULL, which is what PaRSEC's generated code does for an unwrapped collection:
+\begin{lstlisting}[language=udiff]
+ static int register_memory(parsec_data_collection_t *desc, parsec_device_module_t *device)
+ {
+     dplasma_data_collection_t * ddc = (dplasma_data_collection_t *)desc;
+-    return ((parsec_data_collection_t*)ddc->dc_original)->register_memory(((parsec_data_collection_t *)ddc->dc_original), device);
++    parsec_data_collection_t *original = (parsec_data_collection_t *)ddc->dc_original;
++    if( NULL == original->register_memory ) return PARSEC_SUCCESS;
++    return original->register_memory(original, device);
+ }
+\end{lstlisting}
+\code{unregister\_memory} gets the same three lines. The alternative, installing the forwarding hook only when the original has one, would make the wrapper's behaviour depend on the state of the original at wrap time; the check at call time does not.
+
+\subsection{The potrf workspace: ask the query of the precision being built (\code{\ShaPotrf})}
+\begin{lstlisting}[language=udiff]
+-    status = cusolverDnDpotrf_bufferSize(cusolverDnHandle, dplasma_cublas_fill(uplo), nb, NULL, mb, &workspace_size);
++    status = cusolverDnZpotrf_bufferSize(cusolverDnHandle, dplasma_cublas_fill(uplo), nb, NULL, mb, &workspace_size);
+\end{lstlisting}
+in \code{zpotrf\_create\_cuda\_workspace} and \code{zpoinv\_create\_cuda\_workspace}. The generator now produces \code{cusolverDnSpotrf\_bufferSize} in the \code{s} files, \code{Dpotrf} in the \code{d} files, and so on; the element size used for the allocation (\code{sizeof(cuDoubleComplex)}) was already converted per precision. The DTD potrf (\code{src/dtd\_wrappers/zpotrf.c}) uses the generic \code{cusolverDnXpotrf\_bufferSize} with a per-precision compute type and does not have the defect.
+
+\subsection{QR: one push for each pop, one size for both buffers (\code{\ShaGeqrfPush}, \code{\ShaGeqrfSize})}
+Figure~\ref{fig:workspace} shows the stack of one stream across two \code{ztsmqr} tasks. The first commit adds the missing push in the CUDA and HIP bodies. The third commit concerns the size: a stream's buffers are all allocated at its first pop, with the size that pop asks for, and later pops do not check the size. \code{ztsmqr} asked for \code{WORK} ($ib\times nb$) first and \code{WORKC} ($mb\times ib$) second, so with tiles taller than wide ($mb>nb$) \code{WORKC} runs past its buffer. Both pops now ask for $\max(mb,nb)\times ib$; with $mb\le nb$ this is the size both buffers already had. A later \code{geqrf} on the same context with larger tiles would still get the first one's buffers, because the pop never checks the size it is given; that needs a change in PaRSEC and is not addressed here.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_workspace.tex}
+\caption{The workspace stack of one GPU stream across two \code{ztsmqr} tasks (schematic, derived from the code). (a)~On master each task pops two buffers and pushes one back; the second task finds the stack empty and PaRSEC aborts. (b)~With this pull request each pop has its push, and both pops ask for the same size.}
+\label{fig:workspace}
+\end{figure}
+
+The second commit adds \code{dplasma\_\{s,d\}geqrf\_\{1,2\}gpu\_\{cuda,hip\}\_shm} (\code{-M 1940 -N 1300 -K 97 -t 320}). $M$ and $N$ are not multiples of the tile size, so partial tiles take the device path too.
+
+\subsection{LU panel: join the panel's threads before returning (\code{\ShaJoin})}
+Both kernels end with one more \code{CORE\_zbarrier\_thread}, the rendezvous they already use internally, so that no thread returns before all are done:
+\begin{lstlisting}[language=udiff]
++    /*
++     * Only the caller with thidx 0 publishes the panel to the rest of the
++     * factorization, but every thread writes its own tiles until the end
++     * (the last column of L is scaled after the last rendezvous). Do not
++     * return before all of them are done.
++     */
++    CORE_zbarrier_thread( data, thidx, thcnt );
++
+     return info[0];
+\end{lstlisting}
+The barrier involves the same threads as the rendezvous already in the call, so it adds no co-scheduling requirement. The early returns of the kernels are argument checks that every thread of a panel takes alike, so none can leave a thread waiting. The alternative, giving every helper task an outgoing dependency to the consumers of the panel, would add $nbthreads(k)$ dependencies per step to the DAG of both algorithms for the same effect. The second commit adds \code{dplasma\_\{s,d\}getrf\_\{1d,qrf\}\_onecore\_shm}, which run the factorizations with four threads bound to core~0 (\code{--mca bind\_map 0,0,0,0}), where the race is certain on master.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/pr11/fig_panel.pdf}
+\caption{Schematic, not data; durations are illustrative (reused from the report of fork PR \#11). (a)~The panel's tasks in \code{getrf\_1d}: four tasks run one kernel call on the same tiles, and only \code{getrf(k,0)} has outgoing dependencies. (b)~On master, thread~0 returns after the last rendezvous without waiting; a helper thread that lost its core still writes its tiles after the successors started to read them. (c)~With the fix, every thread waits in a closing barrier, and the panel is released only when the last one is done.}
+\label{fig:panel}
+\end{figure}
+
+%% ===================================================================
+\input{results.tex}
+
+\end{document}

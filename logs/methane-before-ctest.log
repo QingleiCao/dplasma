@@ -1,0 +1,402 @@
+Test project /home/qcao3/dplasma/build-combo/cuda-before
+        Start 257: dplasma_blas_threadsafety
+  1/195 Test #257: dplasma_blas_threadsafety ...............   Passed    0.27 sec
+        Start 258: dplasma_sprint_shm
+  2/195 Test #258: dplasma_sprint_shm ......................   Passed    3.66 sec
+        Start 259: dplasma_slange_shm
+  3/195 Test #259: dplasma_slange_shm ......................   Passed    0.34 sec
+        Start 260: dplasma_slanm2_shm
+  4/195 Test #260: dplasma_slanm2_shm ......................   Passed    0.26 sec
+        Start 261: dplasma_sgemm_shm
+  5/195 Test #261: dplasma_sgemm_shm .......................   Passed    0.31 sec
+        Start 262: dplasma_ssymm_shm
+  6/195 Test #262: dplasma_ssymm_shm .......................   Passed    0.42 sec
+        Start 263: dplasma_strmm_shm
+  7/195 Test #263: dplasma_strmm_shm .......................   Passed    0.44 sec
+        Start 264: dplasma_strsm_shm
+  8/195 Test #264: dplasma_strsm_shm .......................   Passed    0.35 sec
+        Start 265: dplasma_ssyrk_shm
+  9/195 Test #265: dplasma_ssyrk_shm .......................   Passed    0.35 sec
+        Start 266: dplasma_ssyr2k_shm
+ 10/195 Test #266: dplasma_ssyr2k_shm ......................   Passed    0.37 sec
+        Start 267: dplasma_spotrf_shm
+ 11/195 Test #267: dplasma_spotrf_shm ......................   Passed    0.33 sec
+        Start 268: dplasma_sposv_shm
+ 12/195 Test #268: dplasma_sposv_shm .......................   Passed    0.39 sec
+        Start 269: dplasma_sgeqrf_shm
+ 13/195 Test #269: dplasma_sgeqrf_shm ......................   Passed    0.36 sec
+        Start 270: dplasma_sgelqf_shm
+ 14/195 Test #270: dplasma_sgelqf_shm ......................   Passed    0.30 sec
+        Start 271: dplasma_sormqr_shm
+ 15/195 Test #271: dplasma_sormqr_shm ......................   Passed    0.41 sec
+        Start 272: dplasma_sormlq_shm
+ 16/195 Test #272: dplasma_sormlq_shm ......................   Passed    0.32 sec
+        Start 273: dplasma_sgeqrf_hqr_shm
+ 17/195 Test #273: dplasma_sgeqrf_hqr_shm ..................   Passed    0.31 sec
+        Start 274: dplasma_sgelqf_hqr_shm
+ 18/195 Test #274: dplasma_sgelqf_hqr_shm ..................   Passed    0.43 sec
+        Start 275: dplasma_sormqr_hqr_shm
+ 19/195 Test #275: dplasma_sormqr_hqr_shm ..................   Passed    0.41 sec
+        Start 276: dplasma_sormlq_hqr_shm
+ 20/195 Test #276: dplasma_sormlq_hqr_shm ..................   Passed    0.35 sec
+        Start 277: dplasma_sgeqrf_systolic_shm
+ 21/195 Test #277: dplasma_sgeqrf_systolic_shm .............   Passed    0.32 sec
+        Start 278: dplasma_sgelqf_systolic_shm
+ 22/195 Test #278: dplasma_sgelqf_systolic_shm .............   Passed    0.41 sec
+        Start 279: dplasma_sormqr_systolic_shm
+ 23/195 Test #279: dplasma_sormqr_systolic_shm .............   Passed    0.33 sec
+        Start 280: dplasma_sormlq_systolic_shm
+ 24/195 Test #280: dplasma_sormlq_systolic_shm .............   Passed    0.34 sec
+        Start 281: dplasma_sgetrf_nopiv_shm
+ 25/195 Test #281: dplasma_sgetrf_nopiv_shm ................   Passed    0.26 sec
+        Start 282: dplasma_sgetrf_1d_shm
+ 26/195 Test #282: dplasma_sgetrf_1d_shm ...................   Passed    0.34 sec
+        Start 283: dplasma_sgetrf_ptgpanel_shm
+ 27/195 Test #283: dplasma_sgetrf_ptgpanel_shm .............   Passed    0.29 sec
+        Start 284: dplasma_sgetrf_incpiv_shm
+ 28/195 Test #284: dplasma_sgetrf_incpiv_shm ...............   Passed    0.39 sec
+        Start 285: dplasma_sgetrf_qrf_shm
+ 29/195 Test #285: dplasma_sgetrf_qrf_shm ..................   Passed    0.29 sec
+        Start 286: dplasma_sgesv_incpiv_shm
+ 30/195 Test #286: dplasma_sgesv_incpiv_shm ................   Passed    0.42 sec
+        Start 287: dplasma_spotrf_dtd_shm
+ 31/195 Test #287: dplasma_spotrf_dtd_shm ..................   Passed    0.36 sec
+        Start 288: dplasma_sgeqrf_dtd_shm
+ 32/195 Test #288: dplasma_sgeqrf_dtd_shm ..................   Passed    0.35 sec
+        Start 289: dplasma_sgetrf_incpiv_dtd_shm
+ 33/195 Test #289: dplasma_sgetrf_incpiv_dtd_shm ...........   Passed    0.36 sec
+        Start 290: dplasma_sgemm_dtd_shm
+ 34/195 Test #290: dplasma_sgemm_dtd_shm ...................   Passed    0.32 sec
+        Start 291: dplasma_sgemm_gpuprobe_cuda_shm
+ 35/195 Test #291: dplasma_sgemm_gpuprobe_cuda_shm .........   Passed    1.04 sec
+        Start 343: dplasma_dgemm_gpuprobe_cuda_shm
+ 36/195 Test #343: dplasma_dgemm_gpuprobe_cuda_shm .........   Passed    1.21 sec
+        Start 292: dplasma_spotrf_1gpu_cuda_shm
+ 37/195 Test #292: dplasma_spotrf_1gpu_cuda_shm ............   Passed    0.99 sec
+        Start 293: dplasma_spotrf_1gpu_cuda_lowmem_shm
+ 38/195 Test #293: dplasma_spotrf_1gpu_cuda_lowmem_shm .....   Passed    0.83 sec
+        Start 294: dplasma_spotrf_1gpu_cuda_~knb_shm
+ 39/195 Test #294: dplasma_spotrf_1gpu_cuda_~knb_shm .......   Passed    0.73 sec
+        Start 295: dplasma_spotrf_2gpu_cuda_shm
+ 40/195 Test #295: dplasma_spotrf_2gpu_cuda_shm ............   Passed    0.89 sec
+        Start 296: dplasma_sgemm_1gpu_cuda_shm
+ 41/195 Test #296: dplasma_sgemm_1gpu_cuda_shm .............   Passed    1.17 sec
+        Start 297: dplasma_sgemm_1gpu_cuda_~knb_shm
+ 42/195 Test #297: dplasma_sgemm_1gpu_cuda_~knb_shm ........   Passed    0.89 sec
+        Start 298: dplasma_sgemm_2gpu_cuda_shm
+ 43/195 Test #298: dplasma_sgemm_2gpu_cuda_shm .............   Passed    1.54 sec
+        Start 299: dplasma_strsm_1gpu_cuda_shm
+ 44/195 Test #299: dplasma_strsm_1gpu_cuda_shm .............   Passed    1.01 sec
+        Start 300: dplasma_strsm_2gpu_cuda_shm
+ 45/195 Test #300: dplasma_strsm_2gpu_cuda_shm .............   Passed    1.03 sec
+        Start 301: dplasma_spotrf_2gpu_cuda_evennb_shm
+ 46/195 Test #301: dplasma_spotrf_2gpu_cuda_evennb_shm .....   Passed    0.78 sec
+        Start 302: dplasma_sposv_1gpu_cuda_shm
+ 47/195 Test #302: dplasma_sposv_1gpu_cuda_shm .............   Passed    1.43 sec
+        Start 303: dplasma_sposv_2gpu_cuda_shm
+ 48/195 Test #303: dplasma_sposv_2gpu_cuda_shm .............   Passed    1.48 sec
+        Start 304: dplasma_strsm_1gpu_cuda_nrhs1_shm
+ 49/195 Test #304: dplasma_strsm_1gpu_cuda_nrhs1_shm .......   Passed    0.92 sec
+        Start 305: dplasma_strsm_2gpu_cuda_nrhs1_shm
+ 50/195 Test #305: dplasma_strsm_2gpu_cuda_nrhs1_shm .......   Passed    1.04 sec
+        Start 306: dplasma_spotrf_dtd_1gpu_cuda_shm
+ 51/195 Test #306: dplasma_spotrf_dtd_1gpu_cuda_shm ........   Passed    1.06 sec
+        Start 307: dplasma_sgemm_dtd_1gpu_cuda_shm
+ 52/195 Test #307: dplasma_sgemm_dtd_1gpu_cuda_shm .........   Passed    0.92 sec
+        Start 308: dplasma_sgemm_dtd_2gpu_cuda_shm
+ 53/195 Test #308: dplasma_sgemm_dtd_2gpu_cuda_shm .........   Passed    0.89 sec
+        Start 309: dplasma_strsm_1gpu_cuda_hostsolve_shm
+ 54/195 Test #309: dplasma_strsm_1gpu_cuda_hostsolve_shm ...   Passed    1.03 sec
+        Start 310: dplasma_dprint_shm
+ 55/195 Test #310: dplasma_dprint_shm ......................   Passed    3.65 sec
+        Start 311: dplasma_dlange_shm
+ 56/195 Test #311: dplasma_dlange_shm ......................   Passed    0.35 sec
+        Start 312: dplasma_dlanm2_shm
+ 57/195 Test #312: dplasma_dlanm2_shm ......................   Passed    0.25 sec
+        Start 313: dplasma_dgemm_shm
+ 58/195 Test #313: dplasma_dgemm_shm .......................   Passed    0.30 sec
+        Start 314: dplasma_dsymm_shm
+ 59/195 Test #314: dplasma_dsymm_shm .......................   Passed    0.41 sec
+        Start 315: dplasma_dtrmm_shm
+ 60/195 Test #315: dplasma_dtrmm_shm .......................   Passed    0.43 sec
+        Start 316: dplasma_dtrsm_shm
+ 61/195 Test #316: dplasma_dtrsm_shm .......................   Passed    0.36 sec
+        Start 317: dplasma_dsyrk_shm
+ 62/195 Test #317: dplasma_dsyrk_shm .......................   Passed    0.33 sec
+        Start 318: dplasma_dsyr2k_shm
+ 63/195 Test #318: dplasma_dsyr2k_shm ......................   Passed    0.27 sec
+        Start 319: dplasma_dpotrf_shm
+ 64/195 Test #319: dplasma_dpotrf_shm ......................   Passed    0.37 sec
+        Start 320: dplasma_dposv_shm
+ 65/195 Test #320: dplasma_dposv_shm .......................   Passed    0.40 sec
+        Start 321: dplasma_dgeqrf_shm
+ 66/195 Test #321: dplasma_dgeqrf_shm ......................   Passed    0.37 sec
+        Start 322: dplasma_dgelqf_shm
+ 67/195 Test #322: dplasma_dgelqf_shm ......................   Passed    0.29 sec
+        Start 323: dplasma_dormqr_shm
+ 68/195 Test #323: dplasma_dormqr_shm ......................   Passed    0.42 sec
+        Start 324: dplasma_dormlq_shm
+ 69/195 Test #324: dplasma_dormlq_shm ......................   Passed    0.38 sec
+        Start 325: dplasma_dgeqrf_hqr_shm
+ 70/195 Test #325: dplasma_dgeqrf_hqr_shm ..................   Passed    0.41 sec
+        Start 326: dplasma_dgelqf_hqr_shm
+ 71/195 Test #326: dplasma_dgelqf_hqr_shm ..................   Passed    0.33 sec
+        Start 327: dplasma_dormqr_hqr_shm
+ 72/195 Test #327: dplasma_dormqr_hqr_shm ..................   Passed    0.43 sec
+        Start 328: dplasma_dormlq_hqr_shm
+ 73/195 Test #328: dplasma_dormlq_hqr_shm ..................   Passed    0.31 sec
+        Start 329: dplasma_dgeqrf_systolic_shm
+ 74/195 Test #329: dplasma_dgeqrf_systolic_shm .............   Passed    0.32 sec
+        Start 330: dplasma_dgelqf_systolic_shm
+ 75/195 Test #330: dplasma_dgelqf_systolic_shm .............   Passed    0.39 sec
+        Start 331: dplasma_dormqr_systolic_shm
+ 76/195 Test #331: dplasma_dormqr_systolic_shm .............   Passed    0.32 sec
+        Start 332: dplasma_dormlq_systolic_shm
+ 77/195 Test #332: dplasma_dormlq_systolic_shm .............   Passed    0.36 sec
+        Start 333: dplasma_dgetrf_nopiv_shm
+ 78/195 Test #333: dplasma_dgetrf_nopiv_shm ................   Passed    0.27 sec
+        Start 334: dplasma_dgetrf_1d_shm
+ 79/195 Test #334: dplasma_dgetrf_1d_shm ...................   Passed    0.38 sec
+        Start 335: dplasma_dgetrf_ptgpanel_shm
+ 80/195 Test #335: dplasma_dgetrf_ptgpanel_shm .............   Passed    0.31 sec
+        Start 336: dplasma_dgetrf_incpiv_shm
+ 81/195 Test #336: dplasma_dgetrf_incpiv_shm ...............   Passed    0.40 sec
+        Start 337: dplasma_dgetrf_qrf_shm
+ 82/195 Test #337: dplasma_dgetrf_qrf_shm ..................   Passed    0.29 sec
+        Start 338: dplasma_dgesv_incpiv_shm
+ 83/195 Test #338: dplasma_dgesv_incpiv_shm ................   Passed    0.48 sec
+        Start 339: dplasma_dpotrf_dtd_shm
+ 84/195 Test #339: dplasma_dpotrf_dtd_shm ..................   Passed    0.32 sec
+        Start 340: dplasma_dgeqrf_dtd_shm
+ 85/195 Test #340: dplasma_dgeqrf_dtd_shm ..................   Passed    0.43 sec
+        Start 341: dplasma_dgetrf_incpiv_dtd_shm
+ 86/195 Test #341: dplasma_dgetrf_incpiv_dtd_shm ...........   Passed    0.39 sec
+        Start 342: dplasma_dgemm_dtd_shm
+ 87/195 Test #342: dplasma_dgemm_dtd_shm ...................   Passed    0.34 sec
+        Start 344: dplasma_dpotrf_1gpu_cuda_shm
+ 88/195 Test #344: dplasma_dpotrf_1gpu_cuda_shm ............   Passed    1.03 sec
+        Start 345: dplasma_dpotrf_1gpu_cuda_lowmem_shm
+ 89/195 Test #345: dplasma_dpotrf_1gpu_cuda_lowmem_shm .....   Passed    1.15 sec
+        Start 346: dplasma_dpotrf_1gpu_cuda_~knb_shm
+ 90/195 Test #346: dplasma_dpotrf_1gpu_cuda_~knb_shm .......   Passed    0.74 sec
+        Start 347: dplasma_dpotrf_2gpu_cuda_shm
+ 91/195 Test #347: dplasma_dpotrf_2gpu_cuda_shm ............   Passed    1.00 sec
+        Start 348: dplasma_dgemm_1gpu_cuda_shm
+ 92/195 Test #348: dplasma_dgemm_1gpu_cuda_shm .............   Passed    1.20 sec
+        Start 349: dplasma_dgemm_1gpu_cuda_~knb_shm
+ 93/195 Test #349: dplasma_dgemm_1gpu_cuda_~knb_shm ........   Passed    0.97 sec
+        Start 350: dplasma_dgemm_2gpu_cuda_shm
+ 94/195 Test #350: dplasma_dgemm_2gpu_cuda_shm .............   Passed    2.27 sec
+        Start 351: dplasma_dtrsm_1gpu_cuda_shm
+ 95/195 Test #351: dplasma_dtrsm_1gpu_cuda_shm .............   Passed    1.04 sec
+        Start 352: dplasma_dtrsm_2gpu_cuda_shm
+ 96/195 Test #352: dplasma_dtrsm_2gpu_cuda_shm .............   Passed    1.09 sec
+        Start 353: dplasma_dpotrf_2gpu_cuda_evennb_shm
+ 97/195 Test #353: dplasma_dpotrf_2gpu_cuda_evennb_shm .....   Passed    0.99 sec
+        Start 354: dplasma_dposv_1gpu_cuda_shm
+ 98/195 Test #354: dplasma_dposv_1gpu_cuda_shm .............   Passed    2.04 sec
+        Start 355: dplasma_dposv_2gpu_cuda_shm
+ 99/195 Test #355: dplasma_dposv_2gpu_cuda_shm .............   Passed    1.97 sec
+        Start 356: dplasma_dtrsm_1gpu_cuda_nrhs1_shm
+100/195 Test #356: dplasma_dtrsm_1gpu_cuda_nrhs1_shm .......   Passed    1.16 sec
+        Start 357: dplasma_dtrsm_2gpu_cuda_nrhs1_shm
+101/195 Test #357: dplasma_dtrsm_2gpu_cuda_nrhs1_shm .......   Passed    1.24 sec
+        Start 358: dplasma_dpotrf_dtd_1gpu_cuda_shm
+102/195 Test #358: dplasma_dpotrf_dtd_1gpu_cuda_shm ........   Passed    0.88 sec
+        Start 359: dplasma_dgemm_dtd_1gpu_cuda_shm
+103/195 Test #359: dplasma_dgemm_dtd_1gpu_cuda_shm .........   Passed    1.10 sec
+        Start 360: dplasma_dgemm_dtd_2gpu_cuda_shm
+104/195 Test #360: dplasma_dgemm_dtd_2gpu_cuda_shm .........   Passed    1.03 sec
+        Start 361: dplasma_dtrsm_1gpu_cuda_hostsolve_shm
+105/195 Test #361: dplasma_dtrsm_1gpu_cuda_hostsolve_shm ...   Passed    1.09 sec
+        Start 362: dplasma_sprint_mpi
+106/195 Test #362: dplasma_sprint_mpi ......................   Passed    4.28 sec
+        Start 363: dplasma_slange_mpi
+107/195 Test #363: dplasma_slange_mpi ......................   Passed    0.62 sec
+        Start 364: dplasma_slanm2_mpi
+108/195 Test #364: dplasma_slanm2_mpi ......................   Passed    0.58 sec
+        Start 365: dplasma_strmm_mpi
+109/195 Test #365: dplasma_strmm_mpi .......................   Passed    1.04 sec
+        Start 366: dplasma_strsm_mpi
+110/195 Test #366: dplasma_strsm_mpi .......................   Passed    0.81 sec
+        Start 367: dplasma_sgemm_mpi
+111/195 Test #367: dplasma_sgemm_mpi .......................   Passed    1.25 sec
+        Start 368: dplasma_sgemm_dtd_mpi
+112/195 Test #368: dplasma_sgemm_dtd_mpi ...................   Passed    1.07 sec
+        Start 369: dplasma_sgemm_dtd_2x2_mpi
+113/195 Test #369: dplasma_sgemm_dtd_2x2_mpi ...............   Passed    1.66 sec
+        Start 370: dplasma_ssymm_mpi
+114/195 Test #370: dplasma_ssymm_mpi .......................   Passed    0.72 sec
+        Start 371: dplasma_ssyrk_mpi
+115/195 Test #371: dplasma_ssyrk_mpi .......................   Passed    0.66 sec
+        Start 372: dplasma_ssyr2k_mpi
+116/195 Test #372: dplasma_ssyr2k_mpi ......................   Passed    0.74 sec
+        Start 373: dplasma_spotrf_mpi
+117/195 Test #373: dplasma_spotrf_mpi ......................   Passed    0.82 sec
+        Start 374: dplasma_spotrf_dtd_mpi
+118/195 Test #374: dplasma_spotrf_dtd_mpi ..................   Passed    0.57 sec
+        Start 375: dplasma_spotrf_dtd_untied_mpi
+119/195 Test #375: dplasma_spotrf_dtd_untied_mpi ...........   Passed    0.70 sec
+        Start 376: dplasma_sposv_mpi
+120/195 Test #376: dplasma_sposv_mpi .......................   Passed    2.22 sec
+        Start 377: dplasma_sgeqrf_mpi
+121/195 Test #377: dplasma_sgeqrf_mpi ......................   Passed    1.22 sec
+        Start 378: dplasma_sgeqrf_dtd_mpi
+122/195 Test #378: dplasma_sgeqrf_dtd_mpi ..................   Passed    0.96 sec
+        Start 379: dplasma_sgelqf_mpi
+123/195 Test #379: dplasma_sgelqf_mpi ......................   Passed    0.83 sec
+        Start 380: dplasma_sormqr_mpi
+124/195 Test #380: dplasma_sormqr_mpi ......................   Passed    0.85 sec
+        Start 381: dplasma_sormlq_mpi
+125/195 Test #381: dplasma_sormlq_mpi ......................   Passed    0.67 sec
+        Start 382: dplasma_sgeqrf_hqr_mpi
+126/195 Test #382: dplasma_sgeqrf_hqr_mpi ..................   Passed    0.84 sec
+        Start 383: dplasma_sgelqf_hqr_mpi
+127/195 Test #383: dplasma_sgelqf_hqr_mpi ..................   Passed    0.82 sec
+        Start 384: dplasma_sormqr_hqr_mpi
+128/195 Test #384: dplasma_sormqr_hqr_mpi ..................   Passed    0.77 sec
+        Start 385: dplasma_sormlq_hqr_mpi
+129/195 Test #385: dplasma_sormlq_hqr_mpi ..................   Passed    0.76 sec
+        Start 386: dplasma_sgeqrf_systolic_mpi
+130/195 Test #386: dplasma_sgeqrf_systolic_mpi .............   Passed    0.89 sec
+        Start 387: dplasma_sgelqf_systolic_mpi
+131/195 Test #387: dplasma_sgelqf_systolic_mpi .............   Passed    0.84 sec
+        Start 388: dplasma_sormqr_systolic_mpi
+132/195 Test #388: dplasma_sormqr_systolic_mpi .............   Passed    0.77 sec
+        Start 389: dplasma_sormlq_systolic_mpi
+133/195 Test #389: dplasma_sormlq_systolic_mpi .............   Passed    0.82 sec
+        Start 390: dplasma_sgetrf_1d_mpi
+134/195 Test #390: dplasma_sgetrf_1d_mpi ...................   Passed    0.72 sec
+        Start 391: dplasma_sgetrf_incpiv_mpi
+135/195 Test #391: dplasma_sgetrf_incpiv_mpi ...............   Passed    0.77 sec
+        Start 392: dplasma_sgetrf_incpiv_dtd_mpi
+136/195 Test #392: dplasma_sgetrf_incpiv_dtd_mpi ...........   Passed    0.67 sec
+        Start 393: dplasma_sgetrf_ptgpanel_mpi
+137/195 Test #393: dplasma_sgetrf_ptgpanel_mpi .............   Passed    0.90 sec
+        Start 394: dplasma_sgetrf_nopiv_mpi
+138/195 Test #394: dplasma_sgetrf_nopiv_mpi ................   Passed    0.84 sec
+        Start 395: dplasma_sgetrf_qrf_mpi
+139/195 Test #395: dplasma_sgetrf_qrf_mpi ..................   Passed    0.78 sec
+        Start 396: dplasma_sgesv_incpiv_mpi
+140/195 Test #396: dplasma_sgesv_incpiv_mpi ................   Passed    4.93 sec
+        Start 397: dplasma_spotrf_1gpu_cuda_mpi
+141/195 Test #397: dplasma_spotrf_1gpu_cuda_mpi ............   Passed    3.24 sec
+        Start 398: dplasma_spotrf_1gpu_cuda_~knb_mpi
+142/195 Test #398: dplasma_spotrf_1gpu_cuda_~knb_mpi .......   Passed    2.08 sec
+        Start 399: dplasma_spotrf_2gpu_cuda_mpi
+143/195 Test #399: dplasma_spotrf_2gpu_cuda_mpi ............   Passed    3.01 sec
+        Start 400: dplasma_sgemm_2gpu_cuda_mpi
+144/195 Test #400: dplasma_sgemm_2gpu_cuda_mpi .............   Passed    4.10 sec
+        Start 401: dplasma_sgemm_2gpu_cuda_lowmem_mpi
+145/195 Test #401: dplasma_sgemm_2gpu_cuda_lowmem_mpi ......   Passed    3.97 sec
+        Start 402: dplasma_sgemm_2gpu_cuda_wide_mpi
+146/195 Test #402: dplasma_sgemm_2gpu_cuda_wide_mpi ........   Passed    9.47 sec
+        Start 403: dplasma_sgemm_2gpu_cuda_tall_mpi
+147/195 Test #403: dplasma_sgemm_2gpu_cuda_tall_mpi ........   Passed    9.66 sec
+        Start 404: dplasma_sgemm_dtd_2gpu_cuda_mpi
+148/195 Test #404: dplasma_sgemm_dtd_2gpu_cuda_mpi .........   Passed    2.84 sec
+        Start 405: dplasma_strsm_1gpu_cuda_mpi
+149/195 Test #405: dplasma_strsm_1gpu_cuda_mpi .............   Passed    2.48 sec
+        Start 406: dplasma_strsm_1gpu_cuda_hostsolve_mpi
+150/195 Test #406: dplasma_strsm_1gpu_cuda_hostsolve_mpi ...   Passed    2.59 sec
+        Start 407: dplasma_dprint_mpi
+151/195 Test #407: dplasma_dprint_mpi ......................   Passed    4.26 sec
+        Start 408: dplasma_dlange_mpi
+152/195 Test #408: dplasma_dlange_mpi ......................   Passed    0.63 sec
+        Start 409: dplasma_dlanm2_mpi
+153/195 Test #409: dplasma_dlanm2_mpi ......................   Passed    0.63 sec
+        Start 410: dplasma_dtrmm_mpi
+154/195 Test #410: dplasma_dtrmm_mpi .......................   Passed    0.97 sec
+        Start 411: dplasma_dtrsm_mpi
+155/195 Test #411: dplasma_dtrsm_mpi .......................   Passed    0.82 sec
+        Start 412: dplasma_dgemm_mpi
+156/195 Test #412: dplasma_dgemm_mpi .......................   Passed    1.29 sec
+        Start 413: dplasma_dgemm_dtd_mpi
+157/195 Test #413: dplasma_dgemm_dtd_mpi ...................   Passed    0.90 sec
+        Start 414: dplasma_dgemm_dtd_2x2_mpi
+158/195 Test #414: dplasma_dgemm_dtd_2x2_mpi ...............   Passed    2.27 sec
+        Start 415: dplasma_dsymm_mpi
+159/195 Test #415: dplasma_dsymm_mpi .......................   Passed    0.71 sec
+        Start 416: dplasma_dsyrk_mpi
+160/195 Test #416: dplasma_dsyrk_mpi .......................   Passed    0.68 sec
+        Start 417: dplasma_dsyr2k_mpi
+161/195 Test #417: dplasma_dsyr2k_mpi ......................   Passed    0.71 sec
+        Start 418: dplasma_dpotrf_mpi
+162/195 Test #418: dplasma_dpotrf_mpi ......................   Passed    0.68 sec
+        Start 419: dplasma_dpotrf_dtd_mpi
+163/195 Test #419: dplasma_dpotrf_dtd_mpi ..................   Passed    0.71 sec
+        Start 420: dplasma_dpotrf_dtd_untied_mpi
+164/195 Test #420: dplasma_dpotrf_dtd_untied_mpi ...........   Passed    0.74 sec
+        Start 421: dplasma_dposv_mpi
+165/195 Test #421: dplasma_dposv_mpi .......................   Passed    2.05 sec
+        Start 422: dplasma_dgeqrf_mpi
+166/195 Test #422: dplasma_dgeqrf_mpi ......................   Passed    1.18 sec
+        Start 423: dplasma_dgeqrf_dtd_mpi
+167/195 Test #423: dplasma_dgeqrf_dtd_mpi ..................   Passed    1.39 sec
+        Start 424: dplasma_dgelqf_mpi
+168/195 Test #424: dplasma_dgelqf_mpi ......................   Passed    1.15 sec
+        Start 425: dplasma_dormqr_mpi
+169/195 Test #425: dplasma_dormqr_mpi ......................   Passed    1.07 sec
+        Start 426: dplasma_dormlq_mpi
+170/195 Test #426: dplasma_dormlq_mpi ......................   Passed    0.80 sec
+        Start 427: dplasma_dgeqrf_hqr_mpi
+171/195 Test #427: dplasma_dgeqrf_hqr_mpi ..................   Passed    0.89 sec
+        Start 428: dplasma_dgelqf_hqr_mpi
+172/195 Test #428: dplasma_dgelqf_hqr_mpi ..................   Passed    0.86 sec
+        Start 429: dplasma_dormqr_hqr_mpi
+173/195 Test #429: dplasma_dormqr_hqr_mpi ..................   Passed    0.82 sec
+        Start 430: dplasma_dormlq_hqr_mpi
+174/195 Test #430: dplasma_dormlq_hqr_mpi ..................   Passed    0.90 sec
+        Start 431: dplasma_dgeqrf_systolic_mpi
+175/195 Test #431: dplasma_dgeqrf_systolic_mpi .............   Passed    1.10 sec
+        Start 432: dplasma_dgelqf_systolic_mpi
+176/195 Test #432: dplasma_dgelqf_systolic_mpi .............   Passed    0.93 sec
+        Start 433: dplasma_dormqr_systolic_mpi
+177/195 Test #433: dplasma_dormqr_systolic_mpi .............   Passed    0.83 sec
+        Start 434: dplasma_dormlq_systolic_mpi
+178/195 Test #434: dplasma_dormlq_systolic_mpi .............   Passed    0.81 sec
+        Start 435: dplasma_dgetrf_1d_mpi
+179/195 Test #435: dplasma_dgetrf_1d_mpi ...................   Passed    0.87 sec
+        Start 436: dplasma_dgetrf_incpiv_mpi
+180/195 Test #436: dplasma_dgetrf_incpiv_mpi ...............   Passed    0.84 sec
+        Start 437: dplasma_dgetrf_incpiv_dtd_mpi
+181/195 Test #437: dplasma_dgetrf_incpiv_dtd_mpi ...........   Passed    0.94 sec
+        Start 438: dplasma_dgetrf_ptgpanel_mpi
+182/195 Test #438: dplasma_dgetrf_ptgpanel_mpi .............   Passed    0.78 sec
+        Start 439: dplasma_dgetrf_nopiv_mpi
+183/195 Test #439: dplasma_dgetrf_nopiv_mpi ................   Passed    0.92 sec
+        Start 440: dplasma_dgetrf_qrf_mpi
+184/195 Test #440: dplasma_dgetrf_qrf_mpi ..................   Passed    0.82 sec
+        Start 441: dplasma_dgesv_incpiv_mpi
+185/195 Test #441: dplasma_dgesv_incpiv_mpi ................   Passed    3.07 sec
+        Start 442: dplasma_dpotrf_1gpu_cuda_mpi
+186/195 Test #442: dplasma_dpotrf_1gpu_cuda_mpi ............   Passed    2.32 sec
+        Start 443: dplasma_dpotrf_1gpu_cuda_~knb_mpi
+187/195 Test #443: dplasma_dpotrf_1gpu_cuda_~knb_mpi .......   Passed    2.06 sec
+        Start 444: dplasma_dpotrf_2gpu_cuda_mpi
+188/195 Test #444: dplasma_dpotrf_2gpu_cuda_mpi ............   Passed    2.83 sec
+        Start 445: dplasma_dgemm_2gpu_cuda_mpi
+189/195 Test #445: dplasma_dgemm_2gpu_cuda_mpi .............   Passed    5.23 sec
+        Start 446: dplasma_dgemm_2gpu_cuda_lowmem_mpi
+190/195 Test #446: dplasma_dgemm_2gpu_cuda_lowmem_mpi ......   Passed    5.56 sec
+        Start 447: dplasma_dgemm_2gpu_cuda_wide_mpi
+191/195 Test #447: dplasma_dgemm_2gpu_cuda_wide_mpi ........   Passed   17.29 sec
+        Start 448: dplasma_dgemm_2gpu_cuda_tall_mpi
+192/195 Test #448: dplasma_dgemm_2gpu_cuda_tall_mpi ........   Passed   17.37 sec
+        Start 449: dplasma_dgemm_dtd_2gpu_cuda_mpi
+193/195 Test #449: dplasma_dgemm_dtd_2gpu_cuda_mpi .........   Passed    3.63 sec
+        Start 450: dplasma_dtrsm_1gpu_cuda_mpi
+194/195 Test #450: dplasma_dtrsm_1gpu_cuda_mpi .............   Passed    3.39 sec
+        Start 451: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi
+195/195 Test #451: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi ...   Passed    2.97 sec
+
+100% tests passed, 0 tests failed out of 195
+
+Label Time Summary:
+dplasma     = 256.62 sec*proc (195 tests)
+gpu         = 148.97 sec*proc (58 tests)
+gpuprobe    =   2.25 sec*proc (2 tests)
+mpi         = 183.49 sec*proc (90 tests)
+shm         =  70.60 sec*proc (102 tests)
+
+Total Test time (real) = 256.84 sec

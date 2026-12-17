@@ -1,0 +1,6 @@
+# host methane GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f) start 2026-12-17T05:19:51Z load 1.05 0.68 0.87 Version 2024.3.0.0 (build 34841621) (public-release)
+sanitize-before-spotrf rc=0 2s | ========= ERROR SUMMARY: 3 errors | invalid-accesses 0 | 1 fact-correct | declines 0
+sanitize-after-spotrf rc=0 1s | ========= ERROR SUMMARY: 3 errors | invalid-accesses 0 | 1 fact-correct | declines 0
+sanitize-before-dpotrf rc=0 1s | ========= ERROR SUMMARY: 3 errors | invalid-accesses 0 | 1 fact-correct | declines 0
+sanitize-after-dpotrf rc=0 2s | ========= ERROR SUMMARY: 3 errors | invalid-accesses 0 | 1 fact-correct | declines 0
+# end 2026-12-17T05:19:57Z

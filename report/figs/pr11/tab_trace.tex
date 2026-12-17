@@ -1,0 +1,13 @@
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{master: last write $-$ return} & \multicolumn{3}{c}{fix: wait in the barrier}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Algorithm & Threads & panels & $>0$ & median & max & median & max & share\\
+\midrule
+getrf\_1d & 1 core, $N$=378 & 80 & 80 & 20.2\,ms & 61.2\,ms & 1.8\,ms & 3.3\,ms & 1.31\,\%\\
+getrf\_qrf & 1 core, $N$=378 & 80 & 80 & 19.8\,ms & 82.1\,ms & 1.8\,ms & 3.5\,ms & 1.33\,\%\\
+getrf\_1d & own cores, $N$=378 & 80 & 0 & -2.9\,\textmu s & -1.3\,\textmu s & 1.3\,\textmu s & 1.9\,\textmu s & 0.31\,\%\\
+getrf\_qrf & own cores, $N$=378 & 80 & 0 & -3.0\,\textmu s & -1.4\,\textmu s & 1.3\,\textmu s & 1.8\,\textmu s & 0.27\,\%\\
+getrf\_1d & own cores, $N$=4000 & 80 & 0 & -111\,\textmu s & -21.8\,\textmu s & 1.0\,\textmu s & 1.3\,\textmu s & 0.03\,\%\\
+\bottomrule
+\end{tabular}

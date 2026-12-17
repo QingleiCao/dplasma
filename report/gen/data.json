@@ -1,0 +1,466 @@
+{
+ "nh": {
+  "before-set": [
+   3,
+   0,
+   3
+  ],
+  "before-null": [
+   0,
+   3,
+   3
+  ],
+  "after-set": [
+   3,
+   0,
+   3
+  ],
+  "after-null": [
+   3,
+   0,
+   3
+  ]
+ },
+ "ct": {
+  "a100-before": {
+   "total": 195,
+   "run": 195,
+   "passed": 195,
+   "timeout": 0,
+   "failed": 0,
+   "names": [],
+   "summary": true,
+   "time": 256.84,
+   "log": "methane-before-ctest.log",
+   "notrun": 0
+  },
+  "a100-after": {
+   "total": 203,
+   "run": 203,
+   "passed": 203,
+   "timeout": 0,
+   "failed": 0,
+   "names": [],
+   "summary": true,
+   "time": 258.33,
+   "log": "methane-after-ctest.log",
+   "notrun": 0
+  },
+  "v100-before": {
+   "total": 33,
+   "run": 26,
+   "passed": 21,
+   "timeout": 5,
+   "failed": 0,
+   "names": [
+    [
+     "dplasma_spotrf_1gpu_cuda_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_spotrf_1gpu_cuda_lowmem_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_spotrf_1gpu_cuda_~knb_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_sposv_1gpu_cuda_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_spotrf_1gpu_cuda_mpi",
+     "Timeout"
+    ]
+   ],
+   "summary": false,
+   "time": null,
+   "log": "leconte-before-v100-1gpu.filtered.log",
+   "notrun": 7
+  },
+  "2gpu-before": {
+   "total": 31,
+   "run": 31,
+   "passed": 26,
+   "timeout": 5,
+   "failed": 0,
+   "names": [
+    [
+     "dplasma_spotrf_1gpu_cuda_lowmem_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_spotrf_2gpu_cuda_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_spotrf_2gpu_cuda_evennb_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_sposv_2gpu_cuda_shm",
+     "Timeout"
+    ],
+    [
+     "dplasma_spotrf_2gpu_cuda_mpi",
+     "Timeout"
+    ]
+   ],
+   "summary": true,
+   "time": 3192.14,
+   "log": "leconte-before-2gpu.filtered.log",
+   "notrun": 0
+  },
+  "v100-after": {
+   "total": 35,
+   "run": 35,
+   "passed": 35,
+   "timeout": 0,
+   "failed": 0,
+   "names": [],
+   "summary": true,
+   "time": 46.07,
+   "log": "leconte-after-v100-1gpu.log",
+   "notrun": 0
+  },
+  "2gpu-after": {
+   "total": 33,
+   "run": 33,
+   "passed": 33,
+   "timeout": 0,
+   "failed": 0,
+   "names": [],
+   "summary": true,
+   "time": 117.4,
+   "log": "leconte-after-2gpu.log",
+   "notrun": 0
+  }
+ },
+ "oc": {
+  "before-testing_sgetrf_1d": [
+   0,
+   10,
+   0,
+   10
+  ],
+  "before-testing_sgetrf_qrf": [
+   0,
+   10,
+   0,
+   10
+  ],
+  "before-testing_dgetrf_1d": [
+   0,
+   10,
+   0,
+   10
+  ],
+  "before-testing_dgetrf_qrf": [
+   0,
+   10,
+   0,
+   10
+  ],
+  "after-testing_sgetrf_1d": [
+   10,
+   0,
+   0,
+   10
+  ],
+  "after-testing_sgetrf_qrf": [
+   10,
+   0,
+   0,
+   10
+  ],
+  "after-testing_dgetrf_1d": [
+   10,
+   0,
+   0,
+   10
+  ],
+  "after-testing_dgetrf_qrf": [
+   10,
+   0,
+   0,
+   10
+  ]
+ },
+ "direct": {
+  "before-spotrf": "before-v100-spotrf rc=124 600.4s cusolver_warnings=3838603 declines=3838603 |  |  | ",
+  "before-spoinv": "before-v100-spoinv rc=124 600.2s cusolver_warnings=3957709 declines=3957709 |  |  | ",
+  "before-dpotrf": "before-v100-dpotrf rc=0 0.9s cusolver_warnings=0 declines=0 | 398.024336 gflops 356.763136 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | ",
+  "before-dpoinv": "before-v100-dpoinv rc=0 1.3s cusolver_warnings=0 declines=0 | 686.063774 gflops | -- Inversion is CORRECT !   | ",
+  "before-dgeqrf": "before-v100-dgeqrf rc=250 0.8s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac",
+  "before-2gpu-dgeqrf-1": "before-2gpu-dgeqrf-shape1 rc=250 1.1s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac",
+  "before-2gpu-dgeqrf-2": "before-2gpu-dgeqrf-shape2 rc=250 1.0s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac",
+  "before-2gpu-dgeqrf-3": "before-2gpu-dgeqrf-shape3 rc=250 1.2s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac",
+  "after-spotrf": "after-v100-spotrf rc=0 0.8s cusolver_warnings=0 declines=0 | 507.952588 gflops 461.188225 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | ",
+  "after-spoinv": "after-v100-spoinv rc=0 1.1s cusolver_warnings=0 declines=0 | 913.515724 gflops | -- Inversion is CORRECT !   | ",
+  "after-dpotrf": "after-v100-dpotrf rc=0 1.0s cusolver_warnings=0 declines=0 | 382.889952 gflops 340.727214 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | ",
+  "after-dpoinv": "after-v100-dpoinv rc=0 1.2s cusolver_warnings=0 declines=0 | 718.027561 gflops | -- Inversion is CORRECT !   | ",
+  "after-dgeqrf": "after-v100-dgeqrf rc=0 1.1s cusolver_warnings=0 declines=0 | 116.884703 gflops 104.035244 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | ",
+  "after-2gpu-dgeqrf-1": "after-2gpu-dgeqrf-shape1 rc=0 1.4s cusolver_warnings=0 declines=0 | 110.648488 gflops 95.139529 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | ",
+  "after-2gpu-dgeqrf-2": "after-2gpu-dgeqrf-shape2 rc=0 2.6s cusolver_warnings=0 declines=0 | 276.015930 gflops 263.211576 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | ",
+  "after-2gpu-dgeqrf-3": "after-2gpu-dgeqrf-shape3 rc=0 4.3s cusolver_warnings=0 declines=0 | 312.610975 gflops 301.242902 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+ },
+ "dv": {
+  "before-spotrf": {
+   "rc": 124,
+   "secs": 600.4,
+   "declines": 3838603,
+   "gflops": null,
+   "ok": 0,
+   "line": "before-v100-spotrf rc=124 600.4s cusolver_warnings=3838603 declines=3838603 |  |  | "
+  },
+  "before-spoinv": {
+   "rc": 124,
+   "secs": 600.2,
+   "declines": 3957709,
+   "gflops": null,
+   "ok": 0,
+   "line": "before-v100-spoinv rc=124 600.2s cusolver_warnings=3957709 declines=3957709 |  |  | "
+  },
+  "before-dpotrf": {
+   "rc": 0,
+   "secs": 0.9,
+   "declines": 0,
+   "gflops": 398.024336,
+   "ok": 2,
+   "line": "before-v100-dpotrf rc=0 0.9s cusolver_warnings=0 declines=0 | 398.024336 gflops 356.763136 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  },
+  "before-dpoinv": {
+   "rc": 0,
+   "secs": 1.3,
+   "declines": 0,
+   "gflops": 686.063774,
+   "ok": 1,
+   "line": "before-v100-dpoinv rc=0 1.3s cusolver_warnings=0 declines=0 | 686.063774 gflops | -- Inversion is CORRECT !   | "
+  },
+  "before-dgeqrf": {
+   "rc": 250,
+   "secs": 0.8,
+   "declines": 0,
+   "gflops": null,
+   "ok": 0,
+   "line": "before-v100-dgeqrf rc=250 0.8s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac"
+  },
+  "before-g2-1": {
+   "rc": 250,
+   "secs": 1.1,
+   "declines": 0,
+   "gflops": null,
+   "ok": 0,
+   "line": "before-2gpu-dgeqrf-shape1 rc=250 1.1s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac"
+  },
+  "before-g2-2": {
+   "rc": 250,
+   "secs": 1.0,
+   "declines": 0,
+   "gflops": null,
+   "ok": 0,
+   "line": "before-2gpu-dgeqrf-shape2 rc=250 1.0s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac"
+  },
+  "before-g2-3": {
+   "rc": 250,
+   "secs": 1.2,
+   "declines": 0,
+   "gflops": null,
+   "ok": 0,
+   "line": "before-2gpu-dgeqrf-shape3 rc=250 1.2s cusolver_warnings=0 declines=0 |  |  | \u001b[1;37;41mx@00000\u001b[0m parsec_device_pop_workspace: user requested more than 2 GPU workspac"
+  },
+  "after-spotrf": {
+   "rc": 0,
+   "secs": 0.8,
+   "declines": 0,
+   "gflops": 507.952588,
+   "ok": 2,
+   "line": "after-v100-spotrf rc=0 0.8s cusolver_warnings=0 declines=0 | 507.952588 gflops 461.188225 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  },
+  "after-spoinv": {
+   "rc": 0,
+   "secs": 1.1,
+   "declines": 0,
+   "gflops": 913.515724,
+   "ok": 1,
+   "line": "after-v100-spoinv rc=0 1.1s cusolver_warnings=0 declines=0 | 913.515724 gflops | -- Inversion is CORRECT !   | "
+  },
+  "after-dpotrf": {
+   "rc": 0,
+   "secs": 1.0,
+   "declines": 0,
+   "gflops": 382.889952,
+   "ok": 2,
+   "line": "after-v100-dpotrf rc=0 1.0s cusolver_warnings=0 declines=0 | 382.889952 gflops 340.727214 gflops | -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  },
+  "after-dpoinv": {
+   "rc": 0,
+   "secs": 1.2,
+   "declines": 0,
+   "gflops": 718.027561,
+   "ok": 1,
+   "line": "after-v100-dpoinv rc=0 1.2s cusolver_warnings=0 declines=0 | 718.027561 gflops | -- Inversion is CORRECT !   | "
+  },
+  "after-dgeqrf": {
+   "rc": 0,
+   "secs": 1.1,
+   "declines": 0,
+   "gflops": 116.884703,
+   "ok": 3,
+   "line": "after-v100-dgeqrf rc=0 1.1s cusolver_warnings=0 declines=0 | 116.884703 gflops 104.035244 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  },
+  "after-g2-1": {
+   "rc": 0,
+   "secs": 1.4,
+   "declines": 0,
+   "gflops": 110.648488,
+   "ok": 3,
+   "line": "after-2gpu-dgeqrf-shape1 rc=0 1.4s cusolver_warnings=0 declines=0 | 110.648488 gflops 95.139529 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  },
+  "after-g2-2": {
+   "rc": 0,
+   "secs": 2.6,
+   "declines": 0,
+   "gflops": 276.01593,
+   "ok": 3,
+   "line": "after-2gpu-dgeqrf-shape2 rc=0 2.6s cusolver_warnings=0 declines=0 | 276.015930 gflops 263.211576 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  },
+  "after-g2-3": {
+   "rc": 0,
+   "secs": 4.3,
+   "declines": 0,
+   "gflops": 312.610975,
+   "ok": 3,
+   "line": "after-2gpu-dgeqrf-shape3 rc=0 4.3s cusolver_warnings=0 declines=0 | 312.610975 gflops 301.242902 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+  }
+ },
+ "perf": {
+  "before-spotrf-3200": [
+   [
+    null,
+    124,
+    3858676
+   ],
+   [
+    null,
+    124,
+    4004546
+   ]
+  ],
+  "after-spotrf-3200": [
+   [
+    476.130891,
+    0,
+    0
+   ],
+   [
+    467.964039,
+    0,
+    0
+   ]
+  ],
+  "before-dpotrf-3200": [
+   [
+    379.866938,
+    0,
+    0
+   ],
+   [
+    356.053327,
+    0,
+    0
+   ]
+  ],
+  "after-dpotrf-3200": [
+   [
+    355.862639,
+    0,
+    0
+   ],
+   [
+    392.863309,
+    0,
+    0
+   ]
+  ],
+  "before-spotrf-9600": [
+   [
+    null,
+    124,
+    3920139
+   ],
+   [
+    null,
+    124,
+    3879212
+   ]
+  ],
+  "after-spotrf-9600": [
+   [
+    2031.705863,
+    0,
+    0
+   ],
+   [
+    2040.900953,
+    0,
+    0
+   ]
+  ],
+  "before-dpotrf-9600": [
+   [
+    1551.755111,
+    0,
+    0
+   ],
+   [
+    1499.636483,
+    0,
+    0
+   ]
+  ],
+  "after-dpotrf-9600": [
+   [
+    1532.531824,
+    0,
+    0
+   ],
+   [
+    1540.030392,
+    0,
+    0
+   ]
+  ]
+ },
+ "san": {
+  "before-spotrf": {
+   "rc": 0,
+   "oob": 0,
+   "ok": 1,
+   "decl": 0,
+   "gpu": 51
+  },
+  "after-spotrf": {
+   "rc": 0,
+   "oob": 0,
+   "ok": 1,
+   "decl": 0,
+   "gpu": 51
+  },
+  "before-dpotrf": {
+   "rc": 0,
+   "oob": 0,
+   "ok": 1,
+   "decl": 0,
+   "gpu": 51
+  },
+  "after-dpotrf": {
+   "rc": 0,
+   "oob": 0,
+   "ok": 1,
+   "decl": 0,
+   "gpu": 51
+  }
+ }
+}

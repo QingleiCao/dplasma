@@ -1,0 +1,24 @@
+[1;37;43mW@00000[0m Local oversubscription for thread 1 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 2 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 3 on core 0 detected
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 1 x 4 + 0 (4+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 20 x 20 x 1
+#+++++ LDA , LDB            : 20 , 20
+#+++++ MB x NB , IB         : 2 x 2 , 40
+[1797469437.927904] [methane:497295:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[   0] TIME(s)      0.02482 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Computing getrf ... [****] TIME(s)      0.18066 : dgetrf_1d	PxQxg=   1 1   0 NB=    2 N=      20 :       0.000029 gflops - ENQ&PROG&DEST      0.18131 :       0.000028 gflops - ENQ      0.00060 - DEST      0.00005
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+2.85069e-05
+</DartMeasurement>
+Done.
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 6.126452e+00, ||X||_oo = 5.117461e+00, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 6.714753e+00
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 9.494120e+13 
+-- Solution is suspicious ! 

@@ -1,0 +1,10 @@
+# host methane start 2026-12-17T01:15:42Z load 20.19 17.79 13.44
+onecore before testing_sgetrf_1d: correct 0 / suspicious 10 / other 0 of 10
+onecore before testing_sgetrf_qrf: correct 0 / suspicious 10 / other 0 of 10
+onecore before testing_dgetrf_1d: correct 0 / suspicious 10 / other 0 of 10
+onecore before testing_dgetrf_qrf: correct 0 / suspicious 10 / other 0 of 10
+onecore after testing_sgetrf_1d: correct 10 / suspicious 0 / other 0 of 10
+onecore after testing_sgetrf_qrf: correct 10 / suspicious 0 / other 0 of 10
+onecore after testing_dgetrf_1d: correct 10 / suspicious 0 / other 0 of 10
+onecore after testing_dgetrf_qrf: correct 10 / suspicious 0 / other 0 of 10
+# end 2026-12-17T01:16:56Z

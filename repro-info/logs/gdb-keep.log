@@ -1,0 +1,88 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[New Thread 0x7fffa4d33000 (LWP 1847385)]
+[New Thread 0x7fffa4532000 (LWP 1847386)]
+[New Thread 0x7fffa18fb000 (LWP 1847423)]
+[Thread 0x7fffa18fb000 (LWP 1847423) exited]
+[New Thread 0x7fffa18fb000 (LWP 1847424)]
+[New Thread 0x7fff8db5a000 (LWP 1847425)]
+[New Thread 0x7fff8d359000 (LWP 1847426)]
+[New Thread 0x7fff8cb58000 (LWP 1847427)]
+[New Thread 0x7ff625fff000 (LWP 1847428)]
+[New Thread 0x7ff6257fe000 (LWP 1847429)]
+[New Thread 0x7ff624ffd000 (LWP 1847430)]
+[New Thread 0x7ff60ffff000 (LWP 1847431)]
+[New Thread 0x7ff60f7fe000 (LWP 1847432)]
+[New Thread 0x7ff60effd000 (LWP 1847433)]
+[New Thread 0x7ff60e7fc000 (LWP 1847434)]
+[New Thread 0x7ff60dffb000 (LWP 1847435)]
+[New Thread 0x7ff60d7fa000 (LWP 1847436)]
+[New Thread 0x7ff60cff9000 (LWP 1847437)]
+[New Thread 0x7ff5effff000 (LWP 1847438)]
+[New Thread 0x7ff5ef7fe000 (LWP 1847439)]
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7680 x 7680 x 1
+#+++++ MB x NB , IB         : 1536 x 1536 , 96
+#+++++ KP x KQ              : 4 x 1
+[1797517262.588378] [methane:1847356:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+KEEP first QR taskpool kept alive
+REPRO first QR done: N=3200 NB=320 IB=32, workspace request max(mb,nb)*ib*8 = 81920 B
+REPRO [after first QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after first QR]   stream 0: no workspace
+REPRO [after first QR]   stream 1: no workspace
+REPRO [after first QR]   stream 2: no workspace
+REPRO [after first QR]   stream 3: no workspace
+REPRO [after first QR]   stream 4: no workspace
+REPRO [after first QR]   stream 5: no workspace
+REPRO released device memory
+REPRO [after release] device 1: zone unit 524288 B, 6 streams
+REPRO [after release]   stream 0: no workspace
+REPRO [after release]   stream 1: no workspace
+REPRO [after release]   stream 2: no workspace
+REPRO [after release]   stream 3: no workspace
+REPRO [after release]   stream 4: no workspace
+REPRO [after release]   stream 5: no workspace
+[****] TIME(s)      1.87910 : dgeqrf	PxQxg=   1 1   1 NB= 1536 N=    7680 :     321.482686 gflops - ENQ&PROG&DEST      1.91955 :     314.708551 gflops - ENQ      0.02936 - DEST      0.01108
+REPRO main QR done: M=7680 N=7680 MB=1536 NB=1536 IB=96, workspace request max(mb,nb)*ib*8 = 1179648 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: no workspace
+REPRO [after main QR]   stream 3: no workspace
+REPRO [after main QR]   stream 4: no workspace
+REPRO [after main QR]   stream 5: no workspace
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 2.526618e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 3.413789e-03 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
+KEEP destroying first QR taskpool
+free(): invalid pointer
+
+Thread 1 "repro_keep" received signal SIGABRT, Aborted.
+0x00007ffff1b6434c in __pthread_kill_implementation () from /lib64/libc.so.6
+#0  0x00007ffff1b6434c in __pthread_kill_implementation () from /lib64/libc.so.6
+#1  0x00007ffff1b16a86 in raise () from /lib64/libc.so.6
+#2  0x00007ffff1b00873 in abort () from /lib64/libc.so.6
+#3  0x00007ffff1b011b2 in __libc_message.cold () from /lib64/libc.so.6
+#4  0x00007ffff1b6e417 in malloc_printerr () from /lib64/libc.so.6
+#5  0x00007ffff1b6fccc in _int_free () from /lib64/libc.so.6
+#6  0x00007ffff1b72745 in free () from /lib64/libc.so.6
+#7  0x00000000005b25e5 in parsec_info_unregister ()
+#8  0x0000000000414cf6 in dplasma_dgeqrf_Destruct ()
+#9  0x000000000040ac6a in main ()
+#0  0x00007ffff1b6434c in __pthread_kill_implementation () from /lib64/libc.so.6

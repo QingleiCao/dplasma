@@ -1,0 +1,26 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ MB x NB              : 320 x 320
+[1797517344.220007] [methane:1853973:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+KEEP first potrf taskpool kept alive (info 0)
+[****] TIME(s)      0.01713 : dpotrf	PxQxg=   1 1   1 NB=  320 N=    3200 :     637.878224 gflops - ENQ&PROG&DEST      0.02014 :     542.464009 gflops - ENQ      0.00192 - DEST      0.00109
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
+KEEP destroying first potrf taskpool
+[methane:1853973:0:1853973] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x190)
+==== backtrace (tid:1853973) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7fedbc8f07e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7fedbc8f099c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fc66) [0x7fedbc8f0c66]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7fee09232b30]
+ 4  ./keep_dpotrf_base() [0x40ad3e]
+ 5  ./keep_dpotrf_base() [0x51bee5]
+ 6  ./keep_dpotrf_base() [0x40c69a]
+ 7  ./keep_dpotrf_base() [0x4086f1]
+ 8  /lib64/libc.so.6(+0x2a610) [0x7fee0921d610]
+ 9  /lib64/libc.so.6(__libc_start_main+0x80) [0x7fee0921d6c0]
+10  ./keep_dpotrf_base() [0x4090c5]
+=================================

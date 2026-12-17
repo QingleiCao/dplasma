@@ -1,0 +1,33 @@
+--- cuda-before/tests/testing_dpotrf.c (generated, master 0fcf0f73)
++++ keep_dpotrf_base.c
+@@ -50,6 +50,20 @@
+             (parsec_tiled_matrix_unary_op_t)dplasma_advise_data_on_device_ops_2D, NULL);
+ #endif
+ 
++    /* KEEP: a first potrf taskpool on its own matrix, run and kept alive until the end. */
++    parsec_taskpool_t *keep_tp = NULL; int keep_info = 0;
++    PASTE_CODE_ALLOCATE_MATRIX(dcA0, getenv("KEEP") && atoi(getenv("KEEP")),
++        parsec_matrix_sym_block_cyclic, (&dcA0, PARSEC_MATRIX_DOUBLE,
++                                   rank, MB, NB, LDA, N, 0, 0,
++                                   N, N, P, nodes/P, uplo));
++    if( getenv("KEEP") && atoi(getenv("KEEP")) ) {
++        dplasma_dplgsy( parsec, (double)(N), uplo, (parsec_tiled_matrix_t *)&dcA0, random_seed + 1);
++        keep_tp = dplasma_dpotrf_New( uplo, (parsec_tiled_matrix_t*)&dcA0, &keep_info );
++        parsec_context_add_taskpool(parsec, keep_tp);
++        parsec_context_start(parsec);
++        parsec_context_wait(parsec);
++        printf("KEEP first potrf taskpool kept alive (info %d)\n", keep_info);
++    }
+     int t;
+     for(t = 0; t < nruns; t++) {
+         /* matrix (re)generation */
+@@ -135,6 +149,9 @@
+         parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcX );
+     }
+ 
++    if( NULL != keep_tp ) { printf("KEEP destroying first potrf taskpool\n"); fflush(stdout);
++        dplasma_dpotrf_Destruct( keep_tp ); printf("KEEP first potrf taskpool destroyed\n"); fflush(stdout);
++        parsec_data_free(dcA0.mat); parsec_tiled_matrix_destroy((parsec_tiled_matrix_t*)&dcA0); }
+     parsec_data_free(dcA.mat); dcA.mat = NULL;
+     parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcA);
+ 

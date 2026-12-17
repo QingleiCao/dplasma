@@ -1,0 +1,4 @@
+QR1 iid 0 record 0x20f6b080 (tag 1), array size 1
+QR2 iid 1 record 0x20f6d180 (tag 2), array size 2
+QR1 record read again: 0x20f6b080 -> unchanged
+rc=0

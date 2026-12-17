@@ -1,0 +1,36 @@
+--- repro-wsize/repro_dgeqrf2.c
++++ repro_keep.c
+@@ -15,6 +15,7 @@
+ #include "parsec/utils/zone_malloc.h"
+ 
+ static int repro_release = 1;
++static parsec_taskpool_t *repro_tp1 = NULL; /* KEEP */
+ 
+ /* REPRO: print where each GPU execution stream's two workspaces sit in the zone. */
+ static void dump_workspaces(const char *tag)
+@@ -89,7 +90,15 @@
+     if( fNB > 0 ) {
+         dplasma_dpltmg( parsec, dplasmaMatrixRandom, (parsec_tiled_matrix_t *)&dcA1, random_seed + 1 );
+         dplasma_dlaset( parsec, dplasmaUpperLower, 0., 0., (parsec_tiled_matrix_t *)&dcT1);
+-        dplasma_dgeqrf( parsec, (parsec_tiled_matrix_t*)&dcA1, (parsec_tiled_matrix_t*)&dcT1 );
++        /* KEEP: optionally keep the first QR taskpool until the end, as an application may. */
++        if( getenv("REPRO_KEEP") && atoi(getenv("REPRO_KEEP")) ) {
++            repro_tp1 = dplasma_dgeqrf_New( (parsec_tiled_matrix_t*)&dcA1, (parsec_tiled_matrix_t*)&dcT1 );
++            parsec_context_add_taskpool( parsec, repro_tp1 );
++            parsec_context_start( parsec );
++            parsec_context_wait( parsec );
++            printf("KEEP first QR taskpool kept alive\n");
++        } else
++            dplasma_dgeqrf( parsec, (parsec_tiled_matrix_t*)&dcA1, (parsec_tiled_matrix_t*)&dcT1 );
+         printf("REPRO first QR done: N=%d NB=%d IB=%d, workspace request max(mb,nb)*ib*8 = %zu B\n",
+                fN, fNB, fIB, (size_t)fNB * fIB * sizeof(double));
+         dump_workspaces("after first QR");
+@@ -239,6 +248,8 @@
+     parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcT);
+ 
+     if( fNB > 0 ) { /* REPRO */
++        if( NULL != repro_tp1 ) { printf("KEEP destroying first QR taskpool\n"); fflush(stdout);
++            dplasma_dgeqrf_Destruct( repro_tp1 ); printf("KEEP first QR taskpool destroyed\n"); fflush(stdout); }
+         parsec_data_free(dcA1.mat);
+         parsec_data_free(dcT1.mat);
+         parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcA1);

@@ -1,0 +1,58 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7680 x 7680 x 1
+#+++++ MB x NB , IB         : 1536 x 1536 , 96
+#+++++ KP x KQ              : 4 x 1
+[1797517200.035884] [methane:1845073:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+KEEP first QR taskpool kept alive
+REPRO first QR done: N=3200 NB=320 IB=32, workspace request max(mb,nb)*ib*8 = 81920 B
+REPRO [after first QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after first QR]   stream 0: no workspace
+REPRO [after first QR]   stream 1: no workspace
+REPRO [after first QR]   stream 2: no workspace
+REPRO [after first QR]   stream 3: no workspace
+REPRO [after first QR]   stream 4: no workspace
+REPRO [after first QR]   stream 5: no workspace
+REPRO released device memory
+REPRO [after release] device 1: zone unit 524288 B, 6 streams
+REPRO [after release]   stream 0: no workspace
+REPRO [after release]   stream 1: no workspace
+REPRO [after release]   stream 2: no workspace
+REPRO [after release]   stream 3: no workspace
+REPRO [after release]   stream 4: no workspace
+REPRO [after release]   stream 5: no workspace
+[****] TIME(s)      1.98060 : dgeqrf	PxQxg=   1 1   1 NB= 1536 N=    7680 :     305.007488 gflops - ENQ&PROG&DEST      2.01997 :     299.062017 gflops - ENQ      0.02888 - DEST      0.01050
+REPRO main QR done: M=7680 N=7680 MB=1536 NB=1536 IB=96, workspace request max(mb,nb)*ib*8 = 1179648 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: no workspace
+REPRO [after main QR]   stream 3: no workspace
+REPRO [after main QR]   stream 4: no workspace
+REPRO [after main QR]   stream 5: no workspace
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 2.526618e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 3.413789e-03 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
+KEEP destroying first QR taskpool
+[methane:1845073:0:1845073] Caught signal 11 (Segmentation fault: address not mapped to object at address (nil))
+==== backtrace (tid:1845073) ====
+ 0  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(ucs_handle_error+0x294) [0x7fabbea557e4]
+ 1  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2f99c) [0x7fabbea5599c]
+ 2  /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/ucx-1.15.0-2we5ospmjlmlgent2ugractbwwynnbmd/lib/libucs.so.0(+0x2fc66) [0x7fabbea55c66]
+ 3  /lib64/libc.so.6(+0x3fb30) [0x7fac0b397b30]
+=================================

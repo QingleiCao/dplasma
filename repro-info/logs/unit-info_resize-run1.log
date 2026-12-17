@@ -1,0 +1,4 @@
+QR1 iid 0 record 0x3ab3c080 (tag 1), array size 1
+QR2 iid 1 record 0x3ab3e180 (tag 2), array size 2
+QR1 record read again: 0x3ab3c000 -> CORRUPTED (low byte cleared)
+rc=1

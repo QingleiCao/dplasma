@@ -1,0 +1,11 @@
+--- a/parsec/class/info.c
++++ b/parsec/class/info.c
+@@ -267,7 +267,7 @@
+             ns = oa->infos->max_id + 1;
+             if(oa->known_infos > 0) {
+                 oa->info_objects = realloc(oa->info_objects, sizeof(void *) * ns);
+-                memset(&oa->info_objects[oa->known_infos - 1], 0, ns - oa->known_infos);
++                memset(&oa->info_objects[oa->known_infos], 0, (ns - oa->known_infos) * sizeof(void*));
+             } else {
+                 oa->info_objects = calloc(ns, sizeof(void*));
+             }

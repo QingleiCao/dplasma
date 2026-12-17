@@ -1,0 +1,16 @@
+# Exit codes of the review's runs on methane's A100 (2026-12-17), copied from the terminal output of the
+# commands that run.sh qr / run.sh potrf now contain (those commands printed rc to the terminal, not to the logs).
+# QR: repro_keep (PR head 0f19c0f0); "3 correct" = orthogonality, factorization and solution checks.
+KEEP=1 run1 rc=139 | 3 correct, 0 suspicious | [methane:1845073:0:1845073] Caught signal 11 (Segmentation fault: address not mapped to object at address (nil | 0 destroyed
+KEEP=0 run2 rc=0 | 3 correct, 0 suspicious |  | 0 destroyed
+KEEP=1 run3 rc=134 | 3 correct, 0 suspicious | free(): invalid pointer | 0 destroyed
+KEEP=0 run4 rc=0 | 3 correct, 0 suspicious |  | 0 destroyed
+KEEP=1 run5 rc=134 | 3 correct, 0 suspicious | free(): invalid pointer | 0 destroyed
+KEEP=0 run6 rc=0 | 3 correct, 0 suspicious |  | 0 destroyed
+# potrf: keep_dpotrf_base (master 0fcf0f73); "2 correct" = factorization and solution checks.
+master dpotrf KEEP=1 run1 rc=0 | 2 correct |  | 1 destroyed
+master dpotrf KEEP=0 run2 rc=0 | 2 correct |  | 0 destroyed
+master dpotrf KEEP=1 run3 rc=139 | 2 correct | [methane:1853847:0:1853847] Caught signal 11 (Segmentation fault: address not mapped to object at ad | 0 destroyed
+master dpotrf KEEP=0 run4 rc=0 | 2 correct |  | 0 destroyed
+master dpotrf KEEP=1 run5 rc=139 | 2 correct | [methane:1853973:0:1853973] Caught signal 11 (Segmentation fault: address not mapped to object at ad | 0 destroyed
+master dpotrf KEEP=0 run6 rc=0 | 2 correct |  | 0 destroyed

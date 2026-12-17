@@ -9,6 +9,7 @@ Inputs (all under ../../logs relative to this script):
   ws/methane-summary.txt, ws/methane-ctest.log                revision 2: the fix of the review finding, A100
   ws/leconte-summary.txt, ws/leconte-*.log                    revision 2: the same, two V100s
   ../repro-wsize/logs-{d77c5c9e,fix}/summary.txt              revision 2: two QRs in one process, A100
+  ../repro-info/logs/{unit-*.log,summary.txt,gdb-keep.log}      revision 3: PaRSEC's info-array growth, A100
 Outputs: ../gen/*.tex, ../figs/fig_v100_potrf.pdf
 """
 import os, re, sys, glob, statistics as st, subprocess
@@ -316,6 +317,47 @@ with open(os.path.join(GEN, "tab_repro.tex"), "w") as f:
     if "old2" in rp:
         lab2 = "2$\\times$V100" if node2 == "leconte" else "H100+V100"
         f.write(f"\\addlinespace[2pt]B & {lab2} & {cases[1][1]} & no & {rp_cell(rp['old2']['B'])} & {rp_cell(rp['new2']['B'])}\\\\\n")
+    f.write("\\bottomrule\\end{tabular}\n\\end{table}\n")
+
+# revision 3: PaRSEC's info-array growth (../repro-info/logs)
+RI = os.path.normpath(os.path.join(LOGS, "..", "repro-info", "logs"))
+def unit(b):
+    rs = [open(p).read() for p in sorted(glob.glob(os.path.join(RI, f"unit-{b}-run*.log")))]
+    return sum(1 for t in rs if "CORRUPTED" in t), sum(1 for t in rs if "unchanged" in t), len(rs)
+u_bad, u_fix = unit("info_resize"), unit("info_resize_fixed")
+ri_sum = read_path(os.path.join(RI, "summary.txt"))
+def keep_rows(prefix, k, ncheck):
+    rows_ = []
+    for l in ri_sum.splitlines():
+        mm = re.match(prefix + r"KEEP=(\d) run(\d) rc=(\d+) \| (\d+) correct", l)
+        if mm and mm.group(1) == k:
+            rows_.append(dict(rc=int(mm.group(3)), checks=int(mm.group(4)) == ncheck, freeinv="free(): invalid pointer" in l))
+    return rows_
+def keep_cell(rows_):
+    bad = [r for r in rows_ if r["rc"] != 0]; n = len(rows_)
+    if not bad: return f"clean {n}/{n}"
+    why = []
+    seg = sum(1 for r in bad if r["rc"] == 139); inv = sum(1 for r in bad if r["freeinv"])
+    if seg: why.append(f"{seg} segfault" + ("s" if seg > 1 else ""))
+    if inv: why.append(f"{inv} invalid \\code{{free}}")
+    return f"crash {len(bad)}/{n} ({', '.join(why)})" + (f"; clean {n-len(bad)}/{n}" if n > len(bad) else "")
+kq1, kq0 = keep_rows("", "1", 3), keep_rows("", "0", 3)
+kp1, kp0 = keep_rows("master dpotrf ", "1", 2), keep_rows("master dpotrf ", "0", 2)
+gdbt = read_path(os.path.join(RI, "gdb-keep.log"))
+assert "parsec_info_unregister" in gdbt and "dplasma_dgeqrf_Destruct" in gdbt
+m("InfoUnitBad", f"{u_bad[0]} of {u_bad[2]}"); m("InfoUnitFix", f"{u_fix[1]} of {u_fix[2]}")
+m("InfoQrKeep", f"{sum(1 for r in kq1 if r['rc'])} of {len(kq1)}"); m("InfoQrNoKeep", f"{sum(1 for r in kq0 if not r['rc'])} of {len(kq0)}")
+m("InfoPoKeep", f"{sum(1 for r in kp1 if r['rc'])} of {len(kp1)}"); m("InfoPoNoKeep", f"{sum(1 for r in kp0 if not r['rc'])} of {len(kp0)}")
+m("InfoChecksAll", "all" if all(r["checks"] for r in kq1 + kq0 + kp1 + kp0) else "not all")
+with open(os.path.join(GEN, "tab_infoarray.tex"), "w") as f:
+    f.write("\\begin{table}[t]\\centering\\small\n\\caption{PaRSEC's info-array growth (\\code{repro-info/}), on \\emph{methane}'s A100. Unit test: a first record is read again after the array has grown for a second. Keep-alive runs: a first factorization ($N{=}3200$, $nb{=}320$; QR with $ib{=}32$) whose taskpool is destroyed only at the end (``kept'') or at once, then the tester's own factorization (QR: $7680\\times7680$, $nb{=}1536$, $ib{=}96$; potrf: $3200$, $nb{=}320$), checked with \\code{-x}. A crash is a non-zero exit while the kept taskpool is destroyed (a segfault, or glibc's abort on \\code{free(): invalid pointer}); %s keep-alive runs passed the checks of the tester's factorization first.}\\label{tab:infoarray}\n" % macros["InfoChecksAll"])
+    f.write("\\begin{tabular}{@{}L{3.6cm}L{3.3cm}L{3.2cm}L{4.4cm}@{}}\\toprule\nProgram & Build & Case & Result\\\\\\midrule\n")
+    f.write(f"Unit test & PaRSEC \\code{{{macros['ParsecSha']}}} & first record read again & changed (low byte cleared) {u_bad[0]}/{u_bad[2]}\\\\\n")
+    f.write(f"Unit test & with the one-line fix & first record read again & unchanged {u_fix[1]}/{u_fix[2]}\\\\\\addlinespace[2pt]\n")
+    f.write(f"QR, two in one process & this PR (\\code{{{macros['EvalSha']}}}) & first kept & {keep_cell(kq1)}\\\\\n")
+    f.write(f" & & first destroyed at once & {keep_cell(kq0)}\\\\\\addlinespace[2pt]\n")
+    f.write(f"potrf, two in one process & master (\\code{{{base}}}) & first kept & {keep_cell(kp1)}\\\\\n")
+    f.write(f" & & first destroyed at once & {keep_cell(kp0)}\\\\\n")
     f.write("\\bottomrule\\end{tabular}\n\\end{table}\n")
 
 # QR speed: revision 1 against this PR, interleaved

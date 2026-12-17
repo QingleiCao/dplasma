@@ -1,0 +1,10 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 3200 x 3200 x 1
+#+++++ MB x NB              : 320 x 320
+[1797517345.529252] [methane:1854044:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+[****] TIME(s)      0.01961 : dpotrf	PxQxg=   1 1   1 NB=  320 N=    3200 :     557.348873 gflops - ENQ&PROG&DEST      0.02272 :     480.886002 gflops - ENQ      0.00199 - DEST      0.00113
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 

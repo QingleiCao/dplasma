@@ -1,0 +1,50 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7680 x 7680 x 1
+#+++++ MB x NB , IB         : 1536 x 1536 , 96
+#+++++ KP x KQ              : 4 x 1
+[1797517223.540263] [methane:1846331:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+REPRO first QR done: N=3200 NB=320 IB=32, workspace request max(mb,nb)*ib*8 = 81920 B
+REPRO [after first QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after first QR]   stream 0: no workspace
+REPRO [after first QR]   stream 1: no workspace
+REPRO [after first QR]   stream 2: no workspace
+REPRO [after first QR]   stream 3: no workspace
+REPRO [after first QR]   stream 4: no workspace
+REPRO [after first QR]   stream 5: no workspace
+REPRO released device memory
+REPRO [after release] device 1: zone unit 524288 B, 6 streams
+REPRO [after release]   stream 0: no workspace
+REPRO [after release]   stream 1: no workspace
+REPRO [after release]   stream 2: no workspace
+REPRO [after release]   stream 3: no workspace
+REPRO [after release]   stream 4: no workspace
+REPRO [after release]   stream 5: no workspace
+[****] TIME(s)      1.85661 : dgeqrf	PxQxg=   1 1   1 NB= 1536 N=    7680 :     325.377267 gflops - ENQ&PROG&DEST      1.89746 :     318.371280 gflops - ENQ      0.02878 - DEST      0.01208
+REPRO main QR done: M=7680 N=7680 MB=1536 NB=1536 IB=96, workspace request max(mb,nb)*ib*8 = 1179648 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: no workspace
+REPRO [after main QR]   stream 3: no workspace
+REPRO [after main QR]   stream 4: no workspace
+REPRO [after main QR]   stream 5: no workspace
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 2.526618e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 3.413789e-03 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
+REPRO result: PASSED

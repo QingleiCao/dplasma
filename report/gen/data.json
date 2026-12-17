@@ -42,8 +42,8 @@
    "failed": 0,
    "names": [],
    "summary": true,
-   "time": 258.33,
-   "log": "methane-after-ctest.log",
+   "time": 230.06,
+   "log": "ws/methane-ctest.log",
    "notrun": 0
   },
   "v100-before": {
@@ -120,8 +120,8 @@
    "failed": 0,
    "names": [],
    "summary": true,
-   "time": 46.07,
-   "log": "leconte-after-v100-1gpu.log",
+   "time": 36.62,
+   "log": "ws/hexane-v100-1gpu.log",
    "notrun": 0
   },
   "2gpu-after": {
@@ -132,8 +132,8 @@
    "failed": 0,
    "names": [],
    "summary": true,
-   "time": 117.4,
-   "log": "leconte-after-2gpu.log",
+   "time": 98.85,
+   "log": "ws/hexane-2gpu.log",
    "notrun": 0
   }
  },
@@ -304,35 +304,39 @@
   },
   "after-dgeqrf": {
    "rc": 0,
-   "secs": 1.1,
+   "secs": 0.6,
    "declines": 0,
-   "gflops": 116.884703,
+   "gflops": 97.753851,
    "ok": 3,
-   "line": "after-v100-dgeqrf rc=0 1.1s cusolver_warnings=0 declines=0 | 116.884703 gflops 104.035244 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+   "line": "v100-dgeqrf rc=0 0.6s | 97.753851 gflops 88.423254 gflops | 3 correct, 0 suspicious | ",
+   "new": true
   },
   "after-g2-1": {
    "rc": 0,
-   "secs": 1.4,
+   "secs": 1.1,
    "declines": 0,
-   "gflops": 110.648488,
+   "gflops": 109.726404,
    "ok": 3,
-   "line": "after-2gpu-dgeqrf-shape1 rc=0 1.4s cusolver_warnings=0 declines=0 | 110.648488 gflops 95.139529 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+   "line": "2gpu-dgeqrf-shape1 rc=0 1.1s | 109.726404 gflops 96.007565 gflops | 3 correct, 0 suspicious | ",
+   "new": true
   },
   "after-g2-2": {
    "rc": 0,
-   "secs": 2.6,
+   "secs": 2.2,
    "declines": 0,
-   "gflops": 276.01593,
+   "gflops": 241.837171,
    "ok": 3,
-   "line": "after-2gpu-dgeqrf-shape2 rc=0 2.6s cusolver_warnings=0 declines=0 | 276.015930 gflops 263.211576 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+   "line": "2gpu-dgeqrf-shape2 rc=0 2.2s | 241.837171 gflops 234.052556 gflops | 3 correct, 0 suspicious | ",
+   "new": true
   },
   "after-g2-3": {
    "rc": 0,
-   "secs": 4.3,
+   "secs": 4.0,
    "declines": 0,
-   "gflops": 312.610975,
+   "gflops": 234.658723,
    "ok": 3,
-   "line": "after-2gpu-dgeqrf-shape3 rc=0 4.3s cusolver_warnings=0 declines=0 | 312.610975 gflops 301.242902 gflops | -- Orthogonality is CORRECT !  -- Factorization is CORRECT !  -- Solution is CORRECT !   | "
+   "line": "2gpu-dgeqrf-shape3 rc=0 4.0s | 234.658723 gflops 229.495365 gflops | 3 correct, 0 suspicious | ",
+   "new": true
   }
  },
  "perf": {
@@ -462,5 +466,330 @@
    "decl": 0,
    "gpu": 51
   }
- }
+ },
+ "qperf": {
+  "a100-d77c5c9e-1": [
+   149.94938,
+   152.529129,
+   148.057054,
+   142.717382,
+   150.404925
+  ],
+  "a100-fix-1": [
+   148.57328,
+   151.728908,
+   153.912772,
+   153.566115,
+   148.418634
+  ],
+  "a100-d77c5c9e-2": [
+   245.263923,
+   274.694169,
+   245.862941,
+   243.947796,
+   293.197858
+  ],
+  "a100-fix-2": [
+   242.454323,
+   287.376122,
+   262.70143,
+   245.594448,
+   256.042507
+  ],
+  "a100-d77c5c9e-3": [
+   298.652209,
+   246.33469,
+   271.121175,
+   273.013925,
+   272.791021
+  ],
+  "a100-fix-3": [
+   276.351227,
+   291.326619,
+   293.638689,
+   292.989545,
+   290.824278
+  ],
+  "two-d77c5c9e-1": [
+   100.727885,
+   103.955656,
+   93.409325,
+   87.122448,
+   89.843655
+  ],
+  "two-fix-1": [
+   100.745649,
+   91.643325,
+   79.37614,
+   90.794084,
+   92.620067
+  ],
+  "two-d77c5c9e-2": [
+   177.060381,
+   186.431368,
+   145.192317,
+   159.8976,
+   113.343602
+  ],
+  "two-fix-2": [
+   175.157765,
+   172.725616,
+   160.846593,
+   175.069528,
+   217.779012
+  ],
+  "two-d77c5c9e-3": [
+   171.64723,
+   195.117259,
+   168.146486,
+   194.379024,
+   140.275111
+  ],
+  "two-fix-3": [
+   171.51467,
+   185.668931,
+   199.584771,
+   179.718748,
+   201.805919
+  ]
+ },
+ "repro": {
+  "old": {
+   "A": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ],
+   "B": [
+    {
+     "ok": false,
+     "fact": NaN,
+     "orth": NaN
+    },
+    {
+     "ok": false,
+     "fact": 533902400000000.0,
+     "orth": 0.2612507
+    },
+    {
+     "ok": false,
+     "fact": 1822099000000.0,
+     "orth": 0.2471325
+    }
+   ],
+   "C": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ],
+   "D": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ]
+  },
+  "new": {
+   "A": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ],
+   "B": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ],
+   "C": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ],
+   "D": [
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    },
+    {
+     "ok": true,
+     "fact": 0.003413789,
+     "orth": 0.2526618
+    }
+   ]
+  },
+  "old2": {
+   "B": [
+    {
+     "ok": false,
+     "fact": 872471700000.0,
+     "orth": 0.2536632
+    },
+    {
+     "ok": false,
+     "fact": 700738600000.0,
+     "orth": 0.2521263
+    },
+    {
+     "ok": false,
+     "fact": 3218895000000.0,
+     "orth": 0.2575386
+    }
+   ]
+  },
+  "new2": {
+   "B": [
+    {
+     "ok": true,
+     "fact": 0.003193202,
+     "orth": 0.2560902
+    },
+    {
+     "ok": true,
+     "fact": 0.003230284,
+     "orth": 0.2559646
+    },
+    {
+     "ok": true,
+     "fact": 0.003210407,
+     "orth": 0.2560902
+    }
+   ]
+  }
+ },
+ "qr_residuals": [
+  [
+   [
+    0.2644526
+   ],
+   [
+    0.01374179
+   ]
+  ],
+  [
+   [
+    0.3082363
+   ],
+   [
+    0.005915075
+   ]
+  ],
+  [
+   [
+    0.2053438
+   ],
+   [
+    0.00632905
+   ]
+  ],
+  [
+   [
+    0.2680036
+   ],
+   [
+    0.01330035
+   ]
+  ],
+  [
+   [
+    0.3073844
+   ],
+   [
+    0.005788807
+   ]
+  ],
+  [
+   [
+    0.1962307
+   ],
+   [
+    0.006350314
+   ]
+  ],
+  [
+   [
+    0.2642521
+   ],
+   [
+    0.01337721
+   ]
+  ]
+ ],
+ "node2": "hexane"
 }

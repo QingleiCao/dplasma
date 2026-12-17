@@ -1,4 +1,5 @@
-% Schematic (not data): the workspace stack of one GPU stream across two ztsmqr tasks.
+% Schematic (not data): ztsmqr's GPU scratch on one stream, on master, at revision 1 of the PR (d77c5c9e), and with this PR.
+% Sizes are those of the double-precision reproducer (nb 320, ib 32, then nb 1536, ib 96).
 \begin{tikzpicture}[font=\footnotesize, >={Stealth[length=1.8mm]},
   buf/.style={draw, minimum width=13mm, minimum height=4.2mm, inner sep=0pt, fill=black!4},
   used/.style={buf, fill=cFix!18},
@@ -6,9 +7,10 @@
   empty/.style={buf, draw=black!35, fill=white, dashed, text=black!45},
   lbl/.style={font=\scriptsize\itshape, text=black!65, align=center},
   stage/.style={font=\scriptsize\bfseries, align=center}]
-% column x positions
+% column x positions: five steps in (a), four in (b) and (c)
 \def\xa{0}\def\xb{2.55}\def\xc{5.1}\def\xd{7.65}\def\xe{10.2}
-%% ---------------- before ----------------
+\def\ya{0}\def\yb{3.4}\def\yc{6.8}\def\yd{10.2}
+%% ---------------- (a) master ----------------
 \node[anchor=west, font=\small\bfseries, text=cMaster] at (-0.75,1.15) {(a) master: two pops, one push};
 \foreach \x/\t in {\xa/{stream starts}, \xb/{ztsmqr \#1 pops\\WORK, WORKC}, \xc/{ztsmqr \#1 pushes\\once}, \xd/{ztsmqr \#2 pops\\WORK}, \xe/{ztsmqr \#2 pops\\WORKC}}
   \node[stage] at (\x,0.55) {\t};
@@ -21,18 +23,29 @@
 \node[lbl] at (\xd,-1.0) {gets buffer 2};
 \node[lost, minimum width=17mm, align=center, text width=17mm, minimum height=9mm] at (\xe,-0.28) {stack empty:\\abort};
 \foreach \p/\q in {\xa/\xb,\xb/\xc,\xc/\xd,\xd/\xe} \draw[->, black!50] (\p+0.75,-0.28) -- (\q-0.75,-0.28);
-%% ---------------- after ----------------
+%% ---------------- (b) revision 1 ----------------
 \begin{scope}[yshift=-2.75cm]
-\node[anchor=west, font=\small\bfseries, text=cFix] at (-0.75,1.15) {(b) this PR: one push for each pop};
-\foreach \x/\t in {\xa/{stream starts}, \xb/{ztsmqr \#1 pops\\WORK, WORKC}, \xc/{ztsmqr \#1 pushes\\twice}, \xd/{ztsmqr \#2 pops\\WORK, WORKC}, \xe/{ztsmqr \#2 pushes\\twice}}
+\node[anchor=west, font=\small\bfseries, text=black!70] at (-0.75,1.15) {(b) revision 1 of this PR (d77c5c9e): one push for each pop, buffers of the stream's first size};
+\foreach \x/\t in {\ya/{QR 1 ($nb$ 320, $ib$ 32):\\first pop allocates}, \yb/{QR 1 pushes both;\\the buffers stay}, \yc/{QR 2 ($nb$ 1536, $ib$ 96)\\pops the same buffers}, \yd/{ztsmqr writes\\1.1\,MiB in each}}
   \node[stage] at (\x,0.55) {\t};
-\node[buf] at (\xa,-0.05) {buffer 2}; \node[buf] at (\xa,-0.5) {buffer 1};
-\node[empty] at (\xb,-0.05) {--}; \node[empty] at (\xb,-0.5) {--};
-\node[buf] at (\xc,-0.05) {buffer 2}; \node[buf] at (\xc,-0.5) {buffer 1};
-\node[empty] at (\xd,-0.05) {--}; \node[empty] at (\xd,-0.5) {--};
-\node[buf] at (\xe,-0.05) {buffer 2}; \node[buf] at (\xe,-0.5) {buffer 1};
-\foreach \p/\q in {\xa/\xb,\xb/\xc,\xc/\xd,\xd/\xe} \draw[->, black!50] (\p+0.75,-0.28) -- (\q-0.75,-0.28);
+\node[buf] at (\ya,-0.05) {80 KiB}; \node[buf] at (\ya,-0.5) {80 KiB};
+\node[buf] at (\yb,-0.05) {80 KiB}; \node[buf] at (\yb,-0.5) {80 KiB};
+\node[empty] at (\yc,-0.05) {--}; \node[empty] at (\yc,-0.5) {--};
+\node[lbl] at (\yc,-1.0) {no size check};
+\node[lost, minimum width=20mm, align=center, text width=20mm, minimum height=9mm] at (\yd,-0.28) {overrun:\\wrong result};
+\foreach \p/\q in {\ya/\yb,\yb/\yc,\yc/\yd} \draw[->, black!50] (\p+0.75,-0.28) -- (\q-0.75,-0.28);
+\end{scope}
+%% ---------------- (c) this PR ----------------
+\begin{scope}[yshift=-5.5cm]
+\node[anchor=west, font=\small\bfseries, text=cFix] at (-0.75,1.15) {(c) this PR: each QR run owns one buffer per stream};
+\foreach \x/\t in {\ya/{QR 1 created:\\per-device record}, \yb/{its first ztsmqr on the\\stream allocates}, \yc/{QR 1 destroyed:\\buffer freed}, \yd/{QR 2: its own buffer,\\sized for $nb$ 1536}}
+  \node[stage] at (\x,0.55) {\t};
+\node[empty, minimum height=9mm] at (\ya,-0.28) {--};
+\node[used, minimum height=9mm, align=center, text width=13mm] at (\yb,-0.28) {QR 1\\160 KiB};
+\node[empty, minimum height=9mm] at (\yc,-0.28) {--};
+\node[used, minimum height=9mm, align=center, text width=13mm] at (\yd,-0.28) {QR 2\\2.25 MiB};
+\foreach \p/\q in {\ya/\yb,\yb/\yc,\yc/\yd} \draw[->, black!50] (\p+0.75,-0.28) -- (\q-0.75,-0.28);
 \node[lbl, anchor=north west, text width=14.2cm, align=left] at (-0.75,-0.95)
-  {Both buffers are allocated at the stream's first pop, with the size that pop asks for. On master that is WORK's $ib\times nb$, while WORKC needs $mb\times ib$; this PR asks for $\max(mb,nb)\times ib$ in both pops (equal to master's size when $mb \le nb$).};
+  {A stream's buffer holds WORK ($ib\times nb$) and WORKC ($mb\times ib$), $2\max(mb,nb)\,ib$ elements. It is allocated outside the zone PaRSEC manages for tiles and freed with the taskpool; PaRSEC's stack is no longer used. In (b) each 80\,KiB buffer occupies one 512\,KiB block of the zone, so QR~2 writes into the blocks that follow it.};
 \end{scope}
 \end{tikzpicture}

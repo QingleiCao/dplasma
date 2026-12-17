@@ -1,0 +1,105 @@
+--- testing_dgeqrf.orig.c	2026-12-17 12:45:51.280094698 +0000
++++ repro_dgeqrf2.c	2026-12-17 12:45:51.293095766 +0000
+@@ -9,6 +9,31 @@
+ 
+ #include "common.h"
+ #include "parsec/data_dist/matrix/two_dim_rectangle_cyclic.h"
++/* REPRO: reproducer for ICLDisco/dplasma#188 review, two GPU QRs of different tile
++ * sizes in one process. Differences from testing_dgeqrf.c are marked REPRO. */
++#include "parsec/mca/device/device_gpu.h"
++#include "parsec/utils/zone_malloc.h"
++
++static int repro_release = 1;
++
++/* REPRO: print where each GPU execution stream's two workspaces sit in the zone. */
++static void dump_workspaces(const char *tag)
++{
++    for(int did = 0; did < (int)parsec_nb_devices; did++) {
++        if(!parsec_mca_device_is_gpu(did)) continue;
++        parsec_device_gpu_module_t *gpu = (parsec_device_gpu_module_t*)parsec_mca_device_get(did);
++        zone_malloc_t *z = gpu->memory;
++        printf("REPRO [%s] device %d: zone unit %zu B, %d streams\n", tag, did, z->unit_size, (int)gpu->num_exec_streams);
++        for(int s = 0; s < gpu->num_exec_streams; s++) {
++            parsec_gpu_workspace_t *w = gpu->exec_stream[s]->workspace;
++            if(NULL == w) { printf("REPRO [%s]   stream %d: no workspace\n", tag, s); continue; }
++            printf("REPRO [%s]   stream %d: workspace[0] %p (unit %ld), workspace[1] %p (unit %ld), stack_head %d\n",
++                   tag, s, w->workspace[0], (long)(((char*)w->workspace[0] - z->base) / (long)z->unit_size),
++                   w->workspace[1], (long)(((char*)w->workspace[1] - z->base) / (long)z->unit_size), w->stack_head);
++        }
++    }
++    fflush(stdout);
++}
+ 
+ static int check_orthogonality(parsec_context_t *parsec, int loud,
+                                parsec_tiled_matrix_t *Q);
+@@ -46,6 +71,35 @@
+ 
+     warmup_dgeqrf(rank, random_seed, parsec);
+ 
++    /* REPRO: optional first QR with its own tile size, then optionally release device memory. */
++    repro_release = (NULL == getenv("REPRO_RELEASE")) ? 1 : atoi(getenv("REPRO_RELEASE"));
++    int fNB = getenv("REPRO_FIRST_NB") ? atoi(getenv("REPRO_FIRST_NB")) : 0;
++    int fIB = getenv("REPRO_FIRST_IB") ? atoi(getenv("REPRO_FIRST_IB")) : 32;
++    int fN  = getenv("REPRO_FIRST_N")  ? atoi(getenv("REPRO_FIRST_N"))  : 3200;
++    int fMT = (fNB > 0) ? (fN + fNB - 1) / fNB : 1;
++    dump_workspaces("after warmup");
++    PASTE_CODE_ALLOCATE_MATRIX(dcA1, fNB > 0,
++        parsec_matrix_block_cyclic, (&dcA1, PARSEC_MATRIX_DOUBLE, PARSEC_MATRIX_TILE,
++                               rank, fNB, fNB, fN, fN, 0, 0,
++                               fN, fN, P, nodes/P, KP, KQ, IP, JQ));
++    PASTE_CODE_ALLOCATE_MATRIX(dcT1, fNB > 0,
++        parsec_matrix_block_cyclic, (&dcT1, PARSEC_MATRIX_DOUBLE, PARSEC_MATRIX_TILE,
++                               rank, fIB, fNB, fMT*fIB, fN, 0, 0,
++                               fMT*fIB, fN, P, nodes/P, KP, KQ, IP, JQ));
++    if( fNB > 0 ) {
++        dplasma_dpltmg( parsec, dplasmaMatrixRandom, (parsec_tiled_matrix_t *)&dcA1, random_seed + 1 );
++        dplasma_dlaset( parsec, dplasmaUpperLower, 0., 0., (parsec_tiled_matrix_t *)&dcT1);
++        dplasma_dgeqrf( parsec, (parsec_tiled_matrix_t*)&dcA1, (parsec_tiled_matrix_t*)&dcT1 );
++        printf("REPRO first QR done: N=%d NB=%d IB=%d, workspace request max(mb,nb)*ib*8 = %zu B\n",
++               fN, fNB, fIB, (size_t)fNB * fIB * sizeof(double));
++        dump_workspaces("after first QR");
++        if( repro_release ) {
++            parsec_devices_release_memory();
++            printf("REPRO released device memory\n");
++            dump_workspaces("after release");
++        }
++    }
++
+     /* initializing matrix structure */
+     PASTE_CODE_ALLOCATE_MATRIX(dcA, 1,
+         parsec_matrix_block_cyclic, (&dcA, PARSEC_MATRIX_DOUBLE, PARSEC_MATRIX_TILE,
+@@ -64,7 +118,7 @@
+         dplasma_dlaset( parsec, dplasmaUpperLower, 0., 0., (parsec_tiled_matrix_t *)&dcT);
+         if(loud > 3) printf("Done\n");
+ 
+-        parsec_devices_release_memory();
++        if( repro_release ) parsec_devices_release_memory(); /* REPRO: optional */
+ 
+         if(iparam[IPARAM_HNB] != iparam[IPARAM_NB])
+         {
+@@ -90,6 +144,10 @@
+         }
+         parsec_devices_reset_load(parsec);
+ 
++        /* REPRO */
++        printf("REPRO main QR done: M=%d N=%d MB=%d NB=%d IB=%d, workspace request max(mb,nb)*ib*8 = %zu B\n",
++               M, N, MB, NB, IB, (size_t)max(MB, NB) * IB * sizeof(double));
++        dump_workspaces("after main QR");
+     }
+ 
+ #if defined(PARSEC_SIM)
+@@ -180,6 +238,14 @@
+     parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcA);
+     parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcT);
+ 
++    if( fNB > 0 ) { /* REPRO */
++        parsec_data_free(dcA1.mat);
++        parsec_data_free(dcT1.mat);
++        parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcA1);
++        parsec_tiled_matrix_destroy( (parsec_tiled_matrix_t*)&dcT1);
++    }
++    printf("REPRO result: %s\n", ret ? "FAILED" : "PASSED");
++
+     cleanup_parsec(parsec, iparam);
+ 
+     return ret;

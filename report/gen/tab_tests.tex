@@ -1,19 +1,20 @@
 \begin{table*}[t]\centering\small
-\caption{Every check, on master (\code{0fcf0f73}) and on this pull request (\code{d77c5c9e}), PaRSEC \code{98debcdef} in both. A100: \emph{methane}, run directly; V100: \emph{leconte}, Slurm job 79888. QR shapes: 1 = \code{-M 1940 -N 1300 -K 97 -t 320} (the shape of fork PR \#5), 2 = \code{-N 4096 -t 256 -i 32}, 3 = \code{-M 8192 -N 4096 -t 256 -i 32}. ``Declines'': GPU tasks that PaRSEC handed back (``falling back to another incarnation''). The suites of this pull request contain the eight new tests; master's do not have them.}\label{tab:tests}
+\caption{Every check, on master (\code{0fcf0f73}) and on this pull request (\code{0f19c0f0}), PaRSEC \code{98debcdef} in both. Cells marked $^\dagger$ were measured on revision~1 of this pull request (\code{d77c5c9e}); its last commit changes none of the code these runs execute (Section~\ref{sec:reuse2}). A100: \emph{methane}, run directly. V100: \emph{leconte}, Slurm job 79888 (master and $^\dagger$) and, for this pull request's QR and suite cells, Slurm job 80201 on \emph{hexane}. QR shapes: 1 = \code{-M 1940 -N 1300 -K 97 -t 320} (the shape of fork PR \#5), 2 = \code{-N 4096 -t 256 -i 32}, 3 = \code{-M 8192 -N 4096 -t 256 -i 32}. ``Declines'': GPU tasks that PaRSEC handed back (``falling back to another incarnation''). The suites of this pull request contain the eight new tests; master's do not have them. ``--'': not run.}\label{tab:tests}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}\toprule
 Check & GPU & master & this PR\\\midrule
-NULL hooks, \code{dpotrf} $N{=}3200$, test-only tester & A100 & segfault 3/3 & correct 3/3\\
-\quad control: hooks set & A100 & correct 3/3 & correct 3/3\\
-\code{spotrf} $N{=}3200$, 1 GPU & V100 & killed at 600\,s; 3\,838\,603 declines & correct in 0.8\,s; 0 declines\\
-\code{spoinv} $N{=}3200$, 1 GPU & V100 & killed at 600\,s; 3\,957\,709 declines & correct in 1.1\,s; 0 declines\\
-\quad control: \code{dpotrf} & V100 & correct & correct\\
-\quad control: \code{dpoinv} & V100 & correct & correct\\
+NULL hooks, \code{dpotrf} $N{=}3200$, test-only tester & A100 & segfault 3/3 & correct 3/3$^\dagger$\\
+\quad control: hooks set & A100 & correct 3/3 & correct 3/3$^\dagger$\\
+\code{spotrf} $N{=}3200$, 1 GPU & V100 & killed at 600\,s; 3\,838\,603 declines & correct in 0.8\,s; 0 declines$^\dagger$\\
+\code{spoinv} $N{=}3200$, 1 GPU & V100 & killed at 600\,s; 3\,957\,709 declines & correct in 1.1\,s; 0 declines$^\dagger$\\
+\quad control: \code{dpotrf} & V100 & correct & correct$^\dagger$\\
+\quad control: \code{dpoinv} & V100 & correct & correct$^\dagger$\\
 \code{dgeqrf}, 3 shapes, 1 GPU & A100 & abort 3/3 & correct 3/3\\
 \code{dgeqrf}, shape 1, 1 GPU & V100 & abort & correct\\
-\code{dgeqrf}, 3 shapes, 2 GPUs & 2$\times$V100 & abort 3/3 & correct 3/3\\
-\code{\{s,d\}getrf\_\{1d,qrf\}}, 4 threads on one core & CPU only & suspicious 40/40 & correct 40/40\\
+\code{dgeqrf}, 3 shapes, 2 GPUs & 2$\times$V100 & abort 3/3 & correct 3/3 (H100+V100)\\
+Two QRs in one process (Table~\ref{tab:repro}, case B) & A100 & -- & correct 3/3\\
+\code{\{s,d\}getrf\_\{1d,qrf\}}, 4 threads on one core & CPU only & suspicious 40/40 & correct 40/40$^\dagger$\\
 \code{ctest -L dplasma} (all) & A100 & 195/195 passed & 203/203 passed\\
 \code{ctest -L dplasma -R 1gpu} & V100 & 21/33 passed (5 timed out, 7 not run) & 35/35 passed\\
-\code{ctest -L dplasma -R '2gpu|lowmem'} & 2$\times$V100 & 26/31 passed (5 timed out) & 33/33 passed\\
+\code{ctest -L dplasma -R '2gpu|lowmem'} & 2$\times$V100 & 26/31 passed (5 timed out) & 33/33 passed (H100+V100)\\
 \bottomrule\end{tabularx}
 \end{table*}

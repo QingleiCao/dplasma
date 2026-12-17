@@ -6,6 +6,9 @@ Inputs (all under ../../logs relative to this script):
   onecore2-summary.txt                                        getrf one-core runs (rerun with per-test logs)
   leconte-summary.txt, leconte-{before,after}-*.log           V100s (leconte), Slurm
   build-*.rev                                                 provenance of each build
+  ws/methane-summary.txt, ws/methane-ctest.log                revision 2: the fix of the review finding, A100
+  ws/leconte-summary.txt, ws/leconte-*.log                    revision 2: the same, two V100s
+  ../repro-wsize/logs-{d77c5c9e,fix}/summary.txt              revision 2: two QRs in one process, A100
 Outputs: ../gen/*.tex, ../figs/fig_v100_potrf.pdf
 """
 import os, re, sys, glob, statistics as st, subprocess
@@ -55,15 +58,16 @@ for line in commits:
     o = cp.group(1) if cp else "?"
     files = git("show", "--format=", "--shortstat", sha).strip()
     fm = re.search(r"(\d+) insertions?\(\+\)", files); dm = re.search(r"(\d+) deletions?", files)
-    rows.append((sha[:8], subj, fork.get(o, "?"), o, f"+{fm.group(1) if fm else 0}/$-${dm.group(1) if dm else 0}"))
-keys = ["ShaHooks", "ShaPotrf", "ShaGeqrfPush", "ShaGeqrfTest", "ShaGeqrfSize", "ShaJoin", "ShaJoinTest"]
+    rows.append((sha[:8], subj, f"\\#{fork[o]}" if o in fork else "--", f"\\code{{{o}}}" if cp else "review",
+                 f"+{fm.group(1) if fm else 0}/$-${dm.group(1) if dm else 0}"))
+keys = ["ShaHooks", "ShaPotrf", "ShaGeqrfPush", "ShaGeqrfTest", "ShaGeqrfSize", "ShaJoin", "ShaJoinTest", "ShaGeqrfOwn"]
 for k, r in zip(keys, rows):
     m(k, r[0])
 with open(os.path.join(GEN, "tab_commits.tex"), "w") as f:
-    f.write("\\begin{table}[t]\\centering\\small\n\\caption{The commits of this pull request, in order, all on \\code{%s}. Each is a signed \\code{git cherry-pick -x} of the fork commit it names; the fork pull requests are closed in favour of this one.}\\label{tab:commits}\n" % base)
+    f.write("\\begin{table}[t]\\centering\\small\n\\caption{The commits of this pull request, in order, all on \\code{%s} and signed. The first seven are \\code{git cherry-pick -x} of the fork commits they name (the fork pull requests are closed in favour of this one); the last one was added in this pull request after review (Section~\\ref{sec:qrown}).}\\label{tab:commits}\n" % base)
     f.write("\\begin{tabularx}{\\linewidth}{@{}lXlll@{}}\\toprule\nCommit & Subject & Fork PR & From & Lines\\\\\\midrule\n")
     for sha, subj, pr, o, lines in rows:
-        f.write(f"\\code{{{sha}}} & {tex(subj)} & \\#{pr} & \\code{{{o}}} & {lines}\\\\\n")
+        f.write(f"\\code{{{sha}}} & {tex(subj)} & {pr} & {o} & {lines}\\\\\n")
     f.write("\\bottomrule\\end{tabularx}\n\\end{table}\n")
 
 # ---------------------------------------------------------------- methane
@@ -185,6 +189,144 @@ def leconte_cell(v, key):
 def fmt_int(n):
     return f"{n:,}".replace(",", "\\,")
 
+# ---------------------------------------------------------------- revision 2: QR scratch owned by the factorization
+# The last commit of the PR was measured here. Its binaries were built from the tree that became that commit
+# (git diff HEAD empty outside the parsec symlink). Rows of revision 1 that it cannot affect are kept and marked.
+WS = os.path.join(LOGS, "ws")
+RW = os.path.normpath(os.path.join(LOGS, "..", "repro-wsize"))
+def read_path(p):
+    with open(p, errors="replace") as f:
+        return re.sub(r"\n(?=[0-9.]+ gflops \|)", " ", f.read())
+def sci(x):
+    if x is None: return "?"
+    v = float(x)
+    if v != v: return "NaN"
+    e = int(f"{v:.1e}".split("e")[1]); mnt = v / 10**e
+    return f"${mnt:.1f}\\times10^{{{e}}}$"
+def residuals(path):
+    t = open(path, errors="replace").read()
+    o = re.findall(r"\|\|Id-Q'\*Q\|\|_oo / \(N\*eps\) = (\S+)", t)
+    f_ = re.findall(r"\|\|A-QR\|\|_oo/\(\|\|A\|\|_oo\.N\.eps\) = (\S+)", t)
+    return [float(x) for x in o], [float(x) for x in f_]
+wm = read_path(os.path.join(WS, "methane-summary.txt"))
+m("WsLoad", re.search(r"load ([0-9.]+)", wm).group(1))
+qa = cells("a100-dgeqrf-shape", wm)
+qa_ok = sum(1 for l in qa if rc(l) == 0 and "3 correct, 0 suspicious" in l)
+m("GqAOk", f"{qa_ok} of {len(qa)}")
+m("GqAPerf", ", ".join(f"{gflops(l):.0f}" for l in qa))
+qr_res = [residuals(os.path.join(WS, f"methane-a100-dgeqrf-shape{i}.log")) for i in (1, 2, 3)]
+try:
+    ct[("a100", "after")] = ctest_result("ws/methane-ctest.log")
+except Exception as e:
+    print("no new methane ctest", e); ct.pop(("a100", "after"), None)
+
+# the node with two GPUs: leconte (two V100s) if its job ran, else hexane (H100 + V100)
+node2, ws2 = None, ""
+for n in ("leconte", "hexane"):
+    fn = os.path.join(WS, f"{n}-summary.txt")
+    if os.path.exists(fn) and "# end" in open(fn).read():
+        node2, ws2 = n, read_path(fn); break
+m("TwoNode", node2 or "none")
+busy = re.search(r"^0, NVIDIA H100 PCIe, (\d+) MiB, (\d+) %", ws2, re.M) if node2 == "hexane" else None
+if busy: m("TwoBusy", f"{int(busy.group(1)):,}".replace(",", "\\,") + f"\\,MiB in use and {busy.group(2)}\\,\\% utilization")
+m("TwoGpus", {"leconte": "two V100s", "hexane": "an H100 and a V100", None: "two GPUs"}[node2])
+m("TwoJob", re.search(r"-(\d+)\.out", " ".join(glob.glob(os.path.join(LOGS, f"{node2}-ws-*.out")))).group(1) if node2 else "--")
+new2 = {}
+if node2:
+    for l in ws2.splitlines():
+        mm = re.match(r"(v100-dgeqrf|2gpu-dgeqrf-shape\d|repro-B-\w+-\d|perf-2gpu-\w+-shape\d-r\d) rc=", l)
+        if mm: new2[mm.group(1)] = l
+    for kind, fn in (("v100", f"ws/{node2}-v100-1gpu.log"), ("2gpu", f"ws/{node2}-2gpu.log")):
+        try: ct[(kind, "after")] = ctest_result(fn)
+        except Exception as e: print("no", fn, e); ct.pop((kind, "after"), None)
+    for i in (1, 2, 3):
+        qr_res.append(residuals(os.path.join(WS, f"{node2}-2gpu-dgeqrf-shape{i}.log")))
+    qr_res.append(residuals(os.path.join(WS, f"{node2}-v100-dgeqrf.log")))
+else:
+    for kind in ("v100", "2gpu"): ct.pop((kind, "after"), None)
+# kernels per GPU and evictions in the QR runs on two GPUs, this PR
+if node2:
+    split, ev = [], 0
+    for i in (1, 2, 3):
+        t = open(os.path.join(WS, f"{node2}-2gpu-dgeqrf-shape{i}.log"), errors="replace").read()
+        rr = re.findall(r"\|\s+Dev\s+\d+\s+\|\s+(\d+)\s+\|[^\n]*\|\s+(\d+)\s+\|\s+(cuda\(\d+\))\s*$", t, re.M)
+        split.append(" and ".join(fmt_int(int(k)) if False else f"{int(k):,}".replace(",", "\\,") for k, e, d in rr))
+        ev += sum(int(e) for k, e, d in rr)
+    m("QrTwoSplit", ", ".join(split)); m("QrTwoEvict", str(ev))
+orth = [x for o, f_ in qr_res for x in o]; fact = [x for o, f_ in qr_res for x in f_]
+# the same residuals as revision 1? (A100: the three shapes; leconte: one V100 and the three shapes on two)
+def resid_text(p):
+    t = open(p, errors="replace").read()
+    return re.findall(r"(?:\|\|Id-Q'\*Q\|\|_oo / \(N\*eps\)|\|\|A-QR\|\|_oo/\(\|\|A\|\|_oo\.N\.eps\)) = (\S+)", t)
+pairs = [(f"geqrf-a100-after-shape{i}.log", f"ws/methane-a100-dgeqrf-shape{i}.log") for i in (1, 2, 3)]
+if node2 == "leconte":
+    pairs += [("leconte-after-v100-dgeqrf.log", "ws/leconte-v100-dgeqrf.log")] + \
+             [(f"leconte-after-2gpu-dgeqrf-shape{i}.log", f"ws/leconte-2gpu-dgeqrf-shape{i}.log") for i in (1, 2, 3)]
+same = [resid_text(os.path.join(LOGS, a)) == resid_text(os.path.join(LOGS, b)) and resid_text(os.path.join(LOGS, a)) for a, b in pairs]
+m("QrSame", f"{sum(1 for x in same if x)} of {len(same)}")
+m("QrRuns", str(len(qr_res))); m("QrOrth", f"{min(orth):.2f}--{max(orth):.2f}"); m("QrFact", f"{min(fact):.4f}--{max(fact):.4f}")
+
+# the reproducer: a QR with small tiles, then one with large tiles, in one process
+def repro_dir(d):
+    res = {}
+    for l in read_path(os.path.join(RW, d, "summary.txt")).splitlines():
+        mm = re.match(r"([A-D])-[\w-]+-(\d) rc=(\d+)", l)
+        if not mm: continue
+        o, f_ = residuals(os.path.join(RW, d, l.split()[0] + ".log"))
+        res.setdefault(mm.group(1), []).append(dict(ok="REPRO result: PASSED" in l, fact=f_[-1] if f_ else None, orth=o[-1] if o else None))
+    return res
+rp = {"old": repro_dir("logs-d77c5c9e"), "new": repro_dir("logs-fix")}
+if node2:
+    for v, key in (("d77c5c9e", "old2"), ("fix", "new2")):
+        rows_ = []
+        for i in (1, 2, 3):
+            l = new2.get(f"repro-B-{v}-{i}")
+            if not l: continue
+            o, f_ = residuals(os.path.join(WS, f"{node2}-repro-B-{v}-{i}.log"))
+            rows_.append(dict(ok=rc(l) == 0 and "3 correct, 0 suspicious" in l, fact=f_[-1] if f_ else None, orth=o[-1] if o else None))
+        rp[key] = {"B": rows_}
+def rp_cell(runs):
+    if not runs: return "not run"
+    ok = sum(1 for r in runs if r["ok"]); n = len(runs)
+    if ok == n:
+        fs = sorted(r["fact"] for r in runs)
+        return f"correct {ok}/{n} ({sci(fs[0])}" + (f"--{sci(fs[-1])})" if sci(fs[0]) != sci(fs[-1]) else ")")
+    return f"wrong {n-ok}/{n}: " + ", ".join(sci(r["fact"]) for r in runs if not r["ok"])
+m("ReproOldB", f"{sum(1 for r in rp['old']['B'] if not r['ok'])} of {len(rp['old']['B'])}")
+m("ReproNewAll", f"{sum(1 for c in rp['new'].values() for r in c if r['ok'])} of {sum(len(c) for c in rp['new'].values())}")
+if "old2" in rp:
+    m("ReproOldTwoB", f"{sum(1 for r in rp['old2']['B'] if not r['ok'])} of {len(rp['old2']['B'])}")
+    m("ReproNewTwoB", f"{sum(1 for r in rp['new2']['B'] if r['ok'])} of {len(rp['new2']['B'])}")
+okf = {(r["fact"], r["orth"]) for k in ("old", "new") for c in rp[k].values() for r in c if r["ok"]}
+m("ReproOkRuns", str(sum(1 for k in ("old", "new") for c in rp[k].values() for r in c if r["ok"])))
+m("ReproOkDistinct", str(len(okf)))
+m("ReproOrthFailOld", str(sum(1 for r in rp["old"]["B"] if not (r["orth"] == r["orth"] and r["orth"] < 60))))
+if "old2" in rp:
+    o2, n2 = rp["old2"]["B"], rp["new2"]["B"]
+    m("ReproTwoSentence", f"On {macros['TwoGpus']}, case~B with revision~1 was wrong in {sum(1 for r in o2 if not r['ok'])} of {len(o2)} runs; with this pull request it was correct in {sum(1 for r in n2 if r['ok'])} of {len(n2)}.")
+else:
+    m("ReproTwoSentence", "Case~B was not run on two GPUs.")
+cases = [("A", "none", "--"), ("B", "$N{=}3200$, $nb{=}320$, $ib{=}32$", "no"), ("C", "$N{=}3200$, $nb{=}320$, $ib{=}32$", "yes"),
+         ("D", "$N{=}4608$, $nb{=}1536$, $ib{=}96$", "no")]
+with open(os.path.join(GEN, "tab_repro.tex"), "w") as f:
+    f.write("\\begin{table}[t]\\centering\\small\n\\caption{Two QRs in one process (\\code{repro-wsize/}): an optional first QR, then $7680\\times7680$ with $nb{=}1536$, $ib{=}96$, checked with \\code{-x}. ``Release'': \\code{parsec\\_devices\\_release\\_memory()} between the two. Revision~1 (\\code{d77c5c9e}) against this pull request (\\code{%s}), the same program linked statically against each; three runs per cell; in parentheses or after the colon, the scaled factorization residual $\\|A-QR\\|_\\infty/(\\|A\\|_\\infty N\\varepsilon)$ of the second QR (threshold 60). A100: \\emph{methane}; %s: Slurm job %s on \\emph{%s}.}\\label{tab:repro}\n" % (macros["EvalSha"], "two GPUs", macros["TwoJob"], macros["TwoNode"]))
+    f.write("\\begin{tabular}{@{}clL{3.5cm}cL{4.0cm}L{3.3cm}@{}}\\toprule\nCase & GPU & First QR & Release & Revision 1 & This PR\\\\\\midrule\n")
+    for c, first, rel in cases:
+        f.write(f"{c} & A100 & {first} & {rel} & {rp_cell(rp['old'].get(c))} & {rp_cell(rp['new'].get(c))}\\\\\n")
+    if "old2" in rp:
+        lab2 = "2$\\times$V100" if node2 == "leconte" else "H100+V100"
+        f.write(f"\\addlinespace[2pt]B & {lab2} & {cases[1][1]} & no & {rp_cell(rp['old2']['B'])} & {rp_cell(rp['new2']['B'])}\\\\\n")
+    f.write("\\bottomrule\\end{tabular}\n\\end{table}\n")
+
+# QR speed: revision 1 against this PR, interleaved
+qperf = {}
+for src_, gpu in ((wm, "a100"), (ws2, "two")):
+    for l in src_.splitlines():
+        mm = re.match(r"perf-(?:a100|2gpu)-(d77c5c9e|fix)-shape(\d)-r(\d) rc=(\d+)", l)
+        if mm and int(mm.group(4)) == 0:
+            qperf.setdefault((gpu, mm.group(1), int(mm.group(2))), []).append(gflops(l))
+
+
 # direct V100 runs -> macros and the device table
 dv = {}
 for v in ("before", "after"):
@@ -192,6 +334,12 @@ for v in ("before", "after"):
         dv[(v, p)] = leconte_cell(v, p)
     for i in (1, 2, 3):
         dv[(v, f"g2-{i}")] = leconte_cell(v, f"2gpu-dgeqrf-{i}")
+def new_cell(l):
+    if not l: return None
+    return dict(rc=rc(l), secs=float(re.search(r" rc=\d+ ([0-9.]+)s", l).group(1)), declines=0,
+                gflops=gflops(l), ok=int(re.search(r"(\d+) correct", l).group(1)), line=l, new=True)
+for k_old, k_new in [("dgeqrf", "v100-dgeqrf")] + [(f"g2-{i}", f"2gpu-dgeqrf-shape{i}") for i in (1, 2, 3)]:
+    dv[("after", k_old)] = new_cell(new2.get(k_new))
 if dv.get(("before", "spotrf")):
     m("VSpotrfBeforeDecl", fmt_int(dv[("before", "spotrf")]["declines"]))
     m("VSpoinvBeforeDecl", fmt_int(dv[("before", "spoinv")]["declines"]))
@@ -201,9 +349,9 @@ if dv.get(("before", "spotrf")):
     m("VDeclRate", f"{dv[('before','spotrf')]['declines']/dv[('before','spotrf')]['secs']:,.0f}".replace(",", "\\,"))
     gb = [dv[("before", f"g2-{i}")] for i in (1, 2, 3)]; ga = [dv[("after", f"g2-{i}")] for i in (1, 2, 3)]
     m("VGqTwoAbort", f"{sum(1 for c in gb if c and c['rc'] == 250)} of 3")
-    m("VGqTwoOk", f"{sum(1 for c in ga if c and c['rc'] == 0 and c['ok'] >= 3)} of 3")
-    m("VGqTwoPerf", ", ".join(f"{c['gflops']:.0f}" for c in ga))
-    m("VGqOnePerf", f"{dv[('after','dgeqrf')]['gflops']:.0f}")
+    m("VGqTwoOk", f"{sum(1 for c in ga if c and c['rc'] == 0 and c['ok'] >= 3)} of {sum(1 for c in ga if c)}")
+    if all(ga): m("VGqTwoPerf", ", ".join(f"{c['gflops']:.0f}" for c in ga))
+    if dv[("after", "dgeqrf")]: m("VGqOnePerf", f"{dv[('after','dgeqrf')]['gflops']:.0f}")
 
 # kernels per device for every direct run that printed statistics
 dev_rows = []
@@ -215,17 +363,21 @@ for key, label, logk in names:
     for v in ("before", "after"):
         c = dv.get((v, key))
         if not c: continue
-        ds = devstats(f"leconte-{v}-{logk}.log")
+        lg = f"ws/{node2}-{logk}.log" if c.get("new") else f"leconte-{v}-{logk}.log"
+        if c.get("new"):
+            c["declines"] = open(os.path.join(LOGS, lg), errors="replace").read().count("falling back to another incarnation")
+        ds = devstats(lg)
         if ds:
             cuda = " / ".join(fmt_int(ds[k]) for k in sorted(ds) if k.startswith("cuda"))
             res = f"{fmt_int(ds.get('cpu-cores', 0))} & {cuda}"
         else:
             res = "\\multicolumn{2}{c}{no statistics}"
         out = "correct" if c["rc"] == 0 and c["ok"] else ("killed at 600\\,s" if c["rc"] == 124 else ("abort (rc %d)" % c["rc"]))
-        dev_rows.append(f"{label} & {'master' if v == 'before' else 'this PR'} & {out} & {fmt_int(c['declines'])} & {res}\\\\")
+        who = "master" if v == "before" else ("this PR" if c.get("new") else "this PR$^\\dagger$")
+        dev_rows.append(f"{label} & {who} & {out} & {fmt_int(c['declines'])} & {res}\\\\")
     dev_rows.append("\\addlinespace[2pt]")
 with open(os.path.join(GEN, "tab_dev.tex"), "w") as f:
-    f.write("\\begin{table}[t]\\centering\\small\n\\caption{Direct runs on leconte's V100s (Slurm job %s), \\code{-t 320 -x}: outcome, number of GPU declines (``falling back to another incarnation'' warnings), and kernels executed per device in the whole run (matrix generation and the checks of \\code{-x} included), from PaRSEC's device statistics. Shapes as in Table~\\ref{tab:tests}. On master, the single-precision runs were killed by the 600\\,s timeout before PaRSEC printed its statistics; the QR runs abort before it.}\\label{tab:dev}\n" % "79888")
+    f.write("\\begin{table}[t]\\centering\\small\n\\caption{Direct runs on GPUs other than the A100, \\code{-t 320 -x}: outcome, number of GPU declines (``falling back to another incarnation'' warnings), and kernels executed per device in the whole run (matrix generation and the checks of \\code{-x} included), from PaRSEC's device statistics. Shapes as in Table~\\ref{tab:tests}. Master and the rows marked $^\\dagger$: leconte, Slurm job 79888, revision~1 of this pull request (\\code{d77c5c9e}), whose last commit does not touch these code paths (Section~\\ref{sec:reuse2}). QR rows of this PR: the evaluated commit, Slurm job %s on \\emph{%s} (%s). On master, the single-precision runs were killed by the 600\\,s timeout before PaRSEC printed its statistics; the QR runs abort before it.}\\label{tab:dev}\n" % (macros["TwoJob"], macros["TwoNode"], macros["TwoGpus"]))
     f.write("\\begin{tabular}{@{}llrrrr@{}}\\toprule\nRun & Build & Outcome & Declines & CPU kernels & GPU kernels\\\\\\midrule\n")
     f.write("\n".join(dev_rows[:-1]) + "\n\\bottomrule\\end{tabular}\n\\end{table}\n")
 m("LeconteJob", "79888")
@@ -242,31 +394,38 @@ def ctcell(c):
     if c["notrun"]: bad.append(f"{c['notrun']} not run")
     return s_ + (" (" + ", ".join(bad) + ")" if bad else "")
 rows_t = []
+D = "$^\\dagger$"
 rows_t.append(("NULL hooks, \\code{dpotrf} $N{=}3200$, test-only tester", "A100",
-               f"segfault {nh[('before','null')][1]}/{nh[('before','null')][2]}", f"correct {nh[('after','null')][0]}/{nh[('after','null')][2]}"))
-rows_t.append(("\\quad control: hooks set", "A100", f"correct {nh[('before','set')][0]}/{nh[('before','set')][2]}", f"correct {nh[('after','set')][0]}/{nh[('after','set')][2]}"))
+               f"segfault {nh[('before','null')][1]}/{nh[('before','null')][2]}", f"correct {nh[('after','null')][0]}/{nh[('after','null')][2]}" + D))
+rows_t.append(("\\quad control: hooks set", "A100", f"correct {nh[('before','set')][0]}/{nh[('before','set')][2]}", f"correct {nh[('after','set')][0]}/{nh[('after','set')][2]}" + D))
 if dv.get(("before", "spotrf")):
     for p in ("spotrf", "spoinv"):
         b_, a_ = dv[("before", p)], dv[("after", p)]
         rows_t.append((f"\\code{{{p}}} $N{{=}}3200$, 1 GPU", "V100",
                        f"killed at {b_['secs']:.0f}\\,s; {fmt_int(b_['declines'])} declines" if b_["rc"] == 124 else f"rc {b_['rc']}",
-                       f"correct in {a_['secs']:.1f}\\,s; {a_['declines']} declines" if a_["rc"] == 0 else f"rc {a_['rc']}"))
+                       (f"correct in {a_['secs']:.1f}\\,s; {a_['declines']} declines" if a_["rc"] == 0 else f"rc {a_['rc']}") + D))
     for p in ("dpotrf", "dpoinv"):
         b_, a_ = dv[("before", p)], dv[("after", p)]
-        rows_t.append((f"\\quad control: \\code{{{p}}}", "V100", "correct" if b_["rc"] == 0 else f"rc {b_['rc']}", "correct" if a_["rc"] == 0 else f"rc {a_['rc']}"))
-rows_t.append(("\\code{dgeqrf}, 3 shapes, 1 GPU", "A100", f"abort {gb_abort}/{len(gq['before'])}", f"correct {ga_ok}/{len(gq['after'])}"))
+        rows_t.append((f"\\quad control: \\code{{{p}}}", "V100", "correct" if b_["rc"] == 0 else f"rc {b_['rc']}", ("correct" if a_["rc"] == 0 else f"rc {a_['rc']}") + D))
+rows_t.append(("\\code{dgeqrf}, 3 shapes, 1 GPU", "A100", f"abort {gb_abort}/{len(gq['before'])}", f"correct {qa_ok}/{len(qa)}"))
 if dv.get(("before", "dgeqrf")):
-    rows_t.append(("\\code{dgeqrf}, shape 1, 1 GPU", "V100", "abort" if dv[("before", "dgeqrf")]["rc"] == 250 else "?", "correct" if dv[("after", "dgeqrf")]["rc"] == 0 else "?"))
-    rows_t.append(("\\code{dgeqrf}, 3 shapes, 2 GPUs", "2$\\times$V100", f"abort {macros['VGqTwoAbort'].replace(' of ', '/')}", f"correct {macros['VGqTwoOk'].replace(' of ', '/')}"))
+    c1 = dv[("after", "dgeqrf")]
+    rows_t.append(("\\code{dgeqrf}, shape 1, 1 GPU", "V100", "abort" if dv[("before", "dgeqrf")]["rc"] == 250 else "?",
+                   ("correct" if c1["rc"] == 0 and c1["ok"] >= 3 else f"rc {c1['rc']}") if c1 else "pending"))
+    two = {"leconte": "", "hexane": " (H100+V100)"}.get(node2, "")
+    rows_t.append(("\\code{dgeqrf}, 3 shapes, 2 GPUs", "2$\\times$V100", f"abort {macros['VGqTwoAbort'].replace(' of ', '/')}",
+                   (f"correct {macros['VGqTwoOk'].replace(' of ', '/')}" + two) if node2 else "pending"))
+rows_t.append(("Two QRs in one process (Table~\\ref{tab:repro}, case B)", "A100", "--", f"correct {sum(1 for r in rp['new']['B'] if r['ok'])}/{len(rp['new']['B'])}"))
 if oc:
     ob = oc_sum("before", 1); oa = oc_sum("after", 0)
-    rows_t.append(("\\code{\\{s,d\\}getrf\\_\\{1d,qrf\\}}, 4 threads on one core", "CPU only", f"suspicious {ob[0]}/{ob[1]}", f"correct {oa[0]}/{oa[1]}"))
+    rows_t.append(("\\code{\\{s,d\\}getrf\\_\\{1d,qrf\\}}, 4 threads on one core", "CPU only", f"suspicious {ob[0]}/{ob[1]}", f"correct {oa[0]}/{oa[1]}" + D))
     m("OcBefore", f"{ob[0]} of {ob[1]}"); m("OcAfter", f"{oa[0]} of {oa[1]}")
 rows_t.append(("\\code{ctest -L dplasma} (all)", "A100", ctcell(ct.get(("a100", "before"))), ctcell(ct.get(("a100", "after")))))
-rows_t.append(("\\code{ctest -L dplasma -R 1gpu}", "V100", ctcell(ct.get(("v100", "before"))), ctcell(ct.get(("v100", "after")))))
-rows_t.append(("\\code{ctest -L dplasma -R '2gpu|lowmem'}", "2$\\times$V100", ctcell(ct.get(("2gpu", "before"))), ctcell(ct.get(("2gpu", "after")))))
+rows_t.append(("\\code{ctest -L dplasma -R 1gpu}", "V100", ctcell(ct.get(("v100", "before"))), ctcell(ct.get(("v100", "after"))) if node2 else "pending"))
+rows_t.append(("\\code{ctest -L dplasma -R '2gpu|lowmem'}", "2$\\times$V100", ctcell(ct.get(("2gpu", "before"))),
+               (ctcell(ct.get(("2gpu", "after"))) + {"leconte": "", "hexane": " (H100+V100)"}.get(node2, "")) if node2 else "pending"))
 with open(os.path.join(GEN, "tab_tests.tex"), "w") as f:
-    f.write("\\begin{table*}[t]\\centering\\small\n\\caption{Every check, on master (\\code{%s}) and on this pull request (\\code{%s}), PaRSEC \\code{98debcdef} in both. A100: \\emph{methane}, run directly; V100: \\emph{leconte}, Slurm job 79888. QR shapes: 1 = \\code{-M 1940 -N 1300 -K 97 -t 320} (the shape of fork PR \\#5), 2 = \\code{-N 4096 -t 256 -i 32}, 3 = \\code{-M 8192 -N 4096 -t 256 -i 32}. ``Declines'': GPU tasks that PaRSEC handed back (``falling back to another incarnation''). The suites of this pull request contain the eight new tests; master's do not have them.}\\label{tab:tests}\n" % (base, macros["EvalSha"]))
+    f.write("\\begin{table*}[t]\\centering\\small\n\\caption{Every check, on master (\\code{%s}) and on this pull request (\\code{%s}), PaRSEC \\code{98debcdef} in both. Cells marked $^\\dagger$ were measured on revision~1 of this pull request (\\code{d77c5c9e}); its last commit changes none of the code these runs execute (Section~\\ref{sec:reuse2}). A100: \\emph{methane}, run directly. V100: \\emph{leconte}, Slurm job 79888 (master and $^\\dagger$) and, for this pull request's QR and suite cells, Slurm job %s on \\emph{%s}. QR shapes: 1 = \\code{-M 1940 -N 1300 -K 97 -t 320} (the shape of fork PR \\#5), 2 = \\code{-N 4096 -t 256 -i 32}, 3 = \\code{-M 8192 -N 4096 -t 256 -i 32}. ``Declines'': GPU tasks that PaRSEC handed back (``falling back to another incarnation''). The suites of this pull request contain the eight new tests; master's do not have them. ``--'': not run.}\\label{tab:tests}\n" % (base, macros["EvalSha"], macros["TwoJob"], macros["TwoNode"]))
     f.write("\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}Xl>{\\raggedright\\arraybackslash}p{4.4cm}>{\\raggedright\\arraybackslash}p{3.3cm}@{}}\\toprule\nCheck & GPU & master & this PR\\\\\\midrule\n")
     for r in rows_t:
         f.write(" & ".join(r) + "\\\\\n")
@@ -321,8 +480,6 @@ if perf:
     m("PerfReps", str(min(len(vs) for vs in perf.values())))
 
 # ---------------------------------------------------------------- A100 extras: QR speed, compute-sanitizer
-ga_perf = [gflops(l.replace(" | ", " | ", 1)) or float(re.search(r"([0-9.]+) gflops", l).group(1)) for l in gq["after"]]
-m("GqAPerf", ", ".join(f"{g:.0f}" for g in ga_perf))
 san = {}
 if os.path.exists(os.path.join(LOGS, "sanitize-summary.txt")):
     stx = read("sanitize-summary.txt")
@@ -337,12 +494,56 @@ if os.path.exists(os.path.join(LOGS, "sanitize-summary.txt")):
     m("SanOk", str(sum(1 for v in san.values() if v["rc"] == 0 and v["ok"] == 1)))
     m("SanGpuKernels", str(san[("before", "spotrf")]["gpu"]))
 
+# ---------------------------------------------------------------- QR speed: revision 1 against this PR
+if qperf:
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    sys.path.insert(0, HERE); import figtools as ft
+    plt.style.use(os.path.join(HERE, "paper.mplstyle"))
+    import matplotlib.font_manager as fm
+    for fp in glob.glob(os.path.join(HERE, "fonts", "*.otf")): fm.fontManager.addfont(fp)
+    plt.rcParams["font.family"] = "TeX Gyre Termes"
+    gpus = [g for g in ("a100", "two") if any(k[0] == g for k in qperf)]
+    titles = {"a100": "(a) one A100 (methane)", "two": "(b) " + {"leconte": "two V100s (leconte)", "hexane": "H100 + V100 (hexane)"}.get(node2, "two GPUs")}
+    fig, axs = plt.subplots(1, len(gpus), figsize=(6.5, 2.4), squeeze=False)
+    ratios = {}
+    for ax, g in zip(axs[0], gpus):
+        ymax = max(x for k, vs in qperf.items() if k[0] == g for x in vs)
+        for i in (1, 2, 3):
+            for j, (v, col, mk, lab) in enumerate((("d77c5c9e", "0.55", "o", "revision 1 (d77c5c9e)"), ("fix", "#0072B2", "s", "this PR"))):
+                vals = qperf.get((g, v, i), [])
+                x = i + (j - 0.5) * 0.36
+                ax.scatter([x] * len(vals), vals, s=16, color=col, marker=mk, zorder=3, linewidths=0.6, edgecolors="black",
+                           label=lab if i == 1 else None)
+                if vals: ax.hlines(st.median(vals), x - 0.14, x + 0.14, color="black", lw=1.0, zorder=4)
+            a = qperf.get((g, "fix", i), []); b = qperf.get((g, "d77c5c9e", i), [])
+            if a and b:
+                r = st.median(a) / st.median(b); ratios[(g, i)] = r
+                ax.annotate(f"{r:.2f}$\\times$", (i, max(a + b)), xytext=(0, 6), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+        ax.set_xticks([1, 2, 3]); ax.set_xticklabels(["shape 1", "shape 2", "shape 3"])
+        ax.set_ylim(0, ymax * 1.18); ax.set_title(titles[g], loc="left", fontsize=8)
+        ax.set_ylabel("GFlop/s")
+    axs[0][0].legend(loc="lower right", frameon=True, framealpha=0.9, edgecolor="none", fontsize=7)
+    fig.tight_layout(); fig.savefig(os.path.join(FIGS, "fig_qr_perf.pdf")); fig.savefig(os.path.join(FIGS, "fig_qr_perf.png"), dpi=150)
+    m("QrPerfReps", str(min(len(vs) for vs in qperf.values())))
+    for g, tag in (("a100", "A"), ("two", "Two")):
+        rs = [ratios[(g, i)] for i in (1, 2, 3) if (g, i) in ratios]
+        if rs: m(f"QrRatio{tag}", ", ".join(f"{r:.2f}" for r in rs))
+        sp = []
+        for v in ("d77c5c9e", "fix"):
+            for i in (1, 2, 3):
+                vs = qperf.get((g, v, i), [])
+                if vs: sp.append((max(vs) - min(vs)) / st.median(vs))
+        if sp: m(f"QrSpread{tag}", f"{100*max(sp):.0f}")
+    m("QrFailedRuns", str(sum(1 for src_ in (wm, ws2) for l in src_.splitlines() if re.match(r"perf-(?:a100|2gpu)-\w+-shape\d-r\d rc=[1-9]", l))))
+
 # ---------------------------------------------------------------- write
 import json
 with open(os.path.join(GEN, "data.json"), "w") as f:
     json.dump(dict(nh={f"{a}-{b}": v for (a, b), v in nh.items()}, ct={f"{a}-{b}": v for (a, b), v in ct.items()},
                    oc={f"{a}-{b}": v for (a, b), v in oc.items()}, direct={f"{a}-{b}": v for (a, b), v in direct.items()}, dv={f"{a}-{b}": v for (a, b), v in dv.items()},
-                   perf={f"{a}-{b}-{c}": v for (a, b, c), v in perf.items()}, san={f"{a}-{b}": v for (a, b), v in san.items()}), f, indent=1)
+                   perf={f"{a}-{b}-{c}": v for (a, b, c), v in perf.items()}, san={f"{a}-{b}": v for (a, b), v in san.items()},
+                   qperf={f"{a}-{b}-{c}": v for (a, b, c), v in qperf.items()}, repro=rp, qr_residuals=qr_res, node2=node2), f, indent=1)
 with open(os.path.join(GEN, "numbers_auto.tex"), "w") as f:
     for k, v in macros.items():
         f.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")

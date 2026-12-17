@@ -1,0 +1,48 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7680 x 7680 x 1
+#+++++ MB x NB , IB         : 1536 x 1536 , 96
+#+++++ KP x KQ              : 4 x 1
+[1797511629.132504] [methane:1656124:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+[****] TIME(s)      1.96520 : dgeqrf	PxQxg=   1 1   1 NB= 1536 N=    7680 :     307.397276 gflops - ENQ&PROG&DEST      2.00425 :     301.408585 gflops - ENQ      0.02818 - DEST      0.01087
+REPRO main QR done: M=7680 N=7680 MB=1536 NB=1536 IB=96, workspace request max(mb,nb)*ib*8 = 1179648 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: workspace[0] 0x7f1752680000 (unit 333), workspace[1] 0x7f1752800000 (unit 336), stack_head 1
+REPRO [after main QR]   stream 3: workspace[0] 0x7f1752980000 (unit 339), workspace[1] 0x7f1752b00000 (unit 342), stack_head 1
+REPRO [after main QR]   stream 4: workspace[0] 0x7f1752c80000 (unit 345), workspace[1] 0x7f1752e00000 (unit 348), stack_head 1
+REPRO [after main QR]   stream 5: workspace[0] 0x7f1752380000 (unit 327), workspace[1] 0x7f1752500000 (unit 330), stack_head 1
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 2.526618e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 3.413789e-03 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
+REPRO result: PASSED
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |      1221 |  83.92 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       234 |  16.08 |     8.14GB |       2.84GB( 34.92)  |       0.00 B(  0.00)  |     4.40GB |     1.16GB( 26.41)  |           0  | cuda(0)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |      1455 | 100.00 |     8.14GB |       2.84GB( 34.92)  |       0.00 B(  0.00)  |     4.40GB |     1.16GB( 26.41)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1 
+   0        -          1.16GB
+   1        2.84GB     -     

@@ -1,0 +1,34 @@
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 1 x 8 + 2 (8+2)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 1940 x 1300 x 97
+#+++++ MB x NB , IB         : 320 x 320 , 32
+#+++++ KP x KQ              : 4 x 1
+[1797514930.642938] [hexane:2608719:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno8303'(tcp), 'lo'(tcp)
+[****] TIME(s)      0.04645 : dgeqrf	PxQxg=   1 1   2 NB=  320 N=    1300 :     109.726404 gflops - ENQ&PROG&DEST      0.05309 :      96.007565 gflops - ENQ      0.00518 - DEST      0.00146
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 2.680036e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 1.330035e-02 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |      1615 |  82.69 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |        65 |   3.33 |    85.58MB |      61.77MB( 72.17)  |       0.00 B(  0.00)  |    49.31MB |    49.31MB(100.00)  |           0  | cuda(0)
+|  Dev  2 |       273 |  13.98 |   421.36MB |     153.72MB( 36.48)  |       0.00 B(  0.00)  |   233.69MB |   233.69MB(100.00)  |           0  | cuda(1)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |      1953 | 100.00 |   506.94MB |     215.48MB( 42.51)  |       0.00 B(  0.00)  |   283.00MB |   283.00MB(100.00)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1          2 
+   0        -         49.31MB   233.69MB
+   1       61.77MB     -          0.00 B
+   2      153.72MB     0.00 B     -     

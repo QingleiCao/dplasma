@@ -1,0 +1,89 @@
+# CUDA_VISIBLE_DEVICES=0,1
+# host hexane start 2026-12-17T13:39:54Z nproc=16 src 0f19c0f0+fix
+GPU 0: NVIDIA H100 PCIe (UUID: GPU-44a17cb7-e179-6efc-d85c-63a3cf95cd14)
+GPU 1: Tesla V100-PCIE-16GB (UUID: GPU-31790e48-4d16-ad4c-7093-a534fa2d89b1)
+0, NVIDIA H100 PCIe, 33847 MiB, 67 %
+1, Tesla V100-PCIE-16GB, 0 MiB, 0 %
+V100 ctest -R 1gpu rc=0 100% tests passed, 0 tests failed out of 35 | Total Test time (real) =  36.62 sec
+H100+V100 ctest -R 2gpu|lowmem rc=0 100% tests passed, 0 tests failed out of 33 | Total Test time (real) =  98.85 sec
+v100-dgeqrf rc=0 0.6s | 97.753851 gflops
+88.423254 gflops | 3 correct, 0 suspicious | 
+2gpu-dgeqrf-shape1 rc=0 1.1s | 109.726404 gflops
+96.007565 gflops | 3 correct, 0 suspicious | 
+2gpu-dgeqrf-shape2 rc=0 2.2s | 241.837171 gflops
+234.052556 gflops | 3 correct, 0 suspicious | 
+2gpu-dgeqrf-shape3 rc=0 4.0s | 234.658723 gflops
+229.495365 gflops | 3 correct, 0 suspicious | 
+repro-B-d77c5c9e-1 rc=1 13.9s | 251.224206 gflops
+246.700860 gflops | 1 correct, 2 suspicious | 
+repro-B-fix-1 rc=0 13.3s | 258.383060 gflops
+253.808252 gflops | 3 correct, 0 suspicious | 
+repro-B-d77c5c9e-2 rc=1 13.4s | 241.647894 gflops
+237.308348 gflops | 1 correct, 2 suspicious | 
+repro-B-fix-2 rc=0 13.0s | 281.221906 gflops
+275.895049 gflops | 3 correct, 0 suspicious | 
+repro-B-d77c5c9e-3 rc=1 13.5s | 258.261501 gflops
+253.991522 gflops | 1 correct, 2 suspicious | 
+repro-B-fix-3 rc=0 13.2s | 293.990054 gflops
+288.219855 gflops | 3 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape1-r1 rc=0 1.1s | 100.727885 gflops
+89.651984 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape1-r1 rc=0 1.0s | 100.745649 gflops
+86.670681 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape2-r1 rc=0 1.6s | 177.060381 gflops
+171.960901 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape2-r1 rc=0 1.7s | 175.157765 gflops
+170.915396 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape3-r1 rc=0 2.4s | 171.647230 gflops
+169.014454 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape3-r1 rc=0 2.5s | 171.514670 gflops
+168.391091 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape1-r2 rc=0 1.1s | 103.955656 gflops
+88.359764 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape1-r2 rc=0 1.1s | 91.643325 gflops
+82.478544 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape2-r2 rc=0 1.5s | 186.431368 gflops
+181.074165 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape2-r2 rc=0 1.5s | 172.725616 gflops
+168.643734 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape3-r2 rc=0 2.1s | 195.117259 gflops
+191.617738 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape3-r2 rc=0 2.3s | 185.668931 gflops
+182.242251 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape1-r3 rc=0 1.1s | 93.409325 gflops
+84.844220 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape1-r3 rc=0 1.1s | 79.376140 gflops
+70.726216 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape2-r3 rc=0 1.8s | 145.192317 gflops
+141.311917 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape2-r3 rc=0 1.7s | 160.846593 gflops
+156.259441 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape3-r3 rc=0 2.4s | 168.146486 gflops
+165.489239 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape3-r3 rc=0 2.3s | 199.584771 gflops
+195.448273 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape1-r4 rc=0 1.1s | 87.122448 gflops
+76.229210 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape1-r4 rc=0 1.2s | 90.794084 gflops
+81.659279 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape2-r4 rc=0 1.7s | 159.897600 gflops
+153.798343 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape2-r4 rc=0 1.7s | 175.069528 gflops
+169.735463 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape3-r4 rc=0 2.3s | 194.379024 gflops
+190.887571 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape3-r4 rc=0 2.3s | 179.718748 gflops
+176.308471 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape1-r5 rc=0 1.1s | 89.843655 gflops
+80.794969 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape1-r5 rc=0 1.1s | 92.620067 gflops
+84.343703 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape2-r5 rc=0 2.0s | 113.343602 gflops
+110.673258 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape2-r5 rc=0 1.5s | 217.779012 gflops
+208.724611 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-d77c5c9e-shape3-r5 rc=0 2.7s | 140.275111 gflops
+137.325684 gflops | 0 correct, 0 suspicious | 
+perf-2gpu-fix-shape3-r5 rc=0 2.2s | 201.805919 gflops
+198.054909 gflops | 0 correct, 0 suspicious | 
+# end 2026-12-17T13:44:31Z

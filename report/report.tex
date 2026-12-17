@@ -34,27 +34,27 @@
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 Pull request & \href{https://github.com/ICLDisco/dplasma/pull/\PRnum}{ICLDisco/dplasma\#\PRnum}, branch
   \code{QingleiCao:fix/wrapper-potrf-geqrf-getrf}, into \code{master}\\
-Evaluated commit & \code{\EvalSha}: seven commits on \code{\BaseSha} (Table~\ref{tab:commits})\\
+Evaluated commit & \code{\EvalSha}: eight commits on \code{\BaseSha} (Table~\ref{tab:commits})\\
 Baseline & ICLDisco/dplasma master \code{\BaseSha} (13 December 2026)\\
 PaRSEC & \code{\ParsecSha}, the submodule commit of \code{\BaseSha}, in every build\\
 Replaces & QingleiCao/dplasma\#1, \#3, \#5 and \#11 (fork pull requests, closed in favour of this one)\\
-Report revision & \ReportDate, revision \ReportRev\\
+Report revision & \ReportDate, revision \ReportRev. Since revision~1 (which evaluated \code{d77c5c9e}): commit \code{\ShaGeqrfOwn}, which fixes a QR defect found in review (Section~\ref{sec:qrown}); every QR result and every test suite rerun on it; the other results kept, with the reason (Section~\ref{sec:reuse2})\\
 \end{tabularx}
 \end{center}
 
 %% ===================================================================
 \section{Executive summary}
 
-This pull request carries four independent fixes that were reviewed as separate pull requests in a fork of DPLASMA and are combined here for upstream. Each is small (the whole change is \DiffStat), and each removes a failure that unmodified master shows:
+This pull request carries four independent fixes that were reviewed as separate pull requests in a fork of DPLASMA and are combined here for upstream; the QR fix gained one more commit in the review of this pull request. Each is small (the whole change is \DiffStat), and each removes a failure that unmodified master shows:
 
 \begin{enumerate}
 \item \textbf{Wrapped collections with NULL registration hooks} (\code{\ShaHooks}). \code{dplasma\_wrap\_data\_collection} forwards \code{register\_memory} and \code{unregister\_memory} without checking them, so a GPU taskpool on a collection that leaves them NULL (as \code{subtile} does) calls a NULL pointer. \NullhooksSummary
 \item \textbf{The potrf and poinv GPU workspace of each precision} (\code{\ShaPotrf}). Every precision sized its cuSOLVER workspace with the double-precision query. On a V100 the single-precision factorization then fails in cuSOLVER and every POTRF task declines the GPU. \PotrfSummary
-\item \textbf{QR's GPU workspaces} (\code{\ShaGeqrfPush}, \code{\ShaGeqrfTest}, \code{\ShaGeqrfSize}; fixes \#110). The CUDA and HIP bodies of \code{ztsmqr} take two workspaces from the stream and give one back, so the second \code{ztsmqr} on a stream aborts. \GeqrfSummary
+\item \textbf{QR's GPU workspaces} (\code{\ShaGeqrfPush}, \code{\ShaGeqrfTest}, \code{\ShaGeqrfSize}, \code{\ShaGeqrfOwn}; fixes \#110). The CUDA and HIP bodies of \code{ztsmqr} take two workspaces from the stream and give one back, so the second \code{ztsmqr} on a stream aborts. The fork's commits gave both back. Review of revision~1 then found that the buffers keep the size of the first QR that used them, so a later QR with larger tiles in the same process wrote past them and returned a wrong factorization without any error. The last commit gives each factorization its own buffer on each stream, sized for its tiles and freed with it; PaRSEC's workspace stack is no longer used. \GeqrfSummary
 \item \textbf{The LU panel join} (\code{\ShaJoin}, \code{\ShaJoinTest}; fixes \#18). The multi-threaded panel of \code{getrf\_1d} and \code{getrf\_qrf} is released when its thread~0 returns, while the other threads may still be writing it. \GetrfSummary
 \end{enumerate}
 
-\textbf{Evidence.} Every fix was tested on this branch against master, with master's PaRSEC, on an A100 (methane) and on V100s (leconte). \SuiteSummary{} The getrf results of the fork pull request are reused, because neither the files involved nor the PaRSEC commit changed between its base and this one (Section~\ref{sec:reuse}).
+\textbf{Evidence.} Every fix was tested on this branch against master, with master's PaRSEC, on an A100 (methane) and on V100s (leconte); for revision~2, the QR results and the suites were rerun on the A100 and on an H100 and a V100 (hexane). \SuiteSummary{} The getrf results of the fork pull request are reused, because neither the files involved nor the PaRSEC commit changed between its base and this one (Section~\ref{sec:reuse}). For the same reason the NULL-hook, potrf and one-core getrf runs of revision~1 are kept: the last commit changes none of the code they execute (Section~\ref{sec:reuse2}).
 
 \textbf{Limitations.} \LimitsSummary
 
@@ -71,7 +71,7 @@ The four defects are independent: they share no code, and they are combined only
 
 \input{gen/tab_bufsize.tex}
 
-\textbf{QR's GPU workspaces.} A PaRSEC GPU stream keeps a stack of \code{PARSEC\_GPU\_MAX\_WORKSPACE} (2) scratch buffers. \code{parsec\_device\_pop\_workspace} takes one, \code{parsec\_device\_push\_workspace} gives one back, and since 2023 an empty pop is fatal in every build type. \code{ztsmqr}, the trailing update of \code{zgeqrf}, is the only DPLASMA device body that uses the stack. It pops two buffers (\code{WORK} and \code{WORKC}) and pushes one, so every stream that runs a second \code{ztsmqr} aborts with ``user requested more than 2 GPU workspaces'' (Figure~\ref{fig:workspace}a). Issue \#110 read the message as QR needing more than two buffers; it never needs more than two at a time. No test ran QR with devices enabled, which is why this went unnoticed.
+\textbf{QR's GPU workspaces.} A PaRSEC GPU stream keeps a stack of \code{PARSEC\_GPU\_MAX\_WORKSPACE} (2) scratch buffers. \code{parsec\_device\_pop\_workspace} takes one, \code{parsec\_device\_push\_workspace} gives one back, and since 2023 an empty pop is fatal in every build type. \code{ztsmqr}, the trailing update of \code{zgeqrf}, is the only DPLASMA device body that uses the stack. It pops two buffers (\code{WORK} and \code{WORKC}) and pushes one, so every stream that runs a second \code{ztsmqr} aborts with ``user requested more than 2 GPU workspaces'' (Figure~\ref{fig:workspace}a). Issue \#110 read the message as QR needing more than two buffers; it never needs more than two at a time. No test ran QR with devices enabled, which is why this went unnoticed. The size of the buffers matters too. A stream's two buffers are allocated, from the zone of device memory that PaRSEC manages for tiles, at the stream's first pop and with the size that pop asks for; they keep that size until the application calls \code{parsec\_devices\_release\_memory()}, and a pop never checks the size it is given (\code{parsec\_device\_pop\_workspace}, \code{device\_gpu.c} of PaRSEC \code{\ParsecSha}). DPLASMA's testers release device memory after each run; the library does not.
 
 \textbf{The LU panel join.} Issue \#18 reports that \code{getrf\_1d} and \code{getrf\_qrf} give wrong results when several threads of a process share a core; in CI it is the intermittent ``Solution is suspicious'' of \code{dplasma\_dgetrf\_1d\_mpi}. The panel of step $k$ is one call of \code{CORE\_zgetrf\_rectil} (tile layout) or \code{CORE\_zgetrf\_reclap} (LAPACK layout), shared by the tasks \code{getrf(k, 0..nbthreads(k))} (\code{zlufacto(k, t)} in \code{getrf\_qrf}). Their threads meet at rendezvous inside the kernel. Only the task with $t=0$ has outgoing dependencies, so the panel is released when thread~0 returns. The other threads still write after the last rendezvous: in \code{rectil} each scales its own tiles of the last column of $L$, in \code{reclap} each does its share of the last swaps to the left (Figure~\ref{fig:panel}).
 
@@ -99,17 +99,39 @@ Both forwarding hooks return \code{PARSEC\_SUCCESS} when the original collection
 \end{lstlisting}
 in \code{zpotrf\_create\_cuda\_workspace} and \code{zpoinv\_create\_cuda\_workspace}. The generator now produces \code{cusolverDnSpotrf\_bufferSize} in the \code{s} files, \code{Dpotrf} in the \code{d} files, and so on; the element size used for the allocation (\code{sizeof(cuDoubleComplex)}) was already converted per precision. The DTD potrf (\code{src/dtd\_wrappers/zpotrf.c}) uses the generic \code{cusolverDnXpotrf\_bufferSize} with a per-precision compute type and does not have the defect.
 
-\subsection{QR: one push for each pop, one size for both buffers (\code{\ShaGeqrfPush}, \code{\ShaGeqrfSize})}
-Figure~\ref{fig:workspace} shows the stack of one stream across two \code{ztsmqr} tasks. The first commit adds the missing push in the CUDA and HIP bodies. The third commit concerns the size: a stream's buffers are all allocated at its first pop, with the size that pop asks for, and later pops do not check the size. \code{ztsmqr} asked for \code{WORK} ($ib\times nb$) first and \code{WORKC} ($mb\times ib$) second, so with tiles taller than wide ($mb>nb$) \code{WORKC} runs past its buffer. Both pops now ask for $\max(mb,nb)\times ib$; with $mb\le nb$ this is the size both buffers already had. A later \code{geqrf} on the same context with larger tiles would still get the first one's buffers, because the pop never checks the size it is given; that needs a change in PaRSEC and is not addressed here.
+\subsection{QR: scratch owned by the factorization (\code{\ShaGeqrfPush}, \code{\ShaGeqrfSize}, \code{\ShaGeqrfOwn})}\label{sec:qrown}
+Figure~\ref{fig:workspace} shows the scratch of one stream on master, in revision~1 and with this pull request.
+
+\textbf{Revision 1: balance and size the stack.} The fork's first commit adds the missing push in the CUDA and HIP bodies. Its third commit makes both pops ask for $\max(mb,nb)\times ib$ elements, because \code{WORKC} ($mb\times ib$) does not fit a buffer sized for \code{WORK} ($ib\times nb$) when tiles are taller than wide. Both commits stay in the history; the last commit replaces what they changed in the bodies.
+
+\textbf{The defect found in review.} The stack keeps a stream's buffers at their first size for the life of the device memory (Section~\ref{sec:background}). A QR with $nb{=}320$, $ib{=}32$ asks for 80\,KiB, which the zone rounds up to one 512\,KiB block per buffer; a later QR with $nb{=}1536$, $ib{=}96$ in the same process needs 1.1\,MiB per buffer, gets the same blocks, and its \code{ztsmqr} writes into the blocks that follow, where the zone may hold the other buffer or tiles (Figure~\ref{fig:workspace}b). On the A100 this second factorization is wrong in \ReproOldB{} runs, with no error reported (Table~\ref{tab:repro}). Master cannot show this, because it aborts at the second \code{ztsmqr} of the first QR; revision~1 of this pull request made it reachable.
+
+\textbf{The fix: one buffer per stream, owned by the taskpool} (\code{\ShaGeqrfOwn}). \code{dplasma\_zgeqrf\_New} registers a per-device PaRSEC info under a name unique to the taskpool, as \code{dplasma\_zpotrf\_New} already does for its cuSOLVER workspace. The first time a device's record is asked for, the constructor (\code{zgeqrf\_create\_gpu\_workspaces}) returns a record that holds the buffer size, $2\max(mb,nb)\,ib$ elements, and one empty buffer slot per execution stream of that device. In the GPU body, \code{dplasma\_gpu\_stream\_workspace} (new in \code{src/dplasmaaux.h}) returns the slot of the stream that runs the task and allocates it with \code{memory\_allocate}, outside the tile zone, if it is empty. \code{WORK} starts at the buffer and \code{WORKC} $\max(mb,nb)\,ib$ elements later. \code{dplasma\_zgeqrf\_Destruct} unregisters the info, and PaRSEC calls the destructor on each device's record, which frees the buffers:
+\begin{lstlisting}[language=udiff]
+-    wsize = (size_t)dplasma_imax(descA->mb, descA->nb) * ib * sizeof(dplasma_complex64_t);
+-    WORK  = parsec_device_pop_workspace(gpu_device, gpu_stream, wsize);
+-    WORKC = parsec_device_pop_workspace(gpu_device, gpu_stream, wsize);
++    WORK = (dplasma_complex64_t*)dplasma_gpu_stream_workspace(gpu_device, gpu_stream, gpu_workspaces_infokey);
++    if( NULL == WORK ) return PARSEC_HOOK_RETURN_AGAIN;
++    WORKC = WORK + (size_t)dplasma_imax(descA->mb, descA->nb) * ib;
+     rc = dplasma_cuda_ztsmqr( ... WORK, ..., WORKC, descA->mb, ... );
+-    parsec_device_push_workspace(gpu_device, gpu_stream);
+-    parsec_device_push_workspace(gpu_device, gpu_stream);
+\end{lstlisting}
+The HIP body gets the same lines. The correctness argument is short. Each buffer belongs to one taskpool and one stream, and only kernels launched on that stream use it (\code{dplasma\_cuda\_ztsmqr} enqueues all its work on the task's stream). A stream runs its kernels in launch order, so two tasks never use a buffer at the same time, even when PaRSEC has several tasks in flight on the stream; the stack of revision~1 relied on the same ordering. Every \code{ztsmqr} writes its scratch before reading it (\code{WORK} is a copy of a tile that a GEMM then updates; \code{WORKC} is the output of a GEMM with $\beta=0$), so no task depends on what a previous one left. Only the thread that manages a device runs the bodies of that device's tasks, so the lazy allocation of a slot needs no lock; PaRSEC's \code{parsec\_info\_get} constructs a device's record under an atomic test-and-set. The size depends only on the taskpool's tile sizes, so no later QR can receive a smaller buffer. A record lives from the first \code{ztsmqr} on its device until the taskpool is destroyed, so no buffer outlives the factorization that sized it.
+
+\textbf{Alternatives.} (i)~Call \code{parsec\_devices\_release\_memory()} in DPLASMA between QRs: it flushes every device's cached tiles, which belong to the application, not to QR. (ii)~Make PaRSEC's pop check the size and reallocate: a change in PaRSEC, which DPLASMA pins; this pull request does not change the pinned commit. (iii)~Allocate from the tile zone in every task: the zone can be full of tiles, which only completing tasks free, so a task that needs scratch to run must not depend on it, which is why potrf's cuSOLVER workspace is allocated outside it (\code{zpotrf\_create\_cuda\_workspace}). (iv)~One buffer per device instead of per stream: tasks on different streams of a device run concurrently and would share it. The chosen design reuses potrf's mechanism and is local to \code{zgeqrf}.
+
+\textbf{Cost} (analytical, double precision). With this pull request a stream that runs \code{ztsmqr} holds $2\max(mb,nb)\,ib\times8$ bytes for the life of the taskpool: 160\,KiB for $nb{=}320$, $ib{=}32$ and 2.25\,MiB for $nb{=}1536$, $ib{=}96$, at most once per kernel stream (four of the six streams PaRSEC creates per device by default). Revision~1 took two zone blocks of at least 512\,KiB each per stream (1\,MiB and 3\,MiB in the two cases) and kept them until device memory was released. A buffer is allocated once per stream and taskpool, not per task.
 
 \begin{figure}[t]
 \centering
 \input{figs/fig_workspace.tex}
-\caption{The workspace stack of one GPU stream across two \code{ztsmqr} tasks (schematic, derived from the code). (a)~On master each task pops two buffers and pushes one back; the second task finds the stack empty and PaRSEC aborts. (b)~With this pull request each pop has its push, and both pops ask for the same size.}
+\caption{The \code{ztsmqr} scratch of one GPU stream (schematic, derived from the code; sizes for double precision). (a)~On master each task pops two buffers and pushes one back; the second task finds the stack empty and PaRSEC aborts. (b)~Revision~1 of this pull request gives both buffers back, but they keep the size of the first QR of the process; a later QR with larger tiles writes past them (Table~\ref{tab:repro}). (c)~With this pull request each QR has its own buffer on each stream, sized for its tiles, allocated at its first \code{ztsmqr} on that stream and freed with the QR.}
 \label{fig:workspace}
 \end{figure}
 
-The second commit adds \code{dplasma\_\{s,d\}geqrf\_\{1,2\}gpu\_\{cuda,hip\}\_shm} (\code{-M 1940 -N 1300 -K 97 -t 320}). $M$ and $N$ are not multiples of the tile size, so partial tiles take the device path too.
+\textbf{Tests.} The fork's second commit adds \code{dplasma\_\{s,d\}geqrf\_\{1,2\}gpu\_\{cuda,hip\}\_shm} (\code{-M 1940 -N 1300 -K 97 -t 320}). $M$ and $N$ are not multiples of the tile size, so partial tiles take the device path too. The last commit only rewrites the comment of these tests. No test of the suite runs two QRs in one process; the reproducer of Table~\ref{tab:repro} is kept outside the tree (Section~\ref{sec:repro}), because the testers run one factorization each.
 
 \subsection{LU panel: join the panel's threads before returning (\code{\ShaJoin})}
 Both kernels end with one more \code{CORE\_zbarrier\_thread}, the rendezvous they already use internally, so that no thread returns before all are done:

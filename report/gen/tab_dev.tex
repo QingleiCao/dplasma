@@ -1,29 +1,29 @@
 \begin{table}[t]\centering\small
-\caption{Direct runs on leconte's V100s (Slurm job 79888), \code{-t 320 -x}: outcome, number of GPU declines (``falling back to another incarnation'' warnings), and kernels executed per device in the whole run (matrix generation and the checks of \code{-x} included), from PaRSEC's device statistics. Shapes as in Table~\ref{tab:tests}. On master, the single-precision runs were killed by the 600\,s timeout before PaRSEC printed its statistics; the QR runs abort before it.}\label{tab:dev}
+\caption{Direct runs on GPUs other than the A100, \code{-t 320 -x}: outcome, number of GPU declines (``falling back to another incarnation'' warnings), and kernels executed per device in the whole run (matrix generation and the checks of \code{-x} included), from PaRSEC's device statistics. Shapes as in Table~\ref{tab:tests}. Master and the rows marked $^\dagger$: leconte, Slurm job 79888, revision~1 of this pull request (\code{d77c5c9e}), whose last commit does not touch these code paths (Section~\ref{sec:reuse2}). QR rows of this PR: the evaluated commit, Slurm job 80201 on \emph{hexane} (an H100 and a V100). On master, the single-precision runs were killed by the 600\,s timeout before PaRSEC printed its statistics; the QR runs abort before it.}\label{tab:dev}
 \begin{tabular}{@{}llrrrr@{}}\toprule
 Run & Build & Outcome & Declines & CPU kernels & GPU kernels\\\midrule
 \code{spotrf} $N{=}3200$ & master & killed at 600\,s & 3\,838\,603 & \multicolumn{2}{c}{no statistics}\\
-\code{spotrf} $N{=}3200$ & this PR & correct & 0 & 1\,636 & 800\\
+\code{spotrf} $N{=}3200$ & this PR$^\dagger$ & correct & 0 & 1\,636 & 800\\
 \addlinespace[2pt]
 \code{spoinv} $N{=}3200$ & master & killed at 600\,s & 3\,957\,709 & \multicolumn{2}{c}{no statistics}\\
-\code{spoinv} $N{=}3200$ & this PR & correct & 0 & 1\,933 & 692\\
+\code{spoinv} $N{=}3200$ & this PR$^\dagger$ & correct & 0 & 1\,933 & 692\\
 \addlinespace[2pt]
 \code{dpotrf} $N{=}3200$ & master & correct & 0 & 1\,636 & 800\\
-\code{dpotrf} $N{=}3200$ & this PR & correct & 0 & 1\,636 & 800\\
+\code{dpotrf} $N{=}3200$ & this PR$^\dagger$ & correct & 0 & 1\,636 & 800\\
 \addlinespace[2pt]
 \code{dpoinv} $N{=}3200$ & master & correct & 0 & 1\,933 & 692\\
-\code{dpoinv} $N{=}3200$ & this PR & correct & 0 & 1\,933 & 692\\
+\code{dpoinv} $N{=}3200$ & this PR$^\dagger$ & correct & 0 & 1\,933 & 692\\
 \addlinespace[2pt]
 \code{dgeqrf} shape 1, 1 GPU & master & abort (rc 250) & 0 & \multicolumn{2}{c}{no statistics}\\
 \code{dgeqrf} shape 1, 1 GPU & this PR & correct & 0 & 1\,547 & 324\\
 \addlinespace[2pt]
 \code{dgeqrf} shape 1, 2 GPUs & master & abort (rc 250) & 0 & \multicolumn{2}{c}{no statistics}\\
-\code{dgeqrf} shape 1, 2 GPUs & this PR & correct & 0 & 1\,615 & 170 / 168\\
+\code{dgeqrf} shape 1, 2 GPUs & this PR & correct & 0 & 1\,615 & 65 / 273\\
 \addlinespace[2pt]
 \code{dgeqrf} shape 2, 2 GPUs & master & abort (rc 250) & 0 & \multicolumn{2}{c}{no statistics}\\
-\code{dgeqrf} shape 2, 2 GPUs & this PR & correct & 0 & 11\,739 & 2\,964 / 3\,048\\
+\code{dgeqrf} shape 2, 2 GPUs & this PR & correct & 0 & 11\,739 & 1\,231 / 4\,781\\
 \addlinespace[2pt]
 \code{dgeqrf} shape 3, 2 GPUs & master & abort (rc 250) & 0 & \multicolumn{2}{c}{no statistics}\\
-\code{dgeqrf} shape 3, 2 GPUs & this PR & correct & 0 & 22\,444 & 6\,095 / 6\,445\\
+\code{dgeqrf} shape 3, 2 GPUs & this PR & correct & 0 & 22\,444 & 2\,617 / 9\,923\\
 \bottomrule\end{tabular}
 \end{table}

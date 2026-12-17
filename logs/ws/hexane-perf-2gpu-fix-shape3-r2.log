@@ -1,0 +1,77 @@
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Requested binding 16 threads, which is more than the physical number of cores 8.
+	Oversubscribing cores is often slow. You should change the value of the `runtime_num_cores` parameter.
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 8
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 9
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 10
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 11
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 12
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 13
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 14
+, a compute resource is over-committed
+[1;37;43mW@00000[0m VP[0] cpuset intersects with thread 15
+, a compute resource is over-committed
+[1;37;43mW@00000[0m Local oversubscription for thread 8 on core 0 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 9 on core 1 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 10 on core 2 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 11 on core 3 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 12 on core 4 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 13 on core 5 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 14 on core 6 detected
+[1;37;43mW@00000[0m Local oversubscription for thread 15 on core 7 detected
+[1;37;42mi@00000[0m Process binding [rank 0]: cpuset [ALLOWED  ]: 0x00ff00ff
+[1;37;42mi@00000[0m Process binding [rank 0]: cpuset [USED     ]: 0x000000ff
+[1;37;42mi@00000[0m Process binding [rank 0]: cpuset [FREE     ]: 0x00ff0000
+[1;37;42mi@00000[0m Bind vp0t1 on core 1 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t2 on core 2 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t3 on core 3 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t4 on core 4 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t5 on core 5 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t6 on core 6 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t7 on core 7 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t8 on core 0 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t9 on core 1 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t10 on core 2 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t11 on core 3 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t12 on core 4 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t13 on core 5 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t0 on core 0 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t14 on core 6 [HT 0]
+[1;37;42mi@00000[0m Bind vp0t15 on core 7 [HT 0]
+[1797515036.940782] [hexane:2610577:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno8303'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+REPRO [after warmup] device 2: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+[****] TIME(s)      1.23400 : dgeqrf	PxQxg=   1 1   2 NB=  256 N=    4096 :     185.668931 gflops - ENQ&PROG&DEST      1.25720 :     182.242251 gflops - ENQ      0.01715 - DEST      0.00606
+REPRO main QR done: M=8192 N=4096 MB=256 NB=256 IB=32, workspace request max(mb,nb)*ib*8 = 65536 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: no workspace
+REPRO [after main QR]   stream 3: no workspace
+REPRO [after main QR]   stream 4: no workspace
+REPRO [after main QR]   stream 5: no workspace
+REPRO [after main QR] device 2: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: no workspace
+REPRO [after main QR]   stream 3: no workspace
+REPRO [after main QR]   stream 4: no workspace
+REPRO [after main QR]   stream 5: no workspace
+REPRO result: PASSED

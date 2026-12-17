@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small
+\caption{Two QRs in one process (\code{repro-wsize/}): an optional first QR, then $7680\times7680$ with $nb{=}1536$, $ib{=}96$, checked with \code{-x}. ``Release'': \code{parsec\_devices\_release\_memory()} between the two. Revision~1 (\code{d77c5c9e}) against this pull request (\code{0f19c0f0}), the same program linked statically against each; three runs per cell; in parentheses or after the colon, the scaled factorization residual $\|A-QR\|_\infty/(\|A\|_\infty N\varepsilon)$ of the second QR (threshold 60). A100: \emph{methane}; two GPUs: Slurm job 80201 on \emph{hexane}.}\label{tab:repro}
+\begin{tabular}{@{}clL{3.5cm}cL{4.0cm}L{3.3cm}@{}}\toprule
+Case & GPU & First QR & Release & Revision 1 & This PR\\\midrule
+A & A100 & none & -- & correct 3/3 ($3.4\times10^{-3}$) & correct 3/3 ($3.4\times10^{-3}$)\\
+B & A100 & $N{=}3200$, $nb{=}320$, $ib{=}32$ & no & wrong 3/3: NaN, $5.3\times10^{14}$, $1.8\times10^{12}$ & correct 3/3 ($3.4\times10^{-3}$)\\
+C & A100 & $N{=}3200$, $nb{=}320$, $ib{=}32$ & yes & correct 3/3 ($3.4\times10^{-3}$) & correct 3/3 ($3.4\times10^{-3}$)\\
+D & A100 & $N{=}4608$, $nb{=}1536$, $ib{=}96$ & no & correct 3/3 ($3.4\times10^{-3}$) & correct 3/3 ($3.4\times10^{-3}$)\\
+\addlinespace[2pt]B & H100+V100 & $N{=}3200$, $nb{=}320$, $ib{=}32$ & no & wrong 3/3: $8.7\times10^{11}$, $7.0\times10^{11}$, $3.2\times10^{12}$ & correct 3/3 ($3.2\times10^{-3}$)\\
+\bottomrule\end{tabular}
+\end{table}

@@ -1,0 +1,56 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7680 x 7680 x 1
+#+++++ MB x NB , IB         : 1536 x 1536 , 96
+#+++++ KP x KQ              : 4 x 1
+[1797511637.052538] [methane:1656769:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+REPRO first QR done: N=3200 NB=320 IB=32, workspace request max(mb,nb)*ib*8 = 81920 B
+REPRO [after first QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after first QR]   stream 0: no workspace
+REPRO [after first QR]   stream 1: no workspace
+REPRO [after first QR]   stream 2: workspace[0] 0x7faac0e80000 (unit 29), workspace[1] 0x7faac0f00000 (unit 30), stack_head 1
+REPRO [after first QR]   stream 3: workspace[0] 0x7faac0380000 (unit 7), workspace[1] 0x7faac0400000 (unit 8), stack_head 1
+REPRO [after first QR]   stream 4: workspace[0] 0x7faac0c80000 (unit 25), workspace[1] 0x7faac0d00000 (unit 26), stack_head 1
+REPRO [after first QR]   stream 5: workspace[0] 0x7faac0d80000 (unit 27), workspace[1] 0x7faac0e00000 (unit 28), stack_head 1
+[****] TIME(s)      2.06725 : dgeqrf	PxQxg=   1 1   1 NB= 1536 N=    7680 :     292.222914 gflops - ENQ&PROG&DEST      2.10771 :     286.612968 gflops - ENQ      0.02989 - DEST      0.01058
+REPRO main QR done: M=7680 N=7680 MB=1536 NB=1536 IB=96, workspace request max(mb,nb)*ib*8 = 1179648 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: workspace[0] 0x7faac0e80000 (unit 29), workspace[1] 0x7faac0f00000 (unit 30), stack_head 1
+REPRO [after main QR]   stream 3: workspace[0] 0x7faac0380000 (unit 7), workspace[1] 0x7faac0400000 (unit 8), stack_head 1
+REPRO [after main QR]   stream 4: workspace[0] 0x7faac0c80000 (unit 25), workspace[1] 0x7faac0d00000 (unit 26), stack_head 1
+REPRO [after main QR]   stream 5: workspace[0] 0x7faac0d80000 (unit 27), workspace[1] 0x7faac0e00000 (unit 28), stack_head 1
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 2.612507e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 5.339024e+14 
+-- Factorization is suspicious ! 
+-- Solution is suspicious ! 
+REPRO result: FAILED
++---------------------------------------------------------------------------------------------------------------------------------------------+
+|         |                    |                       Data In                              |                    Data Out                     |
+|Rank   0 |  # KERNEL |    %   |  Required  |   Transferred H2D(%)  |   Transferred D2D(%)  |  Required  |     Transferred(%)  |   Evictions  |
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|  Dev  0 |      1592 |  75.41 |     0.00 B |       0.00 B(   nan)  |       0.00 B(   nan)  |     0.00 B |     0.00 B(   nan)  |           0  | cpu-cores
+|  Dev  1 |       519 |  24.59 |     8.47GB |       2.98GB( 35.12)  |       0.00 B(  0.00)  |     4.83GB |     1.26GB( 26.02)  |           0  | cuda(0)
+|---------|-----------|--------|------------|-----------------------|-----------------------|------------|---------------------|--------------|
+|All Devs |      2111 | 100.00 |     8.47GB |       2.98GB( 35.12)  |       0.00 B(  0.00)  |     4.83GB |     1.26GB( 26.02)  |           0  |
++---------------------------------------------------------------------------------------------------------------------------------------------+
+
+Full transfer matrix:
+dst\src          0          1 
+   0        -          1.26GB
+   1        2.98GB     -     

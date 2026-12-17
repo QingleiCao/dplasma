@@ -1,0 +1,70 @@
+# host methane GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f) start 2026-12-17T13:10:53Z load 4.35 2.79 1.92 src d77c5c9e+fix
+reproducer with the fix: 12 PASSED, 0 FAILED (see repro-wsize/logs-fix/summary.txt)
+a100-dgeqrf-shape1 rc=0 1.3s | 134.309072 gflops
+118.282316 gflops | 3 correct, 0 suspicious | 
+a100-dgeqrf-shape2 rc=0 2.1s | 233.767479 gflops
+227.800676 gflops | 3 correct, 0 suspicious | 
+a100-dgeqrf-shape3 rc=0 3.0s | 244.620084 gflops
+239.526701 gflops | 3 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape1-r1 rc=0 1.2s | 149.949380 gflops
+133.172500 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape1-r1 rc=0 1.2s | 148.573280 gflops
+130.674960 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape2-r1 rc=0 1.5s | 245.263923 gflops
+238.709294 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape2-r1 rc=0 1.5s | 242.454323 gflops
+236.272219 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape3-r1 rc=0 2.0s | 298.652209 gflops
+291.586975 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape3-r1 rc=0 2.0s | 276.351227 gflops
+270.098375 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape1-r2 rc=0 1.2s | 152.529129 gflops
+131.885909 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape1-r2 rc=0 1.2s | 151.728908 gflops
+134.485128 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape2-r2 rc=0 1.5s | 274.694169 gflops
+266.591790 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape2-r2 rc=0 1.5s | 287.376122 gflops
+278.467509 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape3-r2 rc=0 2.1s | 246.334690 gflops
+241.609882 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape3-r2 rc=0 2.0s | 291.326619 gflops
+284.433706 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape1-r3 rc=0 1.2s | 148.057054 gflops
+129.920114 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape1-r3 rc=0 1.2s | 153.912772 gflops
+133.990373 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape2-r3 rc=0 1.5s | 245.862941 gflops
+239.199859 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape2-r3 rc=0 1.5s | 262.701430 gflops
+255.155870 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape3-r3 rc=0 2.0s | 271.121175 gflops
+265.147362 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape3-r3 rc=0 2.0s | 293.638689 gflops
+286.914641 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape1-r4 rc=0 1.2s | 142.717382 gflops
+125.737499 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape1-r4 rc=0 1.2s | 153.566115 gflops
+132.877336 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape2-r4 rc=0 1.5s | 243.947796 gflops
+237.540227 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape2-r4 rc=0 1.5s | 245.594448 gflops
+239.170037 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape3-r4 rc=0 2.0s | 273.013925 gflops
+267.403496 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape3-r4 rc=0 2.0s | 292.989545 gflops
+286.190570 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape1-r5 rc=0 1.2s | 150.404925 gflops
+134.043066 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape1-r5 rc=0 1.2s | 148.418634 gflops
+130.718124 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape2-r5 rc=0 1.5s | 293.197858 gflops
+283.844896 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape2-r5 rc=0 1.5s | 256.042507 gflops
+249.080792 gflops | 0 correct, 0 suspicious | 
+perf-a100-d77c5c9e-shape3-r5 rc=0 2.0s | 272.791021 gflops
+266.693940 gflops | 0 correct, 0 suspicious | 
+perf-a100-fix-shape3-r5 rc=0 2.0s | 290.824278 gflops
+284.218056 gflops | 0 correct, 0 suspicious | 
+ctest -L dplasma rc=0 100% tests passed, 0 tests failed out of 203 | Total Test time (real) = 230.06 sec | 13:17:14
+# end 2026-12-17T13:17:14Z load 7.84 5.55 3.37

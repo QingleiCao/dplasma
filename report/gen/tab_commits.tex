@@ -1,5 +1,5 @@
 \begin{table}[t]\centering\small
-\caption{The commits of this pull request, in order, all on \code{0fcf0f73}. Each is a signed \code{git cherry-pick -x} of the fork commit it names; the fork pull requests are closed in favour of this one.}\label{tab:commits}
+\caption{The commits of this pull request, in order, all on \code{0fcf0f73} and signed. The first seven are \code{git cherry-pick -x} of the fork commits they name (the fork pull requests are closed in favour of this one); the last one was added in this pull request after review (Section~\ref{sec:qrown}).}\label{tab:commits}
 \begin{tabularx}{\linewidth}{@{}lXlll@{}}\toprule
 Commit & Subject & Fork PR & From & Lines\\\midrule
 \code{0574b59f} & Wrapped collections: a NULL register\_memory hook means nothing to register & \#1 & \code{e0d5af53} & +7/$-$2\\
@@ -9,5 +9,6 @@ Commit & Subject & Fork PR & From & Lines\\\midrule
 \code{a7824b4a} & zgeqrf: one workspace size for both of ztsmqr's GPU buffers & \#5 & \code{935acc29} & +12/$-$4\\
 \code{1ef9c8c8} & zgetrf panel: return only once every thread of the panel is done & \#11 & \code{68cd5f3c} & +22/$-$0\\
 \code{d77c5c9e} & tests: factorize with getrf\_1d and getrf\_qrf on four threads of one core & \#11 & \code{f409652f} & +4/$-$0\\
+\code{0f19c0f0} & zgeqrf: give ztsmqr's GPU scratch to the factorization, not to the stream & -- & review & +102/$-$23\\
 \bottomrule\end{tabularx}
 \end{table}

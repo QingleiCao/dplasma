@@ -1,0 +1,15 @@
+sanity-alone rc=0 7.4s | env: REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+# host methane GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f) start 2026-12-17T12:46:35Z load 2.08 3.91 2.37 | main: -M 7680 -N 7680 -t 1536 -i 96 -x -g 1 -c 16
+A-alone-1 rc=0 7.1s | env: REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+B-small-first-norelease-1 rc=1 8.7s | env: REPRO_FIRST_NB=320 REPRO_FIRST_IB=32 REPRO_FIRST_N=3200 REPRO_RELEASE=0 | 0 correct, 3 suspicious | REPRO result: FAILED | 
+C-small-first-release-1 rc=0 7.9s | env: REPRO_FIRST_NB=320 REPRO_FIRST_IB=32 REPRO_FIRST_N=3200 REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+D-same-first-norelease-1 rc=0 9.3s | env: REPRO_FIRST_NB=1536 REPRO_FIRST_IB=96 REPRO_FIRST_N=4608 REPRO_RELEASE=0 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+A-alone-2 rc=0 7.9s | env: REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+B-small-first-norelease-2 rc=1 8.0s | env: REPRO_FIRST_NB=320 REPRO_FIRST_IB=32 REPRO_FIRST_N=3200 REPRO_RELEASE=0 | 1 correct, 2 suspicious | REPRO result: FAILED | 
+C-small-first-release-2 rc=0 8.0s | env: REPRO_FIRST_NB=320 REPRO_FIRST_IB=32 REPRO_FIRST_N=3200 REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+D-same-first-norelease-2 rc=0 8.9s | env: REPRO_FIRST_NB=1536 REPRO_FIRST_IB=96 REPRO_FIRST_N=4608 REPRO_RELEASE=0 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+A-alone-3 rc=0 7.6s | env: REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+B-small-first-norelease-3 rc=1 7.7s | env: REPRO_FIRST_NB=320 REPRO_FIRST_IB=32 REPRO_FIRST_N=3200 REPRO_RELEASE=0 | 1 correct, 2 suspicious | REPRO result: FAILED | 
+C-small-first-release-3 rc=0 8.1s | env: REPRO_FIRST_NB=320 REPRO_FIRST_IB=32 REPRO_FIRST_N=3200 REPRO_RELEASE=1 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+D-same-first-norelease-3 rc=0 9.0s | env: REPRO_FIRST_NB=1536 REPRO_FIRST_IB=96 REPRO_FIRST_N=4608 REPRO_RELEASE=0 | 3 correct, 0 suspicious | REPRO result: PASSED | 
+# end 2026-12-17T12:48:14Z load 4.85 4.44 2.71

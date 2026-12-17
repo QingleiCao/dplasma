@@ -1,0 +1,18 @@
+[1797513200.793797] [methane:1706892:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'docker0'(tcp), 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+REPRO [after warmup] device 1: zone unit 524288 B, 6 streams
+REPRO [after warmup]   stream 0: no workspace
+REPRO [after warmup]   stream 1: no workspace
+REPRO [after warmup]   stream 2: no workspace
+REPRO [after warmup]   stream 3: no workspace
+REPRO [after warmup]   stream 4: no workspace
+REPRO [after warmup]   stream 5: no workspace
+[****] TIME(s)      0.83989 : dgeqrf	PxQxg=   1 1   1 NB=  256 N=    4096 :     272.791021 gflops - ENQ&PROG&DEST      0.85909 :     266.693940 gflops - ENQ      0.01348 - DEST      0.00572
+REPRO main QR done: M=8192 N=4096 MB=256 NB=256 IB=32, workspace request max(mb,nb)*ib*8 = 65536 B
+REPRO [after main QR] device 1: zone unit 524288 B, 6 streams
+REPRO [after main QR]   stream 0: no workspace
+REPRO [after main QR]   stream 1: no workspace
+REPRO [after main QR]   stream 2: workspace[0] 0x7fb9e0700000 (unit 14), workspace[1] 0x7fb9e0780000 (unit 15), stack_head 1
+REPRO [after main QR]   stream 3: workspace[0] 0x7fb9e0800000 (unit 16), workspace[1] 0x7fb9e0880000 (unit 17), stack_head 1
+REPRO [after main QR]   stream 4: workspace[0] 0x7fb9e0200000 (unit 4), workspace[1] 0x7fb9e0280000 (unit 5), stack_head 1
+REPRO [after main QR]   stream 5: workspace[0] 0x7fb9e0900000 (unit 18), workspace[1] 0x7fb9e0980000 (unit 19), stack_head 1
+REPRO result: PASSED

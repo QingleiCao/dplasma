@@ -1,0 +1,21 @@
+\newcommand{\EvalSha}{8cb36084}
+\newcommand{\HeadSha}{e62f2431}
+\newcommand{\BaseSha}{0fcf0f73}
+\newcommand{\ParsecSha}{301bae279}
+\newcommand{\ParsecBase}{98debcdef}
+\newcommand{\ShaGer}{28fa356c}
+\newcommand{\ShaConv}{8cb36084}
+\newcommand{\DiffStat}{3 files changed, 5 insertions, 3 deletions}
+\newcommand{\ReportDate}{19 December 2026}
+\newcommand{\ReportRev}{2}
+\newcommand{\PushState}{Both are on the pull request since 19 December 2026.}
+\newcommand{\IssueDataOf}{\href{https://github.com/ICLDisco/dplasma/issues/189}{\#189}}
+\newcommand{\IssueOn}{\href{https://github.com/ICLDisco/dplasma/issues/190}{\#190}}
+\newcommand{\PerfNote}{The copies also cost time at $N=8000$: \GemmMin\,s against \GemmBase\,s on master for \code{dgemm} and \PotrfMin\,s against \PotrfBase\,s for \code{dpotrf} (medians). The node was shared and the ranges of the \PerfReps{} runs touch, and revision 1 measured 0.78\,s against 0.77\,s for \code{dgemm} on the tree that differs only in \code{zger.jdf}, so the size of this cost is uncertain; its direction is the same in both runs. At $N=8192$ the two are equal (\GemmMinAl\,s against \GemmBaseAl\,s).}
+\newcommand{\NotRunRows}{%
+Valgrind on \code{\EvalSha} & reused from the same tree but for \code{zger.jdf} (Section~\ref{sec:suites}) & low\\
+Two or more GPUs; V100 & only the one-A100 node was used & low for the two commits: no device code changes\\
+HIP (AMD GPUs) & not built here & low; the CI of \#178 builds it\\
+Single and single-complex precisions & d and z built; the JDFs are generated from the z sources & low\\
+More than one node & ranks were oversubscribed on one node & low: no communication code changes\\
+ICLDisco/parsec\#919 as a fix for \IssueDataOf; \#185 & no implementation to test; \#185 not built & the expected coverage in Section~\ref{sec:limits} is an inference\\}

@@ -1,0 +1,7 @@
+\code{dgemm} & $1000$, $96$$^\ast$ & \textbf{wrong 3/3} & \textbf{aborts 3/3} & \textbf{aborts 3/3}\\
+ & $8000$, $256$$^\ast$ & \textbf{wrong 3/3} & \textbf{aborts 3/3} & \textbf{aborts 3/3}\\
+ & $8192$, $256$ & correct 3/3 & \textbf{aborts 3/3} & correct 3/3\\
+\addlinespace
+\code{dpotrf} (lower triangle) & $1000$, $96$$^\ast$ & \textbf{wrong 3/3} & not reached & not reached\\
+ & $8000$, $256$$^\ast$ & \textbf{wrong 3/3} & not reached & not reached\\
+ & $8192$, $256$ & \textbf{wrong 3/3} & not reached & \textbf{wrong 3/3}\\

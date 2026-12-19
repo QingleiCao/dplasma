@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Path=scripts/fonts/,Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{booktabs,tabularx,graphicx,xcolor,caption,enumitem,float,array}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\definecolor{cMaster}{HTML}{D55E00}\definecolor{cFix}{HTML}{0072B2}\definecolor{cHead}{HTML}{6F6F6F}
+\DeclareRobustCommand{\code}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\input{gen/numbers_auto.tex}\input{numbers.tex}
+\makeatletter\newcommand{\rowsinput}[1]{\@@input #1 }\makeatother
+
+\title{\vspace{-1.5em}Two fixes from the review of the data-collection datatype conversion\\[2pt]
+\large Technical report for two commits added to ICLDisco/dplasma\#178}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Pull request & \href{https://github.com/ICLDisco/dplasma/pull/178}{ICLDisco/dplasma\#178}, branch \code{bosilca:topic/rankk-adtt}\\
+Evaluated & \code{\EvalSha}: two commits on the previous head \code{\HeadSha} (\DiffStat). \PushState\\
+Baselines & the previous head \code{\HeadSha} (``\#178 before''), with the same PaRSEC \code{\ParsecSha}; ICLDisco/dplasma master \code{\BaseSha} with its PaRSEC \code{\ParsecBase}\\
+Addresses & points 1 and 3 of the review comment of 18 December 2026 (\href{https://github.com/ICLDisco/dplasma/pull/178\#issuecomment-7827084009}{issuecomment-7827084009}); point 2 is open as \IssueDataOf\\
+Report & revision \ReportRev, \ReportDate\\
+\end{tabularx}
+\end{center}
+
+\section{Summary}
+
+The review of \#178 found three problems that it introduces on LAPACK-storage matrices: (1) converting every tile by default breaks the LU routines that work in place and doubles the time of \code{dgemm}; (2) the new \code{data\_of} makes the same routines fail when the last tile is partial; (3) \code{zger} reshapes $Y$ with a datatype sized from $X$. The two commits evaluated here fix point 3 and turn the conversion OFF by default, as on master. \textbf{Point 2 is not fixed}: LU on a LAPACK matrix whose last tile is partial crashes, where master is correct, and the test suite does not see it (\IssueDataOf). The LU routines with the conversion turned ON remain wrong (\IssueOn).
+
+\begin{table}[H]\centering\small
+\caption{Results at a glance for \code{\EvalSha}. ``Before'' is \#178 at \code{\HeadSha}.}\label{tab:glance}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}L{2.4cm}X@{}}\toprule
+Check & Status & Headline against the baselines, and where the evidence is\\\midrule
+\code{dger}, $\mathit{mb}<\mathit{nb}$ & pass & 0 wrong entries; before: about half. Table~\ref{tab:ger}\\
+LU on LAPACK storage, no partial tile & pass & identical to master; before: wrong with \code{info = 0}. Table~\ref{tab:lu}\\
+LU on LAPACK storage, partial last tile & \textbf{regression} & \code{dgetrf\_1d} and \code{dlaswp} crash \NrunsCorrect/\NrunsCorrect; before: wrong; master: correct. Not fixed, \IssueDataOf. Table~\ref{tab:lu}\\
+Test suite, CPU & pass & \CtestMin{} (release), \CtestDbg{} (Debug). Section~\ref{sec:suites}\\
+Several ranks & pass & LAPACK \code{dgemm} and \code{dpotrf}: \MpiOK{} rank grids correct. Section~\ref{sec:suites}\\
+GPU test label (A100) & pass & \CtestGpuMin; before: \GpuHeadTotal. Section~\ref{sec:gpu}\\
+GPU, LAPACK \code{dgemm} & \textbf{open} & partial tiles: \GpuGemmPartial{} (master: wrong). None: correct. Before: aborts in both. Table~\ref{tab:gpu}\\
+LAPACK \code{dgemm} on a CPU & \textbf{regression} with partial tiles & $N=8000$: \GemmMin\,s, \MemMin\,MiB extra; master \GemmBase\,s, \MemBase\,MiB; before \GemmHead\,s, \MemHead\,MiB. No partial tile: as master. Table~\ref{tab:perf}, \IssueDataOf\\
+Profiling & not affected & the copies explain the timings (Section~\ref{sec:perf})\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{Top risks} (Section~\ref{sec:limits}).
+\begin{itemize}
+\item \#178 still crashes the LU on LAPACK storage when $N$ is not a multiple of the tile size (\IssueDataOf), and no test of the suite covers this case.
+\item \code{DPLASMA\_FULL\_CONVERSION=ON} is opt-in now but not repaired: the in-place LU returns a wrong factorization with \code{info = 0} (\IssueOn).
+\item LAPACK-storage \code{dpotrf} on a GPU is wrong on master and on \#178 alike; not addressed, not reported yet.
+\end{itemize}
+
+\section{Background}\label{sec:background}
+
+DPLASMA accepts matrices in LAPACK storage (one column-major array per process) as well as in tile storage. A tile of a LAPACK matrix is a window on the array, with the leading dimension of the array; the last tile row and column can be partial. \#178 moves every JDF to the scheme in which the datatype of a flow comes from a wrapper around the matrix (\code{dplasma\_data\_collection\_t}) and from the \code{ADTT\_*} macros. Three things changed behaviour on the way.
+
+\textbf{Point 1: conversion by default.} On master, 30 JDFs select the datatype of a memory input with \code{ADTT\_READ}, and all 30 carry \code{//\#define FULL\_CONVERSION}, commented out, so a LAPACK tile is read in LAPACK layout and used in place. \#178 replaces the per-file define by a CMake option, \code{DPLASMA\_FULL\_CONVERSION}, which was ON by default: every tile read from a LAPACK matrix was copied into a compact tile. Three routines cannot work on such copies. \code{zgetrf\_1d} and \code{zlaswp} factor a panel and swap rows across all the tiles of a column through the pointer of the first one. \code{zgetrf\_incpiv} never writes the $L$ factor of a diagonal tile back to the matrix: \code{zgetrf\_out} has no memory output and \code{ztstrf\_out} writes the upper part only, so the factor is in the matrix only because the tile is factored in place. With ON all three return a wrong factorization with \code{info = 0}. The other routines stay correct on a CPU but pay for the copies.
+
+\textbf{Point 2: the datatype of a boundary tile.} PaRSEC reshapes a memory input (copies it into a new buffer) whenever the datatype of the copy differs from the \code{type} of the dependency (\code{parsec\_get\_copy\_reshape\_from\_desc}). The matrix gives every tile the datatype of a full tile, and the dependency asks for the datatype of the tile's location, which is smaller for a partial tile. On master, \code{data\_of} of the wrapper therefore returned, for a partial tile, a second \code{parsec\_data\_t} on the same memory with the datatype of the location: the two matched and the tile stayed in place. It created one at every call and never released it. \#178 returns the data of the matrix instead (commit \code{18f385c9}, also open as \#185), which removes the leak and the duplicate, but every partial tile is now reshaped even with the conversion OFF (Figure~\ref{fig:reshape}).
+
+\textbf{Point 3: \code{zger}.} \#178 enables \code{[type = VECTOR]} on the memory input of $Y$. \code{VECTOR} has \code{X->mb} elements; a tile of $Y$ has \code{A->nb}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  box/.style={draw,rounded corners=2pt,minimum height=6.5mm,inner sep=3pt,align=center},
+  lab/.style={align=left,anchor=west}]
+\node[lab] at (0,0)   {\textbf{master}};
+\node[lab] at (0,-1.15) {\textbf{\#178}};
+\node[lab,text width=21mm] at (0,-2.3) {\textbf{tested patch,}\\\textbf{not in \#178}};
+\foreach \n/\y/\c/\t in {a/0/cMaster/{new data at each call,\\location datatype},b/-1.15/cHead/{data of the matrix,\\full-tile datatype},c/-2.3/cFix/{one data per tile, kept by\\the wrapper, location datatype}}{
+  \node[box,draw=\c,text width=44mm] (d\n) at (4.6,\y) {\t};
+  \node[box,text width=35mm] (q\n) at (9.15,\y) {equals the \code{type} of\\the dependency?};
+  \draw[->] (d\n) -- (q\n);
+}
+\node[box,draw=cMaster,text width=38mm] (ra) at (13.55,0) {yes: used in place\\(but leaked, one per call)};
+\node[box,draw=cHead,text width=38mm] (rb) at (13.55,-1.15) {no: copied out of the\\matrix (reshape)};
+\node[box,draw=cFix,text width=38mm] (rc) at (13.55,-2.3) {yes: used in place,\\released at unwrap};
+\draw[->] (qa) -- (ra); \draw[->] (qb) -- (rb); \draw[->] (qc) -- (rc);
+\end{tikzpicture}
+\caption{What \code{data\_of} of the wrapper returns for a partial tile of a LAPACK matrix, and what PaRSEC does with it when a task reads the tile from memory. \#178 (middle row) copies the tile, which the in-place LU cannot work on; the two commits of this report do not change that.}\label{fig:reshape}
+\end{figure}
+
+\section{The changes}\label{sec:design}
+
+\begin{table}[H]\centering\small
+\caption{The two commits.}\label{tab:commits}
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Commit & Point & Change\\\midrule
+\code{\ShaGer} & 3 & \code{src/zger.jdf}: the memory input of $Y$ is untyped again, as on master.\\
+\code{\ShaConv} & 1 & \code{CMakeLists.txt}: \code{DPLASMA\_FULL\_CONVERSION} defaults to OFF. \code{src/dplasmajdf\_lapack\_dtt.h}: the comment that names the default.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{Point 1.} OFF is what master did, so it is the default that preserves behaviour; the description of \#178 states the opposite and should be corrected by its author. The option itself is unchanged: with ON the three LU routines are still wrong (\IssueOn).
+
+\textbf{Point 3.} The \code{type\_remote = VECTOR} of the same flow has the same size mismatch when $Y$ is sent to another rank. It is on master too and is left unchanged.
+
+\textbf{What was left out.} Revision 1 of this report evaluated two more changes, which were not pushed, to keep the change to \#178 minimal and because a later PaRSEC update may make one of them unnecessary: a per-JDF opt-out that keeps the LAPACK layout in the three LU routines whatever the option says, and a \code{data\_of} that returns the location-typed data for a partial tile again, created once per tile and released at unwrap (the bottom row of Figure~\ref{fig:reshape}). Both are in \code{patches/} of the report branch and are described in the two issues.
+
+\section{Correctness}\label{sec:correct}
+
+All CPU results are from one process with 4 threads on methane ($2\times18$-core Xeon Gold 6140), release builds, double precision, \NrunsCorrect{} runs per case. The reproducers are those of the review; each LU result is compared with the same factorization of the same matrix on tile storage, as $\max|\text{difference}|/\max|\text{tile result}|$. The reproducer runs the three routines in sequence and stops at the first failure; where that hides a routine, the routine was rerun without the ones before it.
+
+\begin{table}[H]\centering\small
+\caption{LU on LAPACK storage, $\mathit{nb}=19$, $\mathit{ib}=7$: relative difference to the factorization on tile storage. $^\ast$: the last tile row and column are partial. Without partial tiles \#178 now equals master; with them \code{dgetrf\_1d} and \code{dlaswp} crash.}\label{tab:lu}
+\begin{tabularx}{\linewidth}{@{}X C{2.2cm}C{3.4cm}C{3.4cm}@{}}\toprule
+ & master & \#178 before (conversion ON by default) & \#178 now (OFF by default)\\\midrule
+\rowsinput{gen/tab_lu_rows.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+The crashes are heap corruption or a segmentation fault: the panel kernel receives a copy of the partial tile and works past it, across the tiles of the column. \code{dgetrf\_incpiv} works tile by tile and is not affected.
+
+\begin{table}[H]\centering\small
+\caption{\code{dplasma\_dger}: number of entries of $A$ that differ from $\alpha x_i y_j$ (range over \NrunsCorrect{} runs). Only $\mathit{mb}<\mathit{nb}$ was affected; it is fixed.}\label{tab:ger}
+\begin{tabular}{@{}lrccc@{}}\toprule
+$\mathit{mb}$, $\mathit{nb}$ & entries & master & \#178 before & \#178 now\\\midrule
+\rowsinput{gen/tab_ger_rows.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Suites, ranks and leaks}\label{sec:suites}
+
+\begin{itemize}
+\item \textbf{ctest, CPU} (d and z, shared-memory and MPI tests), on \code{\EvalSha}: \CtestMin{} in a release build and \CtestDbg{} in a Debug build of DPLASMA and PaRSEC (assertions on). The suite passes although Table~\ref{tab:lu} has crashes: no test runs an LU on LAPACK storage with a partial tile. The reproducers give the same outcome in the Debug build (\DbgReproOK{} of \DbgReproTotal{} runs as in the release build, and the same \DbgReproFail{} crashes).
+\item \textbf{Several ranks.} LAPACK-storage \code{dgemm} and \code{dpotrf} against the same operation on tile storage, $N=1000$ and $1056$, $\mathit{nb}=96$, on $1$, $2\times2$, $1\times4$ and $4\times1$ ranks: \MpiOK{} configurations identical to tile storage.
+\item \textbf{Leaks.} Not rerun on \code{\EvalSha}: \#178 at \code{\HeadSha} built with the conversion OFF, which differs from \code{\EvalSha} only in \code{zger.jdf}, loses \LeakHeadOff{} blocks (definitely + indirectly, valgrind) in one LAPACK \code{dgemm} plus \code{dpotrf} ($N=1000$, $\mathit{nb}=96$), against \LeakBase{} on master. The leak that \#178 set out to remove stays removed.
+\end{itemize}
+
+\subsection{GPU}\label{sec:gpu}
+
+\begin{table}[H]\centering\small
+\caption{LAPACK-storage \code{dgemm} and \code{dpotrf} on one A100 (methane, 8 threads), each compared with the same operation on tile storage in the same run; 3 runs per cell. $^\ast$: sizes with a partial last tile. \#178 now runs \code{dgemm} correctly without partial tiles and aborts with them, where master returns a wrong product. The reproducer runs \code{dgemm} first, so an abort there hides \code{dpotrf}.}\label{tab:gpu}
+\begin{tabularx}{\linewidth}{@{}l l C{2.3cm}C{3.4cm}C{3.2cm}@{}}\toprule
+ & $N$, $\mathit{nb}$ & master & \#178 before (ON by default) & \#178 now (OFF by default)\\\midrule
+\rowsinput{gen/tab_gpu_rows.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+The abort is in PaRSEC's stage-in: ``no source for v1 of data \ldots{} on flow C of GEMM \ldots{} the value is only on an accelerator this device cannot read''. Before, it happened for every size; now only for the sizes with partial tiles, which matches the tiles that are reshaped in each case. The abort itself was not traced further; it belongs to \IssueDataOf. Master does not abort but returns a wrong product when there are partial tiles, so an abort is not worse than master here.
+
+The wrong \code{dpotrf} is independent of \#178: it appears on master, with and without partial tiles, and its values change from run to run. It was found by the reproducer written for this report and has not been investigated.
+
+\textbf{GPU test label.} The tests that carry the \code{gpu} label (tile storage: \code{potrf}, \code{gemm}, \code{trsm}, the DTD variants) give \CtestGpuMin{} on \code{\EvalSha} in a four-task Slurm job on the A100 (failed: \CtestGpuMinFailed). \#178 before gave \GpuHeadTotal. The node has one GPU, so the tests that ask for two ran on one.
+
+\section{Performance}\label{sec:perf}
+
+\begin{table}[H]\centering\small
+\caption{LAPACK-storage \code{dgemm} and \code{dpotrf} on a CPU: one process, 32 threads, $\mathit{nb}=256$, median (min--max) of \PerfReps{} alternating runs on a shared node. ``Extra memory'' is the growth of the peak resident set during the \code{dgemm} call; the three operands take 1465\,MiB at $N=8000$. $^\ast$: partial last tile row and column. The default OFF halves the time of \code{dgemm}; time and memory are master's only without partial tiles.}\label{tab:perf}
+\begin{tabularx}{\linewidth}{@{}l X r r r@{}}\toprule
+$N$ & Build & \code{dgemm} (s) & \code{dpotrf} (s) & extra memory (MiB)\\\midrule
+\rowsinput{gen/tab_perf_rows.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+With the conversion ON, \#178 copied nearly all of the three operands (\MemHeadGiB\,GiB of extra memory) and took twice the time of master. With OFF it still copies the partial tiles: a partial tile of the last column is reshaped into a buffer that spans the leading dimension of the matrix, which is where the \MemMin\,MiB at $N=8000$ come from (master: \MemBase\,MiB), and the difference disappears at $N=8192$ (\MemMinAl\,MiB against \MemBaseAl\,MiB). \PerfNote
+
+\section{Limitations and conclusions}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Point 2 of the review is open} (\IssueDataOf). On LAPACK storage with a partial last tile, \code{dgetrf\_1d} and \code{dlaswp} crash, \code{dgemm} uses more memory and somewhat more time than on master (Table~\ref{tab:perf}), and \code{dgemm} aborts on a GPU. Two routes are known. PaRSEC can give the boundary tiles of the storage the datatype of what is stored (ICLDisco/parsec\#919); by the mechanism of Section~\ref{sec:background} this should cover a matrix whose last tile is partial, but not a view that ends in the middle of a tile of a larger matrix, because the copy is shared with the parent; neither was tested. Or the wrapper can keep one location-typed \code{parsec\_data\_t} per partial tile: with that patch every case of Tables~\ref{tab:lu}, \ref{tab:gpu} and~\ref{tab:perf} equals or improves on master (measured in revision 1), but it brings back the duplicate that \#179 and \#185 remove. \#185 carries the same \code{data\_of} change as \#178 (not tested on that branch).
+\item \textbf{\code{DPLASMA\_FULL\_CONVERSION=ON} is opt-in, not repaired} (\IssueOn). With ON the three LU routines return a wrong factorization (Table~\ref{tab:lu}, middle column), LAPACK \code{dgemm} aborts on a GPU for every size (Table~\ref{tab:gpu}) and takes twice the time on a CPU. No PaRSEC change can repair the LU routines.
+\item \textbf{LAPACK-storage \code{dpotrf} on a GPU is wrong on master and remains wrong.} Separate defect, not reported yet.
+\item \textbf{\code{zger} across ranks} with $\mathit{mb}\neq\mathit{nb}$ still sends $Y$ with a datatype sized from $X$ (on master too).
+\item \textbf{The description of \#178} still says that the conversion is ON by default and that ON preserves the old behaviour; only its author should change it.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Evaluations not run.}\label{tab:notrun}
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}L{5.2cm}X@{}}\toprule
+What & Why & Risk\\\midrule
+\NotRunRows
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{Conclusion.} The two commits fix \code{dger} and restore master's default, with master's results and \code{dgemm} time wherever no tile is partial. They leave \#178 with a crash that master does not have, for the LU on LAPACK storage with a partial last tile (\IssueDataOf); whether \#178 is merged before that is resolved is for its maintainers to decide.
+
+\appendix
+\section{Reproduction}\label{sec:repro}
+
+Everything below is on the branch \href{https://github.com/QingleiCao/dplasma/tree/pr178-report}{\code{pr178-report}} of \code{QingleiCao/dplasma}.
+\begin{itemize}
+\item \textbf{Machine.} methane: $2\times$ Xeon Gold 6140 (36 cores), one NVIDIA A100 40\,GB, Rocky Linux 9; GCC 11, Open MPI 5.0.5, Intel MKL 2024.2 (sequential), CUDA from the system installation. GPU runs through Slurm (\code{--gres=gpu:1}, 8 cores).
+\item \textbf{Builds.} \code{scripts/build.sh}: CMake, Ninja, \code{Release}, precisions d and z, static libraries. \#178 before and now use an installed PaRSEC \code{\ParsecSha}; master builds its own submodule commit \code{\ParsecBase}. GPU builds add \code{-DDPLASMA\_GPU\_WITH\_CUDA=ON} with CUDA architectures 70 and 80. Build names in the logs: \code{base} (master), \code{head} (\#178 before), \code{min} (\#178 now), \code{head-off} (\#178 before, built with OFF).
+\item \textbf{Reproducers} (\code{repro/}, compiled against a build by \code{scripts/mk.sh}; \code{-t} is $\mathit{mb}$, \code{-T} is $\mathit{nb}$):\\
+\code{repro\_lu -N 378 -t 19 -i 7 -c 4}; \code{repro\_lu\_view -N 378 -t 19 -i 7 -c 4};\\
+\code{repro\_ger -M 256 -N 256 -t 32 -T 64 -c 4}; \code{repro\_lapack\_mem -N 8000 -t 256 -c 32};\\
+\code{repro\_lapack\_low -N 8000 -t 256 -c 8 -g 1}.\\
+Drivers (\code{scripts/}): \code{run\_correct.sh}, \code{perf.sh}, \code{ctest.sh}, \code{gpu2.sbatch}, \code{gpu3.sbatch}, \code{gpu4.sbatch}, \code{build\_min\_dbg.sh}.
+\item \textbf{Logs} (\code{logs/}): \code{correct\_main.log}, \code{correct\_min*.log}, \code{correct\_isolated\_min.log}, \code{correct\_mpi\_min.log}, \code{perf\_min.tsv}, \code{gpu2-*.log}, \code{gpu4-*.log}, \code{ctest-*min*.log}, \code{vg\_*.log}. The tables of this report are generated from them by \code{report/scripts/make\_report.py}.
+\item \textbf{Patches not in \#178} (\code{patches/}): the opt-out for the in-place LU and the \code{data\_of} cache, as evaluated in revision 1.
+\end{itemize}
+
+\section{Revision log}
+
+\begin{itemize}
+\item Revision 2, \ReportDate, evaluates \code{\EvalSha}: the two commits that were pushed. Rerun on it: the reproducers, the CPU suite (release and Debug), the rank grids, the GPU reproducer and \code{gpu} label, the timings. Reused: the valgrind totals, from \code{\HeadSha} built with OFF, which differs only in \code{zger.jdf}; and the columns ``master'' and ``\#178 before'', whose trees did not change.
+\item Revision 1, 19 December 2026, evaluated \code{96e8f0cc}: three commits (the two of revision 2 plus the opt-out and the \code{data\_of} cache). Not pushed, not published.
+\end{itemize}
+
+\end{document}

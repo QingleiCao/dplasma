@@ -1,0 +1,9 @@
+host methane 2026-12-19T19:26:55Z
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f)
+== ctest -L gpu -R _mpi, fix-cuda
+100% tests passed, 0 tests failed out of 23
+Total Test time (real) = 183.91 sec
+== ctest -L gpu -R _mpi, head-cuda
+100% tests passed, 0 tests failed out of 23
+Total Test time (real) = 187.87 sec
+gpu3 done

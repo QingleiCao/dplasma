@@ -1,0 +1,5 @@
+src e62f24316d28de6d7e6c61efd33c4ae70681cb4c
+src-diff 
+args cpu -DDPLASMA_FULL_CONVERSION=OFF
+host methane 2026-12-19T19:00:46Z
+build head-off OK 19:01:38: 188 testing binaries

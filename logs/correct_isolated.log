@@ -1,0 +1,12 @@
+iso head-off laswp+incpiv N=378 r=1 exit=139 | GETRF_1D     N=378 NB=19 : info -999/0, input diff 0.0e+00, LU rel.diff 1.015e+00, IPIV mismatches 378 -> MISMATCH| [methane:30598:0:30598] Caught signal 11 (Segmentation fault
+iso head-off laswp+incpiv N=378 r=2 exit=134 |  double free or corruption (out)
+iso head-off laswp+incpiv N=378 r=3 exit=134 |  malloc(): unsorted double linked list corrupted
+iso head-off incpiv-only N=378 r=1 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso head-off incpiv-only N=378 r=2 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso head-off incpiv-only N=378 r=3 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso fix laswp+incpiv N=378 r=1 exit=0 | GETRF_1D     N=378 NB=19 : info -999/0, input diff 0.0e+00, LU rel.diff 1.015e+00, IPIV mismatches 378 -> MISMATCH|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 1487 -> MISMATCH| 
+iso fix laswp+incpiv N=378 r=2 exit=0 | GETRF_1D     N=378 NB=19 : info -999/0, input diff 0.0e+00, LU rel.diff 1.015e+00, IPIV mismatches 378 -> MISMATCH|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso fix laswp+incpiv N=378 r=3 exit=0 | GETRF_1D     N=378 NB=19 : info -999/0, input diff 0.0e+00, LU rel.diff 1.015e+00, IPIV mismatches 378 -> MISMATCH|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 178 -> MISMATCH| 
+iso fix incpiv-only N=378 r=1 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso fix incpiv-only N=378 r=2 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso fix incpiv-only N=378 r=3 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 

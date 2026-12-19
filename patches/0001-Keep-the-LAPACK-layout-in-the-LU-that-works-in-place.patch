@@ -1,0 +1,95 @@
+From acf649ee96bd4a6c621a427d987f5a52d9bb0466 Mon Sep 17 00:00:00 2001
+From: QingleiCao <qingleicao3@gmail.com>
+Date: Sat, 19 Dec 2026 23:53:17 +0000
+Subject: [PATCH 1/2] Keep the LAPACK layout in the LU that works in place,
+ whatever DPLASMA_FULL_CONVERSION says
+
+Three JDFs cannot work on converted tiles and now keep the LAPACK
+layout whatever the option says (DPLASMA_ADTT_KEEP_LAPACK_LAYOUT):
+- zgetrf_1d and zlaswp: the panel factorization and the row swaps work
+  in place on the LAPACK array, across the tiles of a column, with the
+  leading dimension of the matrix;
+- zgetrf_incpiv: the L factor of a diagonal tile is never written back
+  to the collection, it is there because the tile is factored in place.
+With ON they returned a wrong factorization with info = 0 (N=380, NB=19:
+relative difference to the factorization on tile storage 4.9e+194 for
+dgetrf_1d, 2.0 for dlaswp, 5.6e-2 for dgetrf_incpiv).
+---
+ src/dplasmajdf_lapack_dtt.h | 7 +++++--
+ src/zgetrf_1d.jdf           | 5 +++++
+ src/zgetrf_incpiv.jdf       | 7 +++++++
+ src/zlaswp.jdf              | 5 +++++
+ 4 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/src/dplasmajdf_lapack_dtt.h b/src/dplasmajdf_lapack_dtt.h
+index d41536bb..4cb9150b 100644
+--- a/src/dplasmajdf_lapack_dtt.h
++++ b/src/dplasmajdf_lapack_dtt.h
+@@ -113,9 +113,12 @@ ADTT_CP(parsec_data_copy_t *cp, const dplasma_data_collection_t *ddc, int target
+  * With DPLASMA_FULL_CONVERSION (CMake option, OFF by default) the tiles read
+  * from a LAPACK-layout collection are converted to the tiled layout; without
+  * it they stay in LAPACK layout. This is a project-wide setting, the JDFs
+- * must not override it.
++ * must not override it, with one exception: a JDF whose kernels work in place
++ * on the LAPACK array (a panel that spans several tiles and uses the leading
++ * dimension of the matrix) cannot work on converted tiles. Such a JDF defines
++ * DPLASMA_ADTT_KEEP_LAPACK_LAYOUT before it includes this file.
+  */
+-#if defined(DPLASMA_FULL_CONVERSION)
++#if defined(DPLASMA_FULL_CONVERSION) && !defined(DPLASMA_ADTT_KEEP_LAPACK_LAYOUT)
+ #define ADTT_READ(dM, loc, shape, layout) ADTT_DC(dM, loc, shape, layout)
+ #else
+ #define ADTT_READ(dM, loc, shape, layout) ADTT_DC(dM, loc, shape, LAPACK)
+diff --git a/src/zgetrf_1d.jdf b/src/zgetrf_1d.jdf
+index 55c5fd3d..6b1294d2 100644
+--- a/src/zgetrf_1d.jdf
++++ b/src/zgetrf_1d.jdf
+@@ -22,6 +22,11 @@ extern "C" %{
+ /* Assume the functions on type & type_remote will return parsec_arena_datatype_t */
+ #define JDF2C_TYPE_ADT_NOT_INDEX
+ 
++/* The panel factorization and the row swaps work in place on the LAPACK array,
++ * across the tiles of a column: the tiles read from the collection must stay
++ * in LAPACK layout, whatever DPLASMA_FULL_CONVERSION says. */
++#define DPLASMA_ADTT_KEEP_LAPACK_LAYOUT
++
+ /* Include the functions to obtain the parsec_arena_datatype_t */
+ #include "dplasmajdf_lapack_dtt.h"
+ 
+diff --git a/src/zgetrf_incpiv.jdf b/src/zgetrf_incpiv.jdf
+index 8568d111..b600fe5f 100644
+--- a/src/zgetrf_incpiv.jdf
++++ b/src/zgetrf_incpiv.jdf
+@@ -31,6 +31,13 @@ extern "C" %{
+ /* Assume the functions on type & type_remote will return parsec_arena_datatype_t */
+ #define JDF2C_TYPE_ADT_NOT_INDEX
+ 
++/* The L factor of a diagonal tile is never written back to the collection
++ * (zgetrf_out has no memory output, ztstrf_out writes the upper part only):
++ * it is there because the tile is factored in place. The tiles read from the
++ * collection must stay in LAPACK layout, whatever DPLASMA_FULL_CONVERSION
++ * says. */
++#define DPLASMA_ADTT_KEEP_LAPACK_LAYOUT
++
+ /* Include the functions to obtain the parsec_arena_datatype_t */
+ #include "dplasmajdf_lapack_dtt.h"
+ 
+diff --git a/src/zlaswp.jdf b/src/zlaswp.jdf
+index f228e2c8..3fea7c86 100644
+--- a/src/zlaswp.jdf
++++ b/src/zlaswp.jdf
+@@ -22,6 +22,11 @@ extern "C" %{
+ /* Assume the functions on type & type_remote will return parsec_arena_datatype_t */
+ #define JDF2C_TYPE_ADT_NOT_INDEX
+ 
++/* The row swaps work in place on the LAPACK array, across the tiles of a
++ * column: the tiles read from the collection must stay in LAPACK layout,
++ * whatever DPLASMA_FULL_CONVERSION says. */
++#define DPLASMA_ADTT_KEEP_LAPACK_LAYOUT
++
+ /* Include the functions to obtain the parsec_arena_datatype_t */
+ #include "dplasmajdf_lapack_dtt.h"
+ 
+-- 
+2.52.0
+

@@ -1,0 +1,5 @@
+mpi min np=1 P=1 N=1000 NB=96 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 0.000e+00 -> OK|
+mpi min np=4 P=2 N=1000 NB=96 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 0.000e+00 -> OK|
+mpi min np=4 P=2 N=1056 NB=96 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 0.000e+00 -> OK|
+mpi min np=4 P=1 N=1000 NB=96 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 0.000e+00 -> OK|
+mpi min np=4 P=4 N=1000 NB=96 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 0.000e+00 -> OK|

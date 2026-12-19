@@ -1,0 +1,413 @@
+==4159747== Memcheck, a memory error detector
+==4159747== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4159747== Using Valgrind-3.23.0 and LibVEX; rerun with -h for copyright info
+==4159747== Command: bin/lapack_fix -N 1000 -t 96 -c 2
+==4159747== 
+hwloc x86 backend cannot work under Valgrind, disabling.
+May be reenabled by dumping CPUIDs with hwloc-gather-cpuid
+and reloading them under Valgrind with HWLOC_CPUID_PATH.
+==4159747== Warning: noted but unhandled ioctl 0x30000001 with no direction hints.
+==4159747==    This could cause spurious value errors to appear.
+==4159747==    See README_MISSING_SYSCALL_OR_IOCTL for guidance on writing a proper wrapper.
+==4159747== Warning: set address range perms: large range [0x200000000, 0x300200000) (noaccess)
+hwloc x86 backend cannot work under Valgrind, disabling.
+May be reenabled by dumping CPUIDs with hwloc-gather-cpuid
+and reloading them under Valgrind with HWLOC_CPUID_PATH.
+==4159747== WARNING: valgrind ignores shmget(shmflg) SHM_HUGETLB
+==4159747== Conditional jump or move depends on uninitialised value(s)
+==4159747==    at 0x1653FA04: ??? (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159747==    by 0x1654AA9D: ??? (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159747==    by 0x164B7B8B: ??? (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159747==    by 0x164B8675: nvmlDeviceGetFieldValues (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159747==    by 0x1644219B: uct_cuda_ipc_get_device_nvlinks (cuda_ipc_iface.c:147)
+==4159747==    by 0x1644219B: uct_cuda_ipc_iface_get_max_get_zcopy (cuda_ipc_iface.c:179)
+==4159747==    by 0x1644219B: uct_cuda_ipc_iface_query (cuda_ipc_iface.c:220)
+==4159747==    by 0xB88227D: ucp_worker_iface_open (ucp_worker.c:1385)
+==4159747==    by 0xB88324F: ucp_worker_add_resource_ifaces (ucp_worker.c:1101)
+==4159747==    by 0xB8854A0: ucp_worker_create (ucp_worker.c:2463)
+==4159747==    by 0xB1C1EA7: mca_pml_ucx_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB1C3FF0: mca_pml_ucx_component_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB1BE325: mca_pml_base_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051FB7: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747== 
+==4159747== Warning: noted but unhandled ioctl 0x30000002 with no direction hints.
+==4159747==    This could cause spurious value errors to appear.
+==4159747==    See README_MISSING_SYSCALL_OR_IOCTL for guidance on writing a proper wrapper.
+hwloc x86 backend cannot work under Valgrind, disabling.
+May be reenabled by dumping CPUIDs with hwloc-gather-cpuid
+and reloading them under Valgrind with HWLOC_CPUID_PATH.
+[1797707382.633809] [methane:4159747:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+TIME lapack-storage dgemm 3.0264 s
+GEMM   N=1000 NB=96 PxQ=1x1 : input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK
+TIME lapack-storage dpotrf 0.6224 s
+POTRF  N=1000 NB=96 PxQ=1x1 : info 0/0, result rel.diff 0.000e+00 -> OK
+==4159747== 
+==4159747== HEAP SUMMARY:
+==4159747==     in use at exit: 5,130,272 bytes in 18,862 blocks
+==4159747==   total heap usage: 94,516 allocs, 75,654 frees, 2,478,689,225 bytes allocated
+==4159747== 
+==4159747== 5 bytes in 1 blocks are definitely lost in loss record 26 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB7D4F2E: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 5 bytes in 1 blocks are definitely lost in loss record 27 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB75C1A0: register_variable (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75D49C: mca_base_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB7D4E1F: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747== 
+==4159747== 8 bytes in 1 blocks are indirectly lost in loss record 51 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xBAD3BFF: pmix_bfrops_base_value_load (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBAF34FB: PMIx_Value_load (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA3224D: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159747==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159747==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159747==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159747==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159747== 
+==4159747== 8 bytes in 1 blocks are definitely lost in loss record 52 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xBA3261C: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159747==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159747==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159747==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159747==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159747== 
+==4159747== 32 bytes in 4 blocks are definitely lost in loss record 190 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xBA32FA4: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159747==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159747==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159747==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159747==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159747== 
+==4159747== 40 (32 direct, 8 indirect) bytes in 1 blocks are definitely lost in loss record 207 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xBAF2F34: PMIx_Value_create (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA32232: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159747==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159747==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159747==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159747==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159747== 
+==4159747== 60 bytes in 1 blocks are definitely lost in loss record 258 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB7D4EFE: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 60 bytes in 1 blocks are definitely lost in loss record 259 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB75C1A0: register_variable (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75D49C: mca_base_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB7D4DDA: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747== 
+==4159747== 72 bytes in 1 blocks are definitely lost in loss record 311 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB01F440: ompi_comm_init_mpi3 (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2C7: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 75 bytes in 1 blocks are definitely lost in loss record 313 of 648
+==4159747==    at 0x48500D4: realloc (vg_replace_malloc.c:1800)
+==4159747==    by 0x4D0120F: __vasprintf_internal (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB7702D8: opal_vasprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB770376: opal_asprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB18CCEC: component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747== 
+==4159747== 128 bytes in 1 blocks are definitely lost in loss record 415 of 648
+==4159747==    at 0x484FEC8: calloc (vg_replace_malloc.c:1675)
+==4159747==    by 0xBAB9C8D: pmix_pointer_array_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBB86E8D: keyindex_construct (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA873C0: pmix_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA2A163: PMIx_Init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xB04DDE3: ompi_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051A21: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 128 bytes in 4 blocks are definitely lost in loss record 416 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xBACB98C: pmix_hash_fetch (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBB4E460: pmix_gds_hash_fetch (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA32B39: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159747==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159747==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159747==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159747==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159747== 
+==4159747== 156 bytes in 1 blocks are definitely lost in loss record 448 of 648
+==4159747==    at 0x48500D4: realloc (vg_replace_malloc.c:1800)
+==4159747==    by 0x4D0120F: __vasprintf_internal (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB7702D8: opal_vasprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB770376: opal_asprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB18CC9C: component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747== 
+==4159747== 159 bytes in 1 blocks are definitely lost in loss record 449 of 648
+==4159747==    at 0x48500D4: realloc (vg_replace_malloc.c:1800)
+==4159747==    by 0x4D0120F: __vasprintf_internal (in /usr/lib64/libc.so.6)
+==4159747==    by 0xB7702D8: opal_vasprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB770376: opal_asprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB18CD3A: component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159747==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 517 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460AC: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 518 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460AC: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 519 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460C5: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 520 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460C5: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 521 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460DE: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 522 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460DE: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 523 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460F7: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 524 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB0460F7: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 525 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB046129: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 526 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB046129: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 527 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04615B: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 528 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04615B: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 529 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04618D: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 720 bytes in 1 blocks are definitely lost in loss record 530 of 648
+==4159747==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159747==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04618D: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== 8,192 bytes in 1 blocks are definitely lost in loss record 629 of 648
+==4159747==    at 0x484FEC8: calloc (vg_replace_malloc.c:1675)
+==4159747==    by 0xBAB9C6C: pmix_pointer_array_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBB86E8D: keyindex_construct (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA873C0: pmix_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xBA2A163: PMIx_Init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159747==    by 0xB04DDE3: ompi_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB051A21: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159747==    by 0x408C50: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747==    by 0x407F64: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_fix)
+==4159747== 
+==4159747== LEAK SUMMARY:
+==4159747==    definitely lost: 19,192 bytes in 34 blocks
+==4159747==    indirectly lost: 8 bytes in 1 blocks
+==4159747==      possibly lost: 5,752 bytes in 19 blocks
+==4159747==    still reachable: 5,105,320 bytes in 18,808 blocks
+==4159747==         suppressed: 0 bytes in 0 blocks
+==4159747== Reachable blocks (those to which a pointer was found) are not shown.
+==4159747== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4159747== 
+==4159747== Use --track-origins=yes to see where uninitialised values come from
+==4159747== For lists of detected and suppressed errors, rerun with: -s
+==4159747== ERROR SUMMARY: 46 errors from 46 contexts (suppressed: 0 from 0)

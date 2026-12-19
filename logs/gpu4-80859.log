@@ -1,0 +1,20 @@
+host methane 2026-12-19T23:46:27Z
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f)
+src 8cb36084515dcd3cf448b8eb0cc898202f1fdbc5
+src-diff 
+args cuda 
+host methane 2026-12-19T23:44:49Z
+build min-cuda OK 23:45:46: 188 testing binaries
+gpu min-cuda N=1000 NB=96 r=1 exit=250 |   no source for v1 of data
+gpu min-cuda N=8000 NB=256 r=1 exit=250 |   no source for v1 of data
+gpu min-cuda N=8192 NB=256 r=1 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 3.779e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.779e+10 -> MISMATCH| dgemm 1.0113 s; dpotrf 0.2135 s;  
+gpu min-cuda N=1000 NB=96 r=2 exit=250 |   no source for v1 of data
+gpu min-cuda N=8000 NB=256 r=2 exit=250 |   no source for v1 of data
+gpu min-cuda N=8192 NB=256 r=2 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 4.219e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.0528 s; dpotrf 0.2076 s;  
+gpu min-cuda N=1000 NB=96 r=3 exit=250 |   no source for v1 of data
+gpu min-cuda N=8000 NB=256 r=3 exit=250 |   no source for v1 of data
+gpu min-cuda N=8192 NB=256 r=3 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 4.000e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 4.000e+10 -> MISMATCH| dgemm 1.0284 s; dpotrf 0.2230 s;  
+== ctest -L gpu, min-cuda
+100% tests passed, 0 tests failed out of 59
+Total Test time (real) = 253.23 sec
+gpu4 done

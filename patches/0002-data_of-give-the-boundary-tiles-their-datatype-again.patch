@@ -1,0 +1,181 @@
+From a0d014786fc68e0b6841a1a73c48f43ce08b8211 Mon Sep 17 00:00:00 2001
+From: QingleiCao <qingleicao3@gmail.com>
+Date: Sat, 19 Dec 2026 19:13:08 +0000
+Subject: [PATCH 2/2] data_of: give the boundary tiles their datatype again,
+ once per tile
+
+A memory input is reshaped when the datatype of its copy is not the one
+of the dependency, and the dependency uses the datatype of the location
+of the tile. Since "Do not create a second parsec_data_t for the
+boundary tiles in data_of" the copy of a boundary tile of a LAPACK
+matrix (or of a view that ends in the middle of a tile) carries the
+datatype of a full tile, so it is copied out of the matrix:
+- the kernels that work in place across tiles then run past the copy:
+  dgetrf_1d and dlaswp on LAPACK storage fail (N=378, NB=19, 3 of 3
+  runs: segmentation fault or heap corruption);
+- the others pay for the copy: dgemm on LAPACK storage, N=8000, NB=256,
+  uses 187 MiB beyond its operands instead of 65 MiB.
+
+Return, for these tiles, a parsec_data_t with the datatype of the
+location, as before, but create it once per (tile, datatype), keep it
+in the wrapping collection and destroy it in
+dplasma_unwrap_data_collection(). This is the cache of d070bd637
+("Keep the retyped tiles of a wrapped collection until it is
+unwrapped"), so nothing leaks. A copy whose datatype the collection did
+not register is returned as it is.
+
+The second parsec_data_t goes away when the matrix gives its boundary
+tiles the datatype of what is stored (ICLDisco/dplasma#179,
+ICLDisco/parsec#919); a view that ends in the middle of a tile will
+still need it, or a dependency that does not reshape.
+---
+ src/utils/dplasma_lapack_adtt.c | 79 ++++++++++++++++++++++++++++++---
+ src/utils/dplasma_lapack_adtt.h | 18 ++++++++
+ 2 files changed, 92 insertions(+), 5 deletions(-)
+
+diff --git a/src/utils/dplasma_lapack_adtt.c b/src/utils/dplasma_lapack_adtt.c
+index d197ed6f..1d4c0d7a 100644
+--- a/src/utils/dplasma_lapack_adtt.c
++++ b/src/utils/dplasma_lapack_adtt.c
+@@ -405,6 +405,34 @@ int dplasma_cleanup_datatype_info( const dplasma_data_collection_t *dc,
+ /* Management of dplasma_data_collection_t to wrap parsec_data_collection  */
+ /***************************************************************************/
+ 
++/**
++ * Get the view of the tile 'orig' that uses the datatype dtt. The view is
++ * created once per (tile, datatype) and kept by the wrapping collection, which
++ * owns it as an ordinary collection owns its tiles: callers only borrow it, and
++ * it is released by dplasma_unwrap_data_collection().
++ */
++static parsec_data_t* data_clone_get(dplasma_data_collection_t *ddc, parsec_data_t *orig,
++                                     void *ptr, parsec_datatype_t dtt)
++{
++    unsigned bucket = (unsigned)((orig->key * 31u + (uintptr_t)dtt) % DPLASMA_DDC_CLONE_BUCKETS);
++    dplasma_data_clone_t *c;
++
++    parsec_atomic_lock(&ddc->clones_lock);
++    for( c = ddc->clones[bucket]; NULL != c; c = c->next ) {
++        if( (c->key == orig->key) && (c->dtt == dtt) ) break;
++    }
++    if( NULL == c ) {
++        c = (dplasma_data_clone_t*)malloc(sizeof(dplasma_data_clone_t));
++        c->key  = orig->key;
++        c->dtt  = dtt;
++        c->data = parsec_data_create_with_type( orig->dc, orig->key, ptr, orig->span, dtt );
++        c->next = ddc->clones[bucket];
++        ddc->clones[bucket] = c;
++    }
++    parsec_atomic_unlock(&ddc->clones_lock);
++    return c->data;
++}
++
+ static parsec_data_t* data_of(parsec_data_collection_t *desc, ...)
+ {
+     int m, n;
+@@ -416,12 +444,43 @@ static parsec_data_t* data_of(parsec_data_collection_t *desc, ...)
+     m = (int)va_arg(ap, unsigned int);
+     n = (int)va_arg(ap, unsigned int);
+     va_end(ap);
++    parsec_data_t* dt = ((parsec_data_collection_t*)ddc->dc_original)->data_of(((parsec_data_collection_t *)ddc->dc_original), m, n);
++    parsec_data_copy_t *cp = dt->device_copies[0];
++    const lapack_info_t *cp_info;
++    const parsec_arena_datatype_t *adt;
++
++    /* The datatype of the copy is not one this collection registered (or
++     * there is no host copy): nothing to correct. */
++    if( (NULL == cp) || (0 != dplasma_get_info_from_datatype(ddc, cp->dtt, &cp_info, &adt)) )
++        return dt;
++
++    /* Correct the datatype if it is not the default one because of the
++     * location of the tile. A memory input is reshaped when the datatype of
++     * its copy is not the one of the dependency, and the dependency uses the
++     * datatype of the location: a boundary tile that carries the datatype of
++     * a full tile would be copied out of the matrix, which the kernels that
++     * work in place on a LAPACK matrix, across tiles, cannot work on (and
++     * which costs a copy to the others). */
++    int loc = dplasma_tile_location( ddc->dc_original, m, n);
++    if( loc != cp_info->loc ) {  /* if we are looking for a different shape/location */
++        /* obtain appropriate dtt for that location, shape and layout */
++        /* make a copy of the info, don't alter the one currently in the hash table */
++        lapack_info_t info = *cp_info;
++        info.loc = loc;
++        (void)dplasma_get_datatype_from_info(ddc, &info, &adt);
++        if(cp->dtt != adt->opaque_dtt){
++            PARSEC_DEBUG_VERBOSE(27, parsec_debug_output,
++                "data_of CP %p [old type %p] loc %d -> dtt %p target_shape %d layout %d",
++                cp, cp->dtt, loc, adt->opaque_dtt, info.shape, info.layout);
++            /* A second parsec_data_t for the same memory: created once per
++             * tile and released with the wrapper. It goes away when the
++             * matrix gives its boundary tiles the datatype of what is stored
++             * (ICLDisco/dplasma#179, ICLDisco/parsec#919). */
++            dt = data_clone_get( ddc, dt, cp->device_private, adt->opaque_dtt );
++        }
++    }
+ 
+-    /* The data of a tile is the one of the wrapped collection. The datatype
+-     * that a flow needs for a tile (that depends on the location of the tile
+-     * and on the view of the matrix) comes from the dependency, it is not
+-     * carried by a second parsec_data_t describing the same memory. */
+-    return ((parsec_data_collection_t*)ddc->dc_original)->data_of(((parsec_data_collection_t *)ddc->dc_original), m, n);
++    return dt;
+ }
+ 
+ static parsec_data_t* data_of_key(parsec_data_collection_t *desc, parsec_data_key_t key)
+@@ -510,6 +569,8 @@ dplasma_data_collection_t *dplasma_wrap_data_collection(parsec_tiled_matrix_t *A
+     }
+ 
+     ddc->dc_original = A;
++    parsec_atomic_lock_init(&ddc->clones_lock);
++    memset(ddc->clones, 0, sizeof(ddc->clones));
+     parsec_data_collection_t * dc   = (parsec_data_collection_t *)ddc;
+     dc->rank_of      = rank_of;
+     dc->vpid_of      = vpid_of;
+@@ -528,5 +589,13 @@ dplasma_data_collection_t *dplasma_wrap_data_collection(parsec_tiled_matrix_t *A
+ 
+ void dplasma_unwrap_data_collection(dplasma_data_collection_t *ddc)
+ {
++    for( int b = 0; b < DPLASMA_DDC_CLONE_BUCKETS; b++ ) {
++        dplasma_data_clone_t *c;
++        while( NULL != (c = ddc->clones[b]) ) {
++            ddc->clones[b] = c->next;
++            parsec_data_destroy(c->data);
++            free(c);
++        }
++    }
+     free(ddc);
+ }
+diff --git a/src/utils/dplasma_lapack_adtt.h b/src/utils/dplasma_lapack_adtt.h
+index 2923f9e9..e8b93372 100644
+--- a/src/utils/dplasma_lapack_adtt.h
++++ b/src/utils/dplasma_lapack_adtt.h
+@@ -93,9 +93,27 @@ int dplasma_cleanup_datatype_info( const dplasma_data_collection_t *dc,
+ /* Management of dplasma_data_collection_t to wrap parsec_datacollections */
+ /***************************************************************************/
+ 
++/**
++ * A tile seen through a datatype other than the one of its original copy
++ * (a boundary tile of a LAPACK matrix, or of a view that ends in the middle of
++ * a tile). It shares the memory of the original tile, and it is owned by the
++ * wrapping collection, like the tiles of any data collection are, until
++ * dplasma_unwrap_data_collection().
++ */
++typedef struct dplasma_data_clone_s {
++    struct dplasma_data_clone_s *next;
++    parsec_data_key_t            key;
++    parsec_datatype_t            dtt;
++    parsec_data_t               *data;
++} dplasma_data_clone_t;
++
++#define DPLASMA_DDC_CLONE_BUCKETS 64
++
+ typedef struct dplasma_data_collection_s {
+     parsec_data_collection_t super;
+     parsec_tiled_matrix_t *dc_original;
++    parsec_atomic_lock_t   clones_lock;
++    dplasma_data_clone_t  *clones[DPLASMA_DDC_CLONE_BUCKETS];
+ } dplasma_data_collection_t;
+ 
+ dplasma_data_collection_t *dplasma_wrap_data_collection(parsec_tiled_matrix_t *A);
+-- 
+2.52.0
+

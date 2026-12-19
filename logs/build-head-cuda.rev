@@ -1,0 +1,5 @@
+src e62f24316d28de6d7e6c61efd33c4ae70681cb4c
+src-diff 
+args cuda 
+host methane 2026-12-19T19:20:26Z
+build head-cuda OK 19:21:18: 188 testing binaries

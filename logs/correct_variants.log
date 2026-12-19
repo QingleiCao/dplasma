@@ -1,0 +1,48 @@
+lu head-off N=380 r=1 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 356 -> MISMATCH| 
+lu head-off N=380 r=2 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 82 -> MISMATCH| 
+lu head-off N=380 r=3 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 955 -> MISMATCH| 
+lu head-off N=378 r=1 exit=139 |  [methane:4145103:1:4145112] Caught signal 11 (Segmentation fault: addr
+lu head-off N=378 r=2 exit=137 |  corrupted size vs. prev_size
+lu head-off N=378 r=3 exit=135 |  
+view head-off V=380 r=1 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view head-off V=380 r=2 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view head-off V=380 r=3 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view head-off V=378 r=1 exit=134 |  corrupted double-linked list
+view head-off V=378 r=2 exit=134 |  free(): corrupted unsorted chunks
+view head-off V=378 r=3 exit=134 |  malloc(): unsorted double linked list corrupted
+ger head-off M=256 N=256 MB=32 NB=64 r=1 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 32576 of 65536, max rel.err 1.000e+00 -> MISMATCH| 
+ger head-off M=256 N=256 MB=32 NB=64 r=2 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 32448 of 65536, max rel.err 6.503e+267 -> MISMATCH| 
+ger head-off M=256 N=256 MB=32 NB=64 r=3 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 32416 of 65536, max rel.err 1.478e+259 -> MISMATCH| 
+ger head-off M=250 N=250 MB=32 NB=64 r=1 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 30468 of 62500, max rel.err 1.768e+246 -> MISMATCH| 
+ger head-off M=250 N=250 MB=32 NB=64 r=2 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 30468 of 62500, max rel.err 1.000e+00 -> MISMATCH| 
+ger head-off M=250 N=250 MB=32 NB=64 r=3 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 30340 of 62500, max rel.err 6.604e+267 -> MISMATCH| 
+ger head-off M=256 N=256 MB=64 NB=64 r=1 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head-off M=256 N=256 MB=64 NB=64 r=2 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head-off M=256 N=256 MB=64 NB=64 r=3 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head-off M=256 N=256 MB=64 NB=32 r=1 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head-off M=256 N=256 MB=64 NB=32 r=2 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head-off M=256 N=256 MB=64 NB=32 r=3 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+lu fix-on N=380 r=1 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+lu fix-on N=380 r=2 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 2729 -> MISMATCH| 
+lu fix-on N=380 r=3 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 3092 -> MISMATCH| 
+lu fix-on N=378 r=1 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+lu fix-on N=378 r=2 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 3058 -> MISMATCH| 
+lu fix-on N=378 r=3 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+view fix-on V=380 r=1 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix-on V=380 r=2 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix-on V=380 r=3 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix-on V=378 r=1 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix-on V=378 r=2 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix-on V=378 r=3 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+ger fix-on M=256 N=256 MB=32 NB=64 r=1 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=32 NB=64 r=2 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=32 NB=64 r=3 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=250 N=250 MB=32 NB=64 r=1 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=250 N=250 MB=32 NB=64 r=2 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=250 N=250 MB=32 NB=64 r=3 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=64 NB=64 r=1 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=64 NB=64 r=2 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=64 NB=64 r=3 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=64 NB=32 r=1 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=64 NB=32 r=2 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix-on M=256 N=256 MB=64 NB=32 r=3 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 

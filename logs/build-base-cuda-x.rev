@@ -1,0 +1,5 @@
+src 0fcf0f731488ca1e012f5a1b18673c8b31dc65bc
+src-diff  1 file changed, 1 insertion(+), 1 deletion(-)
+args cuda -DDPLASMA_FORCE_INTERNAL_PARSEC=ON -DPARSEC_GPU_WITH_CUDA=ON -DPARSEC_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_LEVEL_ZERO=OFF -UPaRSEC_ROOT
+host methane 2026-12-19T19:13:23Z
+build base-cuda-x OK 19:14:57: 184 testing binaries

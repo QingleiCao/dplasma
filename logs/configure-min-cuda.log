@@ -1,0 +1,75 @@
+-- The C compiler identification is GNU 11.5.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for a Fortran compiler
+-- Looking for a Fortran compiler - /usr/bin/f95
+-- The Fortran compiler identification is GNU 11.5.0
+-- Detecting Fortran compiler ABI info
+-- Detecting Fortran compiler ABI info - done
+-- Check for working Fortran compiler: /usr/bin/f95 - skipped
+-- Detecting Fortran/C Interface
+-- Detecting Fortran/C Interface - Found GLOBAL and MODULE mangling
+-- Performing Test Flag -m64 supported by languages -	[Fortran;C;]
+-- Performing Test Flag -g3 supported by languages -	[Fortran;C;]
+-- Performing Test Flag -Og supported by languages -	[Fortran;C;]
+-- Performing Test Flag -Wall supported by languages -	[Fortran;C;]
+-- Performing Test Flag -Wextra supported by languages -	[Fortran;C;]
+-- Performing Test Flag -fdiagnostics-color supported by languages -	[Fortran;C;]
+-- Performing Test Flag -fcolor-diagnostics supported by languages -	[None]
+-- Looking for timersub
+-- Looking for timersub - found
+-- Looking for asprintf
+-- Looking for asprintf - not found
+-- Looking for asprintf
+-- Looking for asprintf - found
+-- Looking for include file complex.h
+-- Looking for include file complex.h - found
+-- Looking for Fortran ztrsm
+-- Looking for Fortran ztrsm - not found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for Fortran sgemm
+-- Looking for Fortran sgemm - found
+-- Found BLAS: /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/libmkl_gf_lp64.so;/apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/libmkl_sequential.so;/apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/libmkl_core.so;-lm;-ldl
+-- Performing Test BLAS_HAS_CBLAS
+-- Performing Test BLAS_HAS_CBLAS - Success
+-- Looking for Fortran zgeqrf
+-- Looking for Fortran zgeqrf - found
+-- Performing Test BLAS_HAS_LAPACKE
+-- Performing Test BLAS_HAS_LAPACKE - Success
+-- Found LAPACKE: /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/libmkl_gf_lp64.so;/apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/libmkl_sequential.so;/apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/libmkl_core.so;-lm;-ldl  found components: BLAS CBLAS LAPACK LAPACKE
+-- Performing Test BLAS_HAS_2SYSHANDLE
+-- Performing Test BLAS_HAS_2SYSHANDLE - Failed
+-- Performing Test BLACS_HAS_2SYSHANDLE
+-- Performing Test BLACS_HAS_2SYSHANDLE - Success
+-- Found BLACS: /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/intel-oneapi-mkl-2024.2.2-gmswvhnqpsibivkjbt5nuay46ydpn6n4/mkl/2024.2/lib/intel64/libmkl_blacs_openmpi_lp64.so
+-- Found HWLOC: /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/hwloc-2.11.1-qvvqdnanxyqzsrghcedypkvkbk57pkhu/lib/libhwloc.so
+-- Performing Test PARSEC_HAVE_HWLOC_PARENT_MEMBER
+-- Performing Test PARSEC_HAVE_HWLOC_PARENT_MEMBER - Success
+-- Performing Test PARSEC_HAVE_HWLOC_CACHE_ATTR
+-- Performing Test PARSEC_HAVE_HWLOC_CACHE_ATTR - Success
+-- Performing Test PARSEC_HAVE_HWLOC_OBJ_PU
+-- Performing Test PARSEC_HAVE_HWLOC_OBJ_PU - Success
+-- Looking for hwloc_bitmap_free in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/hwloc-2.11.1-qvvqdnanxyqzsrghcedypkvkbk57pkhu/lib/libhwloc.so
+-- Looking for hwloc_bitmap_free in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/hwloc-2.11.1-qvvqdnanxyqzsrghcedypkvkbk57pkhu/lib/libhwloc.so - found
+-- Found CUDAToolkit: /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/cuda-12.6.2-bgp6v4qsxic23yb6tryztyjtblds2x6r/targets/x86_64-linux/include (found version "12.6.77")
+-- CUDA support for DPLASMA enabled
+-- Found Python: /home/qcao3/miniconda3/bin/python3.12 (found suitable version "3.12.2", minimum required is "3") found components: Interpreter
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/include	generated_headers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src	generated_jdf
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src	generated_wrappers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/cores	generated_cores
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/cores	generated_cores_cz
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/cores	generated_cores_sdcz
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/cores	generated_cores_headers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/cores	generated_cores_cuda
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/dtd_wrappers	generated_dtd_headers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/src/dtd_wrappers	generated_dtd_cores
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-min/tests	generated_testings
+-- Configuring done (9.7s)
+-- Generating done (0.9s)
+-- Build files have been written to: /home/qcao3/dplasma/build-pr178/b-min-cuda

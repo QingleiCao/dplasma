@@ -1,0 +1,13 @@
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/include	generated_headers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src	generated_jdf
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src	generated_wrappers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/cores	generated_cores
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/cores	generated_cores_cz
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/cores	generated_cores_sdcz
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/cores	generated_cores_headers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/dtd_wrappers	generated_dtd_headers
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/src/dtd_wrappers	generated_dtd_cores
+-- Generate precision dependencies in /home/qcao3/dplasma/build-pr178/src-fix/tests	generated_testings
+-- Configuring done (4.5s)
+-- Generating done (0.7s)
+-- Build files have been written to: /home/qcao3/dplasma/build-pr178/b-fix-on

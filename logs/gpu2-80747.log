@@ -1,0 +1,125 @@
+host methane 2026-12-19T19:21:25Z
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f)
+gpu base-cuda-x N=1000 NB=96 r=1 exit=0 | GEMM result rel.diff 1.025e+00 -> MISMATCH|POTRFLOW lower-triangle rel.diff 3.063e+01 (max|L_tile| 3.163e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.063e+01 -> MISMATCH| dgemm 0.1160 s; dpotrf 0.0307 s;  
+gpu head-cuda N=1000 NB=96 r=1 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=1000 NB=96 r=1 exit=250 |   no source for v1 of data
+gpu fix-cuda N=1000 NB=96 r=1 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 3.063e+01 (max|L_tile| 3.163e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.063e+01 -> MISMATCH| dgemm 0.0858 s; dpotrf 0.0206 s;  
+gpu base-cuda-x N=8000 NB=256 r=1 exit=0 | GEMM result rel.diff 1.172e+00 -> MISMATCH|POTRFLOW lower-triangle rel.diff 8.845e+01 (max|L_tile| 8.945e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 1.1840 s; dpotrf 0.2759 s;  
+gpu head-cuda N=8000 NB=256 r=1 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=8000 NB=256 r=1 exit=250 |   no source for v1 of data
+gpu fix-cuda N=8000 NB=256 r=1 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 6.191e+04 (max|L_tile| 8.945e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 6.191e+04 -> MISMATCH| dgemm 1.0059 s; dpotrf 0.2026 s;  
+gpu base-cuda-x N=8192 NB=256 r=1 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 1.217e+04 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 1.217e+04 -> MISMATCH| dgemm 1.1517 s; dpotrf 0.2186 s;  
+gpu head-cuda N=8192 NB=256 r=1 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=8192 NB=256 r=1 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 4.072e+15 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 4.072e+15 -> MISMATCH| dgemm 1.0863 s; dpotrf 0.2250 s;  
+gpu fix-cuda N=8192 NB=256 r=1 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 8.621e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 8.621e+10 -> MISMATCH| dgemm 1.1531 s; dpotrf 0.2402 s;  
+gpu base-cuda-x N=1000 NB=96 r=2 exit=0 | GEMM result rel.diff 1.025e+00 -> MISMATCH|POTRFLOW lower-triangle rel.diff 1.623e-02 (max|L_tile| 3.163e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.136e-02 -> MISMATCH| dgemm 0.0991 s; dpotrf 0.0268 s;  
+gpu head-cuda N=1000 NB=96 r=2 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=1000 NB=96 r=2 exit=250 |   no source for v1 of data
+gpu fix-cuda N=1000 NB=96 r=2 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 3.063e+01 (max|L_tile| 3.163e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.063e+01 -> MISMATCH| dgemm 0.0836 s; dpotrf 0.0196 s;  
+gpu base-cuda-x N=8000 NB=256 r=2 exit=0 | GEMM result rel.diff 1.162e+00 -> MISMATCH|POTRFLOW lower-triangle rel.diff 8.755e+18 (max|L_tile| 8.945e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 8.755e+18 -> MISMATCH| dgemm 1.2690 s; dpotrf 0.2575 s;  
+gpu head-cuda N=8000 NB=256 r=2 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=8000 NB=256 r=2 exit=250 |   no source for v1 of data
+gpu fix-cuda N=8000 NB=256 r=2 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 8.845e+01 (max|L_tile| 8.945e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 0.9925 s; dpotrf 0.2155 s;  
+gpu base-cuda-x N=8192 NB=256 r=2 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 4.219e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.0299 s; dpotrf 0.2167 s;  
+gpu head-cuda N=8192 NB=256 r=2 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=8192 NB=256 r=2 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 1.107e+09 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 1.107e+09 -> MISMATCH| dgemm 1.0508 s; dpotrf 0.2165 s;  
+gpu fix-cuda N=8192 NB=256 r=2 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 4.219e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.0415 s; dpotrf 0.2289 s;  
+gpu base-cuda-x N=1000 NB=96 r=3 exit=0 | GEMM result rel.diff 1.025e+00 -> MISMATCH|POTRFLOW lower-triangle rel.diff 3.063e+01 (max|L_tile| 3.163e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.063e+01 -> MISMATCH| dgemm 0.0996 s; dpotrf 0.0268 s;  
+gpu head-cuda N=1000 NB=96 r=3 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=1000 NB=96 r=3 exit=250 |   no source for v1 of data
+gpu fix-cuda N=1000 NB=96 r=3 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 1.627e-02 (max|L_tile| 3.163e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.129e-02 -> MISMATCH| dgemm 0.0977 s; dpotrf 0.0192 s;  
+gpu base-cuda-x N=8000 NB=256 r=3 exit=0 | GEMM result rel.diff 1.275e+00 -> MISMATCH|POTRFLOW lower-triangle rel.diff 8.845e+01 (max|L_tile| 8.945e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 1.1080 s; dpotrf 0.2799 s;  
+gpu head-cuda N=8000 NB=256 r=3 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=8000 NB=256 r=3 exit=250 |   no source for v1 of data
+gpu fix-cuda N=8000 NB=256 r=3 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 8.845e+01 (max|L_tile| 8.945e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 1.0461 s; dpotrf 0.2038 s;  
+gpu base-cuda-x N=8192 NB=256 r=3 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 3.969e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.969e+10 -> MISMATCH| dgemm 1.0665 s; dpotrf 0.2187 s;  
+gpu head-cuda N=8192 NB=256 r=3 exit=250 |   no source for v1 of data
+gpu head-off-cuda N=8192 NB=256 r=3 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 3.577e+10 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 3.577e+10 -> MISMATCH| dgemm 1.1865 s; dpotrf 0.2124 s;  
+gpu fix-cuda N=8192 NB=256 r=3 exit=0 | GEMM result rel.diff 0.000e+00 -> OK|POTRFLOW lower-triangle rel.diff 1.737e+17 (max|L_tile| 9.051e+01) -> MISMATCH|POTRF info 0/0, result rel.diff 1.737e+17 -> MISMATCH| dgemm 1.0842 s; dpotrf 0.2235 s;  
+== ctest -L gpu, fix-cuda
+40/59 Test #150: dplasma_dpotrf_1gpu_cuda_mpi ............***Failed    0.16 sec
+41/59 Test #151: dplasma_dpotrf_1gpu_cuda_~knb_mpi .......***Failed    0.16 sec
+42/59 Test #152: dplasma_dpotrf_2gpu_cuda_mpi ............***Failed    0.16 sec
+43/59 Test #153: dplasma_dgemm_2gpu_cuda_mpi .............***Failed    0.16 sec
+44/59 Test #154: dplasma_dgemm_2gpu_cuda_lowmem_mpi ......***Failed    0.16 sec
+45/59 Test #155: dplasma_dgemm_2gpu_cuda_wide_mpi ........***Failed    0.17 sec
+46/59 Test #156: dplasma_dgemm_2gpu_cuda_tall_mpi ........***Failed    0.17 sec
+47/59 Test #157: dplasma_dgemm_dtd_2gpu_cuda_mpi .........***Failed    0.17 sec
+48/59 Test #158: dplasma_dtrsm_1gpu_cuda_mpi .............***Failed    0.17 sec
+49/59 Test #159: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi ...***Failed    0.17 sec
+50/59 Test #198: dplasma_zpotrf_1gpu_cuda_mpi ............***Failed    0.18 sec
+51/59 Test #199: dplasma_zpotrf_1gpu_cuda_~knb_mpi .......***Failed    0.17 sec
+52/59 Test #200: dplasma_zpotrf_2gpu_cuda_mpi ............***Failed    0.17 sec
+53/59 Test #201: dplasma_zgemm_2gpu_cuda_mpi .............***Failed    0.17 sec
+54/59 Test #202: dplasma_zgemm_2gpu_cuda_lowmem_mpi ......***Failed    0.18 sec
+55/59 Test #203: dplasma_zgemm_2gpu_cuda_wide_mpi ........***Failed    0.18 sec
+56/59 Test #204: dplasma_zgemm_2gpu_cuda_tall_mpi ........***Failed    0.18 sec
+57/59 Test #205: dplasma_zgemm_dtd_2gpu_cuda_mpi .........***Failed    0.18 sec
+58/59 Test #206: dplasma_ztrsm_1gpu_cuda_mpi .............***Failed    0.19 sec
+59/59 Test #207: dplasma_ztrsm_1gpu_cuda_hostsolve_mpi ...***Failed    0.19 sec
+66% tests passed, 20 tests failed out of 59
+Total Test time (real) =  73.93 sec
+	150 - dplasma_dpotrf_1gpu_cuda_mpi (Failed)
+	151 - dplasma_dpotrf_1gpu_cuda_~knb_mpi (Failed)
+	152 - dplasma_dpotrf_2gpu_cuda_mpi (Failed)
+	153 - dplasma_dgemm_2gpu_cuda_mpi (Failed)
+	154 - dplasma_dgemm_2gpu_cuda_lowmem_mpi (Failed)
+	155 - dplasma_dgemm_2gpu_cuda_wide_mpi (Failed)
+	156 - dplasma_dgemm_2gpu_cuda_tall_mpi (Failed)
+	157 - dplasma_dgemm_dtd_2gpu_cuda_mpi (Failed)
+	158 - dplasma_dtrsm_1gpu_cuda_mpi (Failed)
+	159 - dplasma_dtrsm_1gpu_cuda_hostsolve_mpi (Failed)
+	198 - dplasma_zpotrf_1gpu_cuda_mpi (Failed)
+	199 - dplasma_zpotrf_1gpu_cuda_~knb_mpi (Failed)
+	200 - dplasma_zpotrf_2gpu_cuda_mpi (Failed)
+	201 - dplasma_zgemm_2gpu_cuda_mpi (Failed)
+	202 - dplasma_zgemm_2gpu_cuda_lowmem_mpi (Failed)
+	203 - dplasma_zgemm_2gpu_cuda_wide_mpi (Failed)
+	204 - dplasma_zgemm_2gpu_cuda_tall_mpi (Failed)
+	205 - dplasma_zgemm_dtd_2gpu_cuda_mpi (Failed)
+	206 - dplasma_ztrsm_1gpu_cuda_mpi (Failed)
+	207 - dplasma_ztrsm_1gpu_cuda_hostsolve_mpi (Failed)
+== ctest -L gpu, head-cuda
+40/59 Test #150: dplasma_dpotrf_1gpu_cuda_mpi ............***Failed    0.16 sec
+41/59 Test #151: dplasma_dpotrf_1gpu_cuda_~knb_mpi .......***Failed    0.16 sec
+42/59 Test #152: dplasma_dpotrf_2gpu_cuda_mpi ............***Failed    0.16 sec
+43/59 Test #153: dplasma_dgemm_2gpu_cuda_mpi .............***Failed    0.16 sec
+44/59 Test #154: dplasma_dgemm_2gpu_cuda_lowmem_mpi ......***Failed    0.16 sec
+45/59 Test #155: dplasma_dgemm_2gpu_cuda_wide_mpi ........***Failed    0.16 sec
+46/59 Test #156: dplasma_dgemm_2gpu_cuda_tall_mpi ........***Failed    0.16 sec
+47/59 Test #157: dplasma_dgemm_dtd_2gpu_cuda_mpi .........***Failed    0.17 sec
+48/59 Test #158: dplasma_dtrsm_1gpu_cuda_mpi .............***Failed    0.17 sec
+49/59 Test #159: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi ...***Failed    0.17 sec
+50/59 Test #198: dplasma_zpotrf_1gpu_cuda_mpi ............***Failed    0.17 sec
+51/59 Test #199: dplasma_zpotrf_1gpu_cuda_~knb_mpi .......***Failed    0.17 sec
+52/59 Test #200: dplasma_zpotrf_2gpu_cuda_mpi ............***Failed    0.17 sec
+53/59 Test #201: dplasma_zgemm_2gpu_cuda_mpi .............***Failed    0.18 sec
+54/59 Test #202: dplasma_zgemm_2gpu_cuda_lowmem_mpi ......***Failed    0.17 sec
+55/59 Test #203: dplasma_zgemm_2gpu_cuda_wide_mpi ........***Failed    0.18 sec
+56/59 Test #204: dplasma_zgemm_2gpu_cuda_tall_mpi ........***Failed    0.18 sec
+57/59 Test #205: dplasma_zgemm_dtd_2gpu_cuda_mpi .........***Failed    0.18 sec
+58/59 Test #206: dplasma_ztrsm_1gpu_cuda_mpi .............***Failed    0.18 sec
+59/59 Test #207: dplasma_ztrsm_1gpu_cuda_hostsolve_mpi ...***Failed    0.19 sec
+66% tests passed, 20 tests failed out of 59
+Total Test time (real) =  74.00 sec
+	150 - dplasma_dpotrf_1gpu_cuda_mpi (Failed)
+	151 - dplasma_dpotrf_1gpu_cuda_~knb_mpi (Failed)
+	152 - dplasma_dpotrf_2gpu_cuda_mpi (Failed)
+	153 - dplasma_dgemm_2gpu_cuda_mpi (Failed)
+	154 - dplasma_dgemm_2gpu_cuda_lowmem_mpi (Failed)
+	155 - dplasma_dgemm_2gpu_cuda_wide_mpi (Failed)
+	156 - dplasma_dgemm_2gpu_cuda_tall_mpi (Failed)
+	157 - dplasma_dgemm_dtd_2gpu_cuda_mpi (Failed)
+	158 - dplasma_dtrsm_1gpu_cuda_mpi (Failed)
+	159 - dplasma_dtrsm_1gpu_cuda_hostsolve_mpi (Failed)
+	198 - dplasma_zpotrf_1gpu_cuda_mpi (Failed)
+	199 - dplasma_zpotrf_1gpu_cuda_~knb_mpi (Failed)
+	200 - dplasma_zpotrf_2gpu_cuda_mpi (Failed)
+	201 - dplasma_zgemm_2gpu_cuda_mpi (Failed)
+	202 - dplasma_zgemm_2gpu_cuda_lowmem_mpi (Failed)
+	203 - dplasma_zgemm_2gpu_cuda_wide_mpi (Failed)
+	204 - dplasma_zgemm_2gpu_cuda_tall_mpi (Failed)
+	205 - dplasma_zgemm_dtd_2gpu_cuda_mpi (Failed)
+	206 - dplasma_ztrsm_1gpu_cuda_mpi (Failed)
+	207 - dplasma_ztrsm_1gpu_cuda_hostsolve_mpi (Failed)
+gpu2 done

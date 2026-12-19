@@ -1,0 +1,1415 @@
+==4159632== Memcheck, a memory error detector
+==4159632== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4159632== Using Valgrind-3.23.0 and LibVEX; rerun with -h for copyright info
+==4159632== Command: bin/lapack_base -N 1000 -t 96 -c 2
+==4159632== 
+hwloc x86 backend cannot work under Valgrind, disabling.
+May be reenabled by dumping CPUIDs with hwloc-gather-cpuid
+and reloading them under Valgrind with HWLOC_CPUID_PATH.
+==4159632== Warning: noted but unhandled ioctl 0x30000001 with no direction hints.
+==4159632==    This could cause spurious value errors to appear.
+==4159632==    See README_MISSING_SYSCALL_OR_IOCTL for guidance on writing a proper wrapper.
+==4159632== Warning: set address range perms: large range [0x200000000, 0x300200000) (noaccess)
+hwloc x86 backend cannot work under Valgrind, disabling.
+May be reenabled by dumping CPUIDs with hwloc-gather-cpuid
+and reloading them under Valgrind with HWLOC_CPUID_PATH.
+==4159632== WARNING: valgrind ignores shmget(shmflg) SHM_HUGETLB
+==4159632== Conditional jump or move depends on uninitialised value(s)
+==4159632==    at 0x1653FA04: ??? (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159632==    by 0x1654AA9D: ??? (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159632==    by 0x164B7B8B: ??? (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159632==    by 0x164B8675: nvmlDeviceGetFieldValues (in /usr/lib64/libnvidia-ml.so.580.65.06)
+==4159632==    by 0x1644219B: uct_cuda_ipc_get_device_nvlinks (cuda_ipc_iface.c:147)
+==4159632==    by 0x1644219B: uct_cuda_ipc_iface_get_max_get_zcopy (cuda_ipc_iface.c:179)
+==4159632==    by 0x1644219B: uct_cuda_ipc_iface_query (cuda_ipc_iface.c:220)
+==4159632==    by 0xB88227D: ucp_worker_iface_open (ucp_worker.c:1385)
+==4159632==    by 0xB88324F: ucp_worker_add_resource_ifaces (ucp_worker.c:1101)
+==4159632==    by 0xB8854A0: ucp_worker_create (ucp_worker.c:2463)
+==4159632==    by 0xB1C1EA7: mca_pml_ucx_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB1C3FF0: mca_pml_ucx_component_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB1BE325: mca_pml_base_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051FB7: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632== 
+==4159632== Warning: noted but unhandled ioctl 0x30000002 with no direction hints.
+==4159632==    This could cause spurious value errors to appear.
+==4159632==    See README_MISSING_SYSCALL_OR_IOCTL for guidance on writing a proper wrapper.
+hwloc x86 backend cannot work under Valgrind, disabling.
+May be reenabled by dumping CPUIDs with hwloc-gather-cpuid
+and reloading them under Valgrind with HWLOC_CPUID_PATH.
+[1797707351.854065] [methane:4159632:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+TIME lapack-storage dgemm 3.1301 s
+GEMM   N=1000 NB=96 PxQ=1x1 : input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK
+TIME lapack-storage dpotrf 0.6377 s
+POTRF  N=1000 NB=96 PxQ=1x1 : info 0/0, result rel.diff 0.000e+00 -> OK
+==4159632== 
+==4159632== HEAP SUMMARY:
+==4159632==     in use at exit: 5,174,059 bytes in 19,314 blocks
+==4159632==   total heap usage: 104,216 allocs, 84,902 frees, 2,478,635,328 bytes allocated
+==4159632== 
+==4159632== 5 bytes in 1 blocks are definitely lost in loss record 26 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB7D4F2E: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 5 bytes in 1 blocks are definitely lost in loss record 27 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB75C1A0: register_variable (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75D49C: mca_base_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB7D4E1F: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632== 
+==4159632== 8 bytes in 1 blocks are indirectly lost in loss record 51 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xBAD3BFF: pmix_bfrops_base_value_load (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBAF34FB: PMIx_Value_load (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA3224D: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159632==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159632==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159632==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 8 bytes in 1 blocks are definitely lost in loss record 52 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xBA3261C: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159632==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159632==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159632==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 32 bytes in 4 blocks are definitely lost in loss record 190 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xBA32FA4: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159632==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159632==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159632==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 40 (32 direct, 8 indirect) bytes in 1 blocks are definitely lost in loss record 207 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xBAF2F34: PMIx_Value_create (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA32232: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159632==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159632==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159632==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 60 bytes in 1 blocks are definitely lost in loss record 258 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB7D4EFE: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 60 bytes in 1 blocks are definitely lost in loss record 259 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4D1EB5E: strdup (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB75C1A0: register_variable (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75D49C: mca_base_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB7D4DDA: opal_common_ucx_mca_var_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB1C4191: mca_pml_ucx_component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are indirectly lost in loss record 311 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x495F41: data_lookup_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 312 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB01F440: ompi_comm_init_mpi3 (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2C7: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 313 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5A0B: __parsec_thread_init (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 314 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 315 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 316 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 317 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 318 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 72 bytes in 1 blocks are definitely lost in loss record 319 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 75 bytes in 1 blocks are definitely lost in loss record 321 of 744
+==4159632==    at 0x48500D4: realloc (vg_replace_malloc.c:1800)
+==4159632==    by 0x4D0120F: __vasprintf_internal (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB7702D8: opal_vasprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB770376: opal_asprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB18CCEC: component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632== 
+==4159632== 96 bytes in 1 blocks are indirectly lost in loss record 360 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5A0B: __parsec_thread_init (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 96 bytes in 1 blocks are indirectly lost in loss record 361 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 96 bytes in 1 blocks are indirectly lost in loss record 362 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 96 bytes in 1 blocks are indirectly lost in loss record 363 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 96 bytes in 1 blocks are indirectly lost in loss record 364 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 428 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092F6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 429 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092D6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 430 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092F6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 431 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092D6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 432 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E437: data_lookup_of_dgemm_NN_summa_READ_B (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 433 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092F6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 434 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092F6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 435 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C5E7: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 436 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C702: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 437 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x495800: data_lookup_of_dpotrf_L_potrf_dsyrk (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 438 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x499853: complete_hook_of_dpotrf_L_potrf_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are indirectly lost in loss record 439 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x499967: complete_hook_of_dpotrf_L_potrf_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 440 of 744
+==4159632==    at 0x484FEC8: calloc (vg_replace_malloc.c:1675)
+==4159632==    by 0xBAB9C8D: pmix_pointer_array_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBB86E8D: keyindex_construct (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA873C0: pmix_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA2A163: PMIx_Init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xB04DDE3: ompi_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051A21: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 441 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D9D3: dplasma_map2_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409037: dplasma_dlacpy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B0A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 442 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409316: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 443 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D9D3: dplasma_map2_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408E9C: dplasma_dgeadd (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B44: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 444 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409316: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 445 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409BA5: dplasma_setup_adtt_all_loc.constprop.0 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40B417: dplasma_dgemm_New_ex (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BA8D: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 446 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409BA5: dplasma_setup_adtt_all_loc.constprop.0 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40B424: dplasma_dgemm_New_ex (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BA8D: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 447 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409BA5: dplasma_setup_adtt_all_loc.constprop.0 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40B431: dplasma_dgemm_New_ex (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BA8D: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 448 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409BA5: dplasma_setup_adtt_all_loc.constprop.0 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40B417: dplasma_dgemm_New_ex (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BA8D: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407672: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 449 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409BA5: dplasma_setup_adtt_all_loc.constprop.0 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40B424: dplasma_dgemm_New_ex (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BA8D: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407672: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 450 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409BA5: dplasma_setup_adtt_all_loc.constprop.0 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40B431: dplasma_dgemm_New_ex (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BA8D: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407672: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 451 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D9D3: dplasma_map2_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409037: dplasma_dlacpy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B0A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 452 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409316: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 453 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D9D3: dplasma_map2_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408E9C: dplasma_dgeadd (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B44: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 454 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409316: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 455 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BD99: dplasma_dpotrf_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4CC: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 456 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BD99: dplasma_dpotrf_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4CC: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075AE: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 457 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D9D3: dplasma_map2_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409037: dplasma_dlacpy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B0A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 458 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409316: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 459 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D9D3: dplasma_map2_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408E9C: dplasma_dgeadd (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B44: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 1 blocks are definitely lost in loss record 460 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x409316: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 128 bytes in 4 blocks are definitely lost in loss record 461 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xBACB98C: pmix_hash_fetch (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBB4E460: pmix_gds_hash_fetch (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA32B39: get_data (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBC1C589: event_process_active_single_queue (event.c:1691)
+==4159632==    by 0xBC1CD0E: event_process_active (event.c:1783)
+==4159632==    by 0xBC1CD0E: event_base_loop (event.c:2006)
+==4159632==    by 0xBA88798: progress_engine (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0x4D0C528: start_thread (in /usr/lib64/libc.so.6)
+==4159632==    by 0x4D90C53: clone (in /usr/lib64/libc.so.6)
+==4159632== 
+==4159632== 156 bytes in 1 blocks are definitely lost in loss record 493 of 744
+==4159632==    at 0x48500D4: realloc (vg_replace_malloc.c:1800)
+==4159632==    by 0x4D0120F: __vasprintf_internal (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB7702D8: opal_vasprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB770376: opal_asprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB18CC9C: component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632== 
+==4159632== 159 bytes in 1 blocks are definitely lost in loss record 494 of 744
+==4159632==    at 0x48500D4: realloc (vg_replace_malloc.c:1800)
+==4159632==    by 0x4D0120F: __vasprintf_internal (in /usr/lib64/libc.so.6)
+==4159632==    by 0xB7702D8: opal_vasprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB770376: opal_asprintf (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB18CD3A: component_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB756CE1: mca_base_framework_components_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB75747B: mca_base_framework_register (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB757530: mca_base_framework_open (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libopen-pal.so.80.0.4)
+==4159632==    by 0xB051A5A: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632== 
+==4159632== 200 (72 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 503 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E437: data_lookup_of_dgemm_NN_summa_READ_B (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 200 (128 direct, 72 indirect) bytes in 1 blocks are definitely lost in loss record 504 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x495F41: data_lookup_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 200 (72 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 505 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C5E7: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 200 (72 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 506 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C702: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 200 (72 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 507 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x495800: data_lookup_of_dpotrf_L_potrf_dsyrk (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 200 (72 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 508 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x499853: complete_hook_of_dpotrf_L_potrf_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 200 (72 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 509 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x499967: complete_hook_of_dpotrf_L_potrf_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 224 (96 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 510 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 224 (96 direct, 128 indirect) bytes in 1 blocks are definitely lost in loss record 511 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x411A77: data_lookup_of_dlange_frb_cyclic_STEP3 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 224 (128 direct, 96 indirect) bytes in 1 blocks are definitely lost in loss record 512 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092D6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 224 (128 direct, 96 indirect) bytes in 1 blocks are definitely lost in loss record 513 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092D6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 224 (128 direct, 96 indirect) bytes in 1 blocks are definitely lost in loss record 514 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092D6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 224 (128 direct, 96 indirect) bytes in 1 blocks are definitely lost in loss record 515 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092D6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 384 bytes in 3 blocks are indirectly lost in loss record 550 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E727: data_lookup_of_dgemm_NN_summa_READ_A (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 600 (216 direct, 384 indirect) bytes in 3 blocks are definitely lost in loss record 574 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E727: data_lookup_of_dgemm_NN_summa_READ_A (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 648 bytes in 9 blocks are indirectly lost in loss record 576 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C5E7: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 648 bytes in 9 blocks are indirectly lost in loss record 577 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C702: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 648 bytes in 9 blocks are indirectly lost in loss record 578 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x494F91: data_lookup_of_dpotrf_L_potrf_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 580 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460AC: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 581 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460AC: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 582 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460C5: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 583 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460C5: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 584 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460DE: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 585 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460DE: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 586 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460F7: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 587 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB0460F7: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 588 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB046129: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 589 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB046129: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 590 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04615B: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 591 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04615B: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 592 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15A056: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04618D: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 1 blocks are definitely lost in loss record 593 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0xB15AD56: avx_component_op_query (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB15A37D: ompi_op_base_op_select (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04618D: ompi_op_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051F63: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 720 bytes in 10 blocks are definitely lost in loss record 594 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 792 bytes in 11 blocks are definitely lost in loss record 600 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 792 bytes in 11 blocks are definitely lost in loss record 601 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 792 bytes in 11 blocks are definitely lost in loss record 602 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 792 bytes in 11 blocks are definitely lost in loss record 603 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 792 bytes in 11 blocks are definitely lost in loss record 604 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BC517: parsec_data_new (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B500E: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 864 bytes in 9 blocks are indirectly lost in loss record 627 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 936 bytes in 13 blocks are indirectly lost in loss record 630 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44EE7E: data_lookup_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 960 bytes in 10 blocks are indirectly lost in loss record 632 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 960 bytes in 10 blocks are indirectly lost in loss record 633 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 960 bytes in 10 blocks are indirectly lost in loss record 634 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,024 bytes in 8 blocks are indirectly lost in loss record 637 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44EE7E: data_lookup_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,056 bytes in 11 blocks are indirectly lost in loss record 639 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,056 bytes in 11 blocks are indirectly lost in loss record 640 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,184 (96 direct, 1,088 indirect) bytes in 1 blocks are definitely lost in loss record 642 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,184 (96 direct, 1,088 indirect) bytes in 1 blocks are definitely lost in loss record 643 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40726B: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,184 (96 direct, 1,088 indirect) bytes in 1 blocks are definitely lost in loss record 644 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,184 (96 direct, 1,088 indirect) bytes in 1 blocks are definitely lost in loss record 645 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4B4F40: parsec_arena_allocate_device_private (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4B5043: parsec_arena_get_new_copy (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x412A9F: data_lookup_of_dlange_frb_cyclic_STEP1 (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4095A1: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x407698: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,184 (128 direct, 1,056 indirect) bytes in 1 blocks are definitely lost in loss record 646 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092F6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B1A: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,184 (128 direct, 1,056 indirect) bytes in 1 blocks are definitely lost in loss record 647 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x40DEAC: dplasma_get_or_construct_arena (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4092F6: dplasma_dlange_New (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40957E: dplasma_dlange (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x408B56: compare (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4075D7: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,296 bytes in 18 blocks are indirectly lost in loss record 650 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E727: data_lookup_of_dgemm_NN_summa_READ_A (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,440 bytes in 20 blocks are indirectly lost in loss record 657 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E437: data_lookup_of_dgemm_NN_summa_READ_B (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,512 bytes in 21 blocks are indirectly lost in loss record 659 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x457EA4: complete_hook_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,512 bytes in 21 blocks are indirectly lost in loss record 660 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x457FBE: complete_hook_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,600 (576 direct, 1,024 indirect) bytes in 8 blocks are definitely lost in loss record 662 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCD29: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44EE7E: data_lookup_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,800 (1,152 direct, 648 indirect) bytes in 9 blocks are definitely lost in loss record 672 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C5E7: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,800 (1,152 direct, 648 indirect) bytes in 9 blocks are definitely lost in loss record 673 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x49C702: complete_hook_of_dpotrf_L_potrf_dtrsm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 1,800 (1,152 direct, 648 indirect) bytes in 9 blocks are definitely lost in loss record 674 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x494F91: data_lookup_of_dpotrf_L_potrf_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40D4EF: dplasma_dpotrf (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4074DF: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 2,600 (1,664 direct, 936 indirect) bytes in 13 blocks are definitely lost in loss record 699 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44EE7E: data_lookup_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 3,600 (2,304 direct, 1,296 indirect) bytes in 18 blocks are definitely lost in loss record 709 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E727: data_lookup_of_dgemm_NN_summa_READ_A (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 4,000 (2,560 direct, 1,440 indirect) bytes in 20 blocks are definitely lost in loss record 710 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x44E437: data_lookup_of_dgemm_NN_summa_READ_B (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1800: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 4,200 (2,688 direct, 1,512 indirect) bytes in 21 blocks are definitely lost in loss record 711 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x457EA4: complete_hook_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 4,200 (2,688 direct, 1,512 indirect) bytes in 21 blocks are definitely lost in loss record 712 of 744
+==4159632==    at 0x484878B: malloc (vg_replace_malloc.c:446)
+==4159632==    by 0x4BCCCF: parsec_data_create_with_type (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40F22E: data_of (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x457FBE: complete_hook_of_dgemm_NN_summa_GEMM (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1652: __parsec_complete_execution (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1710: __parsec_task_progress (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C1A8B: __parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4C20C9: parsec_context_wait (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x40BAC3: dplasma_dgemm (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x4072B2: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== 8,192 bytes in 1 blocks are definitely lost in loss record 725 of 744
+==4159632==    at 0x484FEC8: calloc (vg_replace_malloc.c:1675)
+==4159632==    by 0xBAB9C6C: pmix_pointer_array_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBB86E8D: keyindex_construct (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA873C0: pmix_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xBA2A163: PMIx_Init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libpmix.so.2.13.3)
+==4159632==    by 0xB04DDE3: ompi_rte_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB051A21: ompi_mpi_instance_init_common (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB052753: ompi_mpi_instance_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB04A2A6: ompi_mpi_init (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0xB078EDF: PMPI_Init_thread (in /apps/spacks/2025-04-15/opt/spack/linux-rocky9-x86_64/gcc-12.4.0/openmpi-5.0.5-24tp3ez2epnadfl3x57bpvg5epgjshqh/lib/libmpi.so.40.40.5)
+==4159632==    by 0x407BF0: setup_parsec (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632==    by 0x406F04: main (in /home/qcao3/dplasma/build-pr178/bin/lapack_base)
+==4159632== 
+==4159632== LEAK SUMMARY:
+==4159632==    definitely lost: 44,992 bytes in 276 blocks
+==4159632==    indirectly lost: 18,000 bytes in 211 blocks
+==4159632==      possibly lost: 5,752 bytes in 19 blocks
+==4159632==    still reachable: 5,105,315 bytes in 18,808 blocks
+==4159632==         suppressed: 0 bytes in 0 blocks
+==4159632== Reachable blocks (those to which a pointer was found) are not shown.
+==4159632== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4159632== 
+==4159632== Use --track-origins=yes to see where uninitialised values come from
+==4159632== For lists of detected and suppressed errors, rerun with: -s
+==4159632== ERROR SUMMARY: 108 errors from 108 contexts (suppressed: 0 from 0)

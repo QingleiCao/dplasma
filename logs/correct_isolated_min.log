@@ -1,0 +1,6 @@
+iso min laswp+incpiv N=378 r=1 exit=134 |  malloc(): unsorted double linked list corrupted
+iso min laswp+incpiv N=378 r=2 exit=134 | GETRF_1D     N=378 NB=19 : info -999/0, input diff 0.0e+00, LU rel.diff 1.015e+00, IPIV mismatches 378 -> MISMATCH| [methane:196845:0:196845] Caught signal 11 (Segmentation fau
+iso min laswp+incpiv N=378 r=3 exit=139 | GETRF_1D     N=378 NB=19 : info -999/0, input diff 0.0e+00, LU rel.diff 1.015e+00, IPIV mismatches 378 -> MISMATCH| [methane:196888:1:196905] Caught signal 11 (Segmentation fau
+iso min incpiv-only N=378 r=1 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso min incpiv-only N=378 r=2 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+iso min incpiv-only N=378 r=3 exit=0 | GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 

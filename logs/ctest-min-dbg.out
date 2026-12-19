@@ -1,0 +1,12 @@
+148/149 Test #148: dplasma_zgetrf_qrf_mpi ...........   Passed    0.58 sec
+        Start 149: dplasma_zgesv_incpiv_mpi
+149/149 Test #149: dplasma_zgesv_incpiv_mpi .........   Passed    4.00 sec
+
+100% tests passed, 0 tests failed out of 149
+
+Label Time Summary:
+dplasma    = 122.13 sec*proc (149 tests)
+mpi        =  69.97 sec*proc (73 tests)
+shm        =  51.96 sec*proc (75 tests)
+
+Total Test time (real) = 122.27 sec

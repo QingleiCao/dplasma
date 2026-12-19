@@ -1,0 +1,46 @@
+host methane 2026-12-19T19:15:55Z
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-eb7e3742-3526-6f56-2249-56a47bfbba8f)
+gpu base-cuda-x N=1000 NB=96 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 1.025e+00 -> MISMATCH|POTRF info 0/0, result rel.diff 3.063e+01 -> MISMATCH| dgemm 0.1304 s; dpotrf 0.0307 s;  
+   stat base-cuda-x: [1797707755.861107] [methane:4186606:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat base-cuda-x: |  Dev  1 |      3234 |  42.79 |   400.64MB |      60.33MB( 15.06)  |       0.00 B(  0.00)  |   227.39MB |    26.30MB( 11.56)  |           0  | cuda(0)
+gpu head-off-cuda N=1000 NB=96 r=1 exit=250 |     Errorcode: -6
+   stat head-off-cuda: [1;37;41mx@00000[0m GPU[1:cuda(0)]: no source for v1 of data 0x310e2fb0 [key 0] on flow C of GEMM(9, 10, 0)[9, 10, 0]<0> keys = {0, 9, 0, *, *} {tp: 11}: the host copy is v1, coherency 0, transfer status 0, allocated -- the value is only on an accelerator this device cannot read [36m@parsec_device_data_stage_in:3045  (methane:4186639)[0m
+gpu fix-cuda N=1000 NB=96 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 3.063e+01 -> MISMATCH| dgemm 0.0876 s; dpotrf 0.0207 s;  
+   stat fix-cuda: [1797707757.891079] [methane:4186672:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat fix-cuda: |  Dev  1 |      3234 |  42.79 |   400.36MB |      60.33MB( 15.07)  |       0.00 B(  0.00)  |   227.39MB |    26.30MB( 11.56)  |           0  |           0  | cuda(0)
+gpu base-cuda-x N=8000 NB=256 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 1.190e+00 -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 1.1603 s; dpotrf 0.2909 s;  
+   stat base-cuda-x: [1797707759.282752] [methane:4186706:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat base-cuda-x: |  Dev  1 |     77504 |  68.70 |    65.52GB |       3.52GB(  5.37)  |       0.00 B(  0.00)  |    37.84GB |     1.52GB(  4.00)  |           0  | cuda(0)
+gpu head-off-cuda N=8000 NB=256 r=1 exit=250 |     Errorcode: -6
+   stat head-off-cuda: [1;37;41mx@00000[0m GPU[1:cuda(0)]: no source for v1 of data 0x354f2780 [key 0] on flow C of GEMM(4, 31, 0)[4, 31, 0]<0> keys = {0, 4, 0, *, *} {tp: 11}: the host copy is v1, coherency 0, transfer status 0, allocated -- the value is only on an accelerator this device cannot read [36m@parsec_device_data_stage_in:3045  (methane:4186903)[0m
+gpu fix-cuda N=8000 NB=256 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 2.399e+09 -> MISMATCH| dgemm 1.0995 s; dpotrf 0.2148 s;  
+   stat fix-cuda: [1797707767.484608] [methane:4187122:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat fix-cuda: |  Dev  1 |     77504 |  68.70 |    65.52GB |       3.52GB(  5.37)  |       0.00 B(  0.00)  |    37.84GB |     1.52GB(  4.00)  |           0  |           0  | cuda(0)
+gpu base-cuda-x N=8192 NB=256 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 1.051e+11 -> MISMATCH| dgemm 1.0560 s; dpotrf 0.1959 s;  
+   stat base-cuda-x: [1797707772.889847] [methane:4187452:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat base-cuda-x: |  Dev  1 |     77504 |  68.70 |    65.52GB |       3.52GB(  5.37)  |       0.00 B(  0.00)  |    37.84GB |     1.52GB(  4.00)  |           0  | cuda(0)
+gpu head-off-cuda N=8192 NB=256 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.340e+10 -> MISMATCH| dgemm 1.0778 s; dpotrf 0.2095 s;  
+   stat head-off-cuda: [1797707778.121353] [methane:4187724:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat head-off-cuda: |  Dev  1 |     77504 |  68.70 |    65.50GB |       3.52GB(  5.37)  |       0.00 B(  0.00)  |    37.84GB |     1.52GB(  4.00)  |           0  |           0  | cuda(0)
+gpu fix-cuda N=8192 NB=256 r=1 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.0014 s; dpotrf 0.2188 s;  
+   stat fix-cuda: [1797707783.333515] [methane:4187772:0]     ucp_context.c:1177 UCX  WARN  network device 'mlx5_0:1' is not available, please use one or more of: 'eno1'(tcp), 'eno2'(tcp), 'lo'(tcp)
+   stat fix-cuda: |  Dev  1 |     77504 |  68.70 |    65.50GB |       3.52GB(  5.37)  |       0.00 B(  0.00)  |    37.84GB |     1.52GB(  4.00)  |           0  |           0  | cuda(0)
+gpu base-cuda-x N=1000 NB=96 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 1.025e+00 -> MISMATCH|POTRF info 0/0, result rel.diff 3.136e-02 -> MISMATCH| dgemm 0.1248 s; dpotrf 0.0331 s;  
+gpu head-off-cuda N=1000 NB=96 r=2 exit=250 |     Errorcode: -6
+gpu fix-cuda N=1000 NB=96 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 3.136e-02 -> MISMATCH| dgemm 0.1058 s; dpotrf 0.0207 s;  
+gpu base-cuda-x N=8000 NB=256 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 1.171e+00 -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 1.1306 s; dpotrf 0.3288 s;  
+gpu head-off-cuda N=8000 NB=256 r=2 exit=250 |     Errorcode: -6
+gpu fix-cuda N=8000 NB=256 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 1.066e+02 -> MISMATCH| dgemm 1.0854 s; dpotrf 0.1879 s;  
+gpu base-cuda-x N=8192 NB=256 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.1289 s; dpotrf 0.2196 s;  
+gpu head-off-cuda N=8192 NB=256 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 1.806e+17 -> MISMATCH| dgemm 1.0923 s; dpotrf 0.2177 s;  
+gpu fix-cuda N=8192 NB=256 r=2 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 8.951e+01 -> MISMATCH| dgemm 1.0663 s; dpotrf 0.2052 s;  
+gpu base-cuda-x N=1000 NB=96 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 1.025e+00 -> MISMATCH|POTRF info 0/0, result rel.diff 3.129e-02 -> MISMATCH| dgemm 0.1197 s; dpotrf 0.0292 s;  
+gpu head-off-cuda N=1000 NB=96 r=3 exit=250 |     Errorcode: -6
+gpu fix-cuda N=1000 NB=96 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 3.129e-02 -> MISMATCH| dgemm 0.0919 s; dpotrf 0.0215 s;  
+gpu base-cuda-x N=8000 NB=256 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 1.310e+00 -> MISMATCH|POTRF info 0/0, result rel.diff 8.845e+01 -> MISMATCH| dgemm 1.0921 s; dpotrf 0.2385 s;  
+gpu head-off-cuda N=8000 NB=256 r=3 exit=250 |     Errorcode: -6
+gpu fix-cuda N=8000 NB=256 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.237e+04 -> MISMATCH| dgemm 1.1135 s; dpotrf 0.3147 s;  
+gpu base-cuda-x N=8192 NB=256 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.2570 s; dpotrf 0.2373 s;  
+gpu head-off-cuda N=8192 NB=256 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.3844 s; dpotrf 0.2574 s;  
+gpu fix-cuda N=8192 NB=256 r=3 exit=0 | GEMM input rel.diff 0.000e+00, result rel.diff 0.000e+00 -> OK|POTRF info 0/0, result rel.diff 4.219e+10 -> MISMATCH| dgemm 1.2109 s; dpotrf 0.2657 s;  
+gpu done

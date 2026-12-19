@@ -1,0 +1,79 @@
+lu base N=380 r=1 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 141 -> MISMATCH| 
+lu base N=380 r=2 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 2838 -> MISMATCH| 
+lu base N=380 r=3 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 2841 -> MISMATCH| 
+lu base N=378 r=1 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 2917 -> MISMATCH| 
+lu base N=378 r=2 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 0 -> OK| 
+lu base N=378 r=3 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 897 -> MISMATCH| 
+view base V=380 r=1 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view base V=380 r=2 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view base V=380 r=3 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view base V=378 r=1 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view base V=378 r=2 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view base V=378 r=3 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+ger base M=256 N=256 MB=32 NB=64 r=1 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=32 NB=64 r=2 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=32 NB=64 r=3 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=250 N=250 MB=32 NB=64 r=1 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger base M=250 N=250 MB=32 NB=64 r=2 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger base M=250 N=250 MB=32 NB=64 r=3 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=64 NB=64 r=1 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=64 NB=64 r=2 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=64 NB=64 r=3 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=64 NB=32 r=1 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=64 NB=32 r=2 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger base M=256 N=256 MB=64 NB=32 r=3 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+lu head N=380 r=1 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 4.926e+194, IPIV mismatches 377 -> MISMATCH|LASWP        N=380 NB=19 : rel.diff 1.994e+00 -> MISMATCH|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 5.565e-02, IPIV mismatches 3165 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+lu head N=380 r=2 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 4.926e+194, IPIV mismatches 377 -> MISMATCH|LASWP        N=380 NB=19 : rel.diff 1.994e+00 -> MISMATCH|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 5.565e-02, IPIV mismatches 2883 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+lu head N=380 r=3 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 4.926e+194, IPIV mismatches 377 -> MISMATCH|LASWP        N=380 NB=19 : rel.diff 1.994e+00 -> MISMATCH|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 5.565e-02, IPIV mismatches 3150 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+lu head N=378 r=1 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.972e+266, IPIV mismatches 375 -> MISMATCH|LASWP        N=378 NB=19 : rel.diff 1.999e+00 -> MISMATCH|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 4.968e-02, IPIV mismatches 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+lu head N=378 r=2 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.972e+266, IPIV mismatches 375 -> MISMATCH|LASWP        N=378 NB=19 : rel.diff 1.999e+00 -> MISMATCH|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 4.968e-02, IPIV mismatches 3188 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+lu head N=378 r=3 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.972e+266, IPIV mismatches 375 -> MISMATCH|LASWP        N=378 NB=19 : rel.diff 1.999e+00 -> MISMATCH|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 4.968e-02, IPIV mismatches 3164 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+view head V=380 r=1 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 4.926e+194, outside-view changed 0 -> MISMATCH|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 1.994e+00, outside-view changed 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+view head V=380 r=2 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 4.926e+194, outside-view changed 0 -> MISMATCH|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 1.994e+00, outside-view changed 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+view head V=380 r=3 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 4.926e+194, outside-view changed 0 -> MISMATCH|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 1.994e+00, outside-view changed 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+view head V=378 r=1 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 5.685e+194, outside-view changed 0 -> MISMATCH|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 1.993e+00, outside-view changed 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+view head V=378 r=2 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 5.685e+194, outside-view changed 0 -> MISMATCH|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 1.993e+00, outside-view changed 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+scripts/run_correct.sh: line 8: warning: command substitution: ignored null byte in input
+view head V=378 r=3 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 5.685e+194, outside-view changed 0 -> MISMATCH|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 1.993e+00, outside-view changed 0 -> MISMATCH| CORE_dgetrf_reclap: Parameter 5 / illegal value of LDA
+ger head M=256 N=256 MB=32 NB=64 r=1 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 32672 of 65536, max rel.err 8.979e+239 -> MISMATCH| 
+ger head M=256 N=256 MB=32 NB=64 r=2 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 32768 of 65536, max rel.err 1.000e+00 -> MISMATCH| 
+ger head M=256 N=256 MB=32 NB=64 r=3 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 32768 of 65536, max rel.err 1.000e+00 -> MISMATCH| 
+ger head M=250 N=250 MB=32 NB=64 r=1 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 30500 of 62500, max rel.err 1.000e+00 -> MISMATCH| 
+ger head M=250 N=250 MB=32 NB=64 r=2 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 30372 of 62500, max rel.err 1.000e+00 -> MISMATCH| 
+ger head M=250 N=250 MB=32 NB=64 r=3 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 30500 of 62500, max rel.err 1.000e+00 -> MISMATCH| 
+ger head M=256 N=256 MB=64 NB=64 r=1 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head M=256 N=256 MB=64 NB=64 r=2 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head M=256 N=256 MB=64 NB=64 r=3 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head M=256 N=256 MB=64 NB=32 r=1 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head M=256 N=256 MB=64 NB=32 r=2 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger head M=256 N=256 MB=64 NB=32 r=3 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+lu fix N=380 r=1 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 554 -> MISMATCH| 
+lu fix N=380 r=2 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 743 -> MISMATCH| 
+lu fix N=380 r=3 exit=0 | GETRF_1D     N=380 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, IPIV mismatches 0 -> OK|LASWP        N=380 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=380 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 662 -> MISMATCH| 
+lu fix N=378 r=1 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 229 -> MISMATCH| 
+lu fix N=378 r=2 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 522 -> MISMATCH| 
+lu fix N=378 r=3 exit=0 | GETRF_1D     N=378 NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 1.892e-14, IPIV mismatches 0 -> OK|LASWP        N=378 NB=19 : rel.diff 0.000e+00 -> OK|GETRF_INCPIV N=378 NB=19 IB=7 : info 0/0, LU rel.diff 0.000e+00, IPIV mismatches 3 -> MISMATCH| 
+view fix V=380 r=1 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix V=380 r=2 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix V=380 r=3 exit=0 | VIEW GETRF_1D N=380 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.172e-14, outside-view changed 0 -> OK|VIEW LASWP    N=380 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix V=378 r=1 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix V=378 r=2 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+view fix V=378 r=3 exit=0 | VIEW GETRF_1D N=378 (storage 380) NB=19 : info 0/0, input diff 0.0e+00, LU rel.diff 2.241e-14, outside-view changed 0 -> OK|VIEW LASWP    N=378 (storage 380) NB=19 : rel.diff 0.000e+00, outside-view changed 0 -> OK| 
+ger fix M=256 N=256 MB=32 NB=64 r=1 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=32 NB=64 r=2 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=32 NB=64 r=3 exit=0 | GER M=256 N=256 MB=32 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=250 N=250 MB=32 NB=64 r=1 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger fix M=250 N=250 MB=32 NB=64 r=2 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger fix M=250 N=250 MB=32 NB=64 r=3 exit=0 | GER M=250 N=250 MB=32 NB=64 : wrong elements 0 of 62500, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=64 NB=64 r=1 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=64 NB=64 r=2 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=64 NB=64 r=3 exit=0 | GER M=256 N=256 MB=64 NB=64 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=64 NB=32 r=1 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=64 NB=32 r=2 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 
+ger fix M=256 N=256 MB=64 NB=32 r=3 exit=0 | GER M=256 N=256 MB=64 NB=32 : wrong elements 0 of 65536, max rel.err 0.000e+00 -> OK| 

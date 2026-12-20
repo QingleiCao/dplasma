@@ -192,7 +192,7 @@ Configuration & $n$ & master & PR & (\%) & master & PR & check & failed\\\midrul
 \section{Revision log}
 \begin{itemize}
 \item Revision 1, \ReportDate, evaluated \code{\SrcAfter}: first version. Runs on two and four GPUs not yet available.\ifguyot{
-\item Revision 2, \ReportDate, evaluated \code{\SrcAfter} (unchanged): adds guyot, job \GuyotJob{} (GPU suite on two A100s; timings on one, two and four A100s). Nothing else was re-run: the commit is the same. An independent recomputation of every number from the logs led to corrections of the text: 4, not 5, timed runs were disturbed; the \code{-x} runs are split into those at the timed size and those at a smaller one; the count of uses of the deprecated properties, which was too high, is removed; Table~\ref{tab:suites} says that \code{ctest} counts two skipped PaRSEC tests as passed.}{}
+\item Revision 2, \ReportDate, evaluated \code{\SrcAfter} (unchanged): adds guyot, job \GuyotJob{} (two-A100 suite; timings on one, two and four A100s). Nothing else re-run. Text corrected after an independent recomputation from the logs: 4, not 5, disturbed runs; \code{-x} runs split by size; an overcounted use count removed; skipped tests noted in Table~\ref{tab:suites}.}{}
 \end{itemize}
 
 \end{document}

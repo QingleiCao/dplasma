@@ -838,11 +838,11 @@ Underfull \hbox (badness 3271) in paragraph at lines 190--191
  than 2 GPU workspaces\TU/texgyretermes(0)/m/n/10.95 , issue
  []
 
-[7] [8] (report.aux)
+[7] (report.aux)
 
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 0161E0949A11374E1B6FBDD938AA354C;1278.
  )
-Output written on report.xdv (8 pages, 221768 bytes).
+Output written on report.xdv (7 pages, 219448 bytes).

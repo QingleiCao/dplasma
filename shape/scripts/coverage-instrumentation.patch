@@ -1,0 +1,40 @@
+diff --git a/src/dplasmajdf.h b/src/dplasmajdf.h
+index 288512fa..999c8ad3 100644
+--- a/src/dplasmajdf.h
++++ b/src/dplasmajdf.h
+@@ -22,6 +22,35 @@
+ #define QUOTEME_(x) #x
+ #define QUOTEME(x) QUOTEME_(x)
+ 
++/* ---- scratch instrumentation of build-jdf-shape/src-cov, NOT part of the pull request ----
++ * Log every receive that a shape sizes: which dependency, how many bytes come in, the size of
++ * one element of the datatype the shape sets, and whether the shape sets a count. One line per
++ * receive, appended to $SHAPE_COV_DIR/r.<pid> (nothing is logged when the variable is not set). */
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++#include "parsec/remote_dep.h"
++#include "parsec/datatype.h"
++static inline void dplasma_shape_cov(const char *what, const parsec_dep_context_t *c, const parsec_dep_type_spec_t *s)
++{
++    static FILE *f = NULL; static int tried = 0;
++    if( 0 == c->incoming_bytes ) return;
++    if( !tried ) {
++        const char *d = getenv("SHAPE_COV_DIR"); char path[1024];
++        tried = 1;
++        if( NULL != d ) { snprintf(path, sizeof(path), "%s/r.%ld", d, (long)getpid()); f = fopen(path, "a"); if( NULL != f ) setvbuf(f, NULL, _IOLBF, 0); }
++    }
++    if( NULL != f ) {
++        int esize = -1;
++        if( s->set & PARSEC_DEP_TYPE_DATATYPE ) (void)parsec_type_size(s->datatype, &esize);
++        fprintf(f, "SHAPE_RECV|%s|bytes=%zu|esize=%d|countset=%d|%s\n", what, (size_t)c->incoming_bytes,
++                esize, !!(s->set & PARSEC_DEP_TYPE_COUNT), (NULL == c->parent) ? "noparent" : "parent");
++    }
++}
++#define parsec_dep_wire_receive(w, s, d, c, what) \
++    do { dplasma_shape_cov((what), (c), (s)); parsec_dep_wire_receive((w), (s), (d), (c), (what)); } while(0)
++/* ---- end of the scratch instrumentation ---- */
++
+ 
+ #ifdef DPLASMA_TRACE_KERNELS
+ #   include <stdlib.h>

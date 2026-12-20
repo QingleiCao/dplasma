@@ -1,0 +1,12 @@
+    56.11%  libmkl_def.so.2        
+            |--30.78%--mkl_blas_def_dgemm_kernel_zen
+            |--19.86%--mkl_blas_def_dgemm_copybt_bdz
+            |--3.93%--mkl_blas_def_dgemm_copyan_bdz
+             --0.98%--mkl_blas_def_dtrsm_i
+    38.20%  testing_dpotrf         
+            |--13.29%--parsec_hash_table_nolock_find_handle
+            |--2.88%--parsec_hash_table_lock_bucket_handle
+            |           --2.29%--0
+            |--2.70%--parsec_hash_table_find
+            |           --2.65%--0
+            |--1.87%--parsec_get_copy_reshape_from_dep

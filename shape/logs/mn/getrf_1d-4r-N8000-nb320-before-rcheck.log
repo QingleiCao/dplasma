@@ -1,0 +1,12 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 0 (16+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 4 (4/4)
+#+++++ M x N x K|NRHS       : 8000 x 8000 x 1
+#+++++ MB x NB , IB         : 320 x 320 , 40
+[****] TIME(s)      3.22434 : dgetrf_1d	PxQxg=   1 4   0 NB=  320 N=    8000 :     105.851632 gflops - ENQ&PROG&DEST      3.22490 :     105.833022 gflops - ENQ      0.00044 - DEST      0.00013
+-- Solution is CORRECT ! 

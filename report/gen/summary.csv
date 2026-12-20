@@ -25,6 +25,9 @@ guyot,gpu4,potrf-4g-N40000-check,0,0,nan,nan,nan,nan,nan,pass,0,0,nan,nan,nan,na
 guyot,gpu4,gemm-4g-N30000-check,0,0,nan,nan,nan,nan,nan,-,0,0,nan,nan,nan,nan,nan,-,nan,n/a
 guyot,gpu4,potrf_dtd-4g-N40000-check,0,0,nan,nan,nan,nan,nan,pass,0,0,nan,nan,nan,nan,nan,pass,nan,n/a
 guyot,gpu4,geqrf-4g-N20000-check,0,0,nan,nan,nan,nan,nan,FAIL,0,0,nan,nan,nan,nan,nan,FAIL,nan,n/a
+guyot,gpu1,gemm-1g-N10000-check,0,0,nan,nan,nan,nan,nan,pass,0,0,nan,nan,nan,nan,nan,pass,nan,n/a
+guyot,gpu2,gemm-2g-N10000-check,0,0,nan,nan,nan,nan,nan,pass,0,0,nan,nan,nan,nan,nan,pass,nan,n/a
+guyot,gpu4,gemm-4g-N10000-check,0,0,nan,nan,nan,nan,nan,pass,0,0,nan,nan,nan,nan,nan,pass,nan,n/a
 methane-a100,gpu1,potrf-1g-N40000-nb1000,5,0,7442.952395,7416.904629,7445.770061,2.86635,0.0038782233807368735,pass,5,0,7423.719124,7393.096434,7450.724434,2.87378,0.007762685931057822,pass,-0.0025840916318261575,within range
 methane-a100,gpu1,gemm-1g-N30000-nb1000,5,0,8879.596506,8771.618546,8896.159828,6.08136,0.014025556444580202,-,5,0,8866.103362,8820.430039,8974.554221,6.09061,0.01738353092752942,-,-0.0015195672450749598,within range
 methane-a100,gpu1,geqrf-1g-N20000-nb500,0,5,nan,nan,nan,nan,nan,FAIL,0,5,nan,nan,nan,nan,nan,FAIL,nan,n/a

@@ -1,0 +1,3 @@
+grep: /home/qcao3/dplasma/build-jdf-shape/logs/cov-cpu/extra-cpu-cov.log: binary file matches
+grep: /home/qcao3/dplasma/build-jdf-shape/logs/cov-cpu/extra-cuda-before.log: binary file matches
+grep: /home/qcao3/dplasma/build-jdf-shape/logs/cov-cpu/extra-cuda-after.log: binary file matches

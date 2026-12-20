@@ -1,0 +1,51 @@
+Test project /home/qcao3/dplasma/build-jdf-shape/gpu-cov
+      Start 533: dplasma_blas_threadsafety
+ 1/20 Test #533: dplasma_blas_threadsafety ...............   Passed    0.24 sec
+      Start 570: dplasma_dgemm_gpuprobe_cuda_shm
+ 2/20 Test #570: dplasma_dgemm_gpuprobe_cuda_shm .........   Passed    0.80 sec
+      Start 571: dplasma_dpotrf_1gpu_cuda_shm
+ 3/20 Test #571: dplasma_dpotrf_1gpu_cuda_shm ............   Passed    0.78 sec
+      Start 572: dplasma_dpotrf_1gpu_cuda_lowmem_shm
+ 4/20 Test #572: dplasma_dpotrf_1gpu_cuda_lowmem_shm .....   Passed    0.84 sec
+      Start 573: dplasma_dpotrf_1gpu_cuda_~knb_shm
+ 5/20 Test #573: dplasma_dpotrf_1gpu_cuda_~knb_shm .......   Passed    0.58 sec
+      Start 574: dplasma_dpotrf_2gpu_cuda_shm
+ 6/20 Test #574: dplasma_dpotrf_2gpu_cuda_shm ............   Passed    0.79 sec
+      Start 575: dplasma_dgemm_1gpu_cuda_shm
+ 7/20 Test #575: dplasma_dgemm_1gpu_cuda_shm .............   Passed    0.85 sec
+      Start 576: dplasma_dgemm_1gpu_cuda_~knb_shm
+ 8/20 Test #576: dplasma_dgemm_1gpu_cuda_~knb_shm ........   Passed    0.74 sec
+      Start 577: dplasma_dgemm_2gpu_cuda_shm
+ 9/20 Test #577: dplasma_dgemm_2gpu_cuda_shm .............   Passed    1.66 sec
+      Start 578: dplasma_dtrsm_1gpu_cuda_shm
+10/20 Test #578: dplasma_dtrsm_1gpu_cuda_shm .............   Passed    0.86 sec
+      Start 579: dplasma_dtrsm_2gpu_cuda_shm
+11/20 Test #579: dplasma_dtrsm_2gpu_cuda_shm .............   Passed    0.87 sec
+      Start 580: dplasma_dpotrf_2gpu_cuda_evennb_shm
+12/20 Test #580: dplasma_dpotrf_2gpu_cuda_evennb_shm .....   Passed    0.67 sec
+      Start 581: dplasma_dposv_1gpu_cuda_shm
+13/20 Test #581: dplasma_dposv_1gpu_cuda_shm .............   Passed    1.78 sec
+      Start 582: dplasma_dposv_2gpu_cuda_shm
+14/20 Test #582: dplasma_dposv_2gpu_cuda_shm .............   Passed    1.75 sec
+      Start 583: dplasma_dtrsm_1gpu_cuda_nrhs1_shm
+15/20 Test #583: dplasma_dtrsm_1gpu_cuda_nrhs1_shm .......   Passed    0.85 sec
+      Start 584: dplasma_dtrsm_2gpu_cuda_nrhs1_shm
+16/20 Test #584: dplasma_dtrsm_2gpu_cuda_nrhs1_shm .......   Passed    0.86 sec
+      Start 585: dplasma_dpotrf_dtd_1gpu_cuda_shm
+17/20 Test #585: dplasma_dpotrf_dtd_1gpu_cuda_shm ........   Passed    0.69 sec
+      Start 586: dplasma_dgemm_dtd_1gpu_cuda_shm
+18/20 Test #586: dplasma_dgemm_dtd_1gpu_cuda_shm .........   Passed    0.80 sec
+      Start 587: dplasma_dgemm_dtd_2gpu_cuda_shm
+19/20 Test #587: dplasma_dgemm_dtd_2gpu_cuda_shm .........   Passed    0.79 sec
+      Start 588: dplasma_dtrsm_1gpu_cuda_hostsolve_shm
+20/20 Test #588: dplasma_dtrsm_1gpu_cuda_hostsolve_shm ...   Passed    0.84 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Label Time Summary:
+dplasma     =  18.05 sec*proc (20 tests)
+gpu         =  17.81 sec*proc (19 tests)
+gpuprobe    =   0.80 sec*proc (1 test)
+shm         =  17.01 sec*proc (18 tests)
+
+Total Test time (real) =  18.12 sec

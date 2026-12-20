@@ -1,0 +1,9 @@
+cpu=81163 gpum=81164 prec=81165 dbg=81166 mn=81167 gpu=81168
+2026-12-20T12:28:33Z 81168 (shape-gpu, guyot) set to start after the user's job 81146, which it had displaced from 14:56 to 18:26; time limit cut to 1:30
+cov=81169
+cov=81171 (replaces 81169, cancelled before it started)
+cov=81172 covgpu=81173 (81171 had interleaved output and ran one extra only: redone)
+ovh=81174
+ovh2=81177 (tile-size sweep of the per-task cost, 9 reps, no -x)
+perfstat=81178 (perf stat/record of both builds, small tiles)
+fixtrsm=81210 (the dtrsm runs of ovh, ovh2 and perf were invalid: no -u, the kernel returned with an error; discarded and rerun with -u L)

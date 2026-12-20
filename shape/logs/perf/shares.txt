@@ -1,0 +1,4 @@
+before dplasma_get_datatype_from_info 0.0
+before data_lookup_of_dgemm_NN_summa_GEMM 0.63
+after dplasma_get_datatype_from_info 1.15
+after data_lookup_of_dgemm_NN_summa_GEMM 0.87

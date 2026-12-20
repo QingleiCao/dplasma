@@ -1,0 +1,7 @@
+# job 81173 host methane start 2026-12-20T13:54:03Z cores 8 mode gpu CUDA_VISIBLE_DEVICES=0
+build gpu-cov rc=0: 47 testing binaries | 13:55:26
+ctest gpu, one process rc=0 | 100% tests passed, 0 tests failed out of 20 | 13:55:44
+gpu suite, one process: 0 receives in 0 processes, 0 distinct lines
+ctest gpu rc=0 | 100% tests passed, 0 tests failed out of 30 | 13:56:46
+gpu suite: 13808 receives in 40 processes, 67 distinct lines
+# end 2026-12-20T13:56:46Z

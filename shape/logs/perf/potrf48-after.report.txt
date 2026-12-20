@@ -1,0 +1,60 @@
+    30.78%  [.] mkl_blas_def_dgemm_kernel_zen                                            -      -            
+    19.86%  [.] mkl_blas_def_dgemm_copybt_bdz                                            -      -            
+    13.29%  [.] parsec_hash_table_nolock_find_handle                                     -      -            
+     3.93%  [.] mkl_blas_def_dgemm_copyan_bdz                                            -      -            
+     2.88%  [.] parsec_hash_table_lock_bucket_handle                                     -      -            
+             --2.29%--0
+     2.70%  [.] parsec_hash_table_find                                                   -      -            
+             --2.65%--0
+     1.87%  [.] parsec_get_copy_reshape_from_dep                                         -      -            
+     1.56%  [.] CORE_dplgsy                                                              -      -            
+     1.42%  [.] parsec_hash_find_deps                                                    -      -            
+             --0.58%--0x1030303030021
+     1.38%  [.] parsec_update_deps_with_mask                                             -      -            
+     1.34%  [k] 0xffffffff9dd94f17                                                       -      -            
+             --0.54%--0xffffffff9d54406b
+                        --0.53%--CORE_dplgsy
+     1.19%  [.] parsec_hash_table_unlock_bucket_handle_impl                              -      -            
+     0.98%  [.] mkl_blas_def_dtrsm_i                                                     -      -            
+     0.95%  [.] dplasma_get_datatype_from_info                                           -      -            
+     0.77%  [.] parsec_release_local_OUT_dependencies                                    -      -            
+     0.67%  [.] parsec_device_data_copy_unpin_reader                                     -      -            
+     0.65%  [.] data_lookup_of_dpotrf_L_potrf_dgemm                                      -      -            
+     0.63%  [.] __jdf2c_make_key_potrf_dgemm                                             -      -            
+             --0.50%--0x1030303030021
+     0.62%  [.] __parsec_execute                                                         -      -            
+     0.41%  [.] parsec_data_transfer_ownership_to_copy                                   -      -            
+     0.40%  [.] parsec_hash_table_generic_64bits_key_hash                                -      -            
+     0.39%  [.] parsec_lifo_push                                                         -      -            
+     0.37%  [.] iterate_successors_of_dpotrf_L_potrf_dgemm                               -      -            
+     0.34%  [.] parsec_thread_mempool_obj_release                                        -      -            
+     0.32%  [.] parsec_mempool_destruct                                                  -      -            
+     0.31%  [k] 0xffffffff9d37aab5                                                       -      -            
+     0.30%  [.] parsec_hash_table_remove                                                 -      -            
+     0.30%  [.] __data_repo_entry_used_once                                              -      -            
+     0.29%  [.] parsec_device_host_copy_take_reader                                      -      -            
+     0.26%  [.] parsec_set_up_reshape_promise                                            -      -            
+     0.24%  [.] parsec_obj_update_not_inline                                             -      -            
+     0.22%  [.] mm_account_ptr_by_tid                                                    -      -            
+     0.21%  [.] parsec_hbbuffer_pop_best                                                 -      -            
+     0.19%  [.] parsec_release_dep_fct                                                   -      -            
+     0.19%  [.] sym_twoDBC_rank_of                                                       -      -            
+     0.18%  [.] parsec_hash_table_nolock_find                                            -      -            
+     0.18%  [.] release_deps_of_dpotrf_L_potrf_dgemm                                     -      -            
+     0.17%  [.] parsec_mca_device_get                                                    -      -            
+     0.16%  [.] parsec_reshape_check_match_datatypes                                     -      -            
+     0.16%  [.] mkl_blas_def_xdgemm_bdz                                                  -      -            
+     0.16%  [.] malloc                                                                   -      -            
+     0.14%  [.] __parsec_task_progress                                                   -      -            
+     0.14%  [.] parsec_pins_instrument                                                   -      -            
+     0.14%  [.] __parsec_complete_execution                                              -      -            
+     0.13%  [.] parsec_hash_table_nolock_remove_handle                                   -      -            
+     0.12%  [.] parsec_select_best_device                                                -      -            
+     0.10%  [.] parsec_hash_table_nolock_insert                                          -      -            
+     0.10%  [.] parsec_new_reshape_promise                                               -      -            
+     0.10%  [.] __data_repo_lookup_entry_and_create                                      -      -            
+     0.10%  [.] mkl_blas_def_dgemm_getbufs_bdz                                           -      -            
+     0.09%  [.] dplasma_tile_location                                                    -      -            
+     0.09%  [.] release_task_of_dpotrf_L_potrf_dgemm                                     -      -            
+     0.09%  [.] parsec_matrix_sym_block_cyclic_coord2pos                                 -      -            
+     0.08%  [.] parsec_list_item_construct                                               -      -            

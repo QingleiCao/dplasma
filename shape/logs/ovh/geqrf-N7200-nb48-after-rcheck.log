@@ -1,0 +1,17 @@
+#+++++ cores detected       : 14
+#+++++ nodes x cores + gpu  : 1 x 14 + 0 (14+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7200 x 7200 x 1
+#+++++ MB x NB , IB         : 48 x 48 , 32
+#+++++ KP x KQ              : 4 x 1
+[****] TIME(s)      1.86713 : dgeqrf	PxQxg=   1 1   0 NB=   48 N=    7200 :     266.595004 gflops - ENQ&PROG&DEST      1.86777 :     266.504255 gflops - ENQ      0.00022 - DEST      0.00042
+============
+Checking the orthogonality of Q 
+||Id-Q'*Q||_oo / (N*eps) = 6.007155e-01 
+-- Orthogonality is CORRECT ! 
+============
+Checking the QR Factorization 
+-- ||A-QR||_oo/(||A||_oo.N.eps) = 8.081132e-03 
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 

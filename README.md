@@ -1,26 +1,32 @@
 # Technical report for ICLDisco/dplasma#191
 
-**[report-191.pdf](report-191.pdf)**: revision 2, 20 December 2026.
+**[report-191.pdf](report-191.pdf)**: revision 3, 20 December 2026.
 
 | | |
 |---|---|
 | Pull request | ICLDisco/dplasma#191, branch `QingleiCao:update-parsec-505a6312` |
-| Evaluated commit | `f08893e3` (one commit on `6ed3519e`: the PaRSEC submodule commit) |
+| Commits | `f08893e3`: the PaRSEC submodule commit. `cde754a7` (evaluated head): the deprecated dependency properties of 112 JDF files rewritten as `[shape = %{ ... %}]` |
 | Baseline | ICLDisco/dplasma master `6ed3519e` with its PaRSEC, `301bae27` |
 | PaRSEC after | `505a6312`, the head of ICLDisco/parsec master on 17 December 2026 |
 
-The pull request moves the PaRSEC submodule from `301bae27` (a merge of three then-open PaRSEC pull requests, on no branch of ICLDisco/parsec) to PaRSEC master. The report compares the two builds: test suites, printed residuals, and interleaved timings on one node, two nodes, and GPUs.
+The report compares three builds: master, the PaRSEC update (`f08893e3`), and the update with shapes (`cde754a7`). Each commit was measured against the one before it: generated C code (second commit), test suites, printed residuals, and interleaved timings on one node, two nodes, and GPUs. Six configurations ran on all three builds in the same jobs.
 
 ## Layout
 
 - `report-191.pdf`: the report.
-- `report/`: LaTeX sources. `report/build.sh` runs `report/scripts/make_report.py`, which reads `logs/` and writes every number, table (`report/gen/`) and the figure (`report/figs/fig_change.pdf`), then builds the PDF with Tectonic. `report/analyze.py` is the timing summary on its own; `report/scripts/residuals.py` compares the residuals the suites print.
-- `logs/`: every log.
-  - `*.csv`: one row per timed or checked run (stage, configuration, build, repetition, time, GFlop/s, exit code, CPU load before the run). `cpu` = one node (methane); `mn`, `mnb` = two nodes (a00 + caffeine); `gpum`, `gpumc`, `gpumc2` = one A100 (methane); `gpu`, `gpuc` = guyot.
-  - `<tag>/`: the output of each run (`<configuration>-<before|after>-r<repetition>.log`), the suite logs (`ctest-*.log`, and `*.LastTest.log` with the output of passing tests), and `summary.txt`.
+- `report/`: LaTeX sources. `report/build.sh` runs `report/scripts/make_report.py` (master against the update, from `logs/`), then `report/scripts/combine.py`, which runs `shape/report/scripts/make_report.py` (the update against the shapes, from `shape/logs/`), copies its output to `report/gen/shape_*` with every macro prefixed by `Sh`, and writes the table of the three builds; then it builds the PDF with Tectonic. Some numbers of the second generator need the build trees (the count of dependencies left to convert) or `perf`; without them it reuses the cached values in `shape/logs/`.
+- `logs/`, `scripts/`: master against the update.
+  - `*.csv`: one row per timed or checked run. `cpu` = one node (methane); `mn`, `mnb` = two nodes (a00 + caffeine); `gpum`, `gpumc`, `gpumc2` = one A100 (methane); `gpu`, `gpuc` = guyot.
+  - `<tag>/`: the output of each run (`<configuration>-<before|after>-r<repetition>.log`), the suite logs (`ctest-*.log`, and `*.LastTest.log` with the output of passing tests), and `summary.txt`. `before` = master, `after` = `f08893e3`.
   - `flake/`: repeated runs of `dplasma_dgetrf_1d_mpi`; only the logs of failed runs are kept.
   - `build-*.rev`, `build-*.log`, `configure-*.log`: what each build was made from, and its output.
-  - `gemm-check-kills.txt`: the full-size `dgemm -x` runs that were stopped (the tester's check recomputes the product on one core and cannot finish at that size); `dgemm` was checked at N=10000 instead.
-- `scripts/`: the scripts that built and ran everything. `common.sh` has the shared functions (`ab` runs one configuration interleaved on both builds).
-
-`before` = master `6ed3519e` + PaRSEC `301bae27`; `after` = `f08893e3` + PaRSEC `505a6312`.
+  - `gemm-check-kills.txt`: the full-size `dgemm -x` runs that were stopped (the tester's check recomputes the product on one core); `dgemm` was checked at N=10000 instead.
+  - `slow*.csv`, `slow*/`, `slowcpu*`: the three builds side by side (`slow.sh`, `slow2.sh`, `slow3.sh`, `slow4.sh`, `slow5.sh`, `slowcpu.sh`). Arm `O` = master, `N` and `C` = `f08893e3` (one binary, two sets of runs), `S` = `cde754a7`. `slow4` samples the network counters during the run (`netsample.py`); `slow5` runs every rank under `perf` (`perfwrap.sh`; the `perf.data` files are not kept, their symbol tables `*.sym.txt` are).
+- `shape/`: the update against the shapes.
+  - `shape/tools/`: `to_shape.py` (the conversion; `--check` lists the cases), `jdfdeps.py` (the JDF dependency parser it uses), `gencmp.py` (comparison of the generated C code of two builds), `cmp_groups.py` (which dependencies of a flow share a datatype).
+  - `shape/logs/*.csv`: `cpu` = one node (methane); `ovh`, `ovh2` = small tiles (serotonin); `mn` = two nodes; `gpum` = one A100 (methane); `gpu` = guyot. `before` = `f08893e3`, `after` = `cde754a7`.
+  - `shape/logs/<tag>/`: as above; `prec` = four precisions, `dbg` = Debug.
+  - `shape/logs/cov-cpu/`, `cov-gpu/`: the receives that a shape sizes, as logged by an instrumented build (`shape/scripts/coverage-instrumentation.patch`, not part of the pull request).
+  - `shape/logs/perf/`: `perf stat` counters and the symbol shares of `perf record` with small tiles.
+  - `shape/logs/gencmp-*.txt`, `cmp_groups-*.txt`: the output of the two comparison tools (`sd` = two precisions, `sdcz` = four).
+  - `shape/scripts/`: the job scripts. `fixtrsm.sh` reran the `dtrsm` configurations of `ovh.sh`, `ovh2.sh` and `perfstat.sh` with `-u L`: the first runs passed no `uplo`, the kernel returned with an error, and they were discarded.

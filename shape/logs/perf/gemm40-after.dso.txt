@@ -1,0 +1,12 @@
+    48.43%  testing_dgemm             
+            |--18.00%--parsec_hash_table_nolock_find_handle
+            |--3.03%--parsec_hash_table_lock_bucket_handle
+            |           --2.57%--0
+            |--2.96%--parsec_hash_table_find
+            |           --2.94%--0
+            |--2.72%--parsec_get_copy_reshape_from_dep
+            |--1.85%--parsec_update_deps_with_mask
+            |--1.73%--CORE_dplrnt
+            |--1.33%--parsec_hash_table_unlock_bucket_handle_impl
+            |--1.15%--dplasma_get_datatype_from_info
+            |           --0.73%--0x28

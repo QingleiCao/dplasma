@@ -1,0 +1,6 @@
+# job 81166 host serotonin start 2026-12-20T12:35:51Z cores 14
+build cuda-after-debug OK at 12:38:31: 182 testing binaries, warnings: 933
+build cuda-before-debug OK at 12:40:02: 182 testing binaries, warnings: 931
+ctest debug cpu after rc=0 | 100% tests passed, 0 tests failed out of 143 | Total Test time (real) =  67.33 sec | 12:41:09
+ctest debug cpu before rc=0 | 100% tests passed, 0 tests failed out of 143 | Total Test time (real) =  66.27 sec | 12:42:16
+# end 2026-12-20T12:42:16Z

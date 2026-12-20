@@ -1,0 +1,72 @@
+Test project /home/qcao3/dplasma/build-jdf-shape/gpu-cov
+      Start 533: dplasma_blas_threadsafety
+ 1/30 Test #533: dplasma_blas_threadsafety ...............   Passed    0.37 sec
+      Start 570: dplasma_dgemm_gpuprobe_cuda_shm
+ 2/30 Test #570: dplasma_dgemm_gpuprobe_cuda_shm .........   Passed    0.68 sec
+      Start 571: dplasma_dpotrf_1gpu_cuda_shm
+ 3/30 Test #571: dplasma_dpotrf_1gpu_cuda_shm ............   Passed    0.66 sec
+      Start 572: dplasma_dpotrf_1gpu_cuda_lowmem_shm
+ 4/30 Test #572: dplasma_dpotrf_1gpu_cuda_lowmem_shm .....   Passed    0.82 sec
+      Start 573: dplasma_dpotrf_1gpu_cuda_~knb_shm
+ 5/30 Test #573: dplasma_dpotrf_1gpu_cuda_~knb_shm .......   Passed    0.60 sec
+      Start 574: dplasma_dpotrf_2gpu_cuda_shm
+ 6/30 Test #574: dplasma_dpotrf_2gpu_cuda_shm ............   Passed    0.78 sec
+      Start 575: dplasma_dgemm_1gpu_cuda_shm
+ 7/30 Test #575: dplasma_dgemm_1gpu_cuda_shm .............   Passed    0.85 sec
+      Start 576: dplasma_dgemm_1gpu_cuda_~knb_shm
+ 8/30 Test #576: dplasma_dgemm_1gpu_cuda_~knb_shm ........   Passed    0.74 sec
+      Start 577: dplasma_dgemm_2gpu_cuda_shm
+ 9/30 Test #577: dplasma_dgemm_2gpu_cuda_shm .............   Passed    1.65 sec
+      Start 578: dplasma_dtrsm_1gpu_cuda_shm
+10/30 Test #578: dplasma_dtrsm_1gpu_cuda_shm .............   Passed    0.82 sec
+      Start 579: dplasma_dtrsm_2gpu_cuda_shm
+11/30 Test #579: dplasma_dtrsm_2gpu_cuda_shm .............   Passed    0.80 sec
+      Start 580: dplasma_dpotrf_2gpu_cuda_evennb_shm
+12/30 Test #580: dplasma_dpotrf_2gpu_cuda_evennb_shm .....   Passed    0.66 sec
+      Start 581: dplasma_dposv_1gpu_cuda_shm
+13/30 Test #581: dplasma_dposv_1gpu_cuda_shm .............   Passed    1.73 sec
+      Start 582: dplasma_dposv_2gpu_cuda_shm
+14/30 Test #582: dplasma_dposv_2gpu_cuda_shm .............   Passed    1.74 sec
+      Start 583: dplasma_dtrsm_1gpu_cuda_nrhs1_shm
+15/30 Test #583: dplasma_dtrsm_1gpu_cuda_nrhs1_shm .......   Passed    0.84 sec
+      Start 584: dplasma_dtrsm_2gpu_cuda_nrhs1_shm
+16/30 Test #584: dplasma_dtrsm_2gpu_cuda_nrhs1_shm .......   Passed    0.87 sec
+      Start 585: dplasma_dpotrf_dtd_1gpu_cuda_shm
+17/30 Test #585: dplasma_dpotrf_dtd_1gpu_cuda_shm ........   Passed    0.67 sec
+      Start 586: dplasma_dgemm_dtd_1gpu_cuda_shm
+18/30 Test #586: dplasma_dgemm_dtd_1gpu_cuda_shm .........   Passed    0.84 sec
+      Start 587: dplasma_dgemm_dtd_2gpu_cuda_shm
+19/30 Test #587: dplasma_dgemm_dtd_2gpu_cuda_shm .........   Passed    0.81 sec
+      Start 588: dplasma_dtrsm_1gpu_cuda_hostsolve_shm
+20/30 Test #588: dplasma_dtrsm_1gpu_cuda_hostsolve_shm ...   Passed    0.81 sec
+      Start 624: dplasma_dpotrf_1gpu_cuda_mpi
+21/30 Test #624: dplasma_dpotrf_1gpu_cuda_mpi ............   Passed    2.18 sec
+      Start 625: dplasma_dpotrf_1gpu_cuda_~knb_mpi
+22/30 Test #625: dplasma_dpotrf_1gpu_cuda_~knb_mpi .......   Passed    1.91 sec
+      Start 626: dplasma_dpotrf_2gpu_cuda_mpi
+23/30 Test #626: dplasma_dpotrf_2gpu_cuda_mpi ............   Passed    2.69 sec
+      Start 627: dplasma_dgemm_2gpu_cuda_mpi
+24/30 Test #627: dplasma_dgemm_2gpu_cuda_mpi .............   Passed    4.03 sec
+      Start 628: dplasma_dgemm_2gpu_cuda_lowmem_mpi
+25/30 Test #628: dplasma_dgemm_2gpu_cuda_lowmem_mpi ......   Passed    4.25 sec
+      Start 629: dplasma_dgemm_2gpu_cuda_wide_mpi
+26/30 Test #629: dplasma_dgemm_2gpu_cuda_wide_mpi ........   Passed   11.35 sec
+      Start 630: dplasma_dgemm_2gpu_cuda_tall_mpi
+27/30 Test #630: dplasma_dgemm_2gpu_cuda_tall_mpi ........   Passed   11.40 sec
+      Start 631: dplasma_dgemm_dtd_2gpu_cuda_mpi
+28/30 Test #631: dplasma_dgemm_dtd_2gpu_cuda_mpi .........   Passed    2.59 sec
+      Start 632: dplasma_dtrsm_1gpu_cuda_mpi
+29/30 Test #632: dplasma_dtrsm_1gpu_cuda_mpi .............   Passed    2.13 sec
+      Start 633: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi
+30/30 Test #633: dplasma_dtrsm_1gpu_cuda_hostsolve_mpi ...   Passed    2.06 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Label Time Summary:
+dplasma     =  62.34 sec*proc (30 tests)
+gpu         =  61.97 sec*proc (29 tests)
+gpuprobe    =   0.68 sec*proc (1 test)
+mpi         =  44.59 sec*proc (10 tests)
+shm         =  16.69 sec*proc (18 tests)
+
+Total Test time (real) =  62.41 sec

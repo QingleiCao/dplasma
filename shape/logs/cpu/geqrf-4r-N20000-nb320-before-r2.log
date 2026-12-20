@@ -1,0 +1,1 @@
+[****] TIME(s)      9.44594 : dgeqrf	PxQxg=   2 2   0 NB=  320 N=   20000 :    1129.317857 gflops - ENQ&PROG&DEST      9.44771 :    1129.106384 gflops - ENQ      0.00144 - DEST      0.00033

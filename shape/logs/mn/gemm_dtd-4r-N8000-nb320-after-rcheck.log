@@ -1,0 +1,70 @@
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 0 (16+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 8000 x 8000 x 8000
+#+++++ MB x NB              : 320 x 320
+Generate matrices ... Done
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (N, N) ...... PASSED !
+***************************************************
+Generate matrices ... Done
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (N, T) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (N, T) ...... PASSED !
+***************************************************
+Generate matrices ... Done
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (T, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (T, N) ...... PASSED !
+***************************************************
+Generate matrices ... Done
+Generate matrices ... Done
+***************************************************
+ ----- TESTING DGEMM (T, T) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (T, T) ...... PASSED !
+***************************************************

@@ -1,0 +1,5 @@
+# job 81164 host methane start 2026-12-20T13:36:41Z cores 16 (0-7,18-25,36-43,54-61) CUDA_VISIBLE_DEVICES=0
+0, NVIDIA A100-PCIE-40GB, 40960 MiB, 0 MiB, 0 %
+ctest gpu before rc=0 | 100% tests passed, 0 tests failed out of 175 | Total Test time (real) = 216.10 sec | 13:40:17
+ctest gpu after rc=0 | 100% tests passed, 0 tests failed out of 175 | Total Test time (real) = 216.81 sec | 13:43:54
+# end 2026-12-20T13:54:03Z

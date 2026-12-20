@@ -1,0 +1,12 @@
+# job 81168 host guyot start 2026-12-20T14:15:52Z cores 32 (0-15,64-79,128-143,192-207) CUDA_VISIBLE_DEVICES=0,1,2,3
+0, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+1, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+2, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+3, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+4, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+5, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+6, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+7, NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 0 %
+ctest gpu before rc=0 | 100% tests passed, 0 tests failed out of 175 | Total Test time (real) = 447.11 sec | 14:23:20
+ctest gpu after rc=0 | 100% tests passed, 0 tests failed out of 175 | Total Test time (real) = 475.39 sec | 14:31:15
+# end 2026-12-20T15:11:39Z

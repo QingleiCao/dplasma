@@ -1,0 +1,9 @@
+#+++++ cores detected       : 8
+#+++++ nodes x cores + gpu  : 2 x 8 + 0 (16+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 2 (2/2)
+#+++++ M x N x K|NRHS       : 12000 x 12000 x 1
+#+++++ MB x NB              : 320 x 320
+[****] TIME(s)      4.91670 : dpotrf	PxQxg=   1 2   0 NB=  320 N=   12000 :     117.166446 gflops - ENQ&PROG&DEST      4.91689 :     117.161873 gflops - ENQ      0.00007 - DEST      0.00012
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 

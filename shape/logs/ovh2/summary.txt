@@ -1,0 +1,2 @@
+# job 81177 host serotonin start 2026-12-20T13:05:14Z physical cores in cpuset: 14 load 1.02 4.50 3.80
+# end 2026-12-20T13:15:44Z

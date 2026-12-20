@@ -1,0 +1,17 @@
+[1;37;43mW@00001[0m DTD task class 'dpotrf' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dtrsm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dsyrk' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00001[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dpotrf' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dtrsm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dsyrk' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dpotrf' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dtrsm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dsyrk' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00002[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dpotrf' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dtrsm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dsyrk' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00003[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[****] TIME(s)      3.02403 : 	PxQ=   2 2   NB=  320 N=   10000 :     110.244601 gflops

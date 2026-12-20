@@ -644,34 +644,37 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 86.
 )
 \Hy@SectionHShift=\skip59
-) (gen/numbers_auto.tex) (numbers.tex)
-(report.aux
+) (gen/numbers_auto.tex)
+(gen/shape_numbers.tex) (gen/numbers_three.tex) (numbers.tex) (report.aux
 
 LaTeX Warning: Label `tab:perf' multiply defined.
+
+
+LaTeX Warning: Label `tab:perfb' multiply defined.
 
 )
 \openout1 = `report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -709,23 +712,23 @@ LaTeX Font Info:    ... okay on input line 28.
 
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
 (Font)                  TU/texgyretermes-math.otf(1)/m/n --> TU/texgyretermes(0
-)/m/n on input line 28.
+)/m/n on input line 29.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/texgyretermes(0)/m/it on input line
- 28.
+ 29.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/texgyretermes(0)/b/n on input line 
-28.
+29.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 28.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 29.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 28.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 29.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
 (Font)                  OT1/cmtt/m/n --> TU/texgyrecursor(0)/m/n on input line 
-28.
+29.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> TU/texgyrecursor(0)/b/n on input line 
-28.
+29.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
@@ -736,7 +739,7 @@ Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count326
-Package hyperref Info: Link coloring OFF on input line 28.
+Package hyperref Info: Link coloring OFF on input line 29.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -746,103 +749,121 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count327
 )
-LaTeX Info: Redefining \ref on input line 28.
-LaTeX Info: Redefining \pageref on input line 28.
-LaTeX Info: Redefining \nameref on input line 28.
+LaTeX Info: Redefining \ref on input line 29.
+LaTeX Info: Redefining \pageref on input line 29.
+LaTeX Info: Redefining \nameref on input line 29.
  (report.out)
 (report.out)
 \@outlinefile=\write3
 \openout3 = `report.out'.
 
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
-(Font)              scaled to size 16.41594pt on input line 30.
+(Font)              scaled to size 13.67995pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.00128pt on input line 30.
+(Font)              scaled to size 12.00128pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 30.
+(Font)              scaled to size 8.00085pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 30.
+(Font)              scaled to size 6.00064pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 30.
+(Font)              scaled to size 11.99872pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 30.
+(Font)              scaled to size 7.99915pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 30.
+(Font)              scaled to size 5.99936pt on input line 31.
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 44.
+(Font)              scaled to size 10.40245pt on input line 45.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
+(Font)              scaled to size 10.95116pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
+(Font)              scaled to size 8.10385pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
+(Font)              scaled to size 6.02315pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
+(Font)              scaled to size 10.94882pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
+(Font)              scaled to size 8.10213pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
+(Font)              scaled to size 6.02185pt on input line 64.
  [1
 
 ]
-Overfull \hbox (1.85403pt too wide) in paragraph at lines 80--80
-[]|\TU/texgyretermes(0)/m/n/10 Communication|  
- []
-
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
-(Font)              scaled to size 8.54997pt on input line 89.
-(gen/tab_suites.tex) (gen/tab_suites.tex) (gen/tab_suites.tex) [2]
+(Font)              scaled to size 8.54997pt on input line 96.
+ [2] [3]
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/b/n' will be
-(Font)              scaled to size 10.40245pt on input line 117.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.95116pt on input line 117.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.10385pt on input line 117.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.02315pt on input line 117.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.94882pt on input line 117.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.10213pt on input line 117.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.02185pt on input line 117.
- [3]
-File: figs/fig_change.pdf Graphic file (type pdf)
-<use figs/fig_change.pdf>
+(Font)              scaled to size 10.40245pt on input line 149.
  [4]
-Underfull \hbox (badness 1019) in paragraph at lines 161--161
-[]|\TU/texgyretermes(0)/m/n/10 new, off by default, not part of what the update
-
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
+(Font)              scaled to size 9.00096pt on input line 174.
+LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
+(Font)              scaled to size 8.99904pt on input line 174.
+ (gen/tab_three.tex) [5]
+Underfull \hbox (badness 1189) in paragraph at lines 206--206
+[]|\TU/texgyretermes(0)/m/n/10 the new receive rule cannot size a derived
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--177
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
 []|\TU/texgyrecursor(0)/m/n/10 cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DDPLA
 SMA_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--177
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
 \TU/texgyrecursor(0)/m/n/10 PRECISIONS="s;d" -DBUILD_SHARED_LIBS=OFF -DDPLASMA_
 FORCE_INTERNAL_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--177
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
 \TU/texgyrecursor(0)/m/n/10 PARSEC=ON -DDPLASMA_GPU_WITH_CUDA=ON -DPARSEC_GPU_W
 ITH_CUDA=ON
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--177
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
 \TU/texgyrecursor(0)/m/n/10 -DDPLASMA_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_HIP=OF
 F -DPARSEC_GPU_
  []
 
-[5]
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00096pt on input line 186.
-LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 186.
- (gen/tab_perf.tex) [6]
-Underfull \hbox (badness 3271) in paragraph at lines 190--191
-\TU/texgyrecursor(0)/m/n/10.95 parsec_device_pop_workspace: user requested more
- than 2 GPU workspaces\TU/texgyretermes(0)/m/n/10.95 , issue
+
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
+\TU/texgyrecursor(0)/m/n/10 WITH_LEVEL_ZERO=OFF -DCMAKE_CUDA_ARCHITECTURES="70;
+80;90"\TU/texgyretermes(0)/m/n/10 ; Debug:
  []
 
-[7] (report.aux)
+
+Underfull \hbox (badness 1769) in paragraph at lines 225--225
+\TU/texgyretermes(0)/m/n/10 the same with \TU/texgyrecursor(0)/m/n/10 -DCMAKE_B
+UILD_TYPE=Debug\TU/texgyretermes(0)/m/n/10 ; four precisions: \TU/texgyrecursor
+(0)/m/n/10 "s;d;c;z"\TU/texgyretermes(0)/m/n/10 . Script:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
+\TU/texgyrecursor(0)/m/n/10 dpotrf -c 16 -g 1 -N 40000 -t 1000 -- --mca device_
+show_statistics
+ []
+
+[6]
+Overfull \hbox (1.85403pt too wide) in paragraph at lines 238--238
+[]|\TU/texgyretermes(0)/m/n/10 Communication|  
+ []
+
+[7] (gen/tab_suites.tex) (gen/tab_suites.tex) (gen/tab_suites.tex)
+(gen/shape_tab_suites.tex) (gen/shape_tab_suites.tex) (gen/shape_tab_suites.tex
+) (gen/shape_tab_sweep.tex) [8]
+File: figs/fig_change.pdf Graphic file (type pdf)
+<use figs/fig_change.pdf>
+File: figs/fig_change_shape.pdf Graphic file (type pdf)
+<use figs/fig_change_shape.pdf>
+ [9] (gen/tab_perf.tex) [10]
+(gen/shape_tab_perf.tex) [11] [12] [13] (report.aux)
 
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 0161E0949A11374E1B6FBDD938AA354C;1278.
+(rerunfilecheck)             Checksum: 5CD3852DEF8EA1F05E2B8B49F2C9D94D;1599.
  )
-Output written on report.xdv (7 pages, 219448 bytes).
+Output written on report.xdv (13 pages, 393372 bytes).

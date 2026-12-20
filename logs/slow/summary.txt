@@ -1,0 +1,14 @@
+# job 81175 nodes a00,caffeine start 2026-12-20T13:02:16Z
+# arm O = /home/qcao3/dplasma/build-parsec-bump/cuda-before be52c5521897
+# arm N = /home/qcao3/dplasma/build-parsec-bump/cuda-after f6ab6eb76ae0
+# arm S = /home/qcao3/dplasma/build-jdf-shape/cuda-after 5dacb3a9b825
+# arm C = /home/qcao3/dplasma/build-parsec-bump/cuda-after f6ab6eb76ae0
+[a00:129109] Rank 0 bound to package[0][core:0-3]
+[a00:129109] Rank 1 bound to package[0][core:4-7]
+a00
+a00
+[caffeine:829237] Rank 2 bound to package[0][core:0-3]
+[caffeine:829237] Rank 3 bound to package[0][core:4-7]
+caffeine
+caffeine
+# phase 1 done 13:12:54

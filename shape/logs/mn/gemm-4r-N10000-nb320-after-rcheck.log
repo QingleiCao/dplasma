@@ -1,0 +1,58 @@
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 0 (16+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 10000 x 10000 x 10000
+#+++++ MB x NB              : 320 x 320
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... Done
+Compute ... ... [****] TIME(s)      5.46184 : dgemm	PxQxg=   2 2   0 NB=  320 N=   10000 :     366.177123 gflops - ENQ&PROG&DEST      5.46228 :     366.147504 gflops - ENQ      0.00012 - DEST      0.00032
+Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (N, N) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (N, T) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... Done
+Compute ... ... [****] TIME(s)      9.28433 : dgemm	PxQxg=   2 2   0 NB=  320 N=   10000 :     215.416712 gflops - ENQ&PROG&DEST      9.29226 :     215.232836 gflops - ENQ      0.00684 - DEST      0.00109
+Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (N, T) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (T, N) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... Done
+Compute ... ... [****] TIME(s)      8.90400 : dgemm	PxQxg=   2 2   0 NB=  320 N=   10000 :     224.618243 gflops - ENQ&PROG&DEST      8.90553 :     224.579584 gflops - ENQ      0.00026 - DEST      0.00128
+Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (T, N) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (T, T) -------- 
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Generate matrices ... Done
+Compute ... ... Done
+Compute ... ... [****] TIME(s)     12.49981 : dgemm	PxQxg=   2 2   0 NB=  320 N=   10000 :     160.002372 gflops - ENQ&PROG&DEST     12.50078 :     159.990002 gflops - ENQ      0.00026 - DEST      0.00071
+Done
+Compute ... ... Done
+Compute ... ... Done
+ ---- TESTING DGEMM (T, T) ...... PASSED !
+***************************************************

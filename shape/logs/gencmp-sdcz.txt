@@ -1,0 +1,21 @@
+files 427
+  arenas: taskpools whose named arena datatypes are numbered in another order: 44
+  auto-check: 17759
+  functions equal: 46978
+  functions equal but for the receive: 1553
+  locals read from the copy of the function: 5303
+  lookup: entries of inputs that no task sends: 1916
+  lookup: entries of outputs, which no caller asks for (after): 4038
+  lookup: entries of outputs, which no caller asks for (before): 4046
+  lookup: of these, DEFAULT before and the data side of the shape after: 1800
+  new: allocations of a NEW input: 192
+  order: functions with the same lines in another order: 68
+  order: functions with the same lines in another order, once dependencies are renumbered: 84
+  predecessors: functions that differ: 1553
+  receive: 3679
+  set, not read: data.arena: 11010
+  set, not read: data.datatype: 9190
+  set, not read: task.arena: 2484
+  set, not read: task.datatype: 3105
+  files with renumbered dependencies: cgebrd_ge2gb.c cgelqf.c cgelqf_param.c cgeqrf.c cgeqrf_param.c cgetrf_qrf.c clauum_L.c clauum_U.c dgebrd_ge2gb.c dgelqf.c dgelqf_param.c dgeqrf.c dgeqrf_param.c dgetrf_qrf.c dlauum_L.c dlauum_U.c sgebrd_ge2gb.c sgelqf.c sgelqf_param.c sgeqrf.c sgeqrf_param.c sgetrf_qrf.c slauum_L.c slauum_U.c zgebrd_ge2gb.c zgelqf.c zgelqf_param.c zgeqrf.c zgeqrf_param.c zgetrf_qrf.c zlauum_L.c zlauum_U.c
+unexplained functions: 0

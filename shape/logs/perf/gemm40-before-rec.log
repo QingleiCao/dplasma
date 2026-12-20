@@ -1,0 +1,4 @@
+Couldn't record kernel reference relocation symbol
+Symbol resolution may be skewed if relocation was used (e.g. kexec).
+Check /proc/kallsyms permission or run as root.
+[****] TIME(s)      1.16472 : dgemm	PxQxg=   1 1   0 NB=   40 N=    4800 :     189.902865 gflops - ENQ&PROG&DEST      1.16590 :     189.711251 gflops - ENQ      0.00005 - DEST      0.00113

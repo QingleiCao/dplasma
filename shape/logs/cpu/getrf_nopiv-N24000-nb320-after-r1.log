@@ -1,0 +1,1 @@
+[****] TIME(s)      6.82940 : dgetrf_nopiv	PxQxg=   1 1   0 NB=  320 N=   24000 :    1349.418173 gflops - ENQ&PROG&DEST      6.83028 :    1349.243046 gflops - ENQ      0.00075 - DEST      0.00014

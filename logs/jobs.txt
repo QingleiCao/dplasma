@@ -1,0 +1,5 @@
+slow=81175 (a00+caffeine, after my 81167)  slowcpu=81176 (methane, after my 81173): why the new PaRSEC is slower, asked by the user 2026-12-20
+slow2=81179 (81175 cancelled by me after phase 1: its sampled phase hung on a second mpiexec)
+slow3=81180 (40 reps per arm, two-node dgemm, after 81179)
+slow4=81181 (sampled with netsample.py, 12 reps per arm, after 81180; the sampler of slow2 shared the ranks' cores: its curves are not used)
+slow5=81182 (perf stat and perf record per rank, after 81180)

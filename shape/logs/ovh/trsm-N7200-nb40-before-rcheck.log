@@ -1,0 +1,102 @@
+#+++++ cores detected       : 14
+#+++++ nodes x cores + gpu  : 1 x 14 + 0 (14+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 7200 x 7200 x 7200
+#+++++ MB x NB              : 40 x 40
+***************************************************
+ ----- TESTING DTRSM (Left , Upper, N, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Upper, N, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Upper, N, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Upper, N, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Upper, T, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Upper, T, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Upper, T, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Upper, T, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Lower, N, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Lower, N, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Lower, N, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Lower, N, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Lower, T, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Lower, T, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Left , Lower, T, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Left , Lower, T, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Upper, N, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Upper, N, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Upper, N, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Upper, N, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Upper, T, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Upper, T, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Upper, T, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Upper, T, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Lower, N, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Lower, N, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Lower, N, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Lower, N, Unit   ) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Lower, T, NonUnit) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Lower, T, NonUnit) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DTRSM (Right, Lower, T, Unit   ) -------- 
+Generate matrices ... Done
+Compute ... ... Done
+ ---- TESTING DTRSM (Right, Lower, T, Unit   ) ...... PASSED !
+***************************************************

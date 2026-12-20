@@ -1,0 +1,13 @@
+#+++++ cores detected       : 32
+#+++++ nodes x cores + gpu  : 1 x 32 + 0 (32+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 20000 x 20000 x 1
+#+++++ MB x NB              : 320 x 320
+[1;37;43mW@00000[0m DTD task class 'dpotrf' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dtrsm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dsyrk' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[****] TIME(s)      2.00388 : 	PxQ=   1 1   NB=  320 N=   20000 :    1330.851572 gflops
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 

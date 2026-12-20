@@ -17,11 +17,12 @@
 \DeclareRobustCommand{\code}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
 \setlength{\emergencystretch}{3em}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\input{gen/numbers_auto.tex}\input{numbers.tex}
+\input{gen/numbers_auto.tex}\input{gen/shape_numbers.tex}\input{gen/numbers_three.tex}\input{numbers.tex}
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % \input is not expandable, which a table row cannot start with
-\newcommand{\ifguyot}[2]{\ifnum\HaveGuyot=1 #1\else #2\fi}
+\newcommand{\upd}{\emph{update}}\newcommand{\shp}{\emph{shapes}}\newcommand{\mst}{\emph{master}}
+\newcommand{\CovRest}{\the\numexpr\ShCovTotal-\ShCovDeps\relax}
 
-\title{\vspace{-1.5em}Update PaRSEC to \code{\ParsecAfter}\\[2pt]
+\title{\vspace{-1.5em}\Large Update PaRSEC to \code{\ParsecAfter} and move the JDF files to shapes\\[2pt]
 \large Technical report for ICLDisco/dplasma\#\PRnum}
 \author{}
 \date{}
@@ -30,44 +31,201 @@
 \vspace{-3.5em}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
-Pull request & \href{https://github.com/ICLDisco/dplasma/pull/\PRnum}{ICLDisco/dplasma\#\PRnum}, branch \code{QingleiCao:\Branch}, into \code{master}\\
-Evaluated commit & \code{\SrcAfter}: one commit on \code{\SrcBefore}; it changes the PaRSEC submodule commit and nothing else\\
+Pull request & \href{https://github.com/ICLDisco/dplasma/pull/\PRnum}{ICLDisco/dplasma\#\PRnum}, branch \code{QingleiCao:\Branch}; includes \#192\\
+Commits & \code{\SrcAfter}: the PaRSEC submodule commit only. \code{\ShSrcAfter} (evaluated head): \ShJdfConverted{} JDF files and the comments of two headers, +\ShDiffIns{} $-$\ShDiffDel{} lines\\
 Baseline & ICLDisco/dplasma master \code{\SrcBefore} (19 December 2026), with its PaRSEC, \code{\ParsecBefore}\\
-PaRSEC & before: \code{\ParsecBefore} (14 December 2026, not on PaRSEC's master). After: \code{\ParsecAfter}, the head of ICLDisco/parsec master (17 December 2026)\\
-Report & \ReportDate, revision \ReportRev\ifguyot{}{. The runs on two and four GPUs were still queued when this revision was written (Table~\ref{tab:notrun})}\\
+Builds compared & \mst; \upd{} = \code{\SrcAfter}; \shp{} = \code{\ShSrcAfter}; both with PaRSEC \code{\ParsecAfter}. Each commit was measured against the one before it, and \TriSets{} configurations on all three builds together (Table~\ref{tab:three})\\
+Report & \ReportDate, revision \ReportRev\\
 \end{tabularx}
 \end{center}
 
 %% ===================================================================
 \section{Summary}
 
-DPLASMA master builds PaRSEC at \code{\ParsecBefore}. That commit is not on PaRSEC's master branch: it is a merge of three pull requests that were still open at the time (ICLDisco/parsec\#929, \#930, \#931), made so that DPLASMA could use them. They have since been merged, and PaRSEC master has moved on. This pull request moves the submodule to PaRSEC master, \code{\ParsecAfter}. No DPLASMA source file changes, because none had to: the library and its \SuiteCpuAfterDplasma{} non-GPU and \SuiteGpuMAfterDplasma{} GPU tests build and pass as they are.
+DPLASMA master builds PaRSEC at \code{\ParsecBefore}, a merge of three then-open pull requests that is on no branch of ICLDisco/parsec. The first commit moves the submodule to PaRSEC master; no DPLASMA source file had to change. That PaRSEC describes the data of a JDF dependency with one property, \code{[ shape = \%\{ ... \%\} ]}, and prints \DeprecNotes{} notes about the deprecated \code{type}, \code{type\_remote} and \code{type\_data} in a build of two precisions. The second commit rewrites the \ShDepsConverted{} dependencies that use them, each as the shape that fills the same description; no task, flow, dependency or body changes.
 
-The update was compared with master on one node, on one GPU, \ifguyot{on two and four GPUs, }{}and on two nodes. Both builds pass the same tests, print the same residuals, and run at the same speed within run-to-run variation.
+The three builds pass the same tests, print the same residuals, and run at the same speed within run-to-run variation at usual tile sizes. A shape changes how a receive is sized and adds about \ShSweepGemmNsOne\,ns per task.
 
 \begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{@{}L{2.7cm}L{1.9cm}X@{}}\toprule
-Check & Status & Result (master $\rightarrow$ this pull request)\\\midrule
-Build & pass & No DPLASMA source change. No new compiler warning in DPLASMA; one in PaRSEC. New: \DeprecNotes{} deprecation notes from PaRSEC's JDF compiler for DPLASMA's files (Section~\ref{sec:design}).\\
-Test suites, CPU & pass, one known intermittent failure & Release, methane: \SuiteCpuBefore{} $\rightarrow$ \SuiteCpuAfter{} (PaRSEC adds 57 tests of its own). Debug, serotonin: \SuiteDbgBefore{} $\rightarrow$ \SuiteDbgAfter; the one failure is the intermittent \code{dgetrf\_1d\_mpi} of issue \#18, which fails as often on master (\FlakeBefore{} runs) as here (\FlakeAfter).\\
-Test suites, GPU & pass & One A100, methane: \SuiteGpuMBefore{} $\rightarrow$ \SuiteGpuMAfter.\ifguyot{ Two A100s, guyot: \SuiteGpuGBefore{} $\rightarrow$ \SuiteGpuGAfter.}{}\\
-Numerical accuracy & not affected & Every residual the four Release suites print is the same on both builds, character for character: \ResidTotalLines{} lines from \ResidTotalTests{} test runs. \CheckPass{} of \CheckRuns{} separate runs with \code{-x} pass (\CheckFullSize{} at the timed size).\\
-Performance & no change & \PerfConfigs{} configurations, \PerfRuns{} timed runs: medians differ by \PerfAllMin\,\% to \PerfAllMax\,\%, and \PerfInsideText{} (Figure~\ref{fig:change}).\\
-Profiling & not needed & There is no performance change to explain.\\
+\begin{tabularx}{\linewidth}{@{}L{2.55cm}L{1.75cm}X@{}}\toprule
+Check & Status & Result (\mst{} $\rightarrow$ \upd{} $\rightarrow$ \shp)\\\midrule
+Build & pass & Deprecation notes for DPLASMA's files: 0 $\rightarrow$ \ShDeprecBefore{} $\rightarrow$ \ShDeprecAfter. No new DPLASMA compiler warning.\\
+Generated code, shapes & pass, one rule differs & \ShGenAllTotal{} functions in \ShGenAllFiles{} files: \ShGenAllEqual{} the same, the others explained in Table~\ref{tab:gen}, \ShGenAllUnexplained{} unexplained.\\
+Test suites, CPU & pass & Release: \SuiteCpuBefore{} $\rightarrow$ \SuiteCpuAfter{} $\rightarrow$ \ShSuiteCpuAfter. Four precisions: \SuitePrecBefore{} $\rightarrow$ \SuitePrecAfter{} $\rightarrow$ \ShSuitePrecAfter. Debug: \SuiteDbgBefore{} $\rightarrow$ \SuiteDbgAfter{} $\rightarrow$ \ShSuiteDbgAfter{} (\code{dgetrf\_1d\_mpi}, issue \#18).\\
+Test suites, GPU & pass & One A100: \SuiteGpuMBefore{} $\rightarrow$ \SuiteGpuMAfter{} $\rightarrow$ \ShSuiteGpuMAfter. Two A100s: \SuiteGpuGBefore{} $\rightarrow$ \SuiteGpuGAfter{} $\rightarrow$ \ShSuiteGpuGAfter.\\
+Numerical accuracy & not affected & The residuals the Release suites print are the same, character for character: \ResidTotalLines{} lines of \ResidTotalTests{} test runs, in each step. Runs with \code{-x}: \CheckPass{} of \CheckRuns{} and \ShCheckPass{} of \ShCheckRuns{} pass.\\
+Performance, profiling & no change; \ShOvhGemmChange\,\% at $nb{=}40$ & Medians change by \PerfAllMin\,\% to \PerfAllMax\,\% with the update (\PerfConfigs{} configurations) and by \ShPerfAllMin\,\% to \ShPerfAllMax\,\% with shapes (\ShPerfConfigs); one by more than its runs differ: \code{dgemm} with $40\times40$ tiles. There, shapes add \ShInstrGemm\,\% instructions, \ShInstrGemmPerTask{} per task. Master to shapes, \TriRunsMin{} to \TriRunsMax{} runs: \TriBothMin\,\% to \TriBothMax\,\% (Tables~\ref{tab:steps},~\ref{tab:three}).\\
 \bottomrule\end{tabularx}
 \end{table}
 
 \textbf{Top risks} (Section~\ref{sec:limits}).
 \begin{itemize}
-\item Not run: \ifguyot{}{two and four GPUs (queued); }V100 and H100 GPUs; AMD GPUs (HIP); more than two nodes; a fast network; sanitizers.
-\item PaRSEC now marks the JDF properties \code{type}, \code{type\_remote} and \code{type\_data} as deprecated. All \JdfTotal{} of DPLASMA's JDF files use them. They still work, and this pull request leaves them alone.
-\item \code{dgeqrf} with a GPU aborts on both builds, with the same message. This is issue \#110, which the open pull request \#188 fixes; the update neither causes nor cures it.
+\item \textbf{The count of a receive.} An input from a task, with a shape, is received with as many elements as arrive (abort if not a whole number); with \code{type\_remote} the count was 1. The two agree when the sender packs what the receiver declares: measured for \ShCovDeps{} of the \ShCovTotal{} such dependencies of a precision, checked by reading for the other \CovRest.
+\item \textbf{A cost per task} with shapes: \ShOvhGemmChange\,\% for \code{dgemm} with $40\times40$ tiles, not measurable at usual tile sizes.
+\item \textbf{Not run:} V100, H100, AMD GPUs; more than two nodes; a fast network; \code{c}, \code{z} on GPUs; sanitizers (Table~\ref{tab:notrun}).
 \end{itemize}
 
 %% ===================================================================
 \section{Background and motivation}\label{sec:background}
 
-The commit DPLASMA builds is on no branch of ICLDisco/parsec and is the head of none of its pull requests: Git can fetch it only by its hash, and nobody else builds or tests it. PaRSEC master now holds everything that commit carried. Table~\ref{tab:range} lists what else the update brings: the twelve merges on PaRSEC master since the common ancestor of the two commits, \code{070bbc79}.
+Git can fetch \code{\ParsecBefore} only by its hash, and nobody else builds or tests it. PaRSEC master now holds everything it carried (ICLDisco/parsec\#929, \#930, \#931) and nine more merges (Table~\ref{tab:range}): fixes to GPU eviction and write-back, a DTD fix, and \#892. Before \#892, a JDF dependency named arena datatypes with up to three properties: \code{type} (the data as the task sees it), \code{type\_remote} (the data on the wire between two tasks) and \code{type\_data} (the tile of the collection). \#892 replaces them with a block of C code that fills the two sides of a description: \code{spec->data} (the wire, or the tile) and \code{spec->task} (what the task is handed). The old properties still work, but PaRSEC will remove them. The objective is a DPLASMA that builds PaRSEC master without deprecation notes and behaves as it does now.
+
+%% ===================================================================
+\section{Design and implementation}\label{sec:design}
+
+\textbf{First commit.} One line: the commit recorded for the \code{parsec} submodule. The compiler warnings of \mst{} and \upd{} differ by \NewCompilerWarnings{} line, in PaRSEC's \code{jdf2c.c}.
+
+\textbf{Second commit: one rule per kind of dependency.} A dependency is an input or an output; its other end is a task, a data collection, or new memory; and it carried one of five combinations of properties. That gives the seven cases of Table~\ref{tab:map}; no dependency of DPLASMA falls outside them, and none uses the other deprecated properties (\code{layout}, \code{count}, \code{displ}). A script classified each dependency and wrote its shape (\code{tools/to\_shape.py}, kept with this report); outside the property blocks the JDF files are unchanged, byte for byte.
+
+\begin{table}[H]\centering\small
+\caption{Every converted dependency falls in one of seven cases, each with one shape. $R$, $T$, $D$: the expressions the properties held, kept character for character. \code{adt} sets arena and datatype. $^\ast$: written out; the keyword implied it.}\label{tab:map}
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}L{3.3cm}Xr@{}}\toprule
+Dependency & Properties before & Shape after & Uses\\\midrule
+input from a task & \code{type\_remote} $=R$ & data: \code{adt}$(R)$ & \ShClassA\\
+input from a collection & \code{type} $=T$, \code{type\_data} $=D$ & data: \code{adt}$(D)$; task: \code{adt}$(T)$ & \ShClassB\\
+output to a collection & \code{type} $=T$, \code{type\_data} $=D$ & task: datatype of $T$; data: datatype of $D$ & \ShClassC\\
+output to a task & \code{type\_remote} $=R$ & task: \code{DEFAULT} arena$^\ast$; data: \code{adt}$(R)$ & \ShClassD\\
+input, new memory & \code{type} $=T$ & task: \code{adt}$(T)$ & \ShClassE\\
+output to a task & \code{type} $=T$, \code{type\_remote} $=R$ & task: \code{adt}$(T)$; data: \code{adt}$(R)$ & \ShClassF\\
+output to a task & \code{type} $=T$ & task: \code{adt}$(T)$; data: \code{DEFAULT} arena$^\ast$ & \ShClassG\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\noindent\begin{minipage}{\linewidth}
+For example, in \code{zpotrf\_L.jdf}:
+\begin{lstlisting}
+         <- (k != 0) ? T potrf_zherk(k-1, k)
+before:       [ type_remote = %{ return ADTT_REMOTE(A, k, k); %} ]
+after:        [ shape = %{ parsec_dep_type_set_adt(&spec->data, ADTT_REMOTE(A, k, k)); %} ]
+\end{lstlisting}
+\end{minipage}
+
+
+\textbf{A shape is written on one line, with single spaces.} PaRSEC's JDF compiler decides whether two dependencies of a flow have the same datatype by comparing the text of their shapes, white space included; those that do share one payload when sent to the same process. A first version with each shape on two lines built and ran, but split such groups. A comment in \code{dplasmajdf\_lapack\_dtt.h} states the rule.
+
+\textbf{Alternative not taken.} \emph{Setting the count of every input to 1} would keep the old receive rule exactly (first risk), at the price of a second statement in \ShClassA{} shapes and of departing from how PaRSEC converted its own JDF files; the script can do it, and the choice is the maintainers'.
+
+%% ===================================================================
+\section{Correctness and numerical accuracy}\label{sec:correct}
+
+\textbf{Method.} Three Release builds, \mst, \upd{} and \shp: precisions \code{s} and \code{d}, CUDA, static (Appendix~\ref{sec:repro}); a Debug build and a four-precision build of each. \upd{} was compared with \mst, then \shp{} with \upd, each pair in its own Slurm jobs.
+
+\subsection{The code generated for the shapes}
+
+To cover every dependency, whether a test runs it or not, the C code that the JDF compiler generates was compared between \upd{} and \shp, function by function, for all \ShGenAllFiles{} generated files of the four-precision builds (\code{tools/gencmp.py}). The comparison reduces a keyword and a shape to the expression each field of the description ends up holding, then sorts what still differs into the classes of Table~\ref{tab:gen}. Any difference outside these classes is printed; none is.
+
+\begin{table}[H]\centering\small
+\caption{What differs in the code generated with shapes (four precisions): one class changes what a run can do, the count of a receive; the others are reorderings, or code that no caller reaches. Each class was established by reading the generator and the runtime; an independent review reached the same list.}\label{tab:gen}
+\begin{tabularx}{\linewidth}{@{}L{3.7cm}rX@{}}\toprule
+Functions & Number & What differs, and why it does or does not matter\\\midrule
+The same & \ShGenAllEqual & Nothing, once names that carry a line number are aligned. A shape sets fields that the code at that place does not read (\ShGenAllNotRead{} times), and carries \ShGenAllAuto{} checks that refuse the \code{AUTO} arena, which no shape here uses.\\
+\code{datatype\_lookup}: what a task receives & \ShGenAllEqualRecv & \textbf{The count of the receive}, at \ShGenAllRecv{} receives. Arena and datatype are the same.\\
+\code{iterate\_predecessors} & \ShGenAllPred & The task side of an input no longer names the \code{DEFAULT} arena. PaRSEC reads no description there.\\
+Same lines, other order & \ShGenAllOrder & In \ShGrpAllOrder{} flows the output dependencies are listed in another order.\\
+Constructor of the taskpool & \ShGenAllArenas & Named arena datatypes are numbered in another order.\\
+Unexplained & \ShGenAllUnexplained & \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{The count of a receive.} When data arrive for an input that had \code{type\_remote}, the task receives one element of the datatype. When the input has a shape that sets no count, PaRSEC divides the number of bytes that arrive by the packed size of the datatype, and aborts, naming the dependency, if the division leaves a remainder. The same rule sizes the host copy that the GPU code makes for data that has none. If the sender packs exactly what the receiver declares, the count is 1 as before; if it packs less, which the old rule accepted silently, the run now aborts. The evidence that DPLASMA is always in the first case:
+\begin{itemize}
+\item \emph{Measured.} A copy of the build with one logging line around the receive (not part of the change) ran the non-GPU suite and \ShExtraRuns{} more four-rank runs: \ShCovDeps{} of the \ShCovTotal{} receives of precision \code{d} were exercised, in \ShCovJdfs{} JDF files, \ShCovRecvs{} times, each time with exactly one element. With CUDA on one A100, the one-process tests made \ShCovGpuShmRecvs{} such receives (the GPU code never built a host copy this way) and the four-rank GPU tests exercised \ShCovGpuDeps{} receives, all of one element.
+\item \emph{By reading} (independent review, not a measurement): in none of the 1{,}250 pairs of a receiving input and the output that feeds it does the sender pack a datatype of another size than the receiver declares.
+\end{itemize}
+A receive that the tests do not reach and the review misjudged would fail loudly, on the first such message; the remedy is one statement in that shape (\code{parsec\_dep\_type\_set\_count(\&spec->data, 1)}).
+
+\textbf{Order and numbering.} The JDF compiler lists the output dependencies that describe their data after those that do not, and an output that carried only \code{type\_remote} now counts among the former. In \ShGrpAllOrder{} flows (21 per precision, in the QR, LQ and band-reduction files, \code{zgetrf\_incpiv}, \code{zgetrf\_qrf} and \code{zlauum}) dependencies therefore change index, and successors are released in another order. Which dependencies share a datatype does not change: \ShGrpAllDeps{} dependencies form \ShGrpAllBefore{} groups before and \ShGrpAllAfter{} after, with the same partition in every flow (\code{tools/cmp\_groups.py}). In 11 JDF files the value of \code{PARSEC\_<jdf>\_<NAME>\_ADT\_IDX} changes; DPLASMA uses these names only (52 uses) and the generated headers are not installed, so only outside code that used the number would notice. None is known.
+
+\textbf{One more evaluation per input.} With a shape, the code that looks up an input coming from a task evaluates the shape, to learn whether its task side asks for a local copy in another datatype; a keyword told the JDF compiler that at compile time. The result is the same, at the cost of one lookup of an arena datatype (\code{dplasma\_get\_datatype\_from\_info}) per task input (Section~\ref{sec:perf}).
+
+\subsection{Tests}
+
+\textbf{Suites.} Every build passes every test of every suite (Tables~\ref{tab:suites} and~\ref{tab:suitesb}), with one exception: in the Debug suite of \upd, \code{dplasma\_dgetrf\_1d\_mpi} reported a suspicious solution once. That test fails now and then on master (issue \#18; \#188 has the fix): in interleaved runs of its command, \mst{} failed \FlakeBefore{} and \upd{} \FlakeAfter. In the later Debug suites of \upd{} and \shp{} it passed.
+
+\textbf{Numerical accuracy.} The suites run with \code{-v=5 -x} and print norms and scaled residuals with seven digits; for each test the residual lines of two builds were compared as text. \mst{} and \upd{} print the same lines in every Release suite: \ResidCpuLines{} lines of \ResidCpuTests{} tests on methane's CPUs, \ResidGpuMLines{} of \ResidGpuMTests{} on its A100, \ResidGpuGLines{} of \ResidGpuGTests{} on guyot's two A100s, \ResidPrecLines{} of \ResidPrecTests{} with four precisions. \upd{} and \shp{} print the same lines in the same suites (\ShResidTotalLines{} lines) and in Debug (\ShResidDbgLines{} lines). Neither commit changes what DPLASMA computes.
+
+\textbf{Several ranks.} 70 of the 143 non-GPU DPLASMA tests run on four ranks, on a $1\times4$ process grid. \ShExtraRuns{} runs were added on a $2\times2$ grid, on \upd{} and \shp: both end every run the same way and print the same \ShExtraResidLines{} residual lines; \ShExtraAfterPass{} pass and \ShExtraAfterFail{} fail on both (Section~\ref{sec:limits}).
+
+\textbf{Checks with \code{-x} and GPU memory.} The timed configurations were also run once per build with \code{-x}: all \CheckRuns{} runs of the first comparison and all \ShCheckRuns{} of the second pass. The check of \code{dgemm} recomputes the product on one core, so with GPUs it was run at $N{=}10000$ (one, two and four A100s). With a tenth of an A100's memory, \code{dpotrf} at $N{=}40000$ evicted tiles \LowMEMin{} to \LowMEMax{} times a run and passed: the eviction code that the update changes is exercised.
+
+%% ===================================================================
+\section{Performance}\label{sec:perf}
+
+\textbf{Method.} Each configuration ran several times on two builds, interleaved within a Slurm job. The number compared is the tester's GFlop/s: the median of a build's runs, with their minimum to maximum as range. Table~\ref{tab:steps} summarizes; Figures~\ref{fig:change},~\ref{fig:changeb} and Tables~\ref{tab:perf},~\ref{tab:perfb} have every configuration.
+
+\begin{table}[H]\centering\small
+\caption{Neither commit changes a median by more than the runs of one build differ among themselves, except \code{dgemm} with $40\times40$ tiles and shapes. Change: of the median GFlop/s, smallest to largest over the configurations. Outside: configurations whose change is larger than the range of the runs of either build.}\label{tab:steps}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{\upd{} against \mst} & \multicolumn{3}{c}{\shp{} against \upd}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Platform (runs per build) & configs & change (\%) & outside & configs & change (\%) & outside\\\midrule
+One node, 32 cores, methane (5) & \PerfCpuN & \PerfCpuMin{} to \PerfCpuMax & \PerfCpuOutside & \ShPerfCpuN & \ShPerfCpuMin{} to \ShPerfCpuMax & \ShPerfCpuOutside\\
+One node, tiles of 40 to 48, serotonin (5) & -- & -- & -- & \ShPerfOvhN & \ShPerfOvhMin{} to \ShPerfOvhMax & \ShPerfOvhOutside\\
+Two nodes, 1\,GbE (10; 5) & \PerfMnN & \PerfMnMin{} to \PerfMnMax & \PerfMnOutside & \ShPerfMnN & \ShPerfMnMin{} to \ShPerfMnMax & \ShPerfMnOutside\\
+One A100, methane (5) & \PerfGpuMN & \PerfGpuMMin{} to \PerfGpuMMax & \PerfGpuMOutside & \ShPerfGpuMN & \ShPerfGpuMMin{} to \ShPerfGpuMMax & \ShPerfGpuMOutside\\
+One, two, four A100s, guyot (5; 3) & \PerfGpuGN & \PerfGpuGMin{} to \PerfGpuGMax & \PerfGpuGOutside & \ShPerfGpuGN & \ShPerfGpuGMin{} to \ShPerfGpuGMax & \ShPerfGpuGOutside\\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{The largest differences are noise.} The two-node runs vary most, because 1\,GbE carries the tiles: \code{dgemm} on four ranks gave \PerfMnMin\,\% for the update (10 runs) and \ShPerfMnMin\,\% for the shapes (5 runs). With \TriMnGemmN{} runs per build, in an order balanced over positions, the three builds do not differ (Table~\ref{tab:three}): a single run scatters by \TriMnGemmSd\,\%, and two sets of runs of the same \upd{} binary differ as much as any two builds. With every rank under \code{perf}, the builds execute \RankInstrMaster, \RankInstrUpdA{} and \RankInstrShapes{} $\times10^{11}$ user-space instructions, summed over the ranks, and the same cycles within \RankCyclesSpread\,\%. The one run of \code{dgemm} on methane that was 37\,\% below the median in the first comparison started while other processes used the node; in \TriCpuGemmN{} more runs per build the lowest is \TriCpuGemmLow\,\% below.
+
+\begin{table}[H]\centering\small
+\caption{With more runs, the builds differ no more than two sets of runs of the same binary do (up to \TriSelfMax\,\%). Of the \TriTests{} comparisons, two have $p\le0.05$ (permutation test, uncorrected): \code{dgeqrf} with shapes on methane (\TriCpuGeqrfStepTwo\,\%, $p=\TriCpuGeqrfPTwo$) and two-node \code{dpotrf}, \shp{} against \mst{} (\TriMnPotrfBoth\,\%, $p=\TriMnPotrfPBoth$). Mean GFlop/s of $n$ runs per column, interleaved in one job; \upd$^\dagger$: the same binary as \upd, a second set of runs. sd: of a single run, in \%. Last three columns: change of the mean, in \%.}\label{tab:three}
+\footnotesize\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+ & $n$ & \mst & \upd & \upd$^\dagger$ & \shp & sd & \upd/\mst & \shp/\upd & \shp/\mst\\\midrule
+\rawinput{gen/tab_three.tex}
+\end{tabular}
+\end{table}
+
+\textbf{The cost of the extra evaluation} (\shp{} against \upd). To give the evaluation of Section~\ref{sec:correct} its largest weight, five configurations ran with tiles of 40 to 48 on one node (serotonin, 14 cores), where a task lasts about 10\,$\mu$s. \code{dgemm} is slower with shapes: \ShOvhGemmBefore{} $\rightarrow$ \ShOvhGemmAfter\,GFlop/s (\ShOvhGemmChange\,\%), every run with shapes below every run of the baseline. A sweep over the tile size, \ShSweepReps{} runs per build (Table~\ref{tab:sweep}), gives \ShSweepGemmNbZero\,\%, \ShSweepGemmNbOne\,\%, \ShSweepGemmNbTwo\,\% and \ShSweepGemmNbThree\,\% for \code{dgemm} at $nb = 24$, 40, 80 and 160; the last is not separable from the spread of the runs. \code{dtrsm} executes more instructions too (below), but its runs scatter by \ShSweepTrsmRangeTwo{} to \ShSweepTrsmRangeZero\,\% at these sizes, and its timings (\ShSweepTrsmNbZero\,\%, \ShSweepTrsmNbOne\,\% and \ShSweepTrsmNbTwo\,\% at $nb = 24$, 48 and 96) resolve no difference. At $nb{=}320$ on methane \code{dgemm} changes by \ShPerfCpuGemm\,\%.
+
+\textbf{Profile.} Counted with \code{perf stat} over five runs per build, \code{dgemm} at $nb{=}40$ executes \ShInstrGemm\,\% more user-space instructions with shapes (the count varies by 0.02\,\% between runs): \ShInstrGemmPerTask{} per GEMM task, which has three inputs from other tasks. \code{dtrsm} and \code{dpotrf} at $nb{=}48$ execute \ShInstrTrsm\,\% and \ShInstrPotrf\,\% more. A sampled profile puts the difference where the code says it is: \code{dplasma\_get\_datatype\_from\_info} takes \ShShareDtAfter\,\% of the samples with shapes and \ShShareDtBefore\,\% without.
+
+\textbf{Interpretation.} The update changes how PaRSEC describes, sends and releases data, not how it schedules tasks, and no configuration shows a cost. With shapes, each dependency is described as before, so only the extra evaluation can make a run slower, by a fixed amount per task: under 1\,\% for tasks of microseconds, too small to see at tile sizes of a few hundred. A shape cannot avoid it; whether the JDF compiler could skip a shape that sets only its data side is a question for PaRSEC.
+
+%% ===================================================================
+\section{Limitations and conclusions}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Conclusion.} With PaRSEC master and shapes, DPLASMA builds without deprecation notes, passes the same tests as master with the same residuals, and runs at the same speed within run-to-run variation at tile sizes of 120 and more. \code{dgemm} with tiles of 24 to 80 is up to 1\,\% slower with shapes.
+\item \textbf{\code{dgeqrf} on one node} is \TriCpuGeqrfStepTwo\,\% slower with shapes in the mean of \TriCpuGeqrfN{} runs ($p=\TriCpuGeqrfPTwo$; \TriCpuGeqrfBoth\,\% against master, $p=\TriCpuGeqrfPBoth$). Its runs fall in two groups 2\,\% apart on every build, so this is not established as a regression, and not excluded: \code{zgeqrf} is one of the files whose output dependencies change order.
+\item \textbf{The per-task cost} was measured for three kernels; for \code{dtrsm} only the instruction count shows it.
+\item \textbf{The count of a receive:} \CovRest{} of the \ShCovTotal{} receives of a precision are covered by reading only. Setting the count to 1 in the shapes of the inputs removes the difference at the cost of longer shapes; a decision for the maintainers.
+\item \textbf{Failures that this pull request neither causes nor cures.} \code{dgeqrf} with a GPU aborts on all three builds (issue \#110; \#188 has the fix). On a $2\times2$ process grid, \code{testing\_dgeqrf\_rd} reports a wrong factorization and \code{testing\_dsbrdt} aborts in \code{MPI\_Send} with an invalid datatype, on \upd{} and \shp{} alike (not run on master); the suite runs neither on several ranks.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Evaluations not run.}\label{tab:notrun}
+\begin{tabularx}{\linewidth}{@{}L{3.9cm}L{5.2cm}X@{}}\toprule
+What & Why & Risk\\\midrule
+V100, H100, AMD GPUs; more than two nodes; a fast network & nodes allocated to other jobs; CI builds the HIP code & device-dependent behaviour and message timing are not covered; the descriptions of the data do not depend on them\\
+\code{c}, \code{z} precisions on GPUs, in timings and on two nodes & built, compared as generated code, and run in the non-GPU suite only & same JDF sources as \code{s} and \code{d}\\
+Receives the tests do not reach; matrices in LAPACK storage on several ranks & no test runs them on several ranks; no tester creates such a matrix & a size mismatch aborts the run with a message that names the dependency\\
+Builds without MPI & not built & the new receive rule cannot size a derived datatype without MPI; no DPLASMA JDF file reaches it there (by reading)\\
+Sanitizers; \code{device\_shift\_completion=1} & not built; new in PaRSEC and off by default & a race in PaRSEC's new GPU or DTD code would show here only by chance\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\appendix
+%% ===================================================================
+\section{Reproduction}\label{sec:repro}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}X@{}}\toprule
+Nodes & \emph{methane}: 2$\times$18-core Xeon Gold 6140, 187\,GB, one A100-PCIE-40GB. \emph{a00}: 2$\times$10-core Xeon E5-2650 v3. \emph{caffeine}: 14-core Xeon E5-2660 v4. \emph{serotonin}: 16-core Ryzen 9 7950X. \emph{guyot}: 2$\times$64-core EPYC 7742, eight A100-SXM4-80GB on NVLink. Network between nodes: 1\,GbE.\\
+Software & Rocky Linux 9.9, kernel 6.1.177; GCC 11.5.0 (\code{/usr/bin/cc}); Open MPI 5.0.5; CUDA 12.6.2, driver 580.65.06; Intel oneAPI MKL 2024.2.2 (sequential); hwloc 2.11.1; CMake 3.30.5 with Ninja.\\
+Build & \code{cmake -G Ninja -DCMAKE\_BUILD\_TYPE=Release -DDPLASMA\_PRECISIONS="s;d" -DBUILD\_SHARED\_LIBS=OFF -DDPLASMA\_FORCE\_INTERNAL\_PARSEC=ON -DDPLASMA\_GPU\_WITH\_CUDA=ON -DPARSEC\_GPU\_WITH\_CUDA=ON -DDPLASMA\_GPU\_WITH\_HIP=OFF -DPARSEC\_GPU\_WITH\_HIP=OFF -DPARSEC\_GPU\_WITH\_LEVEL\_ZERO=OFF -DCMAKE\_CUDA\_ARCHITECTURES="70;80;90"}; Debug: the same with \code{-DCMAKE\_BUILD\_TYPE=Debug}; four precisions: \code{"s;d;c;z"}. Script: \code{scripts/build.sh}. The \upd{} build of the second comparison is the one of the first.\\
+Environment & \code{OMPI\_MCA\_pml=ob1}; \code{OMPI\_MCA\_btl=self,sm} on one node, \code{self,sm,tcp} with \code{btl\_tcp\_if\_include=10.0.0.0/24} on two; \code{PARSEC\_MCA\_device\_cuda\_enabled=0} for the one-node CPU runs and the non-GPU suites; \code{-g 0} on every CPU command line.\\
+Jobs, \mst{} against \upd & CPU: 81090 (\code{cpu.sh}). Four precisions: 81119 (\code{prec.sh}). Two nodes: 81092, 81103 (\code{mn.sh}). Debug: 81096 (\code{dbg.sh}). Repeated \code{dgetrf\_1d\_mpi}: 81099, 81100 (\code{flake.sh}). One A100: 81104 (\code{gpu.sh}), \GpumcJob{} (\code{gpumc.sh}), 81124 (\code{gpuc.sh}). guyot: \GuyotJob{} (\code{gpu.sh}), 81149 (\code{gpuc.sh}).\\
+Jobs, \upd{} against \shp & In \code{shape/scripts/}. CPU: \ShCpuJob{} (\code{cpu.sh}). Small tiles: \ShOvhJob{} (\code{ovh.sh}), sweep \ShSweepJob{} (\code{ovh2.sh}), \code{perf}: \ShPerfJob{} (\code{perfstat.sh}); their \code{dtrsm} runs again in 81210 (\code{fixtrsm.sh}). Four precisions: \ShPrecJob{} (\code{prec.sh}). Debug: \ShDbgJob{} (\code{dbg.sh}). Two nodes: \ShMnJob{} (\code{mn.sh}). Receives exercised: \ShCovJob{} and, with CUDA, \ShCovGpuJob{} (\code{cov.sh}, \code{cov-extra.txt}). One A100: \ShGpumJob{} (\code{gpu.sh}). guyot: \ShGuyotJob{} (\code{gpu.sh}).\\
+Jobs, three builds & Two-node \code{dgemm}: 81175 (\code{slow.sh}, first batch), 81180 (\code{slow3.sh}). One-process \code{dgemm}, two-node \code{dpotrf}: 81179 (\code{slow2.sh}). Every rank under \code{perf}: 81182 (\code{slow5.sh}). methane: 81176 (\code{slowcpu.sh}).\\
+Comparisons & \code{shape/tools/gencmp.py cuda-before-sdcz/src cuda-after-sdcz/src} (generated code; output in \code{shape/logs/gencmp-sdcz.txt}); \code{shape/tools/cmp\_groups.py} with the same arguments (datatype groups); \code{report/scripts/residuals.py} (residual lines). \code{shape/tools/to\_shape.py src/*.jdf} on \code{\SrcAfter} gives the JDF files of \code{\ShSrcAfter}; \code{--check} lists the cases of Table~\ref{tab:map}.\\
+Commands & One line per timed run in the \code{*.csv} files of the two \code{logs/} directories; the command of each configuration is in the job script named above. Example: \code{testing\_dpotrf -c 32 -g 0 -N 30000 -t 320}; two nodes: \code{mpiexec --map-by ppr:2:node:PE=4 --bind-to core testing\_dpotrf -P 2 -c 4 -g 0 -N 12000 -t 320}; one GPU: \code{testing\_dpotrf -c 16 -g 1 -N 40000 -t 1000 -- --mca device\_show\_statistics 1}.\\
+Data and scripts & \ReportLocation\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Additional results}\label{sec:more}
 
 \begin{table}[H]\centering\small
 \caption{What PaRSEC master \code{\ParsecAfter} has that \code{\ParsecBefore} did not, and which DPLASMA runs reach it. The three pull requests marked $^\ast$ were already in \code{\ParsecBefore} in their unmerged form.}\label{tab:range}
@@ -80,119 +238,67 @@ Communication & \#882: a local communication engine for builds without MPI & not
 \bottomrule\end{tabularx}
 \end{table}
 
-%% ===================================================================
-\section{Design and implementation}\label{sec:design}
-
-The change is one line: the commit recorded for the \code{parsec} submodule. Three things follow from it that a reviewer should know.
-
-\textbf{Deprecation notes at build time.} PaRSEC's JDF compiler now prints one note per deprecated property and JDF file, for example:
-\begin{lstlisting}
-Warning on src/zpotrf_L.jdf: the property type_remote of a dependency is deprecated
-(used by 13 dependencies): describe the data of a dependency with [shape = %{ ... %}]
-\end{lstlisting}
-A build of the \code{s} and \code{d} precisions prints \DeprecNotes{} of them for DPLASMA's files (and \DeprecNotesParsec{} for PaRSEC's own). All \JdfTotal{} JDF files of \code{src/} use the properties. The properties keep their meaning, and the build does not fail. Moving DPLASMA to \code{shape} touches every JDF file and belongs in a pull request of its own.
-
-\textbf{No new compiler warning in DPLASMA.} With file paths and line numbers removed, the compiler warnings of the two builds differ by \NewCompilerWarnings{} line, in PaRSEC's JDF compiler (\code{jdf2c.c}: \NewCompilerWarningText).
-
-\textbf{Defaults.} The new \code{device\_shift\_completion} parameter is off unless set, so GPU tasks complete as before. It was not turned on in any run of this report.
-
-%% ===================================================================
-\section{Correctness and numerical accuracy}\label{sec:correct}
-
-\textbf{Method.} Two Release builds were compared: \emph{master} (\code{\SrcBefore} with PaRSEC \code{\ParsecBefore}) and \emph{this pull request} (\code{\SrcAfter} with PaRSEC \code{\ParsecAfter}); precisions \code{s} and \code{d}, CUDA on, static, PaRSEC built inside each (Appendix~\ref{sec:repro}). A Debug build of each, with assertions, ran the non-GPU DPLASMA tests\ifnum\HavePrec=1 , and so did a Release build of each with all four precisions (CI builds \code{d} only)\fi. Every run was a Slurm job with its own cores.
-
 \begin{table}[H]\centering\small
-\caption{Tests passed, of tests in the suite, as \code{ctest} counts them. On methane, which has one GPU, two of PaRSEC's tests need two and are skipped on both builds; \code{ctest} counts them as passed. Both builds pass every test of every suite, except one run of an intermittent test in the Debug suite (text). PaRSEC \code{\ParsecAfter} has more tests of its own than \code{\ParsecBefore}; the DPLASMA tests are the same.}\label{tab:suites}
+\caption{\mst{} against \upd: tests passed, of tests in the suite, as \code{ctest} counts them. Both builds pass every test of every suite, except one run of an intermittent test in the Debug suite (Section~\ref{sec:correct}). On methane, which has one GPU, two of PaRSEC's tests need two and are skipped; \code{ctest} counts them as passed. PaRSEC \code{\ParsecAfter} has more tests of its own; the DPLASMA tests are the same.}\label{tab:suites}
 \begin{tabularx}{\linewidth}{@{}Xcccc@{}}\toprule
- & \multicolumn{2}{c}{master} & \multicolumn{2}{c}{this pull request}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & \multicolumn{2}{c}{\mst} & \multicolumn{2}{c}{\upd}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
 Suite & DPLASMA & PaRSEC & DPLASMA & PaRSEC\\\midrule
 \rawinput{gen/tab_suites.tex}
 \end{tabularx}
 \end{table}
 
-\textbf{The one failure.} In the Debug suite of this pull request, \code{dplasma\_dgetrf\_1d\_mpi} reported a suspicious solution. That test fails now and then on master: its panel is released before all its threads have finished writing (issue \#18; pull request \#188 has the fix). To see whether the update changes how often, the test's command was run 560 times on each of the four builds, interleaved: master failed \FlakeBefore{} runs (\FlakeBeforePct\,\%), this pull request \FlakeAfter{} (\FlakeAfterPct\,\%). The update does not make the failure more frequent.
+\begin{table}[H]\centering\small
+\caption{\upd{} against \shp, in later jobs: both builds pass every test of every suite.}\label{tab:suitesb}
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}\toprule
+ & \multicolumn{2}{c}{\upd} & \multicolumn{2}{c}{\shp}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Suite & DPLASMA & PaRSEC & DPLASMA & PaRSEC\\\midrule
+\rawinput{gen/shape_tab_suites.tex}
+\end{tabularx}
+\end{table}
 
-\textbf{Numerical accuracy.} The suites run with \code{-v=5 -x} and print norms and scaled residuals with seven digits. For each test, the residual lines of the two builds were compared as text. On methane's CPUs, \ResidCpuSame{} of \ResidCpuTests{} tests print the same \ResidCpuLines{} lines; on its A100, \ResidGpuMSame{} of \ResidGpuMTests{} print the same \ResidGpuMLines{} lines\ifguyot{; on guyot's two A100s, \ResidGpuGSame{} of \ResidGpuGTests{} print the same \ResidGpuGLines{} lines}{}\ifnum\HavePrec=1 ; in the four-precision suite, \ResidPrecSame{} of \ResidPrecTests{} print the same \ResidPrecLines{} lines\fi. In the Debug suite \ResidDbgSame{} of \ResidDbgTests{} agree; the one that differs is the failed run above. The update does not change what DPLASMA computes.
-
-\textbf{Checks with \code{-x}.} The configurations of Section~\ref{sec:perf} were also run once per build with \code{-x}, which checks the result against the original matrix: \CheckFullSize{} runs at the timed size and \CheckReduced{} at a smaller one (Table~\ref{tab:perf}). All \CheckRuns{} pass\CheckNote.
-
-\textbf{Thread safety and distributed correctness.} The update changes the code PaRSEC generates for every remote dependency, and the GPU eviction paths. The runs that reach them are the multi-rank tests of the suites (70 of the 143 non-GPU DPLASMA tests run on four ranks), the two-node runs with four ranks (PTG and DTD), and the runs in which the matrix is larger than the GPU memory PaRSEC may use (\code{device\_cuda\_memory\_use=10}). They pass on both builds, except for the one intermittent failure above. The last kind does reach the eviction code: with a tenth of the A100's memory, \code{dpotrf} at $N{=}40000$ moved \LowMHMin{} to \LowMHMax\,GB to the device and evicted tiles \LowMEMin{} to \LowMEMax{} times a run (both builds; \LowMFullH\,GB and no eviction when the matrix fits).\ifguyot{ Guyot's 80\,GB A100s are exercised less by the same setting: at $N{=}40000$ one GPU still holds the matrix (no eviction), and at $N{=}60000$ two GPUs evicted tiles \LowGTwoEMin{} times a run on both builds.}{} No sanitizer was run (Table~\ref{tab:notrun}).
-
-%% ===================================================================
-\section{Performance}\label{sec:perf}
-
-\textbf{Method.} Each configuration ran several times on each build, interleaved (master, update, update, master, \dots) within a Slurm job (two jobs for the two-node runs: 3 and 7 runs per build), so that both builds saw the same machine state: 5 times on one node and on one GPU, \ifguyot{3 times on two and four GPUs, }{}10 times on two nodes. The number compared is the tester's GFlop/s of the factorization or product alone, without matrix generation or checks. A figure for a build is the median of its runs, and its range is the minimum to the maximum.
+\begin{table}[H]\centering\small
+\caption{With tiles small enough that a task lasts microseconds, \code{dgemm} is up to 1\,\% slower with shapes; the runs of \code{dtrsm} scatter too much to tell. serotonin, 14 cores, \ShSweepReps{} runs per build, GFlop/s as medians. Range: the larger of the two builds' (max $-$ min)/median. Last column: pairs of one run with shapes and one of \upd{} in which the run with shapes is the slower one.}\label{tab:sweep}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & $nb$ & tasks & \upd & \shp & change (\%) & range (\%) & slower pairs\\\midrule
+\rawinput{gen/shape_tab_sweep.tex}
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_change.pdf}
-\caption{No configuration is faster or slower with the updated PaRSEC by more than its runs differ among themselves. Each row is one configuration ($N$ / tile size); GFlop/s of each run divided by the median of master's runs. Band: master's runs, minimum to maximum. Dot and bar: this pull request's median, minimum and maximum. \PerfRepsText{} runs per build and row.}
+\caption{\upd{} against \mst: no configuration is faster or slower with the updated PaRSEC by more than its runs differ among themselves. Each row is one configuration ($N$ / tile size); GFlop/s of each run divided by the median of master's runs. Band: master's runs, minimum to maximum. Dot and bar: median, minimum and maximum of the runs of \upd. Five (one node, one GPU), three (two and four GPUs) or ten (two nodes) runs per build and row.}
 \label{fig:change}
 \end{figure}
 
-\textbf{Result.} Over the \PerfConfigs{} configurations the median changes by \PerfAllMin\,\% to \PerfAllMax\,\%. \PerfInsideSentence{} On one node the medians differ by \PerfCpuMin\,\% to \PerfCpuMax\,\%, on methane's A100 by \PerfGpuMMin\,\% to \PerfGpuMMax\,\%\ifguyot{, on guyot's one to four A100s by \PerfGpuGMin\,\% to \PerfGpuGMax\,\%}{}. The two-node runs vary more from run to run (a range of up to \MnMaxRange\,\% for one configuration, on either build): 1\,GbE carries the tiles, and the runs are short. Their medians differ by \PerfMnMin\,\% to \PerfMnMax\,\%. Table~\ref{tab:perf} has every number.
-
-\textbf{Interpretation.} This is the outcome the changes of Table~\ref{tab:range} lead one to expect: they are in how PaRSEC describes, sends and releases data, not in how it schedules tasks. The configurations most exposed to runtime overhead show none: \code{dpotrf} with small tiles ($nb{=}120$, \PerfSmallTile\,\%) and the DTD runs, where every task is inserted at run time.
-
-\textbf{Disturbed runs.} Of the timed runs, \DisturbedRuns{} started while other processes used more than 5\,\% of the node's CPUs (recorded before each run). One of them is the outlier of Figure~\ref{fig:change} (\code{dgemm} on one node, one run 37\,\% below the median). Medians are used so that such a run does not decide a comparison; no run was removed.
-
-%% ===================================================================
-\section{Limitations and conclusions}\label{sec:limits}
-
-\begin{itemize}
-\item \textbf{Conclusion.} On the configurations tested, DPLASMA with PaRSEC \code{\ParsecAfter} passes the same tests as with \code{\ParsecBefore}, prints the same residuals, and runs at the same speed within run-to-run variation. The measurements give no reason not to merge.
-\item \textbf{Not evaluated:} Table~\ref{tab:notrun}.
-\item \textbf{Deprecated JDF properties.} DPLASMA's JDF files will have to move to \code{shape} before PaRSEC removes the properties. This pull request does not start that.
-\item \textbf{QR with a GPU.} \code{dgeqrf -g 1} aborts in \code{parsec\_device\_pop\_workspace} on both builds (issue \#110). The suites do not run it on master, and no timing of it could be taken.
-\item \textbf{Small two-node problems.} The two-node runs take \MnTimeMin{} to \MnTimeMax\,s each over 1\,GbE. They test correctness of the remote paths well and performance only coarsely.
-\end{itemize}
-
-\begin{table}[H]\centering\small
-\caption{Evaluations not run.}\label{tab:notrun}
-\begin{tabularx}{\linewidth}{@{}L{3.6cm}XL{4.6cm}@{}}\toprule
-What & Why & Risk\\\midrule
-\ifguyot{\code{dgemm -x} with two and four GPUs & the tester's check recomputes the product on one core and did not finish at the timed sizes; a rerun at $N{=}10000$ (\code{gpuc.sh}) was still queued on guyot & the timed two- and four-GPU \code{dgemm} runs are not checked numerically; the suite's two-GPU \code{dgemm} tests pass on both builds\\}{Two and four GPUs (guyot, A100) & queued behind another job on the only free multi-GPU node; the next revision of this report adds them & the multi-GPU paths of PaRSEC changed (\#932, \#939, \#943)\\}
-V100, H100 GPUs & leconte and hexane were allocated to other jobs for the night & behaviour that depends on the device (memory size, cuSOLVER) is not covered\\
-AMD GPUs (HIP) & no supported AMD GPU was free; CI builds the HIP code & PaRSEC's GPU device layer is shared with CUDA, its HIP module is not\\
-\ifnum\HavePrec=1 \code{c}, \code{z} precisions on GPUs, in timings and on two nodes & built, and run in the non-GPU suite only (Table~\ref{tab:suites}) & same JDF sources as \code{s} and \code{d}\\\else \code{c}, \code{z} precisions & the build and suite with all four precisions were still running; CI builds \code{d} only & same JDF sources as \code{s} and \code{d}\\\fi
-More than two nodes, fast network & the nodes with InfiniBand were allocated; only 1\,GbE nodes were free & message timing differs on a fast network\\
-\code{device\_shift\_completion=1} & new, off by default, not part of what the update changes for DPLASMA & none for default runs\\
-Sanitizers (ASan, TSan) & the update changes no DPLASMA code & a race in PaRSEC's new GPU or DTD code would show here only by chance\\
-\bottomrule\end{tabularx}
-\end{table}
-
-\appendix
-%% ===================================================================
-\section{Reproduction}\label{sec:repro}
-
-\begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{@{}L{2.6cm}X@{}}\toprule
-Nodes & \emph{methane}: 2$\times$18-core Xeon Gold 6140, 187\,GB, one A100-PCIE-40GB. \emph{a00}: 2$\times$10-core Xeon E5-2650 v3. \emph{caffeine}: 14-core Xeon E5-2660 v4. \emph{serotonin}: 16-core Ryzen 9 7950X. \emph{guyot}: 2$\times$64-core EPYC 7742, eight A100-SXM4-80GB on NVLink. Network between nodes: 1\,GbE.\\
-Software & Rocky Linux 9.9, kernel 6.1.177; GCC 11.5.0 (\code{/usr/bin/cc}); Open MPI 5.0.5; CUDA 12.6.2, driver 580.65.06; Intel oneAPI MKL 2024.2.2 (sequential); hwloc 2.11.1; CMake 3.30.5 with Ninja.\\
-Build & \code{cmake -G Ninja -DCMAKE\_BUILD\_TYPE=Release -DDPLASMA\_PRECISIONS="s;d" -DBUILD\_SHARED\_LIBS=OFF -DDPLASMA\_FORCE\_INTERNAL\_PARSEC=ON -DDPLASMA\_GPU\_WITH\_CUDA=ON -DPARSEC\_GPU\_WITH\_CUDA=ON -DDPLASMA\_GPU\_WITH\_HIP=OFF -DPARSEC\_GPU\_WITH\_HIP=OFF -DPARSEC\_GPU\_WITH\_LEVEL\_ZERO=OFF -DCMAKE\_CUDA\_ARCHITECTURES="70;80;90"}; Debug: the same with \code{-DCMAKE\_BUILD\_TYPE=Debug}. Script: \code{scripts/build.sh}.\\
-Environment & \code{OMPI\_MCA\_pml=ob1}; \code{OMPI\_MCA\_btl=self,sm} on one node, \code{self,sm,tcp} with \code{btl\_tcp\_if\_include=10.0.0.0/24} on two; \code{PARSEC\_MCA\_device\_cuda\_enabled=0} for the one-node CPU runs and the non-GPU suites; \code{-g 0} on every CPU command line.\\
-Jobs & CPU: 81090 (\code{cpu.sh}). Four precisions: 81119 (\code{prec.sh}). Two nodes: 81092, 81103 (\code{mn.sh}). Debug: 81096 (\code{dbg.sh}). Repeated \code{dgetrf\_1d\_mpi}: 81099, 81100 (\code{flake.sh}). One A100: 81104 (\code{gpu.sh}), \GpumcJob{} (\code{gpumc.sh}), 81124 (\code{gpuc.sh}).\ifguyot{ guyot: \GuyotJob{} (\code{gpu.sh}).}{}\\
-Commands & One line per timed run in \code{logs/*.csv}; the command of each configuration is in the job script named above. Example: \code{testing\_dpotrf -c 32 -g 0 -N 30000 -t 320}; two nodes: \code{mpiexec --map-by ppr:2:node:PE=4 --bind-to core testing\_dpotrf -P 2 -c 4 -g 0 -N 12000 -t 320}; one GPU: \code{testing\_dpotrf -c 16 -g 1 -N 40000 -t 1000 -- --mca device\_show\_statistics 1}.\\
-Data and scripts & \ReportLocation\\
-\bottomrule\end{tabularx}
-\end{table}
-
-\section{Additional results}\label{sec:more}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_change_shape.pdf}
+\caption{\shp{} against \upd: with shapes, \code{dgemm} with $40\times40$ tiles changes by \ShOvhGemmChange\,\%; no other configuration differs by more than its runs differ among themselves. Rows, band, dot and bar as in Figure~\ref{fig:change}, relative to the median of the runs of \upd. Five runs per build and row (three on two and four GPUs).}
+\label{fig:changeb}
+\end{figure}
 
 {\footnotesize\setlength{\tabcolsep}{4.5pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{7.2cm}rrrrrrcr@{}}
-\caption{Every configuration. $n$: timed runs per build. GFlop/s: median. Change: of the medians. Range: (max $-$ min)/median of a build's runs. Check: the \code{-x} run of master/this pull request (``--'': checked at another size, or not checkable). Failed: runs of both builds that did not finish.}\label{tab:perf}\\\toprule
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.9cm}rrrrrrcr@{}}
+\caption{\mst{} against \upd, every configuration. $n$: timed runs per build. GFlop/s: median. Change: of the medians. Range: (max $-$ min)/median of a build's runs. Check: the \code{-x} run of each build (``--'': checked at another size, or not checkable). Failed: runs of both builds that did not finish.}\label{tab:perf}\\\toprule
  & & \multicolumn{2}{c}{GFlop/s} & change & \multicolumn{2}{c}{range (\%)} & & \\\cmidrule(lr){3-4}\cmidrule(lr){6-7}
-Configuration & $n$ & master & PR & (\%) & master & PR & check & failed\\\midrule\endhead
+Configuration & $n$ & \mst & \upd & (\%) & \mst & \upd & check & failed\\\midrule\endhead
 \rawinput{gen/tab_perf.tex}
 \end{longtable}}
 
-\AbortNote
+{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.9cm}rrrrrrcr@{}}
+\caption{\upd{} against \shp, every configuration; columns as in Table~\ref{tab:perf}.}\label{tab:perfb}\\\toprule
+ & & \multicolumn{2}{c}{GFlop/s} & change & \multicolumn{2}{c}{range (\%)} & & \\\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+Configuration & $n$ & \upd & \shp & (\%) & \upd & \shp & check & failed\\\midrule\endhead
+\rawinput{gen/shape_tab_perf.tex}
+\end{longtable}}
 
 \section{Revision log}
 \begin{itemize}
-\item Revision 1, \ReportDate, evaluated \code{\SrcAfter}: first version. Runs on two and four GPUs not yet available.\ifguyot{
-\item Revision 2, \ReportDate, evaluated \code{\SrcAfter} (unchanged): adds guyot, job \GuyotJob{} (two-A100 suite; timings on one, two and four A100s). Nothing else re-run. Text corrected after an independent recomputation from the logs: 4, not 5, disturbed runs; \code{-x} runs split by size; an overcounted use count removed; skipped tests noted in Table~\ref{tab:suites}.}{}
+\item Revision 1, \ReportDate, evaluated \code{\SrcAfter}: first version, the PaRSEC update alone. Runs on two and four GPUs not yet available.
+\item Revision 2, \ReportDate, evaluated \code{\SrcAfter}: adds guyot, job \GuyotJob{} (two-A100 suite; timings on one, two and four A100s). Text corrected after an independent recomputation from the logs.
+\item Revision 3, \ReportDate, evaluated \code{\ShSrcAfter}: the pull request now also holds the change to shapes (first opened as \#192, closed in favour of this one), and the report covers both commits. New: every measurement of \shp{} against \upd; the runs of three builds side by side (Table~\ref{tab:three}), which replace the reading of the two-node \code{dgemm} difference of revision 2 ($-3.2$\,\% over 10 runs) as a possible slowdown; the \code{-x} check of \code{dgemm} on one, two and four guyot A100s (job 81149), listed as not run in revision 2. Reused: the measurements of \upd{} against \mst{} (the second commit does not change either of those builds).
 \end{itemize}
 
 \end{document}

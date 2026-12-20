@@ -1,0 +1,5 @@
+[1;37;43mW@00000[0m DTD task class 'dpotrf' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dtrsm' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dsyrk' cannot add a chore for unsupported device type 0x4
+[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
+[****] TIME(s)      1.99412 : 	PxQ=   1 1   NB=  320 N=   20000 :    1337.364045 gflops

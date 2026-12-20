@@ -1,0 +1,39 @@
+    54.92%  libc.so.6              
+            |--49.40%--pthread_rwlock_rdlock@GLIBC_2.2.5
+            |           --49.01%--0x7fecb84daea0
+            |                     |--47.87%--cudaEventQuery
+            |                     |          |--43.70%--parsec_device_kernel_scheduler
+            |                     |           --4.17%--parsec_device_progress_stream_batch
+            |                      --1.03%--cudaEventRecord
+            |--1.04%--pthread_mutex_lock@@GLIBC_2.2.5
+            |--0.74%--__memset_avx2_unaligned_erms
+            |--0.67%--_int_free
+             --0.53%--pthread_rwlock_unlock@@GLIBC_2.34
+    18.44%  testing_dgemm          
+            |--3.71%--parsec_hbbuffer_pop_best
+            |           --3.27%--__parsec_thread_init
+            |--3.19%--parsec_device_kernel_scheduler
+            |           --3.16%--__parsec_thread_init
+            |--1.34%--parsec_device_kernel_push
+            |--1.19%--parsec_hash_table_nolock_find_handle
+            |           --0.51%--parsec_hash_find_deps
+            |--1.03%--parsec_device_kernel_pop
+            |--0.80%--parsec_device_dsl_task_t_constructor
+            |           --0.56%--parsec_device_send_transfercomplete_cmd_to_device.constprop.0
+            |--0.67%--parsec_device_progress_stream_batch
+             --0.61%--parsec_hash_table_lock_bucket_handle
+    15.80%  libcuda.so.580.65.06   
+            |--1.54%--0x7fecb2ca3b3e
+            |           --1.45%--0x7fecb2c4cbdf
+            |                      --1.28%--parsec_device_kernel_scheduler
+            |--1.20%--0x7fecb2c9e8cd
+            |           --1.06%--0x7fecb2ac34ef
+            |                      --0.95%--parsec_device_kernel_scheduler
+             --0.82%--0x7fecb2ca3b68
+                        --0.75%--0x7fecb37de836
+                                   --0.71%--parsec_device_kernel_scheduler
+     8.03%  [unknown]              
+     1.27%  libcublasLt.so.12.6.3.3
+     0.85%  libcudart.so.12.6.77   
+     0.50%  libcublas.so.12.6.3.3  
+     0.18%  cudahook.so            

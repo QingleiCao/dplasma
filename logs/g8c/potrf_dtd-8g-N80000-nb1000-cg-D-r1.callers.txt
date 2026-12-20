@@ -1,0 +1,86 @@
+    17.66%  [.] 0x000000000021e864                                             -      -            
+            |
+            ---parsec_device_copy_batch_flush
+               parsec_device_generic_memcpy_multi_async
+               parsec_cuda_memcpy_async
+               cudaMemcpyAsync
+               0x7f4bf3223cb1
+               0x7f4bf3253c88
+               cuMemcpyDtoHAsync_v2
+               0x7f4bed96efa9
+               0x7f4bed7c62d3
+               0x7f4bed7c5919
+               0x7f4bed7c512b
+               0x7f4bee5a5270
+               0x7f4beda142b4
+               |          
+               |--14.55%--0x7f4beda13b89
+               |          0x7f4beda0b6cd
+               |          0x7f4bed8bed59
+               |          0x7f4bed817864
+               |          
+                --3.12%--0x7f4beda141c6
+                          0x7f4beda0b6cd
+                          0x7f4bed8bed59
+                          0x7f4bed817864
+
+    13.60%  [.] pthread_rwlock_rdlock@GLIBC_2.2.5                              -      -            
+            |          
+             --12.57%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --11.04%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  cudaEventQuery
+                                  0x7f4bf3234de0
+                                  0x7f4bf328eea0
+                                  pthread_rwlock_rdlock@GLIBC_2.2.5
+
+    11.85%  [.] parsec_hbbuffer_pop_best                                       -      -            
+            |          
+             --11.25%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_get_next_task
+                       sched_lfq_select
+                       parsec_hbbuffer_pop_best
+
+     5.16%  [.] sched_lfq_select                                               -      -            
+            |          
+             --4.94%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_get_next_task
+                       sched_lfq_select
+
+     1.92%  [.] 0x000000000045eb3e                                             -      -            
+     1.86%  [.] parsec_mca_sched_push_in_system_queue_wrapper                  -      -            
+            |          
+             --1.72%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       sched_lfq_schedule
+                       parsec_mca_sched_push_in_system_queue_wrapper
+
+     1.75%  [.] 0x00000000004598cd                                             -      -            
+     1.60%  [.] parsec_hbbuffer_pop_best                                       -      -            
+            |          
+             --1.54%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_get_next_task
+                       sched_lfq_select
+                       parsec_hbbuffer_pop_best
+
+
+

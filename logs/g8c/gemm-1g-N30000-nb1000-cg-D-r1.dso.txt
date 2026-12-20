@@ -1,0 +1,40 @@
+    37.14%  [unknown]              
+            |--2.30%--0xffffffff9e3445bc
+            |           --2.15%--__parsec_thread_init
+            |--2.25%--0xffffffff9e281656
+            |          |--1.17%--0xffffffff9e20c37a
+            |          |           --1.01%--0xffffffff9e4e2233
+            |          |                      --0.90%--__parsec_thread_init
+            |           --1.08%--0xffffffff9e209f58
+            |                      --0.96%--__parsec_thread_init
+            |--2.07%--0xffffffff9e2817d6
+            |--1.78%--0xffffffff9f201b00
+            |--0.84%--0xffffffff9e352095
+            |           --0.70%--0xffffffff9e357be6
+            |--0.79%--0xffffffff9e357c17
+            |           --0.65%--__parsec_thread_init
+            |--0.65%--0xffffffff9ed95d78
+            |--0.58%--0xffffffff9e3587d4
+            |--0.54%--0xffffffff9ed95d65
+             --0.53%--0xffffffff9e355325
+    35.03%  libcuda.so.580.65.06   
+            |--4.31%--0x7fdcecfdeb3e
+            |          |--3.81%--parsec_device_kernel_scheduler
+            |           --0.50%--parsec_device_progress_stream_batch
+            |--3.50%--0x7fdcecfdeb68
+            |           --3.17%--parsec_device_kernel_scheduler
+            |--3.50%--0x7fdcecfdead0
+            |--1.55%--0x7fdcecfdeb04
+            |          |--1.00%--parsec_device_kernel_scheduler
+            |           --0.55%--parsec_device_progress_stream_batch
+            |--1.17%--0x7fdcecfdeae4
+            |           --1.00%--parsec_device_kernel_scheduler
+            |--1.17%--0x7fdcecfdeb0b
+            |--1.00%--0x7fdcecfdeb3c
+            |           --0.83%--parsec_device_kernel_scheduler
+            |--1.00%--0x7fdcecfdeb2f
+            |           --0.83%--parsec_device_kernel_scheduler
+            |--1.00%--0x7fdcecd9c880
+            |           --0.83%--parsec_device_kernel_scheduler
+            |--0.50%--0x7fdcecfdeaff
+            |--0.50%--0x7fdcecf872ac

@@ -1,0 +1,108 @@
+     6.18%  [.] 0x000000000045eb3e                           -      -            
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               parsec_context_wait
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               |          
+                --5.22%--parsec_cuda_event_query
+                          cudaEventQuery
+                          cudaEventQuery
+                          0x7f495bad8ca6
+                          cuEventQuery
+                          0x7f4956212688
+                          0x7f49561304ef
+                          0x7f49562b9bdf
+                          0x7f4956e4b836
+                          0x7f495610d51a
+                          0x7f49560ce8b2
+                          0x7f4956310b3e
+
+     6.10%  [.] parsec_hbbuffer_pop_best                     -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_get_next_task
+               sched_lfq_select
+               parsec_hbbuffer_pop_best
+
+     5.56%  [.] parsec_device_kernel_scheduler               -      -            
+            |          
+             --5.30%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       main
+                       parsec_context_wait
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+
+     3.93%  [.] 0x000000000045eb68                           -      -            
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               parsec_context_wait
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               |          
+                --3.29%--parsec_cuda_event_query
+                          cudaEventQuery
+                          cudaEventQuery
+                          0x7f495bad8ca6
+                          cuEventQuery
+                          0x7f4956212688
+                          0x7f49561304ef
+                          0x7f49562b9bdf
+                          0x7f4956e4b836
+                          0x7f495610d51a
+                          0x7f49560ce8b2
+                          0x7f4956310b68
+
+     1.76%  [.] pthread_mutex_lock@@GLIBC_2.2.5              -      -            
+     1.69%  [.] 0x000000000045ead0                           -      -            
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               parsec_context_wait
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               |          
+                --1.53%--parsec_cuda_event_query
+                          cudaEventQuery
+                          cudaEventQuery
+                          0x7f495bad8ca6
+                          cuEventQuery
+                          0x7f4956212688
+                          0x7f49561304ef
+                          0x7f49562b9bdf
+                          0x7f4956e4b836
+                          0x7f495610d51a
+                          0x7f49560ce8b2
+                          0x7f4956310ad0
+
+     1.60%  [.] parsec_device_progress_stream_batch          -      -            
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               parsec_context_wait
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               parsec_device_progress_stream_batch
+
+
+

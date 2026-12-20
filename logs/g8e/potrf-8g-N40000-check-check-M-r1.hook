@@ -1,0 +1,30 @@
+cudahook register wall 1797803917.522 bytes 327680 flags 1 seconds 0.047 rc 0 pieces 1
+cudahook unregister wall 1797803917.711 bytes 327680 seconds 0.002 rc 0
+cudahook register wall 1797803917.713 bytes 327680 flags 1 seconds 0.019 rc 0 pieces 1
+cudahook unregister wall 1797803917.801 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797803917.803 bytes 327680 flags 1 seconds 0.010 rc 0 pieces 1
+cudahook unregister wall 1797803917.875 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797803917.877 bytes 327680 flags 1 seconds 0.010 rc 0 pieces 1
+cudahook unregister wall 1797803917.951 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797803917.953 bytes 327680 flags 1 seconds 0.006 rc 0 pieces 1
+cudahook unregister wall 1797803918.024 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797803918.026 bytes 327680 flags 1 seconds 0.008 rc 0 pieces 1
+cudahook unregister wall 1797803918.097 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797803918.099 bytes 327680 flags 1 seconds 0.005 rc 0 pieces 1
+cudahook unregister wall 1797803918.159 bytes 327680 seconds 0.002 rc 0
+cudahook register wall 1797803918.161 bytes 327680 flags 1 seconds 0.021 rc 0 pieces 1
+cudahook unregister wall 1797803918.237 bytes 327680 seconds 0.002 rc 0
+cudahook register wall 1797803918.517 bytes 6560000000 flags 1 seconds 2.028 rc 0 pieces 1
+cudahook unregister wall 1797803920.955 bytes 6560000000 seconds 0.608 rc 0
+cudahook register wall 1797803922.211 bytes 6560000000 flags 1 seconds 2.028 rc 0 pieces 1
+cudahook register wall 1797803924.239 bytes 12800000000 flags 1 seconds 3.930 rc 0 pieces 1
+cudahook unregister wall 1797803932.818 bytes 12800000000 seconds 0.632 rc 0
+cudahook unregister wall 1797803933.450 bytes 12800000000 seconds 1.175 rc 0
+cudahook register wall 1797803935.133 bytes 6560000000 flags 1 seconds 2.032 rc 0 pieces 1
+cudahook register wall 1797803937.165 bytes 320000000 flags 1 seconds 0.177 rc 0 pieces 1
+cudahook unregister wall 1797803937.393 bytes 320000000 seconds 0.632 rc 0
+cudahook unregister wall 1797803938.025 bytes 320000000 seconds 0.030 rc 0
+cudahook register wall 1797803938.054 bytes 6560000000 flags 1 seconds 2.028 rc 0 pieces 1
+cudahook register wall 1797803940.083 bytes 320000000 flags 1 seconds 0.099 rc 0 pieces 1
+cudahook unregister wall 1797803940.235 bytes 320000000 seconds 0.633 rc 0
+cudahook unregister wall 1797803940.868 bytes 320000000 seconds 0.030 rc 0

@@ -1,0 +1,8 @@
+# started on Sun Dec 20 19:33:44 2026
+
+24487494032,,instructions:u,8643852932,100.00,1.41,insn per cycle
+17370271974,,cycles:u,8643852932,100.00,,
+4717266462,,instructions:k,8643852932,100.00,0.51,insn per cycle
+9204188966,,cycles:k,8643852932,100.00,,
+8332.02,msec,task-clock,8332023380,100.00,3.196,CPUs utilized
+161853,,context-switches,8332023380,100.00,19.425,K/sec

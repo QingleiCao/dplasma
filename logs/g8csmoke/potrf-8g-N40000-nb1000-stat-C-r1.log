@@ -1,0 +1,10 @@
+[1;37;43mW@00000[0m /home/qcao3/dplasma/build-jdf-shape/src-after/src/cuda/lapack_cuda_stage_in.c:78 cudaMemcpyAsync  invalid argument
+[1;37;43mW@00000[0m GPU[7:cuda(6)]: gpu_task->stage_in to device rc=-1 @parsec_device_issue_transfers:5385 for task potrf_dgemm transfer_mask=0x1
+[1;37;43mW@00000[0m /home/qcao3/dplasma/build-jdf-shape/src-after/src/cuda/lapack_cuda_stage_in.c:78 cudaMemcpyAsync  invalid argument
+[1;37;43mW@00000[0m GPU[8:cuda(7)]: gpu_task->stage_in to device rc=-1 @parsec_device_issue_transfers:5385 for task potrf_dgemm transfer_mask=0x1
+[1;37;43mW@00000[0m GPU[7:cuda(6)]: Critical issue related to the GPU discovered. Giving up
+[1;37;41mx@00000[0m Executing task of class potrf_dsyrk failed with parsec_hook_return_t error -5 [36m@__parsec_task_progress_inner:736   (guyot:1929715)[0m
+[1;37;43mW@00000[0m GPU[8:cuda(7)]: Critical issue related to the GPU discovered. Giving up
+[1;37;41mx@00000[0m Executing task of class potrf_dsyrk failed with parsec_hook_return_t error -5 [36m@__parsec_task_progress_inner:736   (guyot:1929715)[0m
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------

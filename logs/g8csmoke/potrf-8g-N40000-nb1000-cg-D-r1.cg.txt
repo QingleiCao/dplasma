@@ -1,0 +1,8 @@
+kernel seen at 1797792804.475209634 util 69 mem 77317
+Rss:             7587388 kB
+AnonHugePages:   6545408 kB
+26
+Couldn't record kernel reference relocation symbol
+Symbol resolution may be skewed if relocation was used (e.g. kexec).
+Check /proc/kallsyms permission or run as root.
+-rw------- 1 qcao3 users 338696 Dec 20 18:53 /tmp/g8c-1929275.data

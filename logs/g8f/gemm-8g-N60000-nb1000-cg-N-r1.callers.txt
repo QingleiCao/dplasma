@@ -1,0 +1,65 @@
+    47.10%  [.] pthread_rwlock_rdlock@GLIBC_2.2.5                              -      -            
+            |          
+            |--40.06%--clone3
+            |          start_thread
+            |          __parsec_thread_init
+            |          __parsec_context_wait
+            |          __parsec_task_progress
+            |          __parsec_execute
+            |          parsec_device_kernel_scheduler
+            |          |          
+            |          |--35.27%--parsec_cuda_event_query
+            |          |          cudaEventQuery
+            |          |          cudaEventQuery
+            |          |          0x7f4358bc1de0
+            |          |          0x7f4358c1bea0
+            |          |          pthread_rwlock_rdlock@GLIBC_2.2.5
+            |          |          
+            |           --4.22%--parsec_device_progress_stream_batch
+            |                     |          
+            |                      --4.11%--parsec_cuda_event_query
+            |                                cudaEventQuery
+            |                                cudaEventQuery
+            |                                0x7f4358bc1de0
+            |                                0x7f4358c1bea0
+            |                                pthread_rwlock_rdlock@GLIBC_2.2.5
+            |          
+             --6.50%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       main
+                       parsec_context_wait
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --6.22%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  cudaEventQuery
+                                  0x7f4358bc1de0
+                                  0x7f4358c1bea0
+                                  pthread_rwlock_rdlock@GLIBC_2.2.5
+
+     2.22%  [.] parsec_device_kernel_scheduler                                 -      -            
+            |          
+             --1.97%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+
+     1.68%  [.] 0x000000000045eb3e                                             -      -            
+            |          
+             --1.60%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+
+
+

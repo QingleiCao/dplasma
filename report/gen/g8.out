@@ -1,0 +1,564 @@
+
+==== g8 ====
+configuration                   n         O         N         S         X   sd%   N/O    p   S/N    p   S/O    p   X/S    p   (change of the mean, %; * = median change outside the range of the runs)
+potrf-1g-N40000-nb1000          5   12170.5   12178.5   12201.8   12183.4   0.3  +0.1 0.67   +0.2 0.28   +0.3 0.16   -0.2 0.36 
+potrf-2g-N60000-nb1000          5   20686.7   20647.8   20657.6   20629.3   1.4  -0.2 0.85   +0.0 0.95   -0.1 0.90   -0.1 0.90 
+potrf-4g-N80000-nb1000          5   46672.8   46902.1   46633.3   46656.3   0.4  +0.5 0.10   -0.6 0.05   -0.1 0.80   +0.0 0.86 
+potrf-8g-N100000-nb1000         5   93474.0   93485.0   93740.4   93559.6   0.3  +0.0 0.94   +0.3 0.07   +0.3 0.21   -0.2 0.17 
+potrf-1g-N80000-nb1000          5   13550.9   13523.5   13532.4   13492.2   0.2  -0.2 0.34   +0.1 0.55   -0.1 0.59   -0.3 0.02 
+potrf-2g-N80000-nb1000          5   22482.9   22749.7   22728.1   22723.5   1.2  +1.2 0.36   -0.1 0.86   +1.1 0.37   -0.0 0.95 
+potrf-8g-N80000-nb1000          5   87073.9   87135.2   86793.2   87159.8   0.4  +0.1 0.80   -0.4 0.12   -0.3 0.07   +0.4 0.08 
+gemm-1g-N30000-nb1000           5   14455.5   14530.8   14458.7   14513.6   0.7  +0.5 0.22   -0.5 0.27   +0.0 0.96   +0.4 0.37 
+gemm-2g-N40000-nb1000           5   20777.8   20828.2   20923.1   21129.1   1.1  +0.2 0.67   +0.5 0.64   +0.7 0.49   +1.0 0.37 
+gemm-4g-N50000-nb1000           5   44412.7   44848.2   44796.0   44820.9   0.8  +1.0 0.07   -0.1 0.87   +0.9 0.21   +0.1 0.95 
+gemm-8g-N60000-nb1000           5   90958.2   89537.5   89841.7   89444.7   0.8  -1.6 0.05   +0.3 0.49   -1.2 0.06   -0.4 0.36 
+potrf_dtd-1g-N30000-nb1000      5    7507.3    7080.4    7265.3    7857.2   4.5  -5.7 0.03   +2.6 0.47   -3.2 0.25   +8.1 0.04 
+potrf_dtd-2g-N40000-nb1000      5   14422.0   14737.0   14888.4   13935.4   5.0  +2.2 0.48   +1.0 0.73   +3.2 0.24   -6.4 0.06 
+potrf_dtd-4g-N60000-nb1000      5   27098.4   26369.9   26969.6   26798.6   3.2  -2.7 0.26   +2.3 0.42   -0.5 0.84   -0.6 0.78 
+potrf_dtd-8g-N80000-nb1000      5   37121.6   38309.6   38173.8   39088.9   5.2  +3.2 0.37   -0.4 0.92   +2.8 0.47   +2.4 0.47 
+
+profile per arm (means): GPU busy % during the kernel (lowest-highest GPU) | power W, all GPUs | kernel s | largest GPU task count over the mean | H2D GB | D2D GB | D2H GB | evictions | instr:u 1e9 | instr:k 1e9 | cycles(u+k) 1e9 | ctx-sw 1e3
+potrf-1g-N40000-nb1000         O util  95.0 (95-95) W   358 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    29.3 ik     6.5 cyc    30.8 cs  169.2
+potrf-1g-N40000-nb1000         N util  90.8 (91-91) W   342 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    29.4 ik     6.2 cyc    30.9 cs  168.2
+potrf-1g-N40000-nb1000         S util  89.5 (90-90) W   343 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    29.4 ik     6.2 cyc    31.0 cs  168.7
+potrf-1g-N40000-nb1000         X util  94.2 (94-94) W   355 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    30.1 ik     7.0 cyc    33.4 cs  249.0
+potrf-2g-N60000-nb1000         O util  96.5 (94-99) W   676 ker  3.48 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    69.5 ik    15.7 cyc    77.2 cs  352.4
+potrf-2g-N60000-nb1000         N util  95.8 (94-98) W   671 ker  3.49 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    69.2 ik    15.9 cyc    78.3 cs  355.6
+potrf-2g-N60000-nb1000         S util  96.8 (94-99) W   669 ker  3.49 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    71.7 ik    15.8 cyc    78.5 cs  356.4
+potrf-2g-N60000-nb1000         X util  96.3 (94-98) W   673 ker  3.49 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    72.3 ik    17.4 cyc    83.5 cs  503.3
+potrf-4g-N80000-nb1000         O util  96.8 (95-99) W  1416 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   105.3 ik    36.6 cyc   146.7 cs  409.9
+potrf-4g-N80000-nb1000         N util  96.7 (94-99) W  1413 ker  3.64 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   103.4 ik    36.7 cyc   147.7 cs  412.5
+potrf-4g-N80000-nb1000         S util  96.4 (94-99) W  1398 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   104.2 ik    36.8 cyc   148.9 cs  414.1
+potrf-4g-N80000-nb1000         X util  97.0 (94-99) W  1409 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   105.7 ik    38.0 cyc   155.2 cs  552.9
+potrf-8g-N100000-nb1000        O util  92.5 (88-98) W  2852 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.2 ik    93.1 cyc   269.3 cs  368.9
+potrf-8g-N100000-nb1000        N util  93.3 (89-98) W  2853 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.0 ik    93.1 cyc   271.4 cs  350.9
+potrf-8g-N100000-nb1000        S util  92.9 (88-97) W  2820 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.3 ik    93.2 cyc   272.4 cs  369.7
+potrf-8g-N100000-nb1000        X util  93.3 (89-98) W  2872 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   149.4 ik    93.9 cyc   280.3 cs  443.0
+potrf-1g-N80000-nb1000         O util  99.3 (99-99) W   375 ker 12.59 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   159.9 ik    24.4 cyc   141.4 cs 1073.3
+potrf-1g-N80000-nb1000         N util  99.5 (99-99) W   377 ker 12.62 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   161.0 ik    24.1 cyc   142.5 cs 1058.7
+potrf-1g-N80000-nb1000         S util  99.6 (100-100) W   375 ker 12.61 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   160.6 ik    24.4 cyc   143.8 cs 1065.0
+potrf-1g-N80000-nb1000         X util  99.4 (99-99) W   375 ker 12.65 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   171.2 ik    31.7 cyc   165.0 cs 1759.9
+potrf-2g-N80000-nb1000         O util  97.5 (96-99) W   684 ker  7.59 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   137.4 ik    27.2 cyc   146.4 cs  731.3
+potrf-2g-N80000-nb1000         N util  97.6 (96-99) W   696 ker  7.50 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   140.8 ik    27.1 cyc   146.9 cs  721.9
+potrf-2g-N80000-nb1000         S util  97.7 (96-99) W   696 ker  7.51 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   139.9 ik    27.2 cyc   147.6 cs  735.4
+potrf-2g-N80000-nb1000         X util  97.4 (96-99) W   694 ker  7.51 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   144.1 ik    30.8 cyc   159.7 cs 1097.4
+potrf-8g-N80000-nb1000         O util  90.6 (85-96) W  2802 ker  1.96 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    89.0 ik    62.9 cyc   171.5 cs  229.6
+potrf-8g-N80000-nb1000         N util  90.4 (85-96) W  2810 ker  1.96 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    89.0 ik    63.2 cyc   173.0 cs  229.2
+potrf-8g-N80000-nb1000         S util  91.3 (86-98) W  2812 ker  1.97 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    89.5 ik    63.2 cyc   173.8 cs  230.2
+potrf-8g-N80000-nb1000         X util  91.0 (85-97) W  2777 ker  1.96 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    90.6 ik    63.5 cyc   177.4 cs  267.5
+gemm-1g-N30000-nb1000          O util  98.5 (98-98) W   368 ker  3.74 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    80.4 ik    16.8 cyc    86.8 cs  501.4
+gemm-1g-N30000-nb1000          N util  98.8 (99-99) W   373 ker  3.72 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    80.8 ik    16.6 cyc    88.5 cs  500.5
+gemm-1g-N30000-nb1000          S util  98.4 (98-98) W   373 ker  3.73 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    81.0 ik    16.6 cyc    88.2 cs  501.4
+gemm-1g-N30000-nb1000          X util  97.9 (98-98) W   375 ker  3.72 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    81.6 ik    16.7 cyc    88.6 cs  508.9
+gemm-2g-N40000-nb1000          O util  99.8 (100-100) W   586 ker  6.16 imb 1.00 h2d   36.3 d2d   11.4 d2h   11.9 ev     0 iu   154.5 ik    36.1 cyc   174.3 cs  771.5
+gemm-2g-N40000-nb1000          N util  99.7 (100-100) W   586 ker  6.15 imb 1.00 h2d   36.4 d2d   11.3 d2h   11.9 ev     0 iu   161.0 ik    36.1 cyc   177.7 cs  773.2
+gemm-2g-N40000-nb1000          S util  99.7 (100-100) W   589 ker  6.12 imb 1.00 h2d   36.6 d2d   11.1 d2h   11.9 ev     0 iu   152.0 ik    35.9 cyc   176.0 cs  769.3
+gemm-2g-N40000-nb1000          X util  99.8 (100-100) W   599 ker  6.06 imb 1.00 h2d   36.5 d2d   11.2 d2h   11.9 ev     0 iu   154.7 ik    36.2 cyc   177.1 cs  784.6
+gemm-4g-N50000-nb1000          O util  97.2 (96-98) W  1218 ker  5.63 imb 1.00 h2d   58.1 d2d   35.1 d2h   18.6 ev     0 iu   204.2 ik    76.8 cyc   286.9 cs  727.9
+gemm-4g-N50000-nb1000          N util  98.3 (97-99) W  1229 ker  5.57 imb 1.00 h2d   58.1 d2d   35.0 d2h   18.6 ev     0 iu   201.8 ik    76.9 cyc   292.6 cs  729.9
+gemm-4g-N50000-nb1000          S util  98.3 (97-99) W  1233 ker  5.58 imb 1.00 h2d   58.3 d2d   34.8 d2h   18.6 ev     0 iu   205.0 ik    76.8 cyc   290.5 cs  724.0
+gemm-4g-N50000-nb1000          X util  98.3 (97-99) W  1235 ker  5.58 imb 1.00 h2d   58.0 d2d   35.1 d2h   18.6 ev     0 iu   213.0 ik    77.0 cyc   292.5 cs  744.2
+gemm-8g-N60000-nb1000          O util  95.7 (94-98) W  2577 ker  4.75 imb 1.00 h2d   82.9 d2d  104.9 d2h   26.8 ev     0 iu   259.6 ik   185.4 cyc   473.4 cs  498.3
+gemm-8g-N60000-nb1000          N util  94.8 (92-97) W  2553 ker  4.83 imb 1.00 h2d   82.4 d2d  105.3 d2h   26.8 ev     0 iu   264.4 ik   185.8 cyc   483.1 cs  506.5
+gemm-8g-N60000-nb1000          S util  95.7 (93-98) W  2556 ker  4.81 imb 1.00 h2d   82.6 d2d  105.2 d2h   26.8 ev     0 iu   265.0 ik   185.7 cyc   480.2 cs  496.7
+gemm-8g-N60000-nb1000          X util  95.5 (94-97) W  2544 ker  4.83 imb 1.00 h2d   82.5 d2d  105.3 d2h   26.8 ev     0 iu   265.3 ik   185.7 cyc   482.6 cs  507.3
+potrf_dtd-1g-N30000-nb1000     O util  65.3 (65-65) W   260 ker  1.20 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    26.5 ik     4.2 cyc    32.1 cs  225.6
+potrf_dtd-1g-N30000-nb1000     N util  68.3 (68-68) W   248 ker  1.27 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    28.3 ik     4.1 cyc    32.2 cs  242.9
+potrf_dtd-1g-N30000-nb1000     S util  69.3 (69-69) W   246 ker  1.24 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    27.9 ik     4.1 cyc    31.7 cs  237.6
+potrf_dtd-1g-N30000-nb1000     X util  64.1 (64-64) W   247 ker  1.15 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    26.7 ik     3.9 cyc    29.9 cs  220.7
+potrf_dtd-2g-N40000-nb1000     O util  73.8 (71-77) W   530 ker  1.48 imb 1.02 h2d    6.1 d2d    6.0 d2h    6.1 ev     0 iu    40.8 ik     5.3 cyc    48.2 cs  263.0
+potrf_dtd-2g-N40000-nb1000     N util  74.9 (72-78) W   523 ker  1.45 imb 1.06 h2d    6.1 d2d    6.0 d2h    6.1 ev     0 iu    41.7 ik     5.3 cyc    46.6 cs  261.5
+potrf_dtd-2g-N40000-nb1000     S util  72.8 (69-76) W   534 ker  1.43 imb 1.02 h2d    6.1 d2d    6.1 d2h    6.1 ev     0 iu    41.0 ik     5.3 cyc    46.1 cs  259.8
+potrf_dtd-2g-N40000-nb1000     X util  70.3 (68-73) W   527 ker  1.54 imb 1.05 h2d    6.1 d2d    6.1 d2h    6.1 ev     0 iu    42.4 ik     5.5 cyc    48.0 cs  277.7
+potrf_dtd-4g-N60000-nb1000     O util  80.9 (76-86) W   996 ker  2.66 imb 1.12 h2d   13.6 d2d   39.6 d2h   13.6 ev     0 iu    90.5 ik     9.0 cyc   107.1 cs  404.6
+potrf_dtd-4g-N60000-nb1000     N util  76.0 (65-86) W  1008 ker  2.73 imb 1.21 h2d   13.6 d2d   39.0 d2h   13.6 ev     0 iu    91.7 ik     9.3 cyc   106.2 cs  428.4
+potrf_dtd-4g-N60000-nb1000     S util  79.7 (72-86) W  1033 ker  2.67 imb 1.17 h2d   13.6 d2d   39.7 d2h   13.6 ev     0 iu    92.3 ik     9.2 cyc   105.8 cs  415.0
+potrf_dtd-4g-N60000-nb1000     X util  80.0 (72-89) W  1013 ker  2.69 imb 1.15 h2d   13.6 d2d   39.8 d2h   13.6 ev     0 iu    91.0 ik     9.2 cyc   106.1 cs  419.3
+potrf_dtd-8g-N80000-nb1000     O util  59.5 (35-80) W  1667 ker  4.62 imb 1.62 h2d   24.1 d2d  144.4 d2h   24.1 ev     0 iu   162.0 ik    16.6 cyc   229.3 cs  550.7
+potrf_dtd-8g-N80000-nb1000     N util  59.5 (33-79) W  1689 ker  4.46 imb 1.50 h2d   24.1 d2d  142.2 d2h   24.1 ev     0 iu   162.4 ik    16.5 cyc   226.0 cs  528.4
+potrf_dtd-8g-N80000-nb1000     S util  59.6 (36-82) W  1694 ker  4.48 imb 1.61 h2d   24.1 d2d  140.8 d2h   24.1 ev     0 iu   159.5 ik    16.7 cyc   224.4 cs  540.3
+potrf_dtd-8g-N80000-nb1000     X util  61.8 (41-80) W  1722 ker  4.38 imb 1.50 h2d   24.1 d2d  146.3 d2h   24.1 ev     0 iu   162.5 ik    16.5 cyc   224.4 cs  517.3
+
+time outside the timed part (PTG testers), means, s: before (taskpool creation and start-up) | timed kernel | after (destruction) | share of the kernel in the three
+potrf-1g-N40000-nb1000         O before   0.57 kernel   1.75 after   0.19 kernel share  69.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N40000-nb1000         N before   0.57 kernel   1.75 after   0.19 kernel share  69.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N40000-nb1000         S before   0.57 kernel   1.75 after   0.19 kernel share  69.8 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N40000-nb1000         X before   0.57 kernel   1.75 after   0.19 kernel share  69.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         O before   1.69 kernel   3.48 after   0.55 kernel share  60.8 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         N before   1.69 kernel   3.49 after   0.55 kernel share  60.8 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         S before   1.69 kernel   3.49 after   0.55 kernel share  60.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         X before   1.69 kernel   3.49 after   0.55 kernel share  60.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         O before   4.56 kernel   3.66 after   1.40 kernel share  38.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         N before   4.56 kernel   3.64 after   1.40 kernel share  37.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         S before   4.56 kernel   3.66 after   1.40 kernel share  38.1 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         X before   4.56 kernel   3.66 after   1.40 kernel share  38.1 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        O before  12.31 kernel   3.57 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        N before  12.31 kernel   3.57 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        S before  12.31 kernel   3.56 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        X before  12.31 kernel   3.56 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         O before   2.22 kernel  12.59 after   0.74 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         N before   2.23 kernel  12.62 after   0.73 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         S before   2.23 kernel  12.61 after   0.74 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         X before   2.23 kernel  12.65 after   0.73 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         O before   3.00 kernel   7.59 after   0.96 kernel share  65.7 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         N before   3.00 kernel   7.50 after   0.96 kernel share  65.5 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         S before   3.00 kernel   7.51 after   0.96 kernel share  65.5 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         X before   3.00 kernel   7.51 after   0.96 kernel share  65.5 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         O before   7.97 kernel   1.96 after   2.29 kernel share  16.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         N before   7.97 kernel   1.96 after   2.29 kernel share  16.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         S before   7.97 kernel   1.97 after   2.29 kernel share  16.1 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         X before   7.97 kernel   1.96 after   2.29 kernel share  16.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          O before   1.85 kernel   3.74 after   0.62 kernel share  60.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          N before   1.85 kernel   3.72 after   0.62 kernel share  60.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          S before   1.85 kernel   3.73 after   0.62 kernel share  60.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          X before   1.85 kernel   3.72 after   0.62 kernel share  60.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          O before   4.44 kernel   6.16 after   1.45 kernel share  51.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          N before   4.42 kernel   6.15 after   1.45 kernel share  51.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          S before   4.42 kernel   6.12 after   1.45 kernel share  51.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          X before   4.42 kernel   6.06 after   1.45 kernel share  50.8 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          O before  10.46 kernel   5.63 after   3.30 kernel share  29.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          N before  10.46 kernel   5.57 after   3.30 kernel share  28.8 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          S before  10.46 kernel   5.58 after   3.30 kernel share  28.9 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          X before  10.46 kernel   5.58 after   3.30 kernel share  28.8 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          O before  26.38 kernel   4.75 after   7.94 kernel share  12.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          N before  26.36 kernel   4.83 after   7.95 kernel share  12.3 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          S before  26.37 kernel   4.81 after   7.94 kernel share  12.3 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          X before  26.38 kernel   4.83 after   7.93 kernel share  12.3 %  register    nan s for    nan GiB, unregister    nan s
+
+checks (-x):  potrf-1g-N40000-check O pass, potrf-1g-N40000-check N pass, potrf-1g-N40000-check X pass, potrf-1g-N40000-check S pass, potrf-2g-N40000-check O pass, potrf-2g-N40000-check N pass, potrf-2g-N40000-check X pass, potrf-2g-N40000-check S pass, potrf-4g-N40000-check O pass, potrf-4g-N40000-check N pass, potrf-4g-N40000-check X pass, potrf-4g-N40000-check S pass, potrf-8g-N40000-check O pass, potrf-8g-N40000-check N pass, potrf-8g-N40000-check X pass, potrf-8g-N40000-check S pass, potrf_dtd-8g-N40000-check O pass, potrf_dtd-8g-N40000-check N pass, potrf_dtd-8g-N40000-check X pass, potrf_dtd-8g-N40000-check S pass, gemm-8g-N10000-check O pass, gemm-8g-N10000-check N pass, gemm-8g-N10000-check X pass, gemm-8g-N10000-check S pass, potrf_dtd-1g-N40000-check X pass, gemm-1g-N10000-check X pass, potrf_dtd-2g-N40000-check X pass, gemm-2g-N10000-check X pass, potrf_dtd-4g-N40000-check X pass, gemm-4g-N10000-check X pass
+
+sampled profile (perf record, whole run of dpotrf, matrix generation included): share of samples per group
+potrf-1g-N40000-nb1000-record-N          MKL   0.0 | kernel  21.0 | kernel modules   3.6 | CUDA libraries  11.8 | matrix generation  41.0 | PaRSEC and DPLASMA   5.4 | libc and other   2.6
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.87, parsec_device_kernel_scheduler 1.68, parsec_device_progress_stream_batch 0.63, sched_lfq_select 0.25, __parsec_context_wait 0.17, parsec_get_copy_reshape_from_dep 0.13, __data_repo_entry_used_once 0.09
+potrf-1g-N40000-nb1000-record-O          MKL   0.0 | kernel  20.8 | kernel modules   4.6 | CUDA libraries  12.0 | matrix generation  39.3 | PaRSEC and DPLASMA   5.7 | libc and other   2.9
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.39, parsec_device_kernel_scheduler 1.54, parsec_device_progress_stream_batch 0.78, sched_lfq_select 0.24, __parsec_context_wait 0.09, parsec_device_kernel_push 0.09, parsec_hash_table_nolock_find_handle 0.08
+potrf-1g-N40000-nb1000-record-S          MKL   0.0 | kernel  20.1 | kernel modules   3.7 | CUDA libraries  12.1 | matrix generation  41.0 | PaRSEC and DPLASMA   5.3 | libc and other   2.8
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.30, parsec_device_kernel_scheduler 1.11, parsec_device_progress_stream_batch 0.62, __parsec_context_wait 0.19, parsec_get_copy_reshape_from_dep 0.18, parsec_hash_table_lock_bucket_handle 0.14, parsec_hash_table_nolock_find_handle 0.12
+potrf-1g-N40000-nb1000-record-X          MKL   0.0 | kernel  22.0 | kernel modules   3.6 | CUDA libraries  11.6 | matrix generation  38.0 | PaRSEC and DPLASMA   6.5 | libc and other   2.6
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.82, parsec_device_kernel_scheduler 1.46, sched_lfq_select 0.69, parsec_device_progress_stream_batch 0.37, parsec_hash_table_lock_bucket_handle 0.27, parsec_cuda_event_query 0.12, __parsec_context_wait 0.12
+potrf-2g-N60000-nb1000-record-N          MKL   0.0 | kernel  17.4 | kernel modules   3.5 | CUDA libraries  13.4 | matrix generation  35.7 | PaRSEC and DPLASMA   5.7 | libc and other  10.8
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.05, parsec_device_kernel_scheduler 1.30, parsec_device_progress_stream_batch 0.74, parsec_hash_table_lock_bucket_handle 0.23, sched_lfq_select 0.21, parsec_device_kernel_push 0.15, parsec_get_copy_reshape_from_dep 0.14
+potrf-2g-N60000-nb1000-record-O          MKL   0.0 | kernel  17.6 | kernel modules   3.4 | CUDA libraries  13.1 | matrix generation  35.5 | PaRSEC and DPLASMA   5.7 | libc and other  10.2
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.94, parsec_device_kernel_scheduler 1.34, parsec_device_progress_stream_batch 0.78, parsec_hash_table_lock_bucket_handle 0.22, sched_lfq_select 0.19, parsec_get_copy_reshape_from_dep 0.15, parsec_hash_table_find 0.14
+potrf-2g-N60000-nb1000-record-S          MKL   0.0 | kernel  17.0 | kernel modules   3.1 | CUDA libraries  13.7 | matrix generation  35.8 | PaRSEC and DPLASMA   6.1 | libc and other   9.8
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 1.82, parsec_hbbuffer_pop_best 1.81, parsec_device_progress_stream_batch 0.64, sched_lfq_select 0.24, parsec_hash_table_lock_bucket_handle 0.23, parsec_get_copy_reshape_from_dep 0.15, __parsec_context_wait 0.14
+potrf-2g-N60000-nb1000-record-X          MKL   0.0 | kernel  17.9 | kernel modules   3.0 | CUDA libraries  11.9 | matrix generation  34.1 | PaRSEC and DPLASMA   7.5 | libc and other  10.8
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.53, parsec_device_kernel_scheduler 1.36, sched_lfq_select 0.66, parsec_device_progress_stream_batch 0.52, __parsec_context_wait 0.23, parsec_hash_table_nolock_find_handle 0.22, parsec_device_closest_copy 0.21
+potrf-4g-N80000-nb1000-record-N          MKL   0.0 | kernel  16.0 | kernel modules   5.6 | CUDA libraries   8.6 | matrix generation  33.4 | PaRSEC and DPLASMA   5.3 | libc and other  17.0
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 1.24, parsec_hbbuffer_pop_best 1.21, parsec_device_progress_stream_batch 0.42, parsec_hash_table_lock_bucket_handle 0.31, parsec_device_kernel_push 0.24, parsec_hash_table_nolock_find_handle 0.22, parsec_get_copy_reshape_from_dep 0.19
+potrf-4g-N80000-nb1000-record-O          MKL   0.0 | kernel  16.7 | kernel modules   5.1 | CUDA libraries   7.6 | matrix generation  32.7 | PaRSEC and DPLASMA   5.6 | libc and other  18.1
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.23, parsec_device_kernel_scheduler 1.11, parsec_device_progress_stream_batch 0.61, parsec_hash_table_nolock_find_handle 0.32, parsec_hash_table_lock_bucket_handle 0.28, parsec_device_kernel_push 0.22, parsec_device_closest_copy 0.21
+potrf-4g-N80000-nb1000-record-S          MKL   0.0 | kernel  16.4 | kernel modules   5.4 | CUDA libraries   7.9 | matrix generation  33.5 | PaRSEC and DPLASMA   5.2 | libc and other  18.0
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.36, parsec_device_kernel_scheduler 1.04, parsec_hash_table_lock_bucket_handle 0.30, parsec_device_progress_stream_batch 0.29, parsec_get_copy_reshape_from_dep 0.24, parsec_device_kernel_pop 0.22, parsec_hash_table_find 0.20
+potrf-4g-N80000-nb1000-record-X          MKL   0.0 | kernel  16.4 | kernel modules   5.2 | CUDA libraries   8.3 | matrix generation  32.3 | PaRSEC and DPLASMA   7.0 | libc and other  17.0
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.92, parsec_device_kernel_scheduler 1.30, sched_lfq_select 0.47, parsec_device_closest_copy 0.43, parsec_device_progress_stream_batch 0.37, parsec_hash_table_lock_bucket_handle 0.31, parsec_device_kernel_push 0.26
+potrf-8g-N100000-nb1000-record-N         MKL   0.0 | kernel  16.8 | kernel modules   9.5 | CUDA libraries   5.1 | matrix generation  28.2 | PaRSEC and DPLASMA   5.1 | libc and other  20.7
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 0.89, parsec_hbbuffer_pop_best 0.80, parsec_hash_table_nolock_find_handle 0.41, parsec_hash_table_lock_bucket_handle 0.37, parsec_device_kernel_push 0.31, parsec_device_kernel_pop 0.22, parsec_device_closest_copy 0.22
+potrf-8g-N100000-nb1000-record-O         MKL   0.0 | kernel  16.8 | kernel modules   9.9 | CUDA libraries   5.0 | matrix generation  27.7 | PaRSEC and DPLASMA   5.0 | libc and other  20.8
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 0.86, parsec_hbbuffer_pop_best 0.72, parsec_hash_table_nolock_find_handle 0.41, parsec_device_progress_stream_batch 0.39, parsec_device_kernel_push 0.37, parsec_hash_table_lock_bucket_handle 0.31, parsec_device_closest_copy 0.26
+potrf-8g-N100000-nb1000-record-S         MKL   0.0 | kernel  16.3 | kernel modules   9.5 | CUDA libraries   5.2 | matrix generation  28.7 | PaRSEC and DPLASMA   5.4 | libc and other  20.3
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 0.89, parsec_hbbuffer_pop_best 0.77, parsec_hash_table_nolock_find_handle 0.45, parsec_hash_table_lock_bucket_handle 0.45, parsec_device_kernel_push 0.38, parsec_device_progress_stream_batch 0.26, parsec_device_kernel_pop 0.24
+potrf-8g-N100000-nb1000-record-X         MKL   0.0 | kernel  15.4 | kernel modules   9.3 | CUDA libraries   5.2 | matrix generation  27.9 | PaRSEC and DPLASMA   6.3 | libc and other  20.9
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.21, parsec_device_kernel_scheduler 0.91, parsec_device_kernel_push 0.49, parsec_hash_table_nolock_find_handle 0.41, parsec_device_closest_copy 0.38, sched_lfq_select 0.31, parsec_device_kernel_pop 0.30
+
+==== g8+g8d ====
+configuration                   n         O         N         S         X   sd%   N/O    p   S/N    p   S/O    p   X/S    p   (change of the mean, %; * = median change outside the range of the runs)
+potrf-1g-N40000-nb1000          5   12170.5   12178.5   12201.8   12183.4   0.3  +0.1 0.67   +0.2 0.28   +0.3 0.16   -0.2 0.36 
+potrf-2g-N60000-nb1000          5   20686.7   20647.8   20657.6   20629.3   1.4  -0.2 0.85   +0.0 0.95   -0.1 0.90   -0.1 0.90 
+potrf-4g-N80000-nb1000          5   46672.8   46902.1   46633.3   46656.3   0.4  +0.5 0.10   -0.6 0.05   -0.1 0.80   +0.0 0.86 
+potrf-8g-N100000-nb1000         5   93474.0   93485.0   93740.4   93559.6   0.3  +0.0 0.94   +0.3 0.07   +0.3 0.21   -0.2 0.17 
+potrf-1g-N80000-nb1000          5   13550.9   13523.5   13532.4   13492.2   0.2  -0.2 0.34   +0.1 0.55   -0.1 0.59   -0.3 0.02 
+potrf-2g-N80000-nb1000          5   22482.9   22749.7   22728.1   22723.5   1.2  +1.2 0.36   -0.1 0.86   +1.1 0.37   -0.0 0.95 
+potrf-8g-N80000-nb1000          5   87073.9   87135.2   86793.2   87159.8   0.4  +0.1 0.80   -0.4 0.12   -0.3 0.07   +0.4 0.08 
+gemm-1g-N30000-nb1000           5   14455.5   14530.8   14458.7   14513.6   0.7  +0.5 0.22   -0.5 0.27   +0.0 0.96   +0.4 0.37 
+gemm-2g-N40000-nb1000           5   20777.8   20828.2   20923.1   21129.1   1.1  +0.2 0.67   +0.5 0.64   +0.7 0.49   +1.0 0.37 
+gemm-4g-N50000-nb1000           5   44412.7   44848.2   44796.0   44820.9   0.8  +1.0 0.07   -0.1 0.87   +0.9 0.21   +0.1 0.95 
+gemm-8g-N60000-nb1000          13   90642.7   89679.3   90195.4   89791.3   0.9  -1.1 0.00   +0.6 0.07   -0.5 0.18   -0.4 0.28 
+potrf_dtd-1g-N30000-nb1000     17    7501.3    7264.3    7371.5    7561.6   5.9  -3.2 0.11   +1.5 0.44   -1.7 0.40   +2.6 0.23 
+potrf_dtd-2g-N40000-nb1000      5   14422.0   14737.0   14888.4   13935.4   5.0  +2.2 0.48   +1.0 0.73   +3.2 0.24   -6.4 0.06 
+potrf_dtd-4g-N60000-nb1000      5   27098.4   26369.9   26969.6   26798.6   3.2  -2.7 0.26   +2.3 0.42   -0.5 0.84   -0.6 0.78 
+potrf_dtd-8g-N80000-nb1000     13   38273.4   38427.8   38549.8   39246.6   4.1  +0.4 0.83   +0.3 0.82   +0.7 0.70   +1.8 0.24 
+potrf_dtd-1g-N60000-nb1000      8   10337.7   10645.4   10514.0   10749.6   4.1  +3.0 0.24   -1.2 0.55   +1.7 0.39   +2.2 0.26 
+
+profile per arm (means): GPU busy % during the kernel (lowest-highest GPU) | power W, all GPUs | kernel s | largest GPU task count over the mean | H2D GB | D2D GB | D2H GB | evictions | instr:u 1e9 | instr:k 1e9 | cycles(u+k) 1e9 | ctx-sw 1e3
+potrf-1g-N40000-nb1000         O util  95.0 (95-95) W   358 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    29.3 ik     6.5 cyc    30.8 cs  169.2
+potrf-1g-N40000-nb1000         N util  90.8 (91-91) W   342 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    29.4 ik     6.2 cyc    30.9 cs  168.2
+potrf-1g-N40000-nb1000         S util  89.5 (90-90) W   343 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    29.4 ik     6.2 cyc    31.0 cs  168.7
+potrf-1g-N40000-nb1000         X util  94.2 (94-94) W   355 ker  1.75 imb 1.00 h2d    6.1 d2d    0.0 d2h    6.1 ev     0 iu    30.1 ik     7.0 cyc    33.4 cs  249.0
+potrf-2g-N60000-nb1000         O util  96.5 (94-99) W   676 ker  3.48 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    69.5 ik    15.7 cyc    77.2 cs  352.4
+potrf-2g-N60000-nb1000         N util  95.8 (94-98) W   671 ker  3.49 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    69.2 ik    15.9 cyc    78.3 cs  355.6
+potrf-2g-N60000-nb1000         S util  96.8 (94-99) W   669 ker  3.49 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    71.7 ik    15.8 cyc    78.5 cs  356.4
+potrf-2g-N60000-nb1000         X util  96.3 (94-98) W   673 ker  3.49 imb 1.02 h2d   13.6 d2d   13.2 d2h   13.6 ev     0 iu    72.3 ik    17.4 cyc    83.5 cs  503.3
+potrf-4g-N80000-nb1000         O util  96.8 (95-99) W  1416 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   105.3 ik    36.6 cyc   146.7 cs  409.9
+potrf-4g-N80000-nb1000         N util  96.7 (94-99) W  1413 ker  3.64 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   103.4 ik    36.7 cyc   147.7 cs  412.5
+potrf-4g-N80000-nb1000         S util  96.4 (94-99) W  1398 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   104.2 ik    36.8 cyc   148.9 cs  414.1
+potrf-4g-N80000-nb1000         X util  97.0 (94-99) W  1409 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   105.7 ik    38.0 cyc   155.2 cs  552.9
+potrf-8g-N100000-nb1000        O util  92.5 (88-98) W  2852 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.2 ik    93.1 cyc   269.3 cs  368.9
+potrf-8g-N100000-nb1000        N util  93.3 (89-98) W  2853 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.0 ik    93.1 cyc   271.4 cs  350.9
+potrf-8g-N100000-nb1000        S util  92.9 (88-97) W  2820 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.3 ik    93.2 cyc   272.4 cs  369.7
+potrf-8g-N100000-nb1000        X util  93.3 (89-98) W  2872 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   149.4 ik    93.9 cyc   280.3 cs  443.0
+potrf-1g-N80000-nb1000         O util  99.3 (99-99) W   375 ker 12.59 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   159.9 ik    24.4 cyc   141.4 cs 1073.3
+potrf-1g-N80000-nb1000         N util  99.5 (99-99) W   377 ker 12.62 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   161.0 ik    24.1 cyc   142.5 cs 1058.7
+potrf-1g-N80000-nb1000         S util  99.6 (100-100) W   375 ker 12.61 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   160.6 ik    24.4 cyc   143.8 cs 1065.0
+potrf-1g-N80000-nb1000         X util  99.4 (99-99) W   375 ker 12.65 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   171.2 ik    31.7 cyc   165.0 cs 1759.9
+potrf-2g-N80000-nb1000         O util  97.5 (96-99) W   684 ker  7.59 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   137.4 ik    27.2 cyc   146.4 cs  731.3
+potrf-2g-N80000-nb1000         N util  97.6 (96-99) W   696 ker  7.50 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   140.8 ik    27.1 cyc   146.9 cs  721.9
+potrf-2g-N80000-nb1000         S util  97.7 (96-99) W   696 ker  7.51 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   139.9 ik    27.2 cyc   147.6 cs  735.4
+potrf-2g-N80000-nb1000         X util  97.4 (96-99) W   694 ker  7.51 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   144.1 ik    30.8 cyc   159.7 cs 1097.4
+potrf-8g-N80000-nb1000         O util  90.6 (85-96) W  2802 ker  1.96 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    89.0 ik    62.9 cyc   171.5 cs  229.6
+potrf-8g-N80000-nb1000         N util  90.4 (85-96) W  2810 ker  1.96 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    89.0 ik    63.2 cyc   173.0 cs  229.2
+potrf-8g-N80000-nb1000         S util  91.3 (86-98) W  2812 ker  1.97 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    89.5 ik    63.2 cyc   173.8 cs  230.2
+potrf-8g-N80000-nb1000         X util  91.0 (85-97) W  2777 ker  1.96 imb 1.07 h2d   24.1 d2d   92.4 d2h   24.1 ev     0 iu    90.6 ik    63.5 cyc   177.4 cs  267.5
+gemm-1g-N30000-nb1000          O util  98.5 (98-98) W   368 ker  3.74 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    80.4 ik    16.8 cyc    86.8 cs  501.4
+gemm-1g-N30000-nb1000          N util  98.8 (99-99) W   373 ker  3.72 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    80.8 ik    16.6 cyc    88.5 cs  500.5
+gemm-1g-N30000-nb1000          S util  98.4 (98-98) W   373 ker  3.73 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    81.0 ik    16.6 cyc    88.2 cs  501.4
+gemm-1g-N30000-nb1000          X util  97.9 (98-98) W   375 ker  3.72 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    81.6 ik    16.7 cyc    88.6 cs  508.9
+gemm-2g-N40000-nb1000          O util  99.8 (100-100) W   586 ker  6.16 imb 1.00 h2d   36.3 d2d   11.4 d2h   11.9 ev     0 iu   154.5 ik    36.1 cyc   174.3 cs  771.5
+gemm-2g-N40000-nb1000          N util  99.7 (100-100) W   586 ker  6.15 imb 1.00 h2d   36.4 d2d   11.3 d2h   11.9 ev     0 iu   161.0 ik    36.1 cyc   177.7 cs  773.2
+gemm-2g-N40000-nb1000          S util  99.7 (100-100) W   589 ker  6.12 imb 1.00 h2d   36.6 d2d   11.1 d2h   11.9 ev     0 iu   152.0 ik    35.9 cyc   176.0 cs  769.3
+gemm-2g-N40000-nb1000          X util  99.8 (100-100) W   599 ker  6.06 imb 1.00 h2d   36.5 d2d   11.2 d2h   11.9 ev     0 iu   154.7 ik    36.2 cyc   177.1 cs  784.6
+gemm-4g-N50000-nb1000          O util  97.2 (96-98) W  1218 ker  5.63 imb 1.00 h2d   58.1 d2d   35.1 d2h   18.6 ev     0 iu   204.2 ik    76.8 cyc   286.9 cs  727.9
+gemm-4g-N50000-nb1000          N util  98.3 (97-99) W  1229 ker  5.57 imb 1.00 h2d   58.1 d2d   35.0 d2h   18.6 ev     0 iu   201.8 ik    76.9 cyc   292.6 cs  729.9
+gemm-4g-N50000-nb1000          S util  98.3 (97-99) W  1233 ker  5.58 imb 1.00 h2d   58.3 d2d   34.8 d2h   18.6 ev     0 iu   205.0 ik    76.8 cyc   290.5 cs  724.0
+gemm-4g-N50000-nb1000          X util  98.3 (97-99) W  1235 ker  5.58 imb 1.00 h2d   58.0 d2d   35.1 d2h   18.6 ev     0 iu   213.0 ik    77.0 cyc   292.5 cs  744.2
+gemm-8g-N60000-nb1000          O util  95.7 (94-97) W  2576 ker  4.77 imb 1.00 h2d   82.7 d2d  105.0 d2h   26.8 ev     0 iu   260.6 ik   185.5 cyc   473.4 cs  500.6
+gemm-8g-N60000-nb1000          N util  95.4 (93-98) W  2560 ker  4.82 imb 1.00 h2d   82.7 d2d  105.1 d2h   26.8 ev     0 iu   263.5 ik   185.8 cyc   483.5 cs  505.9
+gemm-8g-N60000-nb1000          S util  95.7 (93-98) W  2563 ker  4.79 imb 1.00 h2d   82.5 d2d  105.3 d2h   26.8 ev     0 iu   263.0 ik   185.7 cyc   479.3 cs  499.7
+gemm-8g-N60000-nb1000          X util  95.6 (94-97) W  2551 ker  4.81 imb 1.00 h2d   82.3 d2d  105.4 d2h   26.8 ev     0 iu   264.0 ik   185.7 cyc   482.5 cs  505.1
+potrf_dtd-1g-N30000-nb1000     O util  65.8 (66-66) W   262 ker  1.20 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    26.5 ik     4.1 cyc    32.1 cs  226.2
+potrf_dtd-1g-N30000-nb1000     N util  68.3 (68-68) W   254 ker  1.24 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    27.6 ik     4.1 cyc    31.4 cs  237.6
+potrf_dtd-1g-N30000-nb1000     S util  68.0 (68-68) W   255 ker  1.23 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    27.5 ik     4.0 cyc    31.3 cs  234.6
+potrf_dtd-1g-N30000-nb1000     X util  65.9 (66-66) W   259 ker  1.19 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    27.1 ik     4.0 cyc    30.8 cs  229.0
+potrf_dtd-2g-N40000-nb1000     O util  73.8 (71-77) W   530 ker  1.48 imb 1.02 h2d    6.1 d2d    6.0 d2h    6.1 ev     0 iu    40.8 ik     5.3 cyc    48.2 cs  263.0
+potrf_dtd-2g-N40000-nb1000     N util  74.9 (72-78) W   523 ker  1.45 imb 1.06 h2d    6.1 d2d    6.0 d2h    6.1 ev     0 iu    41.7 ik     5.3 cyc    46.6 cs  261.5
+potrf_dtd-2g-N40000-nb1000     S util  72.8 (69-76) W   534 ker  1.43 imb 1.02 h2d    6.1 d2d    6.1 d2h    6.1 ev     0 iu    41.0 ik     5.3 cyc    46.1 cs  259.8
+potrf_dtd-2g-N40000-nb1000     X util  70.3 (68-73) W   527 ker  1.54 imb 1.05 h2d    6.1 d2d    6.1 d2h    6.1 ev     0 iu    42.4 ik     5.5 cyc    48.0 cs  277.7
+potrf_dtd-4g-N60000-nb1000     O util  80.9 (76-86) W   996 ker  2.66 imb 1.12 h2d   13.6 d2d   39.6 d2h   13.6 ev     0 iu    90.5 ik     9.0 cyc   107.1 cs  404.6
+potrf_dtd-4g-N60000-nb1000     N util  76.0 (65-86) W  1008 ker  2.73 imb 1.21 h2d   13.6 d2d   39.0 d2h   13.6 ev     0 iu    91.7 ik     9.3 cyc   106.2 cs  428.4
+potrf_dtd-4g-N60000-nb1000     S util  79.7 (72-86) W  1033 ker  2.67 imb 1.17 h2d   13.6 d2d   39.7 d2h   13.6 ev     0 iu    92.3 ik     9.2 cyc   105.8 cs  415.0
+potrf_dtd-4g-N60000-nb1000     X util  80.0 (72-89) W  1013 ker  2.69 imb 1.15 h2d   13.6 d2d   39.8 d2h   13.6 ev     0 iu    91.0 ik     9.2 cyc   106.1 cs  419.3
+potrf_dtd-8g-N80000-nb1000     O util  61.4 (36-81) W  1680 ker  4.47 imb 1.51 h2d   24.1 d2d  143.7 d2h   24.1 ev     0 iu   160.4 ik    16.4 cyc   228.0 cs  520.9
+potrf_dtd-8g-N80000-nb1000     N util  59.4 (36-78) W  1689 ker  4.45 imb 1.47 h2d   24.1 d2d  146.0 d2h   24.1 ev     0 iu   160.5 ik    16.5 cyc   225.9 cs  525.7
+potrf_dtd-8g-N80000-nb1000     S util  61.0 (36-80) W  1705 ker  4.43 imb 1.57 h2d   24.1 d2d  143.5 d2h   24.1 ev     0 iu   161.6 ik    16.6 cyc   224.6 cs  528.7
+potrf_dtd-8g-N80000-nb1000     X util  61.2 (37-80) W  1709 ker  4.36 imb 1.49 h2d   24.1 d2d  143.9 d2h   24.1 ev     0 iu   158.4 ik    16.4 cyc   223.2 cs  518.2
+potrf_dtd-1g-N60000-nb1000     O util  86.0 (86-86) W   319 ker  6.98 imb 1.00 h2d   13.6 d2d    0.0 d2h   13.6 ev     0 iu   140.9 ik    15.0 cyc   151.0 cs 1277.1
+potrf_dtd-1g-N60000-nb1000     N util  86.2 (86-86) W   324 ker  6.77 imb 1.00 h2d   13.6 d2d    0.0 d2h   13.6 ev     0 iu   143.5 ik    14.8 cyc   142.1 cs 1259.4
+potrf_dtd-1g-N60000-nb1000     S util  86.7 (87-87) W   325 ker  6.86 imb 1.00 h2d   13.6 d2d    0.0 d2h   13.6 ev     0 iu   145.4 ik    15.0 cyc   144.9 cs 1273.3
+potrf_dtd-1g-N60000-nb1000     X util  86.8 (87-87) W   323 ker  6.71 imb 1.00 h2d   13.6 d2d    0.0 d2h   13.6 ev     0 iu   143.5 ik    14.7 cyc   141.7 cs 1247.4
+
+time outside the timed part (PTG testers), means, s: before (taskpool creation and start-up) | timed kernel | after (destruction) | share of the kernel in the three
+potrf-1g-N40000-nb1000         O before   0.57 kernel   1.75 after   0.19 kernel share  69.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N40000-nb1000         N before   0.57 kernel   1.75 after   0.19 kernel share  69.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N40000-nb1000         S before   0.57 kernel   1.75 after   0.19 kernel share  69.8 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N40000-nb1000         X before   0.57 kernel   1.75 after   0.19 kernel share  69.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         O before   1.69 kernel   3.48 after   0.55 kernel share  60.8 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         N before   1.69 kernel   3.49 after   0.55 kernel share  60.8 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         S before   1.69 kernel   3.49 after   0.55 kernel share  60.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N60000-nb1000         X before   1.69 kernel   3.49 after   0.55 kernel share  60.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         O before   4.56 kernel   3.66 after   1.40 kernel share  38.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         N before   4.56 kernel   3.64 after   1.40 kernel share  37.9 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         S before   4.56 kernel   3.66 after   1.40 kernel share  38.1 %  register    nan s for    nan GiB, unregister    nan s
+potrf-4g-N80000-nb1000         X before   4.56 kernel   3.66 after   1.40 kernel share  38.1 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        O before  12.31 kernel   3.57 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        N before  12.31 kernel   3.57 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        S before  12.31 kernel   3.56 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        X before  12.31 kernel   3.56 after   3.62 kernel share  18.3 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         O before   2.22 kernel  12.59 after   0.74 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         N before   2.23 kernel  12.62 after   0.73 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         S before   2.23 kernel  12.61 after   0.74 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         X before   2.23 kernel  12.65 after   0.73 kernel share  81.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         O before   3.00 kernel   7.59 after   0.96 kernel share  65.7 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         N before   3.00 kernel   7.50 after   0.96 kernel share  65.5 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         S before   3.00 kernel   7.51 after   0.96 kernel share  65.5 %  register    nan s for    nan GiB, unregister    nan s
+potrf-2g-N80000-nb1000         X before   3.00 kernel   7.51 after   0.96 kernel share  65.5 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         O before   7.97 kernel   1.96 after   2.29 kernel share  16.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         N before   7.97 kernel   1.96 after   2.29 kernel share  16.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         S before   7.97 kernel   1.97 after   2.29 kernel share  16.1 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N80000-nb1000         X before   7.97 kernel   1.96 after   2.29 kernel share  16.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          O before   1.85 kernel   3.74 after   0.62 kernel share  60.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          N before   1.85 kernel   3.72 after   0.62 kernel share  60.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          S before   1.85 kernel   3.73 after   0.62 kernel share  60.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          X before   1.85 kernel   3.72 after   0.62 kernel share  60.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          O before   4.44 kernel   6.16 after   1.45 kernel share  51.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          N before   4.42 kernel   6.15 after   1.45 kernel share  51.1 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          S before   4.42 kernel   6.12 after   1.45 kernel share  51.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-2g-N40000-nb1000          X before   4.42 kernel   6.06 after   1.45 kernel share  50.8 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          O before  10.46 kernel   5.63 after   3.30 kernel share  29.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          N before  10.46 kernel   5.57 after   3.30 kernel share  28.8 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          S before  10.46 kernel   5.58 after   3.30 kernel share  28.9 %  register    nan s for    nan GiB, unregister    nan s
+gemm-4g-N50000-nb1000          X before  10.46 kernel   5.58 after   3.30 kernel share  28.8 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          O before  26.40 kernel   4.77 after   7.94 kernel share  12.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          N before  26.39 kernel   4.82 after   7.94 kernel share  12.3 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          S before  26.38 kernel   4.79 after   7.95 kernel share  12.2 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          X before  26.39 kernel   4.81 after   7.94 kernel share  12.3 %  register    nan s for    nan GiB, unregister    nan s
+
+checks (-x):  potrf-1g-N40000-check O pass, potrf-1g-N40000-check N pass, potrf-1g-N40000-check X pass, potrf-1g-N40000-check S pass, potrf-2g-N40000-check O pass, potrf-2g-N40000-check N pass, potrf-2g-N40000-check X pass, potrf-2g-N40000-check S pass, potrf-4g-N40000-check O pass, potrf-4g-N40000-check N pass, potrf-4g-N40000-check X pass, potrf-4g-N40000-check S pass, potrf-8g-N40000-check O pass, potrf-8g-N40000-check N pass, potrf-8g-N40000-check X pass, potrf-8g-N40000-check S pass, potrf_dtd-8g-N40000-check O pass, potrf_dtd-8g-N40000-check N pass, potrf_dtd-8g-N40000-check X pass, potrf_dtd-8g-N40000-check S pass, gemm-8g-N10000-check O pass, gemm-8g-N10000-check N pass, gemm-8g-N10000-check X pass, gemm-8g-N10000-check S pass, potrf_dtd-1g-N40000-check X pass, gemm-1g-N10000-check X pass, potrf_dtd-2g-N40000-check X pass, gemm-2g-N10000-check X pass, potrf_dtd-4g-N40000-check X pass, gemm-4g-N10000-check X pass
+
+sampled profile (perf record, whole run of dpotrf, matrix generation included): share of samples per group
+potrf-1g-N40000-nb1000-record-N          MKL   0.0 | kernel  21.0 | kernel modules   3.6 | CUDA libraries  11.8 | matrix generation  41.0 | PaRSEC and DPLASMA   5.4 | libc and other   2.6
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.87, parsec_device_kernel_scheduler 1.68, parsec_device_progress_stream_batch 0.63, sched_lfq_select 0.25, __parsec_context_wait 0.17, parsec_get_copy_reshape_from_dep 0.13, __data_repo_entry_used_once 0.09
+potrf-1g-N40000-nb1000-record-O          MKL   0.0 | kernel  20.8 | kernel modules   4.6 | CUDA libraries  12.0 | matrix generation  39.3 | PaRSEC and DPLASMA   5.7 | libc and other   2.9
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.39, parsec_device_kernel_scheduler 1.54, parsec_device_progress_stream_batch 0.78, sched_lfq_select 0.24, __parsec_context_wait 0.09, parsec_device_kernel_push 0.09, parsec_hash_table_nolock_find_handle 0.08
+potrf-1g-N40000-nb1000-record-S          MKL   0.0 | kernel  20.1 | kernel modules   3.7 | CUDA libraries  12.1 | matrix generation  41.0 | PaRSEC and DPLASMA   5.3 | libc and other   2.8
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.30, parsec_device_kernel_scheduler 1.11, parsec_device_progress_stream_batch 0.62, __parsec_context_wait 0.19, parsec_get_copy_reshape_from_dep 0.18, parsec_hash_table_lock_bucket_handle 0.14, parsec_hash_table_nolock_find_handle 0.12
+potrf-1g-N40000-nb1000-record-X          MKL   0.0 | kernel  22.0 | kernel modules   3.6 | CUDA libraries  11.6 | matrix generation  38.0 | PaRSEC and DPLASMA   6.5 | libc and other   2.6
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.82, parsec_device_kernel_scheduler 1.46, sched_lfq_select 0.69, parsec_device_progress_stream_batch 0.37, parsec_hash_table_lock_bucket_handle 0.27, parsec_cuda_event_query 0.12, __parsec_context_wait 0.12
+potrf-2g-N60000-nb1000-record-N          MKL   0.0 | kernel  17.4 | kernel modules   3.5 | CUDA libraries  13.4 | matrix generation  35.7 | PaRSEC and DPLASMA   5.7 | libc and other  10.8
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.05, parsec_device_kernel_scheduler 1.30, parsec_device_progress_stream_batch 0.74, parsec_hash_table_lock_bucket_handle 0.23, sched_lfq_select 0.21, parsec_device_kernel_push 0.15, parsec_get_copy_reshape_from_dep 0.14
+potrf-2g-N60000-nb1000-record-O          MKL   0.0 | kernel  17.6 | kernel modules   3.4 | CUDA libraries  13.1 | matrix generation  35.5 | PaRSEC and DPLASMA   5.7 | libc and other  10.2
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.94, parsec_device_kernel_scheduler 1.34, parsec_device_progress_stream_batch 0.78, parsec_hash_table_lock_bucket_handle 0.22, sched_lfq_select 0.19, parsec_get_copy_reshape_from_dep 0.15, parsec_hash_table_find 0.14
+potrf-2g-N60000-nb1000-record-S          MKL   0.0 | kernel  17.0 | kernel modules   3.1 | CUDA libraries  13.7 | matrix generation  35.8 | PaRSEC and DPLASMA   6.1 | libc and other   9.8
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 1.82, parsec_hbbuffer_pop_best 1.81, parsec_device_progress_stream_batch 0.64, sched_lfq_select 0.24, parsec_hash_table_lock_bucket_handle 0.23, parsec_get_copy_reshape_from_dep 0.15, __parsec_context_wait 0.14
+potrf-2g-N60000-nb1000-record-X          MKL   0.0 | kernel  17.9 | kernel modules   3.0 | CUDA libraries  11.9 | matrix generation  34.1 | PaRSEC and DPLASMA   7.5 | libc and other  10.8
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 2.53, parsec_device_kernel_scheduler 1.36, sched_lfq_select 0.66, parsec_device_progress_stream_batch 0.52, __parsec_context_wait 0.23, parsec_hash_table_nolock_find_handle 0.22, parsec_device_closest_copy 0.21
+potrf-4g-N80000-nb1000-record-N          MKL   0.0 | kernel  16.0 | kernel modules   5.6 | CUDA libraries   8.6 | matrix generation  33.4 | PaRSEC and DPLASMA   5.3 | libc and other  17.0
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 1.24, parsec_hbbuffer_pop_best 1.21, parsec_device_progress_stream_batch 0.42, parsec_hash_table_lock_bucket_handle 0.31, parsec_device_kernel_push 0.24, parsec_hash_table_nolock_find_handle 0.22, parsec_get_copy_reshape_from_dep 0.19
+potrf-4g-N80000-nb1000-record-O          MKL   0.0 | kernel  16.7 | kernel modules   5.1 | CUDA libraries   7.6 | matrix generation  32.7 | PaRSEC and DPLASMA   5.6 | libc and other  18.1
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.23, parsec_device_kernel_scheduler 1.11, parsec_device_progress_stream_batch 0.61, parsec_hash_table_nolock_find_handle 0.32, parsec_hash_table_lock_bucket_handle 0.28, parsec_device_kernel_push 0.22, parsec_device_closest_copy 0.21
+potrf-4g-N80000-nb1000-record-S          MKL   0.0 | kernel  16.4 | kernel modules   5.4 | CUDA libraries   7.9 | matrix generation  33.5 | PaRSEC and DPLASMA   5.2 | libc and other  18.0
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.36, parsec_device_kernel_scheduler 1.04, parsec_hash_table_lock_bucket_handle 0.30, parsec_device_progress_stream_batch 0.29, parsec_get_copy_reshape_from_dep 0.24, parsec_device_kernel_pop 0.22, parsec_hash_table_find 0.20
+potrf-4g-N80000-nb1000-record-X          MKL   0.0 | kernel  16.4 | kernel modules   5.2 | CUDA libraries   8.3 | matrix generation  32.3 | PaRSEC and DPLASMA   7.0 | libc and other  17.0
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.92, parsec_device_kernel_scheduler 1.30, sched_lfq_select 0.47, parsec_device_closest_copy 0.43, parsec_device_progress_stream_batch 0.37, parsec_hash_table_lock_bucket_handle 0.31, parsec_device_kernel_push 0.26
+potrf-8g-N100000-nb1000-record-N         MKL   0.0 | kernel  16.8 | kernel modules   9.5 | CUDA libraries   5.1 | matrix generation  28.2 | PaRSEC and DPLASMA   5.1 | libc and other  20.7
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 0.89, parsec_hbbuffer_pop_best 0.80, parsec_hash_table_nolock_find_handle 0.41, parsec_hash_table_lock_bucket_handle 0.37, parsec_device_kernel_push 0.31, parsec_device_kernel_pop 0.22, parsec_device_closest_copy 0.22
+potrf-8g-N100000-nb1000-record-O         MKL   0.0 | kernel  16.8 | kernel modules   9.9 | CUDA libraries   5.0 | matrix generation  27.7 | PaRSEC and DPLASMA   5.0 | libc and other  20.8
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 0.86, parsec_hbbuffer_pop_best 0.72, parsec_hash_table_nolock_find_handle 0.41, parsec_device_progress_stream_batch 0.39, parsec_device_kernel_push 0.37, parsec_hash_table_lock_bucket_handle 0.31, parsec_device_closest_copy 0.26
+potrf-8g-N100000-nb1000-record-S         MKL   0.0 | kernel  16.3 | kernel modules   9.5 | CUDA libraries   5.2 | matrix generation  28.7 | PaRSEC and DPLASMA   5.4 | libc and other  20.3
+                                         top PaRSEC/DPLASMA symbols: parsec_device_kernel_scheduler 0.89, parsec_hbbuffer_pop_best 0.77, parsec_hash_table_nolock_find_handle 0.45, parsec_hash_table_lock_bucket_handle 0.45, parsec_device_kernel_push 0.38, parsec_device_progress_stream_batch 0.26, parsec_device_kernel_pop 0.24
+potrf-8g-N100000-nb1000-record-X         MKL   0.0 | kernel  15.4 | kernel modules   9.3 | CUDA libraries   5.2 | matrix generation  27.9 | PaRSEC and DPLASMA   6.3 | libc and other  20.9
+                                         top PaRSEC/DPLASMA symbols: parsec_hbbuffer_pop_best 1.21, parsec_device_kernel_scheduler 0.91, parsec_device_kernel_push 0.49, parsec_hash_table_nolock_find_handle 0.41, parsec_device_closest_copy 0.38, sched_lfq_select 0.31, parsec_device_kernel_pop 0.30
+
+==== g8c ====
+configuration                   n         D         U         Q         T         P         K         H         W   sd%   U/D    p   Q/D    p   T/D    p   P/D    p   K/D    p   H/D    p   W/D    p   (change of the mean, %; * = median change outside the range of the runs)
+potrf-8g-N100000-nb1000         4   93426.3   48782.7   93452.7   92948.5         -         -         -         -   0.9 -47.8 0.03*  +0.0 0.88   -0.5 0.09            -           -           -           -
+gemm-8g-N60000-nb1000           4   90884.8   52873.8   91315.7   96625.5         -         -         -         -   1.0 -41.8 0.03*  +0.5 0.46   +6.3 0.03*           -           -           -           -
+potrf_dtd-8g-N80000-nb1000      3   37956.0         -   39345.7         -   76512.0   38461.6   39767.1   35833.7   4.1           -  +3.7 0.71            - +101.6 0.10*  +1.3 1.00   +4.8 0.61   -5.6 0.40 
+potrf_dtd-4g-N60000-nb1000      3   26310.2         -         -         -   38016.8         -         -         -   4.1           -           -           - +44.5 0.10*           -           -           -
+potrf_dtd-1g-N30000-nb1000      3    7069.1         -         -         -   10875.6         -         -         -   0.9           -           -           - +53.8 0.10*           -           -           -
+potrf-4g-N80000-nb1000          3   46372.5         -   46526.5   46520.6         -         -         -         -   0.4           -  +0.3 0.31   +0.3 0.40            -           -           -           -
+gemm-4g-N50000-nb1000           3   44349.1         -   45970.8   49962.4         -         -         -         -   0.3           -  +3.7 0.10* +12.7 0.10*           -           -           -           -
+potrf-2g-N80000-nb1000          3   22799.9         -   22798.3         -         -         -         -         -   0.4           -  -0.0 1.00            -           -           -           -           -
+gemm-2g-N40000-nb1000           3   20589.5         -   21342.6         -         -         -         -         -   1.2           -  +3.7 0.10*           -           -           -           -           -
+potrf-1g-N80000-nb1000          3   13543.2   11670.6   13536.9         -         -         -         -         -   1.1 -13.8 0.10*  -0.0 0.70            -           -           -           -           -
+gemm-1g-N30000-nb1000           3   14439.1   11607.4   14659.9         -         -         -         -         -   2.0 -19.6 0.10*  +1.5 0.40            -           -           -           -           -
+
+profile per arm (means): GPU busy % during the kernel (lowest-highest GPU) | power W, all GPUs | kernel s | largest GPU task count over the mean | H2D GB | D2D GB | D2H GB | evictions | instr:u 1e9 | instr:k 1e9 | cycles(u+k) 1e9 | ctx-sw 1e3
+potrf-8g-N100000-nb1000        D util  92.6 (88-98) W  2812 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   144.7 ik    93.1 cyc   272.6 cs  353.0
+potrf-8g-N100000-nb1000        U util  67.1 (57-82) W  1889 ker  6.84 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   192.3 ik    18.3 cyc   298.2 cs  624.1
+potrf-8g-N100000-nb1000        Q util  93.1 (89-98) W  2812 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   164.2 ik    93.3 cyc   273.0 cs  368.6
+potrf-8g-N100000-nb1000        T util  93.1 (88-98) W  2809 ker  3.59 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   159.2 ik    93.2 cyc   273.5 cs  364.4
+gemm-8g-N60000-nb1000          D util  95.9 (94-97) W  2586 ker  4.75 imb 1.00 h2d   82.5 d2d  105.3 d2h   26.8 ev     0 iu   260.4 ik   185.7 cyc   478.7 cs  497.4
+gemm-8g-N60000-nb1000          U util  75.2 (62-91) W  1790 ker  8.17 imb 1.00 h2d   82.3 d2d  105.4 d2h   26.8 ev     0 iu   329.3 ik    20.8 cyc   459.7 cs  756.4
+gemm-8g-N60000-nb1000          Q util  95.9 (94-98) W  2586 ker  4.73 imb 1.00 h2d   82.5 d2d  105.2 d2h   26.8 ev     0 iu   291.2 ik   185.6 cyc   477.9 cs  497.9
+gemm-8g-N60000-nb1000          T util  95.7 (94-98) W  2711 ker  4.47 imb 1.00 h2d   81.8 d2d  106.0 d2h   26.8 ev     0 iu   278.2 ik   185.4 cyc   471.7 cs  484.4
+potrf_dtd-8g-N80000-nb1000     D util  61.3 (39-80) W  1667 ker  4.52 imb 1.50 h2d   24.1 d2d  144.9 d2h   24.1 ev     0 iu   162.2 ik    16.8 cyc   224.7 cs  550.1
+potrf_dtd-8g-N80000-nb1000     Q util  62.2 (35-83) W  1731 ker  4.34 imb 1.45 h2d   24.1 d2d  139.2 d2h   24.1 ev     0 iu   156.3 ik    16.5 cyc   222.6 cs  516.6
+potrf_dtd-8g-N80000-nb1000     P util  87.8 (81-94) W  2601 ker  2.23 imb 1.13 h2d   24.1 d2d  151.0 d2h   24.1 ev     0 iu   112.6 ik    63.5 cyc   194.0 cs  265.8
+potrf_dtd-8g-N80000-nb1000     K util  58.4 (31-77) W  1673 ker  4.44 imb 1.46 h2d   24.1 d2d  150.4 d2h   24.1 ev     0 iu   157.1 ik    16.6 cyc   224.7 cs  531.8
+potrf_dtd-8g-N80000-nb1000     H util  64.6 (46-84) W  1713 ker  4.29 imb 1.31 h2d   24.1 d2d  145.2 d2h   24.1 ev     0 iu   159.5 ik    16.2 cyc   224.4 cs  491.8
+potrf_dtd-8g-N80000-nb1000     W util  57.8 (31-79) W  1607 ker  4.78 imb 1.60 h2d   24.1 d2d  145.4 d2h   24.1 ev     0 iu   167.4 ik    17.1 cyc   231.8 cs  583.7
+potrf_dtd-4g-N60000-nb1000     D util  80.3 (71-88) W   982 ker  2.74 imb 1.18 h2d   13.6 d2d   39.1 d2h   13.6 ev     0 iu    94.5 ik     9.6 cyc   107.4 cs  431.4
+potrf_dtd-4g-N60000-nb1000     P util  88.8 (84-96) W  1267 ker  1.89 imb 1.12 h2d   13.6 d2d   37.6 d2h   13.6 ev     0 iu    75.1 ik    23.5 cyc    98.4 cs  302.2
+potrf_dtd-1g-N30000-nb1000     D util  75.0 (75-75) W   252 ker  1.27 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    28.4 ik     4.3 cyc    32.3 cs  243.4
+potrf_dtd-1g-N30000-nb1000     P util  78.8 (79-79) W   330 ker  0.83 imb 1.00 h2d    3.5 d2d    0.0 d2h    3.5 ev     0 iu    24.4 ik     4.7 cyc    26.5 cs  160.7
+potrf-4g-N80000-nb1000         D util  96.6 (94-99) W  1392 ker  3.68 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   106.0 ik    36.6 cyc   149.3 cs  413.9
+potrf-4g-N80000-nb1000         Q util  96.6 (95-98) W  1406 ker  3.67 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   100.6 ik    36.8 cyc   149.2 cs  413.1
+potrf-4g-N80000-nb1000         T util  96.8 (95-99) W  1416 ker  3.67 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu    97.3 ik    36.8 cyc   149.5 cs  414.2
+gemm-4g-N50000-nb1000          D util  98.6 (98-99) W  1229 ker  5.64 imb 1.00 h2d   58.5 d2d   34.6 d2h   18.6 ev     0 iu   222.7 ik    76.8 cyc   291.7 cs  725.5
+gemm-4g-N50000-nb1000          Q util  98.9 (98-100) W  1259 ker  5.44 imb 1.00 h2d   58.0 d2d   35.2 d2h   18.6 ev     0 iu   199.1 ik    76.8 cyc   289.2 cs  727.9
+gemm-4g-N50000-nb1000          T util  98.3 (96-100) W  1338 ker  5.00 imb 1.00 h2d   57.8 d2d   35.3 d2h   18.6 ev     0 iu   188.2 ik    76.7 cyc   282.7 cs  708.4
+potrf-2g-N80000-nb1000         D util  97.7 (96-99) W   688 ker  7.49 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   139.1 ik    27.1 cyc   147.1 cs  720.9
+potrf-2g-N80000-nb1000         Q util  97.8 (96-99) W   693 ker  7.49 imb 1.02 h2d   24.1 d2d   23.5 d2h   24.1 ev     0 iu   105.7 ik    27.3 cyc   147.7 cs  727.6
+gemm-2g-N40000-nb1000          D util  99.5 (99-100) W   580 ker  6.22 imb 1.00 h2d   36.5 d2d   11.2 d2h   11.9 ev     0 iu   153.4 ik    36.1 cyc   176.9 cs  778.4
+gemm-2g-N40000-nb1000          Q util  99.4 (99-100) W   594 ker  6.00 imb 1.00 h2d   36.4 d2d   11.3 d2h   11.9 ev     0 iu   126.4 ik    36.1 cyc   175.7 cs  768.7
+potrf-1g-N80000-nb1000         D util  99.3 (99-99) W   377 ker 12.60 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   161.5 ik    24.5 cyc   144.0 cs 1075.4
+potrf-1g-N80000-nb1000         U util  90.0 (90-90) W   345 ker 14.63 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   151.3 ik    15.5 cyc   145.3 cs 1301.1
+potrf-1g-N80000-nb1000         Q util  99.6 (100-100) W   376 ker 12.61 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   106.9 ik    24.4 cyc   143.8 cs 1084.3
+gemm-1g-N30000-nb1000          D util  98.2 (98-98) W   368 ker  3.74 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    80.3 ik    16.6 cyc    88.2 cs  502.4
+gemm-1g-N30000-nb1000          U util  82.3 (82-82) W   310 ker  4.66 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    72.1 ik     7.9 cyc    83.9 cs  554.7
+gemm-1g-N30000-nb1000          Q util  98.7 (99-99) W   367 ker  3.68 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    64.3 ik    16.6 cyc    88.0 cs  497.9
+
+time outside the timed part (PTG testers), means, s: before (taskpool creation and start-up) | timed kernel | after (destruction) | share of the kernel in the three
+potrf-8g-N100000-nb1000        D before  12.28 kernel   3.57 after   3.61 kernel share  18.3 %  register  12.38 s for   37.6 GiB, unregister   3.62 s
+potrf-8g-N100000-nb1000        U before   0.00 kernel   6.84 after   0.00 kernel share 100.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-8g-N100000-nb1000        Q before  12.29 kernel   3.57 after   3.62 kernel share  18.3 %  register  12.39 s for   37.6 GiB, unregister   3.63 s
+potrf-8g-N100000-nb1000        T before  12.29 kernel   3.59 after   3.62 kernel share  18.4 %  register  12.38 s for   37.6 GiB, unregister   3.63 s
+gemm-8g-N60000-nb1000          D before  26.41 kernel   4.75 after   7.95 kernel share  12.2 %  register  26.48 s for   80.5 GiB, unregister   7.98 s
+gemm-8g-N60000-nb1000          U before   0.00 kernel   8.17 after   0.00 kernel share 100.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-8g-N60000-nb1000          Q before  26.39 kernel   4.73 after   7.95 kernel share  12.1 %  register  26.47 s for   80.5 GiB, unregister   7.98 s
+gemm-8g-N60000-nb1000          T before  26.41 kernel   4.47 after   7.94 kernel share  11.5 %  register  26.49 s for   80.5 GiB, unregister   7.97 s
+potrf-4g-N80000-nb1000         D before   4.56 kernel   3.68 after   1.40 kernel share  38.2 %  register   4.58 s for   24.1 GiB, unregister   1.40 s
+potrf-4g-N80000-nb1000         Q before   4.55 kernel   3.67 after   1.40 kernel share  38.1 %  register   4.57 s for   24.1 GiB, unregister   1.40 s
+potrf-4g-N80000-nb1000         T before   4.54 kernel   3.67 after   1.40 kernel share  38.2 %  register   4.56 s for   24.1 GiB, unregister   1.40 s
+gemm-4g-N50000-nb1000          D before  10.46 kernel   5.64 after   3.30 kernel share  29.1 %  register  10.48 s for   55.9 GiB, unregister   3.30 s
+gemm-4g-N50000-nb1000          Q before  10.48 kernel   5.44 after   3.30 kernel share  28.3 %  register  10.49 s for   55.9 GiB, unregister   3.31 s
+gemm-4g-N50000-nb1000          T before  10.47 kernel   5.00 after   3.30 kernel share  26.7 %  register  10.48 s for   55.9 GiB, unregister   3.30 s
+potrf-2g-N80000-nb1000         D before   3.00 kernel   7.49 after   0.96 kernel share  65.4 %  register   3.00 s for   24.1 GiB, unregister   0.96 s
+potrf-2g-N80000-nb1000         Q before   3.00 kernel   7.49 after   0.96 kernel share  65.4 %  register   3.00 s for   24.1 GiB, unregister   0.96 s
+gemm-2g-N40000-nb1000          D before   4.44 kernel   6.22 after   1.45 kernel share  51.4 %  register   4.44 s for   35.8 GiB, unregister   1.45 s
+gemm-2g-N40000-nb1000          Q before   4.43 kernel   6.00 after   1.46 kernel share  50.5 %  register   4.44 s for   35.8 GiB, unregister   1.46 s
+potrf-1g-N80000-nb1000         D before   2.23 kernel  12.60 after   0.74 kernel share  80.9 %  register   2.23 s for   24.1 GiB, unregister   0.73 s
+potrf-1g-N80000-nb1000         U before   0.00 kernel  14.63 after   0.00 kernel share 100.0 %  register    nan s for    nan GiB, unregister    nan s
+potrf-1g-N80000-nb1000         Q before   2.23 kernel  12.61 after   0.74 kernel share  81.0 %  register   2.23 s for   24.1 GiB, unregister   0.74 s
+gemm-1g-N30000-nb1000          D before   1.85 kernel   3.74 after   0.62 kernel share  60.2 %  register   1.85 s for   20.1 GiB, unregister   0.62 s
+gemm-1g-N30000-nb1000          U before   0.00 kernel   4.66 after   0.00 kernel share 100.0 %  register    nan s for    nan GiB, unregister    nan s
+gemm-1g-N30000-nb1000          Q before   1.85 kernel   3.68 after   0.62 kernel share  59.8 %  register   1.86 s for   20.1 GiB, unregister   0.62 s
+
+checks (-x):  potrf_dtd-8g-N40000-check P pass, potrf_dtd-8g-N40000-check K pass, potrf_dtd-8g-N40000-check H pass, potrf_dtd-8g-N40000-check W pass, potrf_dtd-1g-N40000-check P pass, potrf-8g-N40000-check D pass, potrf-8g-N40000-check R pass, potrf-8g-N40000-check U pass, potrf-8g-N40000-check R pass, potrf-8g-N40000-check D pass, potrf-8g-N40000-check Q pass, potrf-8g-N40000-check T pass, gemm-8g-N10000-check U pass, gemm-8g-N10000-check Q pass, gemm-8g-N10000-check T pass, potrf_dtd-8g-N40000-check Q pass
+
+==== g8c: registration of the matrices with CUDA (one run each) ====
+potrf-1g-N80000-nb1000     1 GPUs   24.1 GiB in 1 call(s): register   2.22 s (   92 ms/GiB) of   2.22 s before the kernel; unregister  0.73 s (  30 ms/GiB) of  0.74 s after; kernel  12.60 s
+potrf-2g-N80000-nb1000     2 GPUs   24.1 GiB in 1 call(s): register   2.99 s (  124 ms/GiB) of   2.99 s before the kernel; unregister  0.96 s (  40 ms/GiB) of  0.96 s after; kernel   7.63 s
+potrf-4g-N80000-nb1000     4 GPUs   24.1 GiB in 1 call(s): register   4.55 s (  188 ms/GiB) of   4.55 s before the kernel; unregister  1.39 s (  58 ms/GiB) of  1.39 s after; kernel   3.67 s
+potrf-8g-N80000-nb1000     8 GPUs   24.1 GiB in 1 call(s): register   7.95 s (  329 ms/GiB) of   7.95 s before the kernel; unregister  2.28 s (  95 ms/GiB) of  2.28 s after; kernel   1.98 s
+gemm-1g-N30000-nb1000      1 GPUs   20.1 GiB in 3 call(s): register   1.85 s (   92 ms/GiB) of   1.85 s before the kernel; unregister  0.62 s (  31 ms/GiB) of  0.62 s after; kernel   3.69 s
+gemm-8g-N60000-nb1000      8 GPUs   80.5 GiB in 3 call(s): register  26.39 s (  328 ms/GiB) of  26.40 s before the kernel; unregister  7.99 s (  99 ms/GiB) of  7.99 s after; kernel   4.84 s
+
+==== g8c: call graphs while the GPUs compute: share of the CPU samples ====
+potrf-1g-N80000-nb1000     D   13.4 TFlop/s | inclusive: cudaEventQuery  48.2, cudaMemcpyAsync   0.0, cublasDgemm  0.6 | self: rwlock   2.4, libcuda  36.7, kernel  18.4, tester  17.6 (scheduler queues   6.8) | listed  83.8
+potrf-8g-N160000-nb1000    D  103.3 TFlop/s | inclusive: cudaEventQuery  66.1, cudaMemcpyAsync   0.7, cublasDgemm  1.2 | self: rwlock  51.6, libcuda  13.5, kernel   3.4, tester  13.9 (scheduler queues   1.8) | listed  89.3
+gemm-8g-N60000-nb1000      D   91.2 TFlop/s | inclusive: cudaEventQuery  59.6, cudaMemcpyAsync   1.0, cublasDgemm  1.4 | self: rwlock  45.9, libcuda  13.6, kernel   5.2, tester  18.1 (scheduler queues   3.6) | listed  90.0
+gemm-8g-N60000-nb1000      Q   90.9 TFlop/s | inclusive: cudaEventQuery  63.8, cudaMemcpyAsync   0.7, cublasDgemm  0.6 | self: rwlock   6.3, libcuda   9.0, kernel   5.6, tester  15.3 (scheduler queues   3.8) | listed  92.7
+potrf-8g-N100000-nb1000    D   93.7 TFlop/s | inclusive: cudaEventQuery  60.3, cudaMemcpyAsync   0.9, cublasDgemm  0.7 | self: rwlock  44.6, libcuda  14.9, kernel   6.1, tester  15.6 (scheduler queues   1.8) | listed  87.4
+potrf-8g-N100000-nb1000    Q   86.8 TFlop/s | inclusive: cudaEventQuery  64.4, cudaMemcpyAsync   1.0, cublasDgemm  0.8 | self: rwlock   6.9, libcuda  10.9, kernel   5.8, tester  12.7 (scheduler queues   2.1) | listed  89.2
+gemm-1g-N30000-nb1000      D   14.4 TFlop/s | inclusive: cudaEventQuery  37.4, cudaMemcpyAsync   0.0, cublasDgemm  1.2 | self: rwlock   0.8, libcuda  35.2, kernel  26.4, tester  19.5 (scheduler queues   9.9) | listed  89.1
+potrf_dtd-8g-N80000-nb1000 D   37.7 TFlop/s | inclusive: cudaEventQuery  24.7, cudaMemcpyAsync  26.0, cublasDgemm  0.0 | self: rwlock  13.8, libcuda  34.5, kernel   9.7, tester  29.7 (scheduler queues  21.4) | listed  92.1
+potrf_dtd-8g-N80000-nb1000 P   72.2 TFlop/s | inclusive: cudaEventQuery  47.0, cudaMemcpyAsync   2.0, cublasDgemm  0.6 | self: rwlock  32.5, libcuda  14.5, kernel  14.5, tester  25.3 (scheduler queues  16.8) | listed  90.7
+
+==== g8c: -x runs: registrations per run (several taskpools use the same matrix) ====
+potrf_dtd-8g-N40000-check  P pass: 7 registrations,   37.0 GiB, 12.19 s to register,  3.70 s to unregister, 0 reused; run 30.5 s
+potrf_dtd-8g-N40000-check  K pass: 6 registrations,   30.8 GiB, 10.20 s to register,  3.10 s to unregister, 0 reused; run 28.7 s
+potrf_dtd-8g-N40000-check  H pass: 6 registrations,   30.8 GiB, 10.20 s to register,  3.10 s to unregister, 0 reused; run 28.3 s
+potrf_dtd-8g-N40000-check  W pass: 6 registrations,   30.8 GiB, 10.21 s to register,  3.10 s to unregister, 0 reused; run 28.9 s
+potrf_dtd-1g-N40000-check  P pass: 7 registrations,   37.0 GiB,  3.45 s to register,  1.14 s to unregister, 0 reused; run 14.8 s
+potrf-8g-N40000-check      D pass: 7 registrations,   37.0 GiB, 12.24 s to register,  3.70 s to unregister, 0 reused; run 30.5 s
+potrf-8g-N40000-check      R pass: 3 registrations,   18.3 GiB,  6.04 s to register,  1.80 s to unregister, 4 reused; run 23.0 s
+potrf-8g-N40000-check      U pass: 0 registrations,    0.0 GiB,  0.00 s to register,  0.00 s to unregister, 0 reused; run 16.3 s
+potrf-8g-N40000-check      R pass: 3 registrations,   18.3 GiB,  6.03 s to register,  1.80 s to unregister, 4 reused; run 22.7 s
+potrf-8g-N40000-check      D pass: 7 registrations,   37.0 GiB, 12.23 s to register,  3.71 s to unregister, 0 reused; run 30.9 s
+potrf-8g-N40000-check      Q pass: 7 registrations,   37.0 GiB, 12.24 s to register,  3.71 s to unregister, 0 reused; run 31.1 s
+potrf-8g-N40000-check      T pass: 7 registrations,   37.0 GiB, 12.24 s to register,  3.70 s to unregister, 0 reused; run 30.8 s
+gemm-8g-N10000-check       U pass: 0 registrations,    0.0 GiB,  0.00 s to register,  0.00 s to unregister, 0 reused; run 182.0 s
+gemm-8g-N10000-check       Q pass: 12 registrations,    8.9 GiB,  3.07 s to register,  0.99 s to unregister, 0 reused; run 186.5 s
+gemm-8g-N10000-check       T pass: 12 registrations,    8.9 GiB,  3.07 s to register,  0.99 s to unregister, 0 reused; run 185.1 s
+potrf_dtd-8g-N40000-check  Q pass: 6 registrations,   30.8 GiB, 10.20 s to register,  3.10 s to unregister, 0 reused; run 28.9 s
+
+==== g8e ====
+configuration                   n         D         T         V         Z         K         H         B         M   sd%   T/D    p   V/D    p   Z/D    p   K/D    p   H/D    p   B/D    p   M/D    p   (change of the mean, %; * = median change outside the range of the runs)
+gemm-8g-N60000-nb1000           4   89903.9   96364.5   97259.3   90769.1         -         -         -         -   1.2  +7.2 0.03*  +8.2 0.03*  +1.0 0.17            -           -           -           -
+gemm-4g-N50000-nb1000           4   44629.4   50260.0   51565.0   45068.7         -         -         -         -   0.8 +12.6 0.03* +15.5 0.03*  +1.0 0.06            -           -           -           -
+gemm-2g-N40000-nb1000           4   20806.2   23561.8   23730.6   21194.2         -         -         -         -   1.3 +13.2 0.03* +14.1 0.03*  +1.9 0.18            -           -           -           -
+gemm-1g-N30000-nb1000           4   14462.7   15046.0   15000.7   14681.4         -         -         -         -   0.4  +4.0 0.03*  +3.7 0.03*  +1.5 0.03*           -           -           -           -
+potrf-8g-N100000-nb1000         4   93773.7   93329.5   92496.1   90137.8         -         -         -         -   0.3  -0.5 0.09   -1.4 0.03*  -3.9 0.03*           -           -           -           -
+potrf-4g-N80000-nb1000          4   46612.0   46674.1   45692.2   44862.2         -         -         -         -   0.7  +0.1 0.72   -2.0 0.03*  -3.8 0.03*           -           -           -           -
+potrf-1g-N80000-nb1000          3   13534.8         -   13556.3         -         -         -         -         -   0.3           -  +0.2 0.60            -           -           -           -           -
+potrf-8g-N100000-nb1000-opt     3   93650.9         -         -         -   93521.4   93530.8   93862.0   90891.8   0.3           -           -           -  -0.1 0.60   -0.1 0.70   +0.2 0.40   -2.9 0.10*
+gemm-8g-N60000-nb1000-opt       3   90765.1         -         -         -   90395.8   90790.0   89763.8   89087.6   1.3           -           -           -  -0.4 0.80   +0.0 1.00   -1.1 0.30   -1.8 0.10*
+
+profile per arm (means): GPU busy % during the kernel (lowest-highest GPU) | power W, all GPUs | kernel s | largest GPU task count over the mean | H2D GB | D2D GB | D2H GB | evictions | instr:u 1e9 | instr:k 1e9 | cycles(u+k) 1e9 | ctx-sw 1e3
+gemm-8g-N60000-nb1000          D util  95.8 (94-97) W  2553 ker  4.81 imb 1.00 h2d   82.6 d2d  105.2 d2h   26.8 ev     0 iu   260.7 ik   185.6 cyc   479.7 cs  501.6
+gemm-8g-N60000-nb1000          T util  96.0 (94-97) W  2720 ker  4.48 imb 1.00 h2d   82.4 d2d  105.3 d2h   26.8 ev     0 iu   277.5 ik   185.5 cyc   471.6 cs  486.3
+gemm-8g-N60000-nb1000          V util  94.5 (92-96) W  2742 ker  4.44 imb 1.00 h2d   82.3 d2d  105.5 d2h   26.8 ev     0 iu   275.7 ik   185.5 cyc   469.1 cs  483.2
+gemm-8g-N60000-nb1000          Z util  95.6 (93-97) W  2573 ker  4.76 imb 1.00 h2d   83.6 d2d  104.2 d2h   26.8 ev     0 iu   282.8 ik   185.6 cyc   479.0 cs  497.2
+gemm-4g-N50000-nb1000          D util  97.6 (96-98) W  1222 ker  5.60 imb 1.00 h2d   58.3 d2d   34.8 d2h   18.6 ev     0 iu   201.9 ik    77.0 cyc   291.2 cs  726.4
+gemm-4g-N50000-nb1000          T util  98.4 (98-99) W  1346 ker  4.97 imb 1.00 h2d   57.9 d2d   35.2 d2h   18.6 ev     0 iu   188.4 ik    76.5 cyc   282.6 cs  708.1
+gemm-4g-N50000-nb1000          V util  97.7 (96-99) W  1370 ker  4.85 imb 1.00 h2d   58.2 d2d   34.9 d2h   18.6 ev     0 iu   186.1 ik    76.4 cyc   280.2 cs  692.5
+gemm-4g-N50000-nb1000          Z util  98.7 (98-100) W  1235 ker  5.55 imb 1.00 h2d   59.0 d2d   34.2 d2h   18.6 ev     0 iu   193.6 ik    76.8 cyc   290.5 cs  722.7
+gemm-2g-N40000-nb1000          D util  99.8 (100-100) W   585 ker  6.15 imb 1.00 h2d   36.5 d2d   11.2 d2h   11.9 ev     0 iu   156.3 ik    36.1 cyc   176.5 cs  773.1
+gemm-2g-N40000-nb1000          T util  99.3 (99-100) W   640 ker  5.43 imb 1.00 h2d   36.3 d2d   11.4 d2h   11.9 ev     0 iu   119.5 ik    35.7 cyc   171.0 cs  740.0
+gemm-2g-N40000-nb1000          V util  99.1 (99-99) W   647 ker  5.39 imb 1.00 h2d   36.4 d2d   11.3 d2h   11.9 ev     0 iu   118.4 ik    35.5 cyc   170.0 cs  732.2
+gemm-2g-N40000-nb1000          Z util  99.5 (99-100) W   596 ker  6.04 imb 1.00 h2d   36.3 d2d   11.4 d2h   11.9 ev     0 iu   121.9 ik    35.8 cyc   175.0 cs  752.4
+gemm-1g-N30000-nb1000          D util  98.5 (98-98) W   366 ker  3.73 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    80.6 ik    16.7 cyc    88.2 cs  502.1
+gemm-1g-N30000-nb1000          T util  98.9 (99-99) W   373 ker  3.59 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    62.4 ik    16.5 cyc    87.3 cs  488.3
+gemm-1g-N30000-nb1000          V util  99.1 (99-99) W   373 ker  3.60 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    62.0 ik    16.4 cyc    87.3 cs  479.6
+gemm-1g-N30000-nb1000          Z util  98.9 (99-99) W   371 ker  3.68 imb 1.00 h2d   20.1 d2d    0.0 d2h    6.7 ev     0 iu    62.1 ik    16.3 cyc    87.2 cs  469.6
+potrf-8g-N100000-nb1000        D util  92.9 (88-98) W  2817 ker  3.55 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.7 ik    92.8 cyc   272.6 cs  359.6
+potrf-8g-N100000-nb1000        T util  92.7 (87-98) W  2806 ker  3.57 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   159.4 ik    93.1 cyc   273.8 cs  365.2
+potrf-8g-N100000-nb1000        V util  93.0 (88-98) W  2810 ker  3.60 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   159.4 ik    93.2 cyc   274.8 cs  371.4
+potrf-8g-N100000-nb1000        Z util  93.0 (89-98) W  2811 ker  3.70 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   161.6 ik    93.3 cyc   277.4 cs  381.6
+potrf-4g-N80000-nb1000         D util  96.6 (95-98) W  1396 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu   103.4 ik    37.0 cyc   149.6 cs  414.1
+potrf-4g-N80000-nb1000         T util  97.0 (95-99) W  1405 ker  3.66 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu    97.0 ik    36.6 cyc   148.7 cs  408.6
+potrf-4g-N80000-nb1000         V util  96.3 (94-99) W  1394 ker  3.74 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu    97.2 ik    36.8 cyc   150.2 cs  423.6
+potrf-4g-N80000-nb1000         Z util  96.2 (93-98) W  1393 ker  3.80 imb 1.04 h2d   24.1 d2d   47.1 d2h   24.1 ev     0 iu    98.2 ik    37.0 cyc   151.6 cs  432.1
+potrf-1g-N80000-nb1000         D util  99.7 (100-100) W   379 ker 12.61 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   161.0 ik    24.3 cyc   143.2 cs 1052.6
+potrf-1g-N80000-nb1000         V util  99.6 (100-100) W   379 ker 12.59 imb 1.00 h2d   24.1 d2d    0.0 d2h   24.1 ev     0 iu   100.6 ik    24.8 cyc   144.5 cs 1143.7
+potrf-8g-N100000-nb1000-opt    D util  93.3 (88-97) W  2839 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.1 ik    92.9 cyc   272.8 cs  364.5
+potrf-8g-N100000-nb1000-opt    K util  92.7 (89-97) W  2849 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   145.2 ik    93.2 cyc   273.4 cs  369.1
+potrf-8g-N100000-nb1000-opt    H util  93.6 (88-99) W  2837 ker  3.56 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   144.9 ik    93.4 cyc   273.6 cs  376.6
+potrf-8g-N100000-nb1000-opt    B util  93.9 (89-99) W  2858 ker  3.55 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   174.3 ik    99.0 cyc   307.8 cs  892.2
+potrf-8g-N100000-nb1000-opt    M util  92.5 (88-98) W  2804 ker  3.67 imb 1.06 h2d   37.6 d2d  145.3 d2h   37.6 ev     0 iu   144.1 ik    92.9 cyc   275.3 cs  363.2
+gemm-8g-N60000-nb1000-opt      D util  95.9 (94-98) W  2573 ker  4.76 imb 1.00 h2d   82.5 d2d  105.2 d2h   26.8 ev     0 iu   262.3 ik   185.7 cyc   478.0 cs  500.8
+gemm-8g-N60000-nb1000-opt      K util  95.4 (93-97) W  2560 ker  4.78 imb 1.00 h2d   81.9 d2d  105.8 d2h   26.8 ev     0 iu   264.3 ik   185.7 cyc   480.1 cs  500.4
+gemm-8g-N60000-nb1000-opt      H util  95.4 (93-97) W  2574 ker  4.76 imb 1.00 h2d   82.5 d2d  105.3 d2h   26.8 ev     0 iu   260.5 ik   185.7 cyc   478.2 cs  499.7
+gemm-8g-N60000-nb1000-opt      B util  94.8 (91-97) W  2566 ker  4.81 imb 1.00 h2d   81.9 d2d  105.9 d2h   26.8 ev     0 iu   311.3 ik   193.3 cyc   530.2 cs 1220.1
+gemm-8g-N60000-nb1000-opt      M util  97.7 (96-99) W  2479 ker  4.85 imb 1.00 h2d   86.0 d2d  101.7 d2h   26.8 ev     0 iu   262.6 ik   185.1 cyc   484.4 cs  480.2
+
+time outside the timed part (PTG testers), means, s: before (taskpool creation and start-up) | timed kernel | after (destruction) | share of the kernel in the three
+gemm-8g-N60000-nb1000          D before  26.41 kernel   4.81 after   7.94 kernel share  12.3 %  register  26.48 s for   80.5 GiB, unregister   7.96 s
+gemm-8g-N60000-nb1000          T before  26.44 kernel   4.48 after   7.94 kernel share  11.5 %  register  26.51 s for   80.5 GiB, unregister   7.96 s
+gemm-8g-N60000-nb1000          V before  26.42 kernel   4.44 after   7.94 kernel share  11.5 %  register  26.49 s for   80.5 GiB, unregister   7.96 s
+gemm-8g-N60000-nb1000          Z before  26.41 kernel   4.76 after   7.94 kernel share  12.2 %  register  26.49 s for   80.5 GiB, unregister   7.97 s
+gemm-4g-N50000-nb1000          D before  10.46 kernel   5.60 after   3.29 kernel share  28.9 %  register  10.48 s for   55.9 GiB, unregister   3.30 s
+gemm-4g-N50000-nb1000          T before  10.46 kernel   4.97 after   3.29 kernel share  26.6 %  register  10.48 s for   55.9 GiB, unregister   3.30 s
+gemm-4g-N50000-nb1000          V before  10.46 kernel   4.85 after   3.29 kernel share  26.1 %  register  10.48 s for   55.9 GiB, unregister   3.30 s
+gemm-4g-N50000-nb1000          Z before  10.46 kernel   5.55 after   3.29 kernel share  28.7 %  register  10.48 s for   55.9 GiB, unregister   3.30 s
+gemm-2g-N40000-nb1000          D before   4.44 kernel   6.15 after   1.45 kernel share  51.1 %  register   4.44 s for   35.8 GiB, unregister   1.45 s
+gemm-2g-N40000-nb1000          T before   4.43 kernel   5.43 after   1.45 kernel share  48.0 %  register   4.44 s for   35.8 GiB, unregister   1.45 s
+gemm-2g-N40000-nb1000          V before   4.43 kernel   5.39 after   1.45 kernel share  47.8 %  register   4.44 s for   35.8 GiB, unregister   1.45 s
+gemm-2g-N40000-nb1000          Z before   4.43 kernel   6.04 after   1.45 kernel share  50.7 %  register   4.44 s for   35.8 GiB, unregister   1.45 s
+gemm-1g-N30000-nb1000          D before   1.85 kernel   3.73 after   0.62 kernel share  60.1 %  register   1.86 s for   20.1 GiB, unregister   0.62 s
+gemm-1g-N30000-nb1000          T before   1.85 kernel   3.59 after   0.62 kernel share  59.2 %  register   1.85 s for   20.1 GiB, unregister   0.62 s
+gemm-1g-N30000-nb1000          V before   1.85 kernel   3.60 after   0.62 kernel share  59.3 %  register   1.85 s for   20.1 GiB, unregister   0.62 s
+gemm-1g-N30000-nb1000          Z before   1.85 kernel   3.68 after   0.62 kernel share  59.8 %  register   1.85 s for   20.1 GiB, unregister   0.62 s
+potrf-8g-N100000-nb1000        D before  12.32 kernel   3.55 after   3.62 kernel share  18.2 %  register  12.46 s for   37.6 GiB, unregister   3.63 s
+potrf-8g-N100000-nb1000        T before  12.31 kernel   3.57 after   3.62 kernel share  18.3 %  register  12.46 s for   37.6 GiB, unregister   3.63 s
+potrf-8g-N100000-nb1000        V before  12.32 kernel   3.60 after   3.63 kernel share  18.4 %  register  12.46 s for   37.6 GiB, unregister   3.64 s
+potrf-8g-N100000-nb1000        Z before  12.32 kernel   3.70 after   3.62 kernel share  18.8 %  register  12.47 s for   37.6 GiB, unregister   3.63 s
+potrf-4g-N80000-nb1000         D before   4.55 kernel   3.66 after   1.40 kernel share  38.1 %  register   4.57 s for   24.1 GiB, unregister   1.40 s
+potrf-4g-N80000-nb1000         T before   4.55 kernel   3.66 after   1.40 kernel share  38.1 %  register   4.57 s for   24.1 GiB, unregister   1.40 s
+potrf-4g-N80000-nb1000         V before   4.55 kernel   3.74 after   1.40 kernel share  38.6 %  register   4.57 s for   24.1 GiB, unregister   1.40 s
+potrf-4g-N80000-nb1000         Z before   4.55 kernel   3.80 after   1.40 kernel share  39.0 %  register   4.57 s for   24.1 GiB, unregister   1.40 s
+potrf-1g-N80000-nb1000         D before   2.23 kernel  12.61 after   0.74 kernel share  80.9 %  register   2.23 s for   24.1 GiB, unregister   0.74 s
+potrf-1g-N80000-nb1000         V before   2.23 kernel  12.59 after   0.74 kernel share  80.9 %  register   2.23 s for   24.1 GiB, unregister   0.74 s
+potrf-8g-N100000-nb1000-opt    D before  12.31 kernel   3.56 after   3.62 kernel share  18.3 %  register  12.45 s for   37.6 GiB, unregister   3.63 s
+potrf-8g-N100000-nb1000-opt    K before  12.31 kernel   3.56 after   3.62 kernel share  18.3 %  register  12.46 s for   37.6 GiB, unregister   3.63 s
+potrf-8g-N100000-nb1000-opt    H before  12.30 kernel   3.56 after   3.61 kernel share  18.3 %  register  12.46 s for   37.6 GiB, unregister   3.62 s
+potrf-8g-N100000-nb1000-opt    B before  12.30 kernel   3.55 after   3.62 kernel share  18.2 %  register  12.44 s for   37.6 GiB, unregister   3.63 s
+potrf-8g-N100000-nb1000-opt    M before  12.31 kernel   3.67 after   3.62 kernel share  18.7 %  register  12.47 s for   37.6 GiB, unregister   3.63 s
+gemm-8g-N60000-nb1000-opt      D before  26.38 kernel   4.76 after   7.95 kernel share  12.2 %  register  26.46 s for   80.5 GiB, unregister   7.97 s
+gemm-8g-N60000-nb1000-opt      K before  26.49 kernel   4.78 after   7.94 kernel share  12.2 %  register  26.57 s for   80.5 GiB, unregister   7.96 s
+gemm-8g-N60000-nb1000-opt      H before  26.45 kernel   4.76 after   7.93 kernel share  12.2 %  register  26.52 s for   80.5 GiB, unregister   7.96 s
+gemm-8g-N60000-nb1000-opt      B before  26.37 kernel   4.81 after   7.93 kernel share  12.3 %  register  26.45 s for   80.5 GiB, unregister   7.96 s
+gemm-8g-N60000-nb1000-opt      M before  26.37 kernel   4.85 after   7.93 kernel share  12.4 %  register  26.44 s for   80.5 GiB, unregister   7.95 s
+
+checks (-x):  potrf-8g-N40000-check V pass, potrf-8g-N40000-check Z pass, potrf-8g-N40000-check K pass, potrf-8g-N40000-check H pass, potrf-8g-N40000-check B pass, potrf-8g-N40000-check M pass, gemm-8g-N10000-check V pass, gemm-8g-N10000-check Z pass
+
+==== g8f ====
+configuration                   n         O         N         A         B   sd%   N/O    p   B/A    p   A/O    p   B/N    p   (change of the mean, %; * = median change outside the range of the runs)
+gemm-8g-N60000-nb1000          12   90427.7   89866.9   96473.1   96659.1   1.1  -0.6 0.26   +0.2 0.69   +6.7 0.00*  +7.6 0.00*
+
+profile per arm (means): GPU busy % during the kernel (lowest-highest GPU) | power W, all GPUs | kernel s | largest GPU task count over the mean | H2D GB | D2D GB | D2H GB | evictions | instr:u 1e9 | instr:k 1e9 | cycles(u+k) 1e9 | ctx-sw 1e3
+gemm-8g-N60000-nb1000          O util  95.8 (94-97) W  2564 ker  4.78 imb 1.00 h2d   82.4 d2d  105.3 d2h   26.8 ev     0 iu   263.2 ik   185.7 cyc   474.0 cs  498.4
+gemm-8g-N60000-nb1000          N util  95.2 (93-97) W  2567 ker  4.81 imb 1.00 h2d   82.3 d2d  105.4 d2h   26.8 ev     0 iu   263.5 ik   185.7 cyc   482.9 cs  503.1
+gemm-8g-N60000-nb1000          A util  95.3 (93-97) W  2711 ker  4.48 imb 1.00 h2d   82.2 d2d  105.5 d2h   26.8 ev     0 iu   278.0 ik   185.4 cyc   466.1 cs  484.9
+gemm-8g-N60000-nb1000          B util  95.7 (94-97) W  2714 ker  4.47 imb 1.00 h2d   82.5 d2d  105.3 d2h   26.8 ev     0 iu   278.2 ik   185.5 cyc   475.7 cs  487.3
+
+time outside the timed part (PTG testers), means, s: before (taskpool creation and start-up) | timed kernel | after (destruction) | share of the kernel in the three
+gemm-8g-N60000-nb1000          O before  26.44 kernel   4.78 after   7.95 kernel share  12.2 %  register  26.51 s for   80.5 GiB, unregister   7.97 s
+gemm-8g-N60000-nb1000          N before  26.41 kernel   4.81 after   7.94 kernel share  12.3 %  register  26.48 s for   80.5 GiB, unregister   7.97 s
+gemm-8g-N60000-nb1000          A before  26.44 kernel   4.48 after   7.94 kernel share  11.5 %  register  26.51 s for   80.5 GiB, unregister   7.97 s
+gemm-8g-N60000-nb1000          B before  26.42 kernel   4.47 after   7.93 kernel share  11.5 %  register  26.49 s for   80.5 GiB, unregister   7.96 s
+
+checks (-x):  
+
+==== g8f: registration of the matrices with CUDA (one run each) ====
+
+==== g8f: call graphs while the GPUs compute: share of the CPU samples ====
+gemm-8g-N60000-nb1000      O   80.6 TFlop/s | inclusive: cudaEventQuery  61.1, cudaMemcpyAsync   0.8, cublasDgemm  0.9 | self: rwlock  49.9, libcuda  11.9, kernel   5.3, tester  18.1 (scheduler queues   3.9) | listed  91.4
+gemm-8g-N60000-nb1000      N   80.7 TFlop/s | inclusive: cudaEventQuery  61.6, cudaMemcpyAsync   0.7, cublasDgemm  1.3 | self: rwlock  47.5, libcuda  13.5, kernel   5.6, tester  16.5 (scheduler queues   2.9) | listed  90.1
+gemm-8g-N60000-nb1000      O   79.3 TFlop/s | inclusive: cudaEventQuery  63.3, cudaMemcpyAsync   0.6, cublasDgemm  0.8 | self: rwlock  51.3, libcuda  12.0, kernel   5.9, tester  17.9 (scheduler queues   4.8) | listed  93.0
+gemm-8g-N60000-nb1000      N   88.6 TFlop/s | inclusive: cudaEventQuery  62.6, cudaMemcpyAsync   1.0, cublasDgemm  1.3 | self: rwlock  48.5, libcuda  13.6, kernel   5.7, tester  16.0 (scheduler queues   3.5) | listed  90.8
+
+==== g8f: -x runs: registrations per run (several taskpools use the same matrix) ====
+
+wrote 316 macros and the tables to /home/qcao3/dplasma/build-parsec-bump/report/gen

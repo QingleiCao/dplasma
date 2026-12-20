@@ -1,0 +1,260 @@
+    17.28%  [.] 0x000000000021e864                                             -      -            
+            |
+            ---parsec_device_copy_batch_flush
+               parsec_device_generic_memcpy_multi_async
+               parsec_cuda_memcpy_async
+               cudaMemcpyAsync
+               0x7efce53a3cb1
+               0x7efce53d3c88
+               cuMemcpyDtoHAsync_v2
+               0x7efcdfaf0fa9
+               0x7efcdf9482d3
+               0x7efcdf947919
+               0x7efcdf94712b
+               0x7efce0727270
+               0x7efcdfb962b4
+               |          
+               |--13.74%--0x7efcdfb95b89
+               |          0x7efcdfb8d6cd
+               |          0x7efcdfa40d59
+               |          0x7efcdf999864
+               |          
+                --3.54%--0x7efcdfb961c6
+                          0x7efcdfb8d6cd
+                          0x7efcdfa40d59
+                          0x7efcdf999864
+
+    10.70%  [.] parsec_hbbuffer_pop_best                                       -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_get_next_task
+               sched_lfq_select
+               parsec_hbbuffer_pop_best
+
+     6.93%  [.] pthread_rwlock_rdlock@GLIBC_2.2.5                              -      -            
+            |          
+            |--5.58%--clone3
+            |          start_thread
+            |          __parsec_thread_init
+            |          __parsec_context_wait
+            |          __parsec_task_progress
+            |          __parsec_execute
+            |          parsec_device_kernel_scheduler
+            |          |          
+            |          |--4.30%--parsec_cuda_event_query
+            |          |          cudaEventQuery
+            |          |          0x7efce53b4de0
+            |          |          0x7efce540eea0
+            |          |          pthread_rwlock_rdlock@GLIBC_2.2.5
+            |          |          
+            |           --1.28%--parsec_device_progress_stream_batch
+            |                     |          
+            |                      --1.09%--parsec_cuda_event_query
+            |                                cudaEventQuery
+            |                                0x7efce53b4de0
+            |                                0x7efce540eea0
+            |                                pthread_rwlock_rdlock@GLIBC_2.2.5
+            |          
+            |--0.97%--_start
+            |          __libc_start_main@@GLIBC_2.34
+            |          __libc_start_call_main
+            |          main
+            |          parsec_taskpool_wait
+            |          __parsec_task_progress
+            |          __parsec_execute
+            |          parsec_device_kernel_scheduler
+            |          |          
+            |          |--0.57%--parsec_cuda_event_query
+            |          |          cudaEventQuery
+            |          |          0x7efce53b4de0
+            |          |          0x7efce540eea0
+            |          |          pthread_rwlock_rdlock@GLIBC_2.2.5
+            |          |          
+            |           --0.40%--parsec_device_progress_stream_batch
+            |                     parsec_cuda_event_query
+            |                     cudaEventQuery
+            |                     0x7efce53b4de0
+            |                     0x7efce540eea0
+            |                     pthread_rwlock_rdlock@GLIBC_2.2.5
+            |          
+             --0.37%--0x7efca8538ff0
+                       0x7efca90c8074
+                       0x7efca969fa1f
+
+     6.70%  [.] sched_lfq_select                                               -      -            
+            |          
+            |--6.35%--clone3
+            |          start_thread
+            |          __parsec_thread_init
+            |          __parsec_context_wait
+            |          __parsec_get_next_task
+            |          sched_lfq_select
+            |          
+             --0.34%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       main
+                       parsec_taskpool_wait
+                       __parsec_get_next_task
+                       sched_lfq_select
+
+     2.82%  [.] parsec_mca_sched_push_in_system_queue_wrapper                  -      -            
+            |          
+             --2.54%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       sched_lfq_schedule
+                       parsec_mca_sched_push_in_system_queue_wrapper
+
+     2.03%  [k] 0xffffffffc498bc70                                             -      -            
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               cleanup_parsec
+               parsec_fini
+               parsec_mca_device_fini
+               device_cuda_component_close
+               parsec_cuda_module_fini
+               parsec_device_memory_release
+               parsec_cuda_memory_free
+               cudaFree
+               0x7efce53a22a4
+               cuMemFree_v2
+               0x7efcdfab8b66
+               0x7efcdf943872
+               0x7efcdfb9ab96
+               0x7efcdfb9b435
+               0x7efcdfb966b9
+               0x7efcdfb8de9d
+               0x7efcdfc1a3fb
+               0x7efcdfc17f6a
+               0x7efcdfbdf01c
+               0x7efcdfc0eda2
+               0x7efcdfc05c87
+               __GI___ioctl_time64
+               0xffffffffc498bc70
+
+     2.02%  [.] 0x00000000004598cd                                             -      -            
+            |          
+            |--1.07%--clone3
+            |          start_thread
+            |          __parsec_thread_init
+            |          __parsec_context_wait
+            |          __parsec_task_progress
+            |          __parsec_execute
+            |          parsec_device_kernel_scheduler
+            |          parsec_cuda_event_query
+            |          cudaEventQuery
+            |          0x7efce539fca6
+            |          cuEventQuery
+            |          0x7efcdfadb688
+            |          0x7efcdf9f94ef
+            |          0x7efcdfb82d7e
+            |          0x7efcdf9d6686
+            |          0x7efcdfbd4a46
+            |          0x7efcdfbd48cd
+            |          
+            |--0.56%--parsec_device_issue_transfers
+            |          parsec_device_copy_batch_flush
+            |          parsec_device_generic_memcpy_multi_async
+            |          parsec_cuda_memcpy_async
+            |          cudaMemcpyAsync
+            |          0x7efce53a3cb1
+            |          0x7efce53d3c88
+            |          cuMemcpyDtoHAsync_v2
+            |          0x7efcdfaf0fa9
+            |          0x7efcdf9482d3
+            |          0x7efcdf947919
+            |          0x7efcdf94712b
+            |          0x7efce0727270
+            |          0x7efcdfb962b4
+            |          |          
+            |           --0.37%--0x7efcdfb95b89
+            |                     0x7efcdfb8d6ac
+            |                     0x7efcdf9a4123
+            |                     0x7efce0714981
+            |                     0x7efcdf9d6686
+            |                     0x7efcdfbd4a46
+            |                     0x7efcdfbd48cd
+            |          
+             --0.39%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       main
+                       parsec_taskpool_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       parsec_device_progress_stream_batch
+                       parsec_cuda_event_query
+                       cudaEventQuery
+                       0x7efce539fca6
+                       cuEventQuery
+                       0x7efcdfadb688
+                       0x7efcdf9f94ef
+                       0x7efcdfb82d7e
+                       0x7efcdf9d6686
+                       0x7efcdfbd4a46
+                       0x7efcdfbd48cd
+
+     1.80%  [.] __parsec_task_progress                                         -      -            
+            |          
+             --1.60%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+
+     1.57%  [.] 0x000000000021e878                                             -      -            
+            |
+            ---parsec_device_copy_batch_flush
+               parsec_device_generic_memcpy_multi_async
+               parsec_cuda_memcpy_async
+               cudaMemcpyAsync
+               0x7efce53a3cb1
+               0x7efce53d3c88
+               cuMemcpyDtoHAsync_v2
+               0x7efcdfaf0fa9
+               0x7efcdf9482d3
+               0x7efcdf947919
+               0x7efcdf94712b
+               0x7efce0727270
+               0x7efcdfb962b4
+               |          
+               |--1.21%--0x7efcdfb95b89
+               |          0x7efcdfb8d6cd
+               |          0x7efcdfa40d59
+               |          0x7efcdf999878
+               |          
+                --0.36%--0x7efcdfb961c6
+                          0x7efcdfb8d6cd
+                          0x7efcdfa40d59
+                          0x7efcdf999878
+
+     1.54%  [.] parsec_device_kernel_scheduler                                 -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+
+     1.27%  [.] 0x000000000045eb68                                             -      -            
+            |          
+             --0.88%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --0.66%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  0x7efce539fca6

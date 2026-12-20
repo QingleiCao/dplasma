@@ -1,0 +1,40 @@
+    37.29%  libcuda.so.580.65.06   
+            |--17.66%--0x7f4bed817864
+            |          |--14.55%--0x7f4beda13b89
+            |           --3.12%--0x7f4beda141c6
+            |--1.92%--0x7f4beda57b3e
+            |           --1.86%--0x7f4bee592836
+            |                      --1.38%--0x7f4beda00bdf
+            |                                 --1.18%--parsec_device_kernel_scheduler
+            |                                            --1.13%--__parsec_context_wait
+            |--1.75%--0x7f4beda528cd
+            |          |--1.22%--0x7f4beda00d7e
+            |          |           --1.06%--0x7f4bed8774ef
+            |          |                      --0.65%--parsec_device_kernel_scheduler
+            |           --0.53%--0x7f4bee592981
+            |--1.11%--0x7f4beda57ad0
+            |           --1.06%--0x7f4bee592836
+            |                      --0.62%--0x7f4beda00bdf
+            |                                 --0.57%--parsec_device_kernel_scheduler
+            |                                            --0.52%--__parsec_context_wait
+            |--1.03%--0x7f4beda57b68
+            |           --0.60%--0x7f4beda00bdf
+            |--0.71%--0x7f4bed817878
+            |           --0.54%--0x7f4beda13b89
+             --0.64%--0x7f4beda57b0b
+    30.42%  testing_dpotrf_dtd_pin 
+            |--13.44%--parsec_hbbuffer_pop_best
+            |          |--12.79%--__parsec_context_wait
+            |           --0.60%--parsec_execute_and_come_back
+            |--5.80%--sched_lfq_select
+            |           --5.58%--__parsec_context_wait
+            |--2.18%--parsec_mca_sched_push_in_system_queue_wrapper
+            |           --2.04%--__parsec_context_wait
+            |--1.54%--__parsec_task_progress
+            |--1.52%--parsec_device_kernel_scheduler
+            |           --1.46%--__parsec_context_wait
+            |--1.11%--data_lookup_of_dtd_task
+            |           --1.07%--__parsec_context_wait
+             --0.99%--parsec_device_closest_copy
+                        --0.82%--__parsec_context_wait
+    16.87%  libc.so.6              

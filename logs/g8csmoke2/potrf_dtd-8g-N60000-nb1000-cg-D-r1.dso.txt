@@ -1,0 +1,40 @@
+    37.24%  libcuda.so.580.65.06   
+            |--17.28%--0x7efcdf999864
+            |          |--13.74%--0x7efcdfb95b89
+            |           --3.54%--0x7efcdfb961c6
+            |--2.02%--0x7efcdfbd48cd
+            |          |--1.46%--0x7efcdfb82d7e
+            |          |           --1.07%--parsec_device_kernel_scheduler
+            |           --0.56%--0x7efce0714981
+            |--1.57%--0x7efcdf999878
+            |           --1.21%--0x7efcdfb95b89
+            |--1.27%--0x7efcdfbd9b68
+            |           --1.07%--0x7efcdfb82bdf
+            |                      --0.86%--parsec_device_kernel_scheduler
+            |                                 --0.66%--__parsec_context_wait
+            |--0.82%--0x7efcdfbd9b0b
+            |--0.81%--0x7efcdf999888
+            |--0.78%--0x7efcdfbd9b3e
+            |--0.77%--0x7efcdfbd9ad0
+            |           --0.59%--0x7efce0714c84
+            |--0.63%--0x7efcdf9721f3
+            |--0.59%--0x7efcdfbd9b3c
+             --0.54%--0x7efcdfbd9b64
+    25.67%  testing_dpotrf_dtd_pin 
+            |--10.70%--parsec_hbbuffer_pop_best
+            |--6.70%--sched_lfq_select
+            |           --6.35%--__parsec_context_wait
+            |--2.82%--parsec_mca_sched_push_in_system_queue_wrapper
+            |           --2.54%--__parsec_context_wait
+            |--1.80%--__parsec_task_progress
+            |           --1.60%--__parsec_context_wait
+            |--1.54%--parsec_device_kernel_scheduler
+            |--0.55%--parsec_device_progress_stream_batch
+             --0.54%--data_lookup_of_dtd_task
+    23.75%  [unknown]              
+            |--2.03%--0xffffffffc498bc70
+            |--1.01%--0xffffffffc498bc74
+            |--0.80%--0xffffffff9e2817d6
+            |           --0.58%--0xffffffff9e4e2233
+            |--0.79%--0xffffffffc498bae7
+            |--0.73%--0xffffffff9ed95d65

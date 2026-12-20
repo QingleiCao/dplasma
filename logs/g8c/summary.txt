@@ -1,0 +1,26 @@
+# job 81244 host guyot start 2026-12-20T18:58:52Z cores 64 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+# THP [always] madvise never defrag always defer defer+madvise [madvise] never MemTotal: 2113569700 kB MemFree: 913830540 kB 
+0, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+1, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+2, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+3, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+4, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+5, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+6, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+7, NVIDIA A100-SXM4-80GB, 4, 16, 0 MiB
+# part 1 done 2026-12-20T19:01:13Z
+# part 2 done 2026-12-20T19:07:16Z
+# stat potrf-8g-N100000-nb1000 done 19:14:54
+# stat gemm-8g-N60000-nb1000 done 19:27:00
+# part 3a done 2026-12-20T19:27:00Z
+# stat potrf_dtd-8g-N80000-nb1000 done 19:32:15
+# stat potrf_dtd-4g-N60000-nb1000 done 19:33:17
+# stat potrf_dtd-1g-N30000-nb1000 done 19:33:46
+# stat potrf-4g-N80000-nb1000 done 19:36:14
+# stat gemm-4g-N50000-nb1000 done 19:40:20
+# stat potrf-2g-N80000-nb1000 done 19:42:01
+# stat gemm-2g-N40000-nb1000 done 19:43:48
+# stat potrf-1g-N80000-nb1000 done 19:46:47
+# stat gemm-1g-N30000-nb1000 done 19:48:19
+# part 3 done 2026-12-20T19:48:19Z
+# end 2026-12-20T20:03:52Z

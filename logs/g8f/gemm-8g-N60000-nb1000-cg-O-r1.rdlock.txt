@@ -1,0 +1,260 @@
+    49.40%  [.] pthread_rwlock_rdlock@GLIBC_2.2.5                              -      -            
+            |          
+             --49.04%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                       |--43.70%--parsec_cuda_event_query
+                       |          cudaEventQuery
+                       |          cudaEventQuery
+                       |          0x7fecb8480de0
+                       |          0x7fecb84daea0
+                       |          pthread_rwlock_rdlock@GLIBC_2.2.5
+                       |          
+                       |--4.31%--parsec_device_progress_stream_batch
+                       |          |          
+                       |           --4.17%--parsec_cuda_event_query
+                       |                     cudaEventQuery
+                       |                     cudaEventQuery
+                       |                     0x7fecb8480de0
+                       |                     0x7fecb84daea0
+                       |                     pthread_rwlock_rdlock@GLIBC_2.2.5
+                       |          
+                        --1.03%--parsec_cuda_event_record
+                                  cudaEventRecord
+                                  0x7fecb8480de0
+                                  0x7fecb84daea0
+                                  pthread_rwlock_rdlock@GLIBC_2.2.5
+
+     3.71%  [.] parsec_hbbuffer_pop_best                                       -      -            
+            |          
+            |--3.27%--clone3
+            |          start_thread
+            |          __parsec_thread_init
+            |          __parsec_context_wait
+            |          __parsec_get_next_task
+            |          sched_lfq_select
+            |          parsec_hbbuffer_pop_best
+            |          
+             --0.44%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       main
+                       parsec_context_wait
+                       __parsec_context_wait
+                       __parsec_get_next_task
+                       sched_lfq_select
+                       parsec_hbbuffer_pop_best
+
+     3.19%  [.] parsec_device_kernel_scheduler                                 -      -            
+            |          
+             --3.16%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+
+     1.54%  [.] 0x000000000045eb3e                                             -      -            
+            |
+            ---start_thread
+               |          
+                --1.45%--__parsec_thread_init
+                          __parsec_context_wait
+                          __parsec_task_progress
+                          __parsec_execute
+                          parsec_device_kernel_scheduler
+                          |          
+                           --1.28%--parsec_cuda_event_query
+                                     cudaEventQuery
+                                     cudaEventQuery
+                                     0x7fecb846bca6
+                                     cuEventQuery
+                                     0x7fecb2ba5688
+                                     0x7fecb2ac34ef
+                                     0x7fecb2c4cbdf
+                                     0x7fecb37de836
+                                     0x7fecb2aa051a
+                                     0x7fecb2a618b2
+                                     0x7fecb2ca3b3e
+
+     1.34%  [.] parsec_device_kernel_push                                      -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               parsec_device_progress_stream_batch
+               parsec_device_kernel_push
+
+     1.20%  [.] 0x00000000004598cd                                             -      -            
+            |          
+             --1.06%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --0.95%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  cudaEventQuery
+                                  0x7fecb846bca6
+                                  cuEventQuery
+                                  0x7fecb2ba5688
+                                  0x7fecb2ac34ef
+                                  0x7fecb2c4cd7e
+                                  0x7fecb2aa0686
+                                  0x7fecb2c9ea46
+                                  0x7fecb2c9e8cd
+
+     1.19%  [.] parsec_hash_table_nolock_find_handle                           -      -            
+            |          
+             --1.16%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       |          
+                       |--0.72%--__parsec_execute
+                       |          parsec_device_kernel_scheduler
+                       |          __parsec_complete_execution
+                       |          complete_hook_of_dgemm_NN_gpu_GEMM
+                       |          release_deps_of_dgemm_NN_gpu_GEMM
+                       |          |          
+                       |           --0.51%--iterate_successors_of_dgemm_NN_gpu_GEMM
+                       |                     parsec_release_dep_fct
+                       |                     parsec_release_local_OUT_dependencies
+                       |                     parsec_hash_find_deps
+                       |                     parsec_hash_table_nolock_find_handle
+                       |          
+                        --0.44%--data_lookup_of_dgemm_NN_gpu_GEMM
+                                  |          
+                                   --0.37%--parsec_hash_table_find
+                                             parsec_hash_table_nolock_find
+                                             parsec_hash_table_nolock_find_handle
+
+     1.04%  [.] pthread_mutex_lock@@GLIBC_2.2.5                                -      -            
+            |          
+             --0.54%--0x7fec7b602ff0
+                       0x7fec7c192074
+                       |          
+                        --0.37%--0x7fec7c7783b5
+                                  0x7fec7e768e54
+                                  0x7fec7e70d09f
+                                  0x7fec7e73fa7d
+                                  cuMemsetD8Async
+                                  0x7fecb2be8891
+                                  0x7fecb2a15c73
+                                  0x7fecb2b349f6
+                                  0x7fecb2b34708
+                                  |          
+                                   --0.33%--0x7fecb2b24672
+                                             0x7fecb2cdf9e4
+                                             pthread_mutex_lock@@GLIBC_2.2.5
+
+     1.03%  [.] parsec_device_kernel_pop                                       -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               parsec_device_progress_stream_batch
+               parsec_device_kernel_pop
+
+     0.82%  [.] 0x000000000045eb68                                             -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               |          
+                --0.75%--parsec_cuda_event_query
+                          cudaEventQuery
+                          cudaEventQuery
+                          0x7fecb846bca6
+                          cuEventQuery
+                          0x7fecb2ba5688
+                          0x7fecb2ac34ef
+                          |          
+                           --0.71%--0x7fecb2c4cbdf
+                                     0x7fecb37de836
+                                     0x7fecb2aa051a
+                                     0x7fecb2a618b2
+                                     0x7fecb2ca3b68
+
+     0.80%  [.] parsec_device_dsl_task_t_constructor                           -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               |          
+                --0.56%--parsec_device_kernel_scheduler
+                          parsec_device_progress_stream_batch
+                          |          
+                           --0.49%--parsec_device_kernel_push
+                                     parsec_device_send_transfercomplete_cmd_to_device.constprop.0
+                                     parsec_device_dsl_task_t_constructor
+
+     0.74%  [.] __memset_avx2_unaligned_erms                                   -      -            
+     0.67%  [.] parsec_device_progress_stream_batch                            -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_task_progress
+               __parsec_execute
+               parsec_device_kernel_scheduler
+               parsec_device_progress_stream_batch
+
+     0.67%  [.] _int_free                                                      -      -            
+            |          
+             --0.60%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       |          
+                        --0.49%--__parsec_execute
+                                  parsec_device_kernel_scheduler
+                                  cfree@GLIBC_2.2.5
+                                  _int_free
+
+     0.61%  [.] parsec_hash_table_lock_bucket_handle                           -      -            
+            |          
+             --0.58%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       |          
+                        --0.38%--__parsec_execute
+                                  parsec_device_kernel_scheduler
+                                  __parsec_complete_execution
+                                  complete_hook_of_dgemm_NN_gpu_GEMM
+                                  release_deps_of_dgemm_NN_gpu_GEMM
+
+     0.53%  [.] pthread_rwlock_unlock@@GLIBC_2.34                              -      -            
+            |          
+             --0.46%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          

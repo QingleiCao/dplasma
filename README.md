@@ -1,6 +1,6 @@
 # Technical report for ICLDisco/dplasma#191
 
-**[report-191.pdf](report-191.pdf)**: revision 3, 20 December 2026.
+**[report-191.pdf](report-191.pdf)**: revision 4, 20 December 2026.
 
 | | |
 |---|---|
@@ -22,6 +22,7 @@ The report compares three builds: master, the PaRSEC update (`f08893e3`), and th
   - `build-*.rev`, `build-*.log`, `configure-*.log`: what each build was made from, and its output.
   - `gemm-check-kills.txt`: the full-size `dgemm -x` runs that were stopped (the tester's check recomputes the product on one core); `dgemm` was checked at N=10000 instead.
   - `slow*.csv`, `slow*/`, `slowcpu*`: the three builds side by side (`slow.sh`, `slow2.sh`, `slow3.sh`, `slow4.sh`, `slow5.sh`, `slowcpu.sh`). Arm `O` = master, `N` and `C` = `f08893e3` (one binary, two sets of runs), `S` = `cde754a7`. `slow4` samples the network counters during the run (`netsample.py`); `slow5` runs every rank under `perf` (`perfwrap.sh`; the `perf.data` files are not kept, their symbol tables `*.sym.txt` are).
+  - `g8*.csv`, `g8*/`: one to eight A100s on guyot. `g8`, `g8d` (`g8.sh`, `g8d.sh`): arms `O` = master, `N` = `f08893e3`, `S` = `cde754a7`, `X` = `S` with `device_shift_completion=1`; phase `stat` = timed runs under `perf stat` with an `nvidia-smi` sample every 100 ms (`.stat`, `.smi`), `record` = `perf record` (`.sym.txt`, `.dso.txt`), `check` = `-x`. `g8c`, `g8e`, `g8f` (`g8c.sh`, `g8e.sh`, `g8f.sh`): the shapes build (`g8f`: master and `f08893e3`) with `scripts/proto/cudahook.c` preloaded, which times `cudaHostRegister` and `cudaHostUnregister` (`.hook`) and emulates the candidates; the arms are listed at the top of each script; phase `cg` = `perf record` with call graphs during the kernel (`.sym.txt`, `.incl.txt`, `.callers.txt`). `scripts/proto/testing_dpotrf_dtd_pin.patch` is the change to the generated DTD tester that registers its matrix (`DTD_PIN=1`). Neither tool is part of the pull request. `g8smoke`, `g8csmoke*`: trial runs, among them the rejected registration in pieces. `report/scripts/g8.py` prints every comparison and, with `--tex`, writes `report/gen/numbers_g8.tex` and `report/gen/tab_g8*.tex`.
 - `shape/`: the update against the shapes.
   - `shape/tools/`: `to_shape.py` (the conversion; `--check` lists the cases), `jdfdeps.py` (the JDF dependency parser it uses), `gencmp.py` (comparison of the generated C code of two builds), `cmp_groups.py` (which dependencies of a flow share a datatype).
   - `shape/logs/*.csv`: `cpu` = one node (methane); `ovh`, `ovh2` = small tiles (serotonin); `mn` = two nodes; `gpum` = one A100 (methane); `gpu` = guyot. `before` = `f08893e3`, `after` = `cde754a7`.

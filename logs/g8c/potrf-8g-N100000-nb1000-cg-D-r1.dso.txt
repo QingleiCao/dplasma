@@ -1,0 +1,40 @@
+    49.79%  libc.so.6              
+            |--44.15%--pthread_rwlock_rdlock@GLIBC_2.2.5
+            |           --43.71%--0x7fe82bdd2ea0
+            |                     |--42.59%--cudaEventQuery
+            |                     |          |--37.58%--parsec_device_kernel_scheduler
+            |                     |          |          |--33.70%--__parsec_thread_init
+            |                     |          |           --3.88%--parsec_context_wait
+            |                     |           --5.02%--parsec_device_progress_stream_batch
+            |                     |                      --4.82%--__parsec_thread_init
+            |                      --1.07%--cudaEventRecord
+            |                                 --0.99%--parsec_device_kernel_scheduler
+            |                                            --0.78%--__parsec_thread_init
+            |--1.04%--pthread_mutex_lock@@GLIBC_2.2.5
+            |--0.81%--_int_malloc
+            |--0.80%--__GI___pthread_mutex_unlock_usercnt
+            |           --0.56%--0x7fe8263bb584
+            |--0.65%--_int_free
+            |           --0.57%--parsec_device_kernel_scheduler
+             --0.64%--__memset_avx2_unaligned_erms
+    20.63%  libcuda.so.580.65.06   
+            |--3.60%--0x7fe8265968cd
+            |           --3.36%--0x7fe8263bb4ef
+            |                     |--2.63%--parsec_device_kernel_scheduler
+            |                     |           --2.54%--__parsec_thread_init
+            |                      --0.73%--parsec_device_progress_stream_batch
+            |                                 --0.65%--__parsec_thread_init
+            |--1.57%--0x7fe82659bb3e
+            |           --1.49%--0x7fe8270d6836
+            |                      --1.41%--parsec_device_kernel_scheduler
+            |                                 --1.37%--__parsec_thread_init
+            |--1.33%--0x7fe82659bb68
+            |           --1.04%--parsec_device_kernel_scheduler
+            |                      --0.84%--__parsec_thread_init
+            |--0.67%--0x7fe82659bad0
+            |           --0.63%--parsec_device_kernel_scheduler
+             --0.59%--0x7fe8265442ae
+                        --0.55%--0x7fe826544a3d
+                                   --0.51%--__parsec_thread_init
+    16.06%  testing_dpotrf         
+            |--2.90%--parsec_device_kernel_scheduler

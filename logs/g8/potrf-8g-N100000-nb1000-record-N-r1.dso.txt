@@ -1,0 +1,17 @@
+    36.37%  [unknown]              
+    33.73%  testing_dpotrf         
+    20.81%  libc.so.6              
+     7.67%  libcuda.so.580.65.06   
+     0.78%  libcublasLt.so.12.6.3.3
+     0.33%  libcudart.so.12.6.77   
+     0.18%  libcublas.so.12.6.3.3  
+     0.05%  ld-linux-x86-64.so.2   
+     0.03%  libhwloc.so.15.8.0     
+     0.01%  libmpi.so.40.40.5      
+     0.01%  [vdso]                 
+     0.01%  libcusolver.so.11.7.1.2
+     0.01%  libpciaccess.so.0.11.1 
+     0.01%  libmkl_core.so.2       
+     0.00%  libuct.so.0.0.0        
+     0.00%  libpmix.so.2.13.3      
+     0.00%  libmkl_def.so.2        

@@ -1,0 +1,32 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 8 (16+8)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 20000 x 20000 x 1
+#+++++ MB x NB              : 1000 x 1000
+[1;37;43mW@00000[0m /home/qcao3/dplasma/build-jdf-shape/src-after/src/cuda/lapack_cuda_stage_in.c:78 cudaMemcpyAsync  invalid argument
+[1;37;43mW@00000[0m GPU[8:cuda(7)]: gpu_task->stage_in to device rc=-1 @parsec_device_issue_transfers:5385 for task potrf_dgemm transfer_mask=0x3
+[1;37;43mW@00000[0m /home/qcao3/dplasma/build-jdf-shape/src-after/src/cuda/lapack_cuda_stage_in.c:78 cudaMemcpyAsync  invalid argument
+[1;37;43mW@00000[0m GPU[1:cuda(0)]: gpu_task->stage_in to device rc=-1 @parsec_device_issue_transfers:5385 for task potrf_dgemm transfer_mask=0x5
+[1;37;43mW@00000[0m GPU[8:cuda(7)]: Critical issue related to the GPU discovered. Giving up
+[1;37;41mx@00000[0m Executing task of class potrf_dsyrk failed with parsec_hook_return_t error -5 [36m@__parsec_task_progress_inner:736   (guyot:1929798)[0m
+[1;37;43mW@00000[0m GPU[1:cuda(0)]: Critical issue related to the GPU discovered. Giving up
+[1;37;41mx@00000[0m Executing task of class potrf_dtrsm failed with parsec_hook_return_t error -5 [36m@__parsec_task_progress_inner:736   (guyot:1929798)[0m
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+  Proc: [[65444,0],0]
+  Errorcode: -6
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+  Proc: [[65444,0],0]
+  Errorcode: -6
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------

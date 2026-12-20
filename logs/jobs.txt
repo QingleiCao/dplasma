@@ -3,3 +3,14 @@ slow2=81179 (81175 cancelled by me after phase 1: its sampled phase hung on a se
 slow3=81180 (40 reps per arm, two-node dgemm, after 81179)
 slow4=81181 (sampled with netsample.py, 12 reps per arm, after 81180; the sampler of slow2 shared the ranks' cores: its curves are not used)
 slow5=81182 (perf stat and perf record per rank, after 81180)
+g8smoke=81236
+g8=81237 (guyot 8 A100: O N S X on 1/2/4/8 GPUs; perf stat, GPU sampler, perf record, -x checks)
+g8b=81238 (guyot 8 A100, shapes build: skew 0/100, 32 cores, 2 exec streams; weak-scaled dpotrf; -x)
+g8csmoke=81240
+g8csmoke=81241
+g8csmoke2=81243
+g8c=81244 (guyot 8 A100, shapes build: registration timing, kernel call graphs, candidates U Q T P K H W R, -x)
+g8d=81245 (more runs of dpotrf DTD 1g/8g and dgemm 8g, four arms)
+cancelled my job 81238 (g8b, never started; its sweep is folded into g8e)
+g8e=81247 (guyot 8 A100, shapes build: polling wait 10/30/100 us on 1-8 GPUs; skew, cores, streams on 8; -x)
+g8f=81248 (guyot 8 A100, dgemm N=60000: master and update, each with and without a 10 us wait after a poll, 12 runs; call graphs)

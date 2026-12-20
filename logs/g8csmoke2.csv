@@ -1,0 +1,6 @@
+phase,config,ngpu,rep,pos,arm,time_s,gflops,rc,wall_s,busy_before,correct_lines,bad_lines
+cg,potrf-1g-N60000-nb1000,1,1,1,D,5.55426,12963.341208,0,11.0,0.000,0,0
+cg,gemm-8g-N40000-nb1000,8,1,1,D,2.01820,63422.857860,0,29.5,0.000,0,0
+cg,potrf_dtd-8g-N60000-nb1000,8,1,1,D,2.45541,29323.760830,0,13.6,0.000,0,0
+check,potrf-8g-N20000-check,8,1,1,D,0.14565,18310.712248,0,14.4,0.000,2,0
+check,potrf-8g-N20000-check,8,1,1,R,0.14644,18211.284709,0,12.1,0.000,2,0

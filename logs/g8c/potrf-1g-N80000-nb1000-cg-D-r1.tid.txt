@@ -1,0 +1,17 @@
+    63.93%  1932643:testing_dpotrf
+     2.45%  1932717:testing_dpotrf
+     2.43%  1932720:testing_dpotrf
+     2.43%  1932718:testing_dpotrf
+     2.41%  1932723:testing_dpotrf
+     2.40%  1932724:testing_dpotrf
+     2.40%  1932721:testing_dpotrf
+     2.39%  1932710:testing_dpotrf
+     2.39%  1932714:testing_dpotrf
+     2.38%  1932722:testing_dpotrf
+     2.38%  1932716:testing_dpotrf
+     2.37%  1932712:testing_dpotrf
+     2.37%  1932711:testing_dpotrf
+     2.37%  1932719:testing_dpotrf
+     2.37%  1932715:testing_dpotrf
+     2.33%  1932713:testing_dpotrf
+     0.20%  1932703:cuda-EvtHandlr

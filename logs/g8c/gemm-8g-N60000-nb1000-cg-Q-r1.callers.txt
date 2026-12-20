@@ -1,0 +1,140 @@
+    30.46%  [.] 0x00000000000006d8                                             -      -            
+            |          
+            |--26.66%--clone3
+            |          start_thread
+            |          __parsec_thread_init
+            |          __parsec_context_wait
+            |          __parsec_task_progress
+            |          __parsec_execute
+            |          parsec_device_kernel_scheduler
+            |          |          
+            |          |--23.78%--parsec_cuda_event_query
+            |          |          cudaEventQuery
+            |          |          clock_gettime@@GLIBC_2.17
+            |          |          0x7ffee65b67f9
+            |          |          0x7ffee65b66d8
+            |          |          
+            |           --2.88%--parsec_device_progress_stream_batch
+            |                     parsec_cuda_event_query
+            |                     cudaEventQuery
+            |                     clock_gettime@@GLIBC_2.17
+            |                     0x7ffee65b67f9
+            |                     0x7ffee65b66d8
+            |          
+             --3.80%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       main
+                       parsec_context_wait
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --3.17%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  clock_gettime@@GLIBC_2.17
+                                  0x7ffee65b67f9
+                                  0x7ffee65b66d8
+
+     9.69%  [.] cudaEventQuery                                                 -      -            
+            |          
+             --8.74%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --7.47%--parsec_cuda_event_query
+                                  cudaEventQuery
+
+     6.19%  [.] pthread_rwlock_rdlock@GLIBC_2.2.5                              -      -            
+            |          
+             --5.13%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --4.47%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  cudaEventQuery
+                                  0x7f53f41e0de0
+                                  0x7f53f423aea0
+                                  pthread_rwlock_rdlock@GLIBC_2.2.5
+
+     3.61%  [.] parsec_hbbuffer_pop_best                                       -      -            
+            |
+            ---start_thread
+               __parsec_thread_init
+               __parsec_context_wait
+               __parsec_get_next_task
+               sched_lfq_select
+               parsec_hbbuffer_pop_best
+
+     2.35%  [.] clock_gettime@plt                                              -      -            
+            |          
+             --2.10%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --2.00%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  clock_gettime@plt
+
+     2.17%  [.] parsec_device_kernel_scheduler                                 -      -            
+            |          
+             --2.03%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+
+     2.14%  [.] 0x00000000004598cd                                             -      -            
+            |          
+             --1.83%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --1.76%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  cudaEventQuery
+                                  0x7f53f41cbca6
+                                  cuEventQuery
+                                  0x7f53ee905688
+                                  0x7f53ee8234ef
+                                  0x7f53ee9acd7e
+                                  0x7f53ee800686
+                                  0x7f53ee9fea46
+                                  0x7f53ee9fe8cd
+
+     2.07%  [.] clock_gettime@@GLIBC_2.17                                      -      -            
+            |          
+             --1.83%--clone3
+                       start_thread
+                       __parsec_thread_init
+                       __parsec_context_wait
+                       __parsec_task_progress
+                       __parsec_execute
+                       parsec_device_kernel_scheduler
+                       |          
+                        --1.51%--parsec_cuda_event_query
+                                  cudaEventQuery
+                                  clock_gettime@@GLIBC_2.17
+
+
+

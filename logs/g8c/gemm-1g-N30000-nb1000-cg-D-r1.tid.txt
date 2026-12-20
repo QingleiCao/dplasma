@@ -1,0 +1,17 @@
+    50.19%  1941439:testing_dgemm 
+     3.36%  1941437:testing_dgemm 
+     3.36%  1941432:testing_dgemm 
+     3.36%  1941440:testing_dgemm 
+     3.36%  1941443:testing_dgemm 
+     3.32%  1941430:testing_dgemm 
+     3.32%  1941363:testing_dgemm 
+     3.29%  1941434:testing_dgemm 
+     3.28%  1941436:testing_dgemm 
+     3.28%  1941438:testing_dgemm 
+     3.27%  1941441:testing_dgemm 
+     3.26%  1941442:testing_dgemm 
+     3.25%  1941431:testing_dgemm 
+     3.24%  1941429:testing_dgemm 
+     3.23%  1941433:testing_dgemm 
+     3.23%  1941435:testing_dgemm 
+     0.40%  1941422:cuda-EvtHandlr

@@ -645,7 +645,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip59
 ) (gen/numbers_auto.tex)
-(gen/shape_numbers.tex) (gen/numbers_three.tex) (numbers.tex) (report.aux
+(gen/shape_numbers.tex) (gen/numbers_three.tex) (gen/numbers_g8.tex)
+(numbers.tex) (report.aux
 
 LaTeX Warning: Label `tab:perf' multiply defined.
 
@@ -774,80 +775,75 @@ LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
 (Font)              scaled to size 10.40245pt on input line 45.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.95116pt on input line 64.
+(Font)              scaled to size 10.95116pt on input line 65.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.10385pt on input line 64.
+(Font)              scaled to size 8.10385pt on input line 65.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.02315pt on input line 64.
+(Font)              scaled to size 6.02315pt on input line 65.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.94882pt on input line 64.
+(Font)              scaled to size 10.94882pt on input line 65.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.10213pt on input line 64.
+(Font)              scaled to size 8.10213pt on input line 65.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.02185pt on input line 64.
+(Font)              scaled to size 6.02185pt on input line 65.
  [1
 
 ]
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
-(Font)              scaled to size 8.54997pt on input line 96.
+(Font)              scaled to size 8.54997pt on input line 97.
  [2] [3]
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/b/n' will be
-(Font)              scaled to size 10.40245pt on input line 149.
+(Font)              scaled to size 10.40245pt on input line 150.
  [4]
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00096pt on input line 174.
+(Font)              scaled to size 9.00096pt on input line 175.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 174.
+(Font)              scaled to size 8.99904pt on input line 175.
  (gen/tab_three.tex) [5]
-Underfull \hbox (badness 1189) in paragraph at lines 206--206
-[]|\TU/texgyretermes(0)/m/n/10 the new receive rule cannot size a derived
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 []|\TU/texgyrecursor(0)/m/n/10 cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DDPLA
 SMA_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 \TU/texgyrecursor(0)/m/n/10 PRECISIONS="s;d" -DBUILD_SHARED_LIBS=OFF -DDPLASMA_
 FORCE_INTERNAL_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 \TU/texgyrecursor(0)/m/n/10 PARSEC=ON -DDPLASMA_GPU_WITH_CUDA=ON -DPARSEC_GPU_W
 ITH_CUDA=ON
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 \TU/texgyrecursor(0)/m/n/10 -DDPLASMA_GPU_WITH_HIP=OFF -DPARSEC_GPU_WITH_HIP=OF
 F -DPARSEC_GPU_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 \TU/texgyrecursor(0)/m/n/10 WITH_LEVEL_ZERO=OFF -DCMAKE_CUDA_ARCHITECTURES="70;
 80;90"\TU/texgyretermes(0)/m/n/10 ; Debug:
  []
 
 
-Underfull \hbox (badness 1769) in paragraph at lines 225--225
+Underfull \hbox (badness 1769) in paragraph at lines 231--231
 \TU/texgyretermes(0)/m/n/10 the same with \TU/texgyrecursor(0)/m/n/10 -DCMAKE_B
 UILD_TYPE=Debug\TU/texgyretermes(0)/m/n/10 ; four precisions: \TU/texgyrecursor
 (0)/m/n/10 "s;d;c;z"\TU/texgyretermes(0)/m/n/10 . Script:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+Underfull \hbox (badness 10000) in paragraph at lines 231--231
 \TU/texgyrecursor(0)/m/n/10 dpotrf -c 16 -g 1 -N 40000 -t 1000 -- --mca device_
 show_statistics
  []
 
 [6]
-Overfull \hbox (1.85403pt too wide) in paragraph at lines 238--238
+Overfull \hbox (1.85403pt too wide) in paragraph at lines 244--244
 []|\TU/texgyretermes(0)/m/n/10 Communication|  
  []
 
@@ -859,11 +855,13 @@ File: figs/fig_change.pdf Graphic file (type pdf)
 File: figs/fig_change_shape.pdf Graphic file (type pdf)
 <use figs/fig_change_shape.pdf>
  [9] (gen/tab_perf.tex) [10]
-(gen/shape_tab_perf.tex) [11] [12] [13] (report.aux)
+(gen/shape_tab_perf.tex) [11] (gpus.tex [12] (gen/tab_g8.tex) [13]
+(gen/tab_g8time.tex) (gen/tab_g8cg.tex) [14] (gen/tab_g8poll.tex)
+(gen/tab_g8cand.tex) [15] [16]) [17] (report.aux)
 
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 5CD3852DEF8EA1F05E2B8B49F2C9D94D;1599.
+(rerunfilecheck)             Checksum: 75A8A297AB022806915510B998E77067;1936.
  )
-Output written on report.xdv (13 pages, 393372 bytes).
+Output written on report.xdv (17 pages, 561276 bytes).

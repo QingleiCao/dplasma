@@ -1,0 +1,40 @@
+    39.15%  libcuda.so.580.65.06   
+            |--7.61%--0x7f6320fd9b3e
+            |           --7.41%--parsec_device_kernel_scheduler
+            |--2.06%--0x7f6320fd9ad0
+            |           --1.85%--0x7f6321b14836
+            |--1.85%--0x7f6320fd9b68
+            |           --1.65%--parsec_device_kernel_scheduler
+            |--1.85%--0x7f6320fd9afb
+            |--1.64%--0x7f6320fd9b0b
+            |--1.44%--0x7f6320fd9b04
+            |--1.22%--0x7f6320fd9b3c
+            |--1.02%--0x7f6320fd9ad1
+            |--0.82%--0x7f6320f82178
+            |--0.82%--0x7f6320dd6533
+            |--0.82%--0x7f6320fd9aff
+            |--0.82%--0x7f6320d978a2
+            |--0.62%--0x7f6320e6f913
+            |--0.62%--0x7f6320edb66f
+            |--0.62%--0x7f6320f822ae
+             --0.62%--0x7f6320fd9c07
+    30.34%  [unknown]              
+            |--2.11%--0xffffffff9e2817d6
+            |           --1.98%--0xffffffff9e209fa4
+            |--2.10%--0xffffffff9f201b00
+            |--1.86%--0xffffffff9e281656
+            |          |--1.29%--0xffffffff9e209f58
+            |           --0.56%--0xffffffff9e20c37a
+            |--1.42%--0xffffffff9e355325
+            |          |--0.80%--0xffffffff9e357c91
+            |           --0.62%--0xffffffff9e35572d
+            |--0.97%--0xffffffff9e3445bc
+             --0.70%--0xffffffff9ed95d05
+                        --0.51%--0xffffffff9ee0c405
+    19.19%  testing_dpotrf         
+            |--7.27%--parsec_hbbuffer_pop_best
+            |--5.48%--parsec_device_kernel_scheduler
+            |           --5.34%--parsec_context_wait
+            |--2.26%--parsec_device_progress_stream_batch
+            |--1.00%--sched_lfq_select
+            |--0.82%--parsec_cuda_event_query

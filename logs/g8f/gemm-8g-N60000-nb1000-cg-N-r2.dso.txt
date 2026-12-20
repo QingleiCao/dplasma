@@ -1,0 +1,40 @@
+    54.22%  libc.so.6              
+            |--48.08%--pthread_rwlock_rdlock@GLIBC_2.2.5
+            |           --47.60%--0x7f9b0a9baea0
+            |                     |--46.75%--cudaEventQuery
+            |                     |          |--41.10%--parsec_device_kernel_scheduler
+            |                     |           --5.65%--parsec_device_progress_stream_batch
+            |                      --0.75%--cudaEventRecord
+            |                                 --0.64%--parsec_device_kernel_scheduler
+            |--1.34%--pthread_mutex_lock@@GLIBC_2.2.5
+            |--0.83%--_int_free
+            |           --0.53%--parsec_device_kernel_scheduler
+            |--0.71%--cfree@GLIBC_2.2.5
+             --0.60%--__memset_avx2_unaligned_erms
+    17.62%  libcuda.so.580.65.06   
+            |--2.09%--0x7f9b0517e8cd
+            |           --2.06%--0x7f9b04fa34ef
+            |                      --1.98%--parsec_device_kernel_scheduler
+            |--1.70%--0x7f9b05183b3e
+            |           --1.63%--0x7f9b05cbe836
+            |                      --1.42%--parsec_device_kernel_scheduler
+            |--1.35%--0x7f9b05183b68
+            |           --1.28%--0x7f9b05cbe836
+            |                      --1.14%--parsec_device_kernel_scheduler
+            |--0.64%--0x7f9b0512c2ae
+             --0.53%--0x7f9b05183b0b
+    16.59%  testing_dgemm          
+            |--3.29%--parsec_hbbuffer_pop_best
+            |           --2.99%--__parsec_thread_init
+            |--2.21%--parsec_device_kernel_scheduler
+            |--1.09%--parsec_hash_table_nolock_find_handle
+            |--0.96%--parsec_device_kernel_pop
+            |--0.86%--parsec_device_progress_stream_batch
+            |--0.85%--parsec_hash_table_lock_bucket_handle
+            |--0.85%--parsec_device_kernel_push
+            |--0.68%--parsec_device_send_transfercomplete_cmd_to_device.constprop.0
+            |--0.60%--parsec_device_dsl_task_t_constructor
+             --0.54%--parsec_hbbuffer_push_all
+     8.38%  [unknown]              
+     1.24%  libcudart.so.12.6.77   
+     1.06%  libcublasLt.so.12.6.3.3

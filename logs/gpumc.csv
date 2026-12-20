@@ -1,0 +1,11 @@
+stage,config,version,rep,time_s,gflops,rc,wall_s,busy_before,correct_lines,bad_lines,first_error
+gpu1,potrf-1g-N40000-nb1000,before,check,2.91128,7328.102133,0,16.9,0.001,2,0,
+gpu1,potrf-1g-N40000-nb1000,after,check,3.09466,6893.850570,0,17.8,0.004,2,0,
+gpu1,gemm-1g-N30000-nb1000,before,check,...,7759.109224,137,779.5,0.001,1,0,
+gpu1,gemm-1g-N30000-nb1000,after,check,...,8984.439133,137,14.1,0.013,0,0,
+gpu1,geqrf-1g-N20000-nb500,before,check,,,250,0.9,0.012,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,after,check,,,250,0.5,0.003,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,potrf_dtd-1g-N30000-nb1000,before,check,2.04849,4393.709867,0,8.8,0.003,2,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,after,check,2.05494,4379.915557,0,8.8,0.003,2,0,
+gpu1,potrf-1g-lowmem-N40000,before,check,11.29787,1888.332016,0,60.8,0.006,2,0,
+gpu1,potrf-1g-lowmem-N40000,after,check,10.32771,2065.717533,0,59.8,0.006,2,0,

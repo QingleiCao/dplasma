@@ -1,0 +1,6 @@
+# job 81090 host methane start 2026-12-20T04:01:29Z physical cores in cpuset: 32 (1-16,18-33,37-52,54-69) load 1.98 6.30 5.51
+bind before: 
+bind after: 
+ctest cpu before rc=0 | 100% tests passed, 0 tests failed out of 618 | Total Test time (real) = 401.47 sec | 04:08:19
+ctest cpu after rc=0 | 100% tests passed, 0 tests failed out of 675 | Total Test time (real) = 416.61 sec | 04:15:16
+# end 2026-12-20T05:12:00Z load 10.36 7.19 9.38

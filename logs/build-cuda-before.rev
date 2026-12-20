@@ -1,0 +1,6 @@
+src 6ed3519e075cc1ae024891e71280eac60df6037d
+src-diff 
+parsec 301bae279c48e245dcb5dbefa67ced2545ffa956
+parsec-diff 
+type Release host methane 2026-12-20T03:54:21Z
+build cuda-before OK at 03:56:22: 182 testing binaries, warnings: 938

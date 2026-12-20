@@ -1,0 +1,1 @@
+[****] TIME(s)      5.83261 : dgemm	PxQxg=   2 2   0 NB=  320 N=   10000 :     342.899629 gflops - ENQ&PROG&DEST      5.83373 :     342.833913 gflops - ENQ      0.00011 - DEST      0.00101

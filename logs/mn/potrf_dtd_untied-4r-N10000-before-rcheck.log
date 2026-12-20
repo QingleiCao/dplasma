@@ -1,0 +1,13 @@
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#!!!!! This test does not have GPU support. GPU disabled.
+#+++++ cores detected       : 4
+#+++++ nodes x cores + gpu  : 4 x 4 + 0 (16+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 2 x 2 (4/4)
+#+++++ M x N x K|NRHS       : 10000 x 10000 x 1
+#+++++ MB x NB              : 320 x 320
+[****] TIME(s)      3.12557 : 	PxQ=   2 2   NB=  320 N=   10000 :     106.663142 gflops
+-- Factorization is CORRECT ! 
+-- Solution is CORRECT ! 

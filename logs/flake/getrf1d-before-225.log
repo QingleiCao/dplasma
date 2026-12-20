@@ -1,0 +1,55 @@
+[1;37;43mW@00002[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00001[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00003[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+[1;37;43mW@00000[0m /!\ PERFORMANCE MIGHT BE REDUCED /!\: Multiple PaRSEC processes on the same node may share the same physical core(s);
+	This is often unintentional, and will perform poorly.
+	Note that in managed environments (e.g., ALPS, jsrun), the launcher may set `cgroups`
+	and hide the real binding from PaRSEC; if you verified that the binding is correct,
+	this message can be silenced using the MCA argument `runtime_warn_slow_binding`.
+#+++++ cores detected       : 14
+#+++++ nodes x cores + gpu  : 4 x 14 + 0 (56+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 4 (4/4)
+#+++++ M x N x K|NRHS       : 378 x 378 x 1
+#+++++ LDA , LDB            : 378 , 378
+#+++++ MB x NB , IB         : 19 x 19 , 40
+[   0] TIME(s)      0.00740 : PaRSEC initialized
+[   3] TIME(s)      0.00748 : PaRSEC initialized
+[   1] TIME(s)      0.03151 : PaRSEC initialized
+[   2] TIME(s)      0.03151 : PaRSEC initialized
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Generate matrices ... Done
++++ Computing getrf ... [****] TIME(s)      0.03901 : dgetrf_1d	PxQxg=   1 4   0 NB=   19 N=     378 :       0.921180 gflops - ENQ&PROG&DEST      0.09500 :       0.378266 gflops - ENQ      0.02799 - DEST      0.02800
+<DartMeasurement name="performance" type="numeric/double"
+                 encoding="none" compression="none">
+0.92118
+</DartMeasurement>
+Done.
++++ Computing getrf ... Done.
++++ Computing getrf ... Done.
++++ Computing getrf ... Done.
+============
+Checking the Residual of the solution 
+-- ||A||_oo = 1.025373e+02, ||X||_oo = 1.379003e+00, ||B||_oo= 5.000000e-01, ||A X - B||_oo = 6.398641e-01
+-- ||Ax-B||_oo/((||A||_oo||x||_oo+||B||_oo).N.eps) = 1.074499e+11 
+-- Solution is suspicious ! 
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-serotonin-1580347@1,3] Exit code:    1
+--------------------------------------------------------------------------

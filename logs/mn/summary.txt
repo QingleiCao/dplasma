@@ -1,0 +1,10 @@
+# job 81092 nodes a00,caffeine start 2026-12-20T04:02:59Z tcp net 10.0.0.0/24
+[a00:86025] Rank 0 bound to package[0][core:0-3]
+[a00:86025] Rank 1 bound to package[0][core:4-7]
+a00
+a00
+[caffeine:785258] Rank 2 bound to package[0][core:0-3]
+[caffeine:785258] Rank 3 bound to package[0][core:4-7]
+caffeine
+caffeine
+# end 2026-12-20T04:32:20Z

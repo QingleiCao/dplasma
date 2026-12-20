@@ -1,0 +1,61 @@
+stage,config,version,rep,time_s,gflops,rc,wall_s,busy_before,correct_lines,bad_lines,first_error
+gpu1,potrf-1g-N40000-nb1000,before,1,2.86527,7445.770061,0,4.5,0.001,0,0,
+gpu1,potrf-1g-N40000-nb1000,after,1,2.86336,7450.724434,0,4.5,0.006,0,0,
+gpu1,potrf-1g-N40000-nb1000,after,2,2.86528,7445.738420,0,4.4,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,before,2,2.86584,7444.284500,0,4.5,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,before,3,2.87194,7428.472106,0,4.5,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,after,3,2.87529,7419.826822,0,4.4,0.009,0,0,
+gpu1,potrf-1g-N40000-nb1000,after,4,2.87378,7423.719124,0,4.4,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,before,4,2.86635,7442.952395,0,4.4,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,before,5,2.87642,7416.904629,0,4.5,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,after,5,2.88568,7393.096434,0,4.4,0.007,0,0,
+gpu1,potrf-1g-N40000-nb1000,before,check,2.87510,7420.320576,0,4.4,0.007,0,0,testing_dpotrf: Error: unknown option "-x"
+gpu1,potrf-1g-N40000-nb1000,after,check,2.88059,7406.165365,0,4.4,0.007,0,0,testing_dpotrf: Error: unknown option "-x"
+gpu1,gemm-1g-N30000-nb1000,before,1,6.08136,8879.596506,0,10.7,0.008,0,0,
+gpu1,gemm-1g-N30000-nb1000,after,1,6.01701,8974.554221,0,10.3,0.004,0,0,
+gpu1,gemm-1g-N30000-nb1000,after,2,6.09061,8866.103362,0,12.2,0.007,0,0,
+gpu1,gemm-1g-N30000-nb1000,before,2,6.09957,8853.087773,0,10.3,0.007,0,0,
+gpu1,gemm-1g-N30000-nb1000,before,3,6.07938,8882.487423,0,10.1,0.001,0,0,
+gpu1,gemm-1g-N30000-nb1000,after,3,6.12215,8820.430039,0,10.1,0.002,0,0,
+gpu1,gemm-1g-N30000-nb1000,after,4,6.07500,8888.894314,0,10.1,0.002,0,0,
+gpu1,gemm-1g-N30000-nb1000,before,4,6.15622,8771.618546,0,10.5,0.002,0,0,
+gpu1,gemm-1g-N30000-nb1000,before,5,6.07003,8896.159828,0,10.5,0.002,0,0,
+gpu1,gemm-1g-N30000-nb1000,after,5,6.11213,8834.891430,0,10.2,0.006,0,0,
+gpu1,gemm-1g-N30000-nb1000,before,check,6.15179,8777.939763,0,10.2,0.004,0,0,testing_dgemm: Error: unknown option "-x"
+gpu1,gemm-1g-N30000-nb1000,after,check,6.32849,8532.842146,0,10.4,0.002,0,0,testing_dgemm: Error: unknown option "-x"
+gpu1,geqrf-1g-N20000-nb500,before,1,,,250,0.5,0.061,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,after,1,,,250,0.5,0.002,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,after,2,,,250,0.5,0.002,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,before,2,,,250,0.5,0.002,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,before,3,,,250,0.5,0.003,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,after,3,,,250,0.5,0.001,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,after,4,,,250,0.5,0.002,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,before,4,,,250,0.5,0.001,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,before,5,,,250,0.5,0.002,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,after,5,,,250,0.5,0.002,0,0,MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+gpu1,geqrf-1g-N20000-nb500,before,check,,,250,0.5,0.002,0,0,testing_dgeqrf: Error: unknown option "-x"
+gpu1,geqrf-1g-N20000-nb500,after,check,,,250,0.5,0.002,0,0,testing_dgeqrf: Error: unknown option "-x"
+gpu1,potrf_dtd-1g-N30000-nb1000,before,1,1.86124,4835.736392,0,2.8,0.002,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,after,1,1.89019,4761.656140,0,2.8,0.002,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,after,2,1.88194,4782.532135,0,2.8,0.002,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,before,2,2.05877,4371.763856,0,2.9,0.004,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,before,3,2.06435,4359.942231,0,2.9,0.001,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,after,3,2.11319,4259.181067,0,3.0,0.002,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,after,4,2.06407,4360.543490,0,3.0,0.002,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,before,4,1.89227,4756.419993,0,2.8,0.001,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,before,5,1.88045,4786.323427,0,2.8,0.001,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,after,5,1.89583,4747.490524,0,2.8,0.001,0,0,
+gpu1,potrf_dtd-1g-N30000-nb1000,before,check,1.92367,4678.801109,0,2.8,0.001,0,0,testing_dpotrf_dtd: Error: unknown option "-x"
+gpu1,potrf_dtd-1g-N30000-nb1000,after,check,1.95149,4612.093890,0,2.9,0.004,0,0,testing_dpotrf_dtd: Error: unknown option "-x"
+gpu1,potrf-1g-lowmem-N40000,before,1,11.84386,1801.281825,0,13.3,0.003,0,0,
+gpu1,potrf-1g-lowmem-N40000,after,1,12.63625,1688.327323,0,14.2,0.003,0,0,
+gpu1,potrf-1g-lowmem-N40000,after,2,11.42106,1867.964279,0,12.9,0.002,0,0,
+gpu1,potrf-1g-lowmem-N40000,before,2,11.31327,1885.761316,0,12.9,0.003,0,0,
+gpu1,potrf-1g-lowmem-N40000,before,3,11.89432,1793.640079,0,13.4,0.066,0,0,
+gpu1,potrf-1g-lowmem-N40000,after,3,11.95175,1785.022083,0,13.5,0.003,0,0,
+gpu1,potrf-1g-lowmem-N40000,after,4,10.24162,2083.081395,0,11.8,0.002,0,0,
+gpu1,potrf-1g-lowmem-N40000,before,4,11.47478,1859.219288,0,13.0,0.003,0,0,
+gpu1,potrf-1g-lowmem-N40000,before,5,11.70692,1822.351912,0,13.3,0.002,0,0,
+gpu1,potrf-1g-lowmem-N40000,after,5,11.89324,1793.803185,0,13.4,0.002,0,0,
+gpu1,potrf-1g-lowmem-N40000,before,check,12.11927,1760.348115,0,13.6,0.002,0,0,testing_dpotrf: Error: unknown option "-x"
+gpu1,potrf-1g-lowmem-N40000,after,check,10.52055,2027.853867,0,12.1,0.001,0,0,testing_dpotrf: Error: unknown option "-x"

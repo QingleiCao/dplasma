@@ -1,0 +1,34 @@
+#+++++ cores detected       : 32
+#+++++ nodes x cores + gpu  : 1 x 32 + 0 (32+0)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 16000 x 16000 x 16000
+#+++++ MB x NB              : 320 x 320
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Compute ... ... [****] TIME(s)      6.50876 : dgemm	PxQxg=   1 1   0 NB=  320 N=   16000 :    1258.611697 gflops - ENQ&PROG&DEST      6.50933 :    1258.502052 gflops - ENQ      0.00014 - DEST      0.00042
+Done
+ ---- TESTING DGEMM (N, N) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (N, T) -------- 
+Generate matrices ... Done
+Compute ... ... [****] TIME(s)      6.19293 : dgemm	PxQxg=   1 1   0 NB=  320 N=   16000 :    1322.799558 gflops - ENQ&PROG&DEST      6.19395 :    1322.580218 gflops - ENQ      0.00072 - DEST      0.00031
+Done
+ ---- TESTING DGEMM (N, T) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (T, N) -------- 
+Generate matrices ... Done
+Compute ... ... [****] TIME(s)      5.58466 : dgemm	PxQxg=   1 1   0 NB=  320 N=   16000 :    1466.876389 gflops - ENQ&PROG&DEST      5.58526 :    1466.716589 gflops - ENQ      0.00034 - DEST      0.00027
+Done
+ ---- TESTING DGEMM (T, N) ...... PASSED !
+***************************************************
+***************************************************
+ ----- TESTING DGEMM (T, T) -------- 
+Generate matrices ... Done
+Compute ... ... [****] TIME(s)      5.79861 : dgemm	PxQxg=   1 1   0 NB=  320 N=   16000 :    1412.752987 gflops - ENQ&PROG&DEST      5.79944 :    1412.549941 gflops - ENQ      0.00044 - DEST      0.00039
+Done
+ ---- TESTING DGEMM (T, T) ...... PASSED !
+***************************************************

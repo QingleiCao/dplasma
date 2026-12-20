@@ -2,9 +2,9 @@
 %% which scripts/make_report.py writes from the logs.
 \newcommand{\PRnum}{191}
 \newcommand{\ReportDate}{20 December 2026}
-\newcommand{\ReportRev}{1}
+\newcommand{\ReportRev}{2}
 \newcommand{\Branch}{update-parsec-505a6312}
 \newcommand{\ReportLocation}{branch \code{pr\PRnum-report} of \code{QingleiCao/\allowbreak dplasma}: \code{logs/} (every log and the CSV files of the timed runs), \code{scripts/} (the job scripts and \code{common.sh}), \code{report/} (these sources, \code{analyze.py} and \code{scripts/make\_report.py}, which writes every number, table and the figure from the logs).}
-\newcommand{\PerfRepsText}{Five (one node, one GPU) or ten (two nodes)}
-\newcommand{\CheckNote}{. Two corrections to the GPU checks: the one-GPU checks on methane were rerun in job \GpumcJob, because the first job passed \code{-x} where the tester ignores it; and the \code{-x} check of \code{dgemm} recomputes the product on one core, which cannot finish at $N\ge30000$ within a run's time limit, so those runs were stopped and \code{dgemm} was checked with GPUs at $N{=}10000$ instead (Table~\ref{tab:perf})}
-\newcommand{\AbortNote}{\textbf{Runs that finish on neither build.} \AbortList: \code{parsec\_device\_pop\_workspace: user requested more than 2 GPU workspaces}, issue \#110 (Section~\ref{sec:limits}).}
+\newcommand{\PerfRepsText}{Five (one node, one GPU), three (two and four GPUs) or ten (two nodes)}
+\newcommand{\CheckNote}{. Two corrections to the GPU checks: the one-GPU checks on methane were rerun in job \GpumcJob, because the first job passed \code{-x} where the tester ignores it; and the \code{-x} check of \code{dgemm} recomputes the product on one core, which cannot finish at $N\ge30000$ within a run's time limit, so those runs were stopped and \code{dgemm} was checked with one GPU at $N{=}10000$ instead (methane)\ifguyot{. On four GPUs, \code{dpotrf} (PTG and DTD) was checked at $N{=}40000$ rather than at the timed sizes, to keep the job short}{}}
+\newcommand{\AbortNote}{\textbf{Runs that finish on neither build.} \code{dgeqrf} with GPUs (one A100 on methane\ifguyot{; one and four on guyot}{}): \code{parsec\_device\_pop\_workspace: user requested more than 2 GPU workspaces}, issue \#110 (Section~\ref{sec:limits}).}

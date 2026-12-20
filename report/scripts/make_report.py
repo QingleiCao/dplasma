@@ -58,7 +58,7 @@ SRC = os.path.join(T, "src-after", "src")
 jdfs = sorted(glob.glob(os.path.join(SRC, "*.jdf")))
 uses = sum(len(re.findall(r"\b(?:type|layout|count|displ)(?:_remote|_data)?\s*=", open(f).read())) for f in jdfs)
 with_dep = sum(1 for f in jdfs if re.search(r"\b(?:type|layout|count|displ)(?:_remote|_data)?\s*=", open(f).read()))
-m("JdfTotal", len(jdfs)); m("JdfWithDeprecated", with_dep); m("JdfDeprecatedUses", f"{uses:,}".replace(",", "{,}"))
+m("JdfTotal", len(jdfs)); m("JdfWithDeprecated", with_dep)   # (a count of uses by regex also matched global declarations and BODY [type=CUDA]: not reported)
 
 # ---------------------------------------------------------------- suites
 def suite(tag, logname, v):
@@ -106,7 +106,7 @@ for key, arg in (("Cpu", "cpu/ctest-cpu-{v}.LastTest.log"), ("Dbg", "dbg/ctest-c
     if not r: continue
     n, nl, same, diff, pairs = r
     if key != "Dbg": RT[0] += n; RT[1] += nl; RT[2] += len(diff)
-    m(f"Resid{key}Tests", n); m(f"Resid{key}Lines", nl); m(f"Resid{key}Same", same); m(f"Resid{key}Diff", ", ".join(tex(t) for t in diff) if diff else "none")
+    m(f"Resid{key}Tests", n); m(f"Resid{key}Lines", f"{nl:,}".replace(",", "{,}")); m(f"Resid{key}Same", same); m(f"Resid{key}Diff", ", ".join(tex(t) for t in diff) if diff else "none")
 
 m("ResidTotalTests", RT[0]); m("ResidTotalLines", f"{RT[1]:,}".replace(",", "{,}")); assert RT[2] == 0, "a Release suite prints different residuals: rewrite the summary"
 
@@ -121,6 +121,12 @@ if fl:
 
 # ---------------------------------------------------------------- timings
 allrows = analyze.load(); S = analyze.summarize(allrows)
+TAGOF = {(r["platform"], r["config"]): r["tag"] for r in allrows if r["rep"] == "check"}
+def aborted(d):   # finishes on neither build: every timed run failed, or (no timed run) the check run aborts in PaRSEC with the message of issue #110
+    if d["n_before"] or d["n_after"]: return False
+    if d["fail_before"] and d["fail_after"]: return True
+    logs = [read(TAGOF[d["platform"], d["config"]], f"{d['config']}-{v}-rcheck.log") for v in ("before", "after")]
+    return d["check_before"] == d["check_after"] == "FAIL" and all("parsec_device_pop_workspace" in x for x in logs)
 with open(os.path.join(GEN, "summary.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(S[0].keys())); w.writeheader(); w.writerows(S)
 PLAT = [("methane-cpu", "Cpu", "One node, CPU (methane, 32 cores)"), ("a00+caffeine", "Mn", "Two nodes, 1 GbE (a00 + caffeine, 8 cores each)"),
@@ -156,7 +162,7 @@ for plat, key, title in PLAT:
         if d["platform"] == plat and not (d["n_before"] or d["n_after"]) and d["check_before"] != "-":
             k, kind, par, size = nice(d["config"])
             lab = f"\\code{{{tex(k)}}} {tex(kind)}" + (f", {par}" if par else "") + f", ${size.replace('N=', 'N{=}').replace('nb=', 'nb{=}').replace(', ', ',\\ ')}$"
-            if d["fail_before"] and d["fail_after"]:
+            if aborted(d):
                 lines.append(f"\\quad {lab} & \\multicolumn{{8}}{{c@{{}}}}{{aborts on both builds, issue \\#110}}\\\\")
             else:
                 lines.append(f"\\quad {lab} & \\multicolumn{{6}}{{c}}{{check only}} & {d['check_before']}/{d['check_after']} & 0\\\\")
@@ -171,12 +177,13 @@ done = [d for d in S if d["n_before"] and d["n_after"]]
 m("PerfConfigs", len(done)); m("PerfOutside", sum(1 for d in done if d["verdict"] != "within range"))
 m("PerfRuns", sum(d["n_before"] + d["n_after"] for d in done))
 m("PerfAllMin", pct(min(d['change'] for d in done) * 100)); m("PerfAllMax", pct(max(d['change'] for d in done) * 100))
-aborted = lambda d: not (d["n_before"] or d["n_after"]) and d["fail_before"] and d["fail_after"]   # finishes on neither build
 chk = [(d["check_before"], d["check_after"]) for d in S if not aborted(d)]
 m("CheckRuns", sum(1 for a, b in chk for x in (a, b) if x != "-")); m("CheckFails", sum(1 for a, b in chk for x in (a, b) if x == "FAIL"))
-busy = [r for r in allrows if r["rep"] != "check" and float(r["busy_before"] or 0) > 0.05]
+busy = [r for r in allrows if r["rep"] != "check" and r["rc"] == "0" and r["gflops"] and float(r["busy_before"] or 0) > 0.05]   # timed runs only
 m("DisturbedRuns", len(busy))
 m("CheckPass", int(macros["CheckRuns"]) - int(macros["CheckFails"]))
+m("CheckFullSize", sum(1 for d in done for v in ("before", "after") if d[f"check_{v}"] != "-"))   # -x at the timed size
+m("CheckReduced", int(macros["CheckRuns"]) - int(macros["CheckFullSize"]))                          # -x at a smaller size (check-only rows)
 out = int(macros["PerfOutside"])
 m("PerfInsideText", "every difference is inside the range of the runs of one build" if out == 0 else f"{out} differences are outside the range of the runs of one build")
 m("PerfInsideSentence", "In every configuration the difference is smaller than the range of the runs of one of the two builds." if out == 0 else f"In {out} configurations the difference is larger than the range of the runs of either build (Table~\\ref{{tab:perf}}).")
@@ -194,9 +201,9 @@ def devstats(tag, cfg):
     for f in sorted(glob.glob(os.path.join(LOGS, tag, f"{cfg}-*-r[0-9].log"))):
         h = e = 0.0
         for line in open(f, errors="replace"):
-            if "| cuda(" in line:
+            if "| cuda(" in line:   # c[5] is the column "Transferred H2D", c[9] "Evictions"
                 c = [x.strip() for x in line.split("|")]
-                mm = re.match(r"([\d.]+)\s*(GB|MB|KB|B)", c[4]); h += float(mm.group(1)) * {"GB": 1, "MB": 1e-3, "KB": 1e-6, "B": 1e-9}[mm.group(2)]; e += float(c[9])
+                mm = re.match(r"([\d.]+)\s*(GB|MB|KB|B)", c[5]); h += float(mm.group(1)) * {"GB": 1, "MB": 1e-3, "KB": 1e-6, "B": 1e-9}[mm.group(2)]; e += float(c[9])
         out.append((h, e))
     return out
 for key, tag, cfg, full in (("LowM", "gpum", "potrf-1g-lowmem-N40000", "potrf-1g-N40000-nb1000"), ("LowG", "gpu", "potrf-1g-lowmem-N40000", "potrf-1g-N40000-nb1000"), ("LowGTwo", "gpu", "potrf-2g-lowmem-N60000", "potrf-2g-N60000-nb1000")):
@@ -227,12 +234,13 @@ def figure():
     nrow = max(sum(len(g[2]) + 1.6 for g in c) for c in cols)
     H = 0.62 + 0.165 * nrow; bot = 0.62 / H; top = 1 - 0.04 / H
     fig = plt.figure(figsize=(6.5, H))
-    XPOS = [0.218, 0.728]; W = 0.262
+    import matplotlib.transforms as mt
+    XPOS = [0.212, 0.768]; W = 0.218; XT = [0.004, 0.448]   # axes, and the left edge of each column's label gutter (figure fractions)
     for ci, col in enumerate(cols):
         ax = fig.add_axes([XPOS[ci], bot, W, top - bot])
         y = 0; yt = []; yl = []
         for plat, title, ds in col:
-            ax.text(-LIM + 0.4, y - 0.1, title, fontsize=7.5, fontweight="bold", va="center", ha="left")
+            ax.text(XT[ci], y - 0.1, title, fontsize=7.5, fontweight="bold", va="center", ha="left", transform=mt.blended_transform_factory(fig.transFigure, ax.transData), zorder=6, bbox=dict(fc="white", ec="none", pad=1.2))
             y += 1
             for d in ds:
                 mb = d["med_before"]
@@ -250,14 +258,14 @@ def figure():
                         if c == PR: ax.plot(side * LIM, y, marker="<" if side < 0 else ">", color=PR, ms=3.5, zorder=4, clip_on=False)
                 ax.plot(am, y, "o", color=PR, ms=3.8, mec="white", mew=0.5, zorder=5)
                 k, kind, par, size = nice(d["config"])
-                yt.append(y); yl.append(f"{k} {kind}" + (f", {par}" if par else "") + f"  {size.replace('N=', '').replace(', nb=', ' / ')}")
+                yt.append(y); yl.append(f"{k} {kind}".replace("10% of GPU memory", "10% memory") + (f", {par}" if par else "") + f"  {size.replace('N=', '').replace(', nb=', ' / ')}")
                 y += 1
             y += 0.6
         ax.axvline(0, color="0.25", lw=0.6, zorder=1)
         ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=7); ax.set_ylim(nrow - 0.9, -0.8); ax.set_xlim(-LIM, LIM)
         ax.set_xticks([-15, -10, -5, 0, 5, 10, 15])
         ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
-        ax.set_xlabel("GFlop/s relative to baseline median (%)")
+    fig.text(0.5, 0.33 / H, "GFlop/s of each run relative to the baseline median (%)", ha="center", va="center", fontsize=8)
     h = [plt.Rectangle((0, 0), 1, 1, color=BASE, alpha=0.30, lw=0), plt.Line2D([0], [0], color=PR, marker="o", mec="white", mew=0.5, ms=3.8, lw=1.0)]
     fig.legend(h, ["baseline (PaRSEC 301bae27): min to max of its runs", "updated (PaRSEC 505a6312): median, min to max"], loc="lower center", ncol=2, frameon=False, fontsize=7, bbox_to_anchor=(0.5, 0.0))
     ft.save(fig, os.path.join(FIGS, "fig_change"))

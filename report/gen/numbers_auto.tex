@@ -1,11 +1,13 @@
-\newcommand{\AbortConfigs}{1}
-\newcommand{\AbortList}{\code{geqrf-1g-N20000-nb500} (one A100, methane)}
+\newcommand{\AbortConfigs}{3}
+\newcommand{\AbortList}{\code{geqrf-1g-N20000-nb500} (guyot); \code{geqrf-4g-N20000-check} (guyot); \code{geqrf-1g-N20000-nb500} (one A100, methane)}
 \newcommand{\CheckFails}{0}
-\newcommand{\CheckPass}{46}
-\newcommand{\CheckRuns}{46}
+\newcommand{\CheckFullSize}{56}
+\newcommand{\CheckPass}{62}
+\newcommand{\CheckReduced}{6}
+\newcommand{\CheckRuns}{62}
 \newcommand{\DeprecNotes}{611}
 \newcommand{\DeprecNotesParsec}{7}
-\newcommand{\DisturbedRuns}{5}
+\newcommand{\DisturbedRuns}{4}
 \newcommand{\FlakeAfter}{2 of 1{,}120}
 \newcommand{\FlakeAfterPct}{0.18}
 \newcommand{\FlakeBefore}{4 of 1{,}120}
@@ -16,13 +18,24 @@
 \newcommand{\GuyotJob}{81094}
 \newcommand{\HaveCpu}{1}
 \newcommand{\HaveDbg}{1}
-\newcommand{\HaveGpuG}{0}
+\newcommand{\HaveGpuG}{1}
 \newcommand{\HaveGpuM}{1}
-\newcommand{\HaveGuyot}{0}
+\newcommand{\HaveGuyot}{1}
 \newcommand{\HavePrec}{1}
-\newcommand{\JdfDeprecatedUses}{4{,}460}
 \newcommand{\JdfTotal}{112}
 \newcommand{\JdfWithDeprecated}{112}
+\newcommand{\LowGEMax}{0}
+\newcommand{\LowGEMin}{0}
+\newcommand{\LowGFullE}{0}
+\newcommand{\LowGFullH}{6.1}
+\newcommand{\LowGHMax}{6}
+\newcommand{\LowGHMin}{6}
+\newcommand{\LowGTwoEMax}{1{,}582}
+\newcommand{\LowGTwoEMin}{1{,}582}
+\newcommand{\LowGTwoFullE}{0}
+\newcommand{\LowGTwoFullH}{13.6}
+\newcommand{\LowGTwoHMax}{14}
+\newcommand{\LowGTwoHMin}{14}
 \newcommand{\LowMEMax}{84{,}343}
 \newcommand{\LowMEMin}{17{,}038}
 \newcommand{\LowMFullE}{0}
@@ -37,9 +50,9 @@
 \newcommand{\NewCompilerWarnings}{1}
 \newcommand{\ParsecAfter}{505a6312}
 \newcommand{\ParsecBefore}{301bae27}
-\newcommand{\PerfAllMax}{$+1.7$}
+\newcommand{\PerfAllMax}{$+4.3$}
 \newcommand{\PerfAllMin}{$-3.2$}
-\newcommand{\PerfConfigs}{23}
+\newcommand{\PerfConfigs}{34}
 \newcommand{\PerfCpuCheckFails}{0}
 \newcommand{\PerfCpuChecks}{20}
 \newcommand{\PerfCpuMax}{$+1.2$}
@@ -47,6 +60,13 @@
 \newcommand{\PerfCpuN}{10}
 \newcommand{\PerfCpuOutside}{0}
 \newcommand{\PerfCpuRunFails}{0}
+\newcommand{\PerfGpuGCheckFails}{0}
+\newcommand{\PerfGpuGChecks}{12}
+\newcommand{\PerfGpuGMax}{$+4.3$}
+\newcommand{\PerfGpuGMin}{$-0.7$}
+\newcommand{\PerfGpuGN}{11}
+\newcommand{\PerfGpuGOutside}{0}
+\newcommand{\PerfGpuGRunFails}{0}
 \newcommand{\PerfGpuMCheckFails}{0}
 \newcommand{\PerfGpuMChecks}{6}
 \newcommand{\PerfGpuMMax}{$-0.2$}
@@ -64,7 +84,7 @@
 \newcommand{\PerfMnOutside}{0}
 \newcommand{\PerfMnRunFails}{0}
 \newcommand{\PerfOutside}{0}
-\newcommand{\PerfRuns}{320}
+\newcommand{\PerfRuns}{402}
 \newcommand{\PerfSmallTile}{$-0.2$}
 \newcommand{\ResidCpuDiff}{none}
 \newcommand{\ResidCpuLines}{818}
@@ -74,16 +94,20 @@
 \newcommand{\ResidDbgLines}{818}
 \newcommand{\ResidDbgSame}{127}
 \newcommand{\ResidDbgTests}{128}
+\newcommand{\ResidGpuGDiff}{none}
+\newcommand{\ResidGpuGLines}{576}
+\newcommand{\ResidGpuGSame}{58}
+\newcommand{\ResidGpuGTests}{58}
 \newcommand{\ResidGpuMDiff}{none}
 \newcommand{\ResidGpuMLines}{576}
 \newcommand{\ResidGpuMSame}{58}
 \newcommand{\ResidGpuMTests}{58}
 \newcommand{\ResidPrecDiff}{none}
-\newcommand{\ResidPrecLines}{1928}
+\newcommand{\ResidPrecLines}{1{,}928}
 \newcommand{\ResidPrecSame}{268}
 \newcommand{\ResidPrecTests}{268}
-\newcommand{\ResidTotalLines}{3{,}322}
-\newcommand{\ResidTotalTests}{454}
+\newcommand{\ResidTotalLines}{3{,}898}
+\newcommand{\ResidTotalTests}{512}
 \newcommand{\SrcAfter}{f08893e3}
 \newcommand{\SrcBefore}{6ed3519e}
 \newcommand{\SuiteCpuAfter}{675 of 675}
@@ -102,6 +126,14 @@
 \newcommand{\SuiteDbgBeforeDplasma}{143}
 \newcommand{\SuiteDbgBeforeFailed}{none}
 \newcommand{\SuiteDbgBeforeParsec}{0}
+\newcommand{\SuiteGpuGAfter}{175 of 175}
+\newcommand{\SuiteGpuGAfterDplasma}{59}
+\newcommand{\SuiteGpuGAfterFailed}{none}
+\newcommand{\SuiteGpuGAfterParsec}{116}
+\newcommand{\SuiteGpuGBefore}{166 of 166}
+\newcommand{\SuiteGpuGBeforeDplasma}{59}
+\newcommand{\SuiteGpuGBeforeFailed}{none}
+\newcommand{\SuiteGpuGBeforeParsec}{107}
 \newcommand{\SuiteGpuMAfter}{175 of 175}
 \newcommand{\SuiteGpuMAfterDplasma}{59}
 \newcommand{\SuiteGpuMAfterFailed}{none}

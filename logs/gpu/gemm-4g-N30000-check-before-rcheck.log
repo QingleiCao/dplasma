@@ -1,0 +1,6 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 4 (16+4)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 30000 x 30000 x 30000
+#+++++ MB x NB              : 1000 x 1000

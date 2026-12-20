@@ -780,6 +780,8 @@ Overfull \hbox (1.85403pt too wide) in paragraph at lines 80--80
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
 (Font)              scaled to size 8.54997pt on input line 89.
 (gen/tab_suites.tex) (gen/tab_suites.tex) (gen/tab_suites.tex) [2]
+LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/b/n' will be
+(Font)              scaled to size 10.40245pt on input line 117.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
 (Font)              scaled to size 10.95116pt on input line 117.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
@@ -792,9 +794,10 @@ LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
 (Font)              scaled to size 8.10213pt on input line 117.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
 (Font)              scaled to size 6.02185pt on input line 117.
+ [3]
 File: figs/fig_change.pdf Graphic file (type pdf)
 <use figs/fig_change.pdf>
- [3] [4]
+ [4]
 Underfull \hbox (badness 1019) in paragraph at lines 161--161
 []|\TU/texgyretermes(0)/m/n/10 new, off by default, not part of what the update
 
@@ -829,11 +832,17 @@ LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(2)/m/n' will be
 (Font)              scaled to size 9.00096pt on input line 186.
 LaTeX Font Info:    Font shape `TU/texgyretermes-math.otf(3)/m/n' will be
 (Font)              scaled to size 8.99904pt on input line 186.
- (gen/tab_perf.tex) [6] [7] (report.aux)
+ (gen/tab_perf.tex) [6]
+Underfull \hbox (badness 3271) in paragraph at lines 190--191
+\TU/texgyrecursor(0)/m/n/10.95 parsec_device_pop_workspace: user requested more
+ than 2 GPU workspaces\TU/texgyretermes(0)/m/n/10.95 , issue
+ []
+
+[7] [8] (report.aux)
 
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 0161E0949A11374E1B6FBDD938AA354C;1278.
  )
-Output written on report.xdv (7 pages, 190220 bytes).
+Output written on report.xdv (8 pages, 221768 bytes).

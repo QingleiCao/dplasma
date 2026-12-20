@@ -1,6 +1,6 @@
 # Technical report for ICLDisco/dplasma#191
 
-**[report-191.pdf](report-191.pdf)**: revision 1, 20 December 2026.
+**[report-191.pdf](report-191.pdf)**: revision 2, 20 December 2026.
 
 | | |
 |---|---|

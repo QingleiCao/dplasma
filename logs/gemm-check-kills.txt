@@ -1,2 +1,8 @@
 2026-12-20T05:41:33Z job 81118 killed: cuda-before/tests/testing_dgemm -c 16 -g 1 -M 30000 -N 30000 -K 30000 -t 1000 -x
 2026-12-20T05:41:50Z job 81118 killed: cuda-after/tests/testing_dgemm -c 16 -g 1 -M 30000 -N 30000 -K 30000 -t 1000 -x
+2026-12-20T05:57:35Z job 81094 killed: cuda-before/tests/testing_dgemm -c 16 -g 1 -M 30000 -N 30000 -K 30000 -t 1000 -x
+2026-12-20T05:57:51Z job 81094 killed: cuda-after/tests/testing_dgemm -c 16 -g 1 -M 30000 -N 30000 -K 30000 -t 1000 -x
+2026-12-20T06:05:58Z job 81094 killed: cuda-before/tests/testing_dgemm -c 16 -g 2 -M 40000 -N 40000 -K 40000 -t 1000 -x
+2026-12-20T06:06:13Z job 81094 killed: cuda-after/tests/testing_dgemm -c 16 -g 2 -M 40000 -N 40000 -K 40000 -t 1000 -x
+2026-12-20T06:16:57Z job 81094 killed: cuda-before/tests/testing_dgemm -c 16 -g 4 -M 30000 -N 30000 -K 30000 -t 1000 -x
+2026-12-20T06:17:13Z job 81094 killed: cuda-after/tests/testing_dgemm -c 16 -g 4 -M 30000 -N 30000 -K 30000 -t 1000 -x

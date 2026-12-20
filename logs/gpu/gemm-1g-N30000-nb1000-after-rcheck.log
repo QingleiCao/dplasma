@@ -1,0 +1,10 @@
+#+++++ cores detected       : 16
+#+++++ nodes x cores + gpu  : 1 x 16 + 1 (16+1)
+#+++++ thread mode          : THREAD_SERIALIZED
+#+++++ P x Q                : 1 x 1 (1/1)
+#+++++ M x N x K|NRHS       : 30000 x 30000 x 30000
+#+++++ MB x NB              : 1000 x 1000
+***************************************************
+ ----- TESTING DGEMM (N, N) -------- 
+Generate matrices ... Done
+Compute ... ... [****] TIME(s)      3.73808 : dgemm	PxQxg=   1 1   1 NB= 1000 N=   30000 :   14445.912067 gflops - ENQ&PROG&DEST      6.35146 :    8501.983101 gflops - ENQ      1.95809 - DEST      0.65528

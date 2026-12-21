@@ -1,0 +1,18 @@
+cudahook register wall 1797878269.259 bytes 327680 flags 1 seconds 0.062 rc 0 pieces 1
+cudahook unregister wall 1797878269.474 bytes 327680 seconds 0.002 rc 0
+cudahook register wall 1797878269.476 bytes 327680 flags 1 seconds 0.006 rc 0 pieces 1
+cudahook unregister wall 1797878269.562 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878269.564 bytes 327680 flags 1 seconds 0.004 rc 0 pieces 1
+cudahook unregister wall 1797878269.647 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878269.649 bytes 327680 flags 1 seconds 0.004 rc 0 pieces 1
+cudahook unregister wall 1797878269.732 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878269.734 bytes 327680 flags 1 seconds 0.004 rc 0 pieces 1
+cudahook unregister wall 1797878269.816 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878269.818 bytes 327680 flags 1 seconds 0.004 rc 0 pieces 1
+cudahook unregister wall 1797878269.901 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878269.903 bytes 327680 flags 1 seconds 0.004 rc 0 pieces 1
+cudahook unregister wall 1797878269.985 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878269.986 bytes 327680 flags 1 seconds 0.004 rc 0 pieces 1
+cudahook unregister wall 1797878270.068 bytes 327680 seconds 0.001 rc 0
+cudahook register wall 1797878271.156 bytes 25920000000 flags 1 seconds 7.988 rc 0 pieces 1
+cudahook unregister wall 1797878281.359 bytes 25920000000 seconds 2.302 rc 0

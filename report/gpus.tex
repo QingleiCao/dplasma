@@ -60,7 +60,7 @@ Candidate & kernel & GPUs & $N$ & $n$ & defaults & cand. & (\%) & defaults & can
 \end{tabular}
 \end{table}
 
-\textbf{Candidates.} Each was run on \shp{} against the defaults in the same job (\GcandRuns{} timed runs, \GcandFails{} failed); of the \GcandCheckRuns{} runs with \code{-x} of the candidates, \GcandCheckPass{} pass. None is part of this pull request: they were emulated with the preloaded library and one modified tester, without changing PaRSEC or DPLASMA.
+\textbf{Candidates.} Each was run on \shp{} against the defaults in the same job (\GcandRuns{} timed runs, \GcandFails{} failed); of the \GcandCheckRuns{} runs with \code{-x} of the candidates, \GcandCheckPass{} pass. They were emulated with the preloaded library and one modified tester, without changing PaRSEC or DPLASMA. The third commit of this pull request, added later, does the registration for DTD in the tester (Table~\ref{tab:dtdreg}); the others are not part of it.
 \begin{itemize}
 \item \textbf{No registration (PTG).} Without it the transfers come from pageable memory and the kernel is slower: \GuKernelPotrfEight\,\% for \code{dpotrf} and \GuKernelGemmEight\,\% for \code{dgemm} on eight GPUs, \GuKernelPotrfOne\,\% and \GuKernelGemmOne\,\% on one. End to end the runs are shorter all the same: \GuTotalDPotrfEight{} $\rightarrow$ \GuTotalUPotrfEight\,s and \GuTotalDGemmEight{} $\rightarrow$ \GuTotalUGemmEight\,s on eight GPUs, \GuTotalDPotrfOne{} $\rightarrow$ \GuTotalUPotrfOne\,s and \GuTotalDGemmOne{} $\rightarrow$ \GuTotalUGemmOne\,s on one. Registration pays only when the registered matrix is used for longer than these single kernels.
 \item \textbf{Registrations kept between taskpools.} A run with \code{-x} uses the same matrices in several taskpools, and each registers and unregisters them again: \GkDefaultRegs{} registrations, \GkDefaultRegS\,s and \GkDefaultUnregS\,s, in a \code{dpotrf -x} run at $N{=}40000$ on eight GPUs that lasts \GkDefaultWall\,s. Keeping a matrix registered until it is freed: \GkKeptRegs{} registrations, \GkKeptRegS\,s and \GkKeptUnregS\,s, and the run lasts \GkKeptWall\,s (\GkNoneWall\,s without any registration).
@@ -70,3 +70,15 @@ Candidate & kernel & GPUs & $N$ & $n$ & defaults & cand. & (\%) & defaults & can
 \end{itemize}
 
 \textbf{Limits.} One machine and one driver version; three or four runs per arm for the candidates; the candidates are emulations (a wait inserted around \code{cudaEventQuery}, registration calls skipped or reused), not changes to PaRSEC, so a real change could behave differently. Two further attempts did not work: registering a matrix as eight pieces from eight threads was no faster (1.8 against 2.0\,s for 6.1\,GiB) and broke the transfer of a tile that lies across two pieces. Kernel symbols are not readable on guyot, so the time inside the driver is not broken down.
+
+\textbf{The third commit} (job 81480). \code{\DrSrc} is \shp{} with the DTD tester registering its matrix; it was built with \code{build.sh c191} of \code{dtd/scripts/}, and the numbers below come from \code{fx\_tex.py c191} of \code{report/scripts/}. Arms \code{M} = \mst, \code{S} = \shp{} and \code{F} = \hd{} ran in rotating order, every run with the preloaded library that times the registrations and changes nothing, six runs each (tiles of 500: \shp{} and \hd, four runs each); \DrFails{} of \DrRuns{} timed runs failed. The other DTD numbers of this appendix were measured on \shp, before the commit.
+
+\begin{table}[H]\centering\small
+\caption{With its matrix registered, the DTD tester's timed factorization is \DrChgMin\,\% to \DrChgMax\,\% faster, and on two or more GPUs the run is longer from start to end. \code{dpotrf\_dtd}, guyot, 16 cores. TFlop/s: mean of the timed part; change: \hd{} against \shp, * marks $p\le0.05$ in a permutation test; sd: of a run. Registration: the size registered, and the time to register and to unregister it. Start to end: the timed part plus the registration.}\label{tab:dtdreg}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrr rrr rr rr rr@{}}\toprule
+ & & & & \multicolumn{3}{c}{TFlop/s} & & & \multicolumn{2}{c}{registration} & \multicolumn{2}{c}{start to end (s)}\\\cmidrule(lr){5-7}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+GPUs & $N$ & tile & runs & \mst & \shp & \hd & change (\%) & sd (\%) & GiB & s & \shp & \hd\\\midrule
+\rawinput{gen/dtd_perf.tex}
+\bottomrule\end{tabular}
+\end{table}

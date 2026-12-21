@@ -17,9 +17,9 @@
 \DeclareRobustCommand{\code}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
 \setlength{\emergencystretch}{3em}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\input{gen/numbers_auto.tex}\input{gen/shape_numbers.tex}\input{gen/numbers_three.tex}\input{gen/numbers_g8.tex}\input{numbers.tex}
+\input{gen/numbers_auto.tex}\input{gen/shape_numbers.tex}\input{gen/numbers_three.tex}\input{gen/numbers_g8.tex}\input{gen/dtd_numbers.tex}\input{numbers.tex}
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother  % \input is not expandable, which a table row cannot start with
-\newcommand{\upd}{\emph{update}}\newcommand{\shp}{\emph{shapes}}\newcommand{\mst}{\emph{master}}
+\newcommand{\upd}{\emph{update}}\newcommand{\hd}{\emph{head}}\newcommand{\shp}{\emph{shapes}}\newcommand{\mst}{\emph{master}}
 \newcommand{\CovRest}{\the\numexpr\ShCovTotal-\ShCovDeps\relax}
 
 \title{\vspace{-1.5em}\Large Update PaRSEC to \code{\ParsecAfter} and move the JDF files to shapes\\[2pt]
@@ -31,10 +31,10 @@
 \vspace{-3.5em}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
-Pull request & \href{https://github.com/ICLDisco/dplasma/pull/\PRnum}{ICLDisco/dplasma\#\PRnum}, branch \code{QingleiCao:\Branch}; includes \#192\\
-Commits & \code{\SrcAfter}: the PaRSEC submodule commit only. \code{\ShSrcAfter} (evaluated head): \ShJdfConverted{} JDF files and the comments of two headers, +\ShDiffIns{} $-$\ShDiffDel{} lines\\
+Pull request & \href{https://github.com/ICLDisco/dplasma/pull/\PRnum}{ICLDisco/dplasma\#\PRnum}, branch \code{QingleiCao:\Branch}; with \#192, \#193\\
+Commits & \code{\SrcAfter}: the PaRSEC submodule. \code{\ShSrcAfter}: \ShJdfConverted{} JDF files, two header comments, +\ShDiffIns{} $-$\ShDiffDel{} lines. \code{\DrSrc} (evaluated head): \code{tests/testing\_zpotrf\_dtd.c}, +17 lines\\
 Baseline & ICLDisco/dplasma master \code{\SrcBefore} (19 December 2026), with its PaRSEC, \code{\ParsecBefore}\\
-Builds compared & \mst; \upd{} = \code{\SrcAfter}; \shp{} = \code{\ShSrcAfter}; both with PaRSEC \code{\ParsecAfter}. Each commit was measured against the one before it, and \TriSets{} configurations on all three builds together (Table~\ref{tab:three})\\
+Builds compared & \mst; \upd{} = \code{\SrcAfter}; \shp{} = \code{\ShSrcAfter}; \hd{} = \code{\DrSrc}; all three with PaRSEC \code{\ParsecAfter}. Each commit was measured against the one before it; \TriSets{} configurations on the first three builds together (Table~\ref{tab:three})\\
 Report & \ReportDate, revision \ReportRev\\
 \end{tabularx}
 \end{center}
@@ -46,6 +46,8 @@ DPLASMA master builds PaRSEC at \code{\ParsecBefore}, a merge of three then-open
 
 The three builds pass the same tests, print the same residuals, and run at the same speed within run-to-run variation at usual tile sizes, with one exception: \code{dgemm} on eight A100s is about 1\,\% slower with the new PaRSEC. A shape changes how a receive is sized and adds about \ShSweepGemmNsOne\,ns per task.
 
+The third commit (first opened as \#193) makes \code{testing\_zpotrf\_dtd} register its matrix with the devices, as a taskpool generated from a JDF does. Its timed factorization is \DrChgMin\,\% to \DrChgMax\,\% faster on one to eight A100s, and its run is longer by the registration.
+
 \begin{table}[H]\centering\small
 \begin{tabularx}{\linewidth}{@{}L{2.55cm}L{1.75cm}X@{}}\toprule
 Check & Status & Result (\mst{} $\rightarrow$ \upd{} $\rightarrow$ \shp)\\\midrule
@@ -56,6 +58,7 @@ Test suites, GPU & pass & One A100: \SuiteGpuMBefore{} $\rightarrow$ \SuiteGpuMA
 Numerical accuracy & not affected & The residuals the Release suites print are the same, character for character: \ResidTotalLines{} lines of \ResidTotalTests{} test runs, in each step. Runs with \code{-x}: \CheckPass{} of \CheckRuns{} and \ShCheckPass{} of \ShCheckRuns{} pass.\\
 Performance, profiling & no change; \ShOvhGemmChange\,\% at $nb{=}40$ & Medians change by \PerfAllMin\,\% to \PerfAllMax\,\% with the update (\PerfConfigs{} configurations) and by \ShPerfAllMin\,\% to \ShPerfAllMax\,\% with shapes (\ShPerfConfigs); one by more than its runs differ: \code{dgemm} with $40\times40$ tiles. There, shapes add \ShInstrGemm\,\% instructions, \ShInstrGemmPerTask{} per task. Master to shapes, \TriRunsMin{} to \TriRunsMax{} runs: \TriBothMin\,\% to \TriBothMax\,\% (Tables~\ref{tab:steps},~\ref{tab:three}).\\
 One to eight A100s, profiled & no change; $-1$\,\% for \code{dgemm} on 8 & PTG kernels on 1, 2, 4, 8 GPUs, master to shapes: \GeBothPtgMin\,\% to \GeBothPtgMax\,\% (\GeRunsMin{} to \GeRunsMax{} runs). \code{dgemm} on 8: \GeAllGemmEight\,\% with the update ($p\GeAllGemmEightP$), \GeAllGemmEightBoth\,\% with shapes. \code{-x}: \GeCheckPass{} of \GeCheckRuns{} pass. The profile shows larger costs common to the three builds (Appendix~\ref{sec:gpus}).\\
+DTD tester on GPUs, third commit & faster kernel, longer run & \shp{} $\rightarrow$ \hd: \DrChgMin\,\% to \DrChgMax\,\% (\DrConfigs{} configurations, Table~\ref{tab:dtdreg}); eight A100s from start to end: \DrEightSEE{} $\rightarrow$ \DrEightFEE\,s. \code{-x}: \DrCheckF{} pass. Suites of \hd: \DrSuiteGpuF{} (two A100s), \DrSuiteCpuF{} (no GPU).\\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -106,6 +109,8 @@ after:        [ shape = %{ parsec_dep_type_set_adt(&spec->data, ADTT_REMOTE(A, k
 
 \textbf{Alternative not taken.} \emph{Setting the count of every input to 1} would keep the old receive rule exactly (first risk), at the price of a second statement in \ShClassA{} shapes and of departing from how PaRSEC converted its own JDF files; the script can do it, and the choice is the maintainers'.
 
+\textbf{Third commit: the DTD tester registers its matrix.} The start-up function that \code{parsec-ptgpp} generates calls \code{register\_memory()} of each data collection for every device that can register, which pins the memory (CUDA: one \code{cudaHostRegister} per collection), and the destructor undoes it. A DTD taskpool makes no such call, and \code{testing\_zpotrf\_dtd} did not either. The commit adds the same two loops to the tester: registration after the taskpool is added to the context and before the timed part, unregistration after the timed part. Nothing else uses the file, and neither the library nor PaRSEC changes.
+
 %% ===================================================================
 \section{Correctness and numerical accuracy}\label{sec:correct}
 
@@ -149,6 +154,8 @@ A receive that the tests do not reach and the review misjudged would fail loudly
 
 \textbf{Checks with \code{-x} and GPU memory.} The timed configurations were also run once per build with \code{-x}: all \CheckRuns{} runs of the first comparison and all \ShCheckRuns{} of the second pass. The check of \code{dgemm} recomputes the product on one core, so with GPUs it was run at $N{=}10000$ (one, two and four A100s). With a tenth of an A100's memory, \code{dpotrf} at $N{=}40000$ evicted tiles \LowMEMin{} to \LowMEMax{} times a run and passed: the eviction code that the update changes is exercised.
 
+\textbf{Third commit.} \hd{} was built and run after the other measurements (guyot, job 81480). The DTD Cholesky tester passes with \code{-x} on 1, 2, 4 and 8 A100s in double and on 8 in single precision, and \code{testing\_dpotrf} on 8: \DrCheckF{} runs of \hd{} (\shp{} in the same job: \DrCheckS). No timed run failed (\DrFails{} of \DrRuns). The suites pass: on two A100s \DrSuiteGpuF{} (\shp{} in the same job: \DrSuiteGpuS), without GPU \DrSuiteCpuF{} (methane, job 81481). The commit changes one tester, so the results above stand for \hd{} except those of \code{testing\_[sd]potrf\_dtd} with GPUs; without a GPU no device registers and the tester runs as before.
+
 %% ===================================================================
 \section{Performance}\label{sec:perf}
 
@@ -180,6 +187,8 @@ One, two, four A100s, guyot (5; 3) & \PerfGpuGN & \PerfGpuGMin{} to \PerfGpuGMax
 
 \textbf{One to eight A100s} (guyot; Appendix~\ref{sec:gpus}). With the three builds interleaved on 1, 2, 4 and 8 GPUs, the PTG kernels differ by \GeBothPtgMin\,\% to \GeBothPtgMax\,\% from \mst{} to \shp. One difference holds with more runs: \code{dgemm} on eight GPUs is \GeAllGemmEight\,\% slower with \upd{} (\GeAllGemmEightN{} runs, $p\GeAllGemmEightP$) and \GeAllGemmEightBoth\,\% with \shp{} ($p\GeAllGemmEightBothP$). The profile shows larger costs that the three builds share: on eight GPUs, CUDA's registration of the matrices takes longer than the kernel, and how often the threads that manage the GPUs poll costs \code{dgemm} \GwGemmEightTen\,\%.
 
+\textbf{The DTD tester with its matrix registered} (\hd{} against \shp; Table~\ref{tab:dtdreg}). The timed factorization of \code{dpotrf\_dtd} is \DrOneChg\,\% faster on one A100, \DrTwoChg\,\% on two, \DrFourChg\,\% on four and \DrEightChg\,\% on eight (\DrEightSTf{} $\rightarrow$ \DrEightFTf\,TFlop/s). The registration is not in that time: on eight GPUs it takes \DrEightReg\,s and \DrEightUnreg\,s to undo for \DrEightGib\,GiB, so from start to end the run goes from \DrEightSEE{} to \DrEightFEE\,s. The GFlop/s that the tester prints are therefore not comparable across this commit; they are now measured as those of the PTG testers are.
+
 \textbf{The cost of the extra evaluation} (\shp{} against \upd). To give the evaluation of Section~\ref{sec:correct} its largest weight, five configurations ran with tiles of 40 to 48 on one node (serotonin, 14 cores), where a task lasts about 10\,$\mu$s. \code{dgemm} is slower with shapes: \ShOvhGemmBefore{} $\rightarrow$ \ShOvhGemmAfter\,GFlop/s (\ShOvhGemmChange\,\%), every run with shapes below every run of the baseline. A sweep over the tile size, \ShSweepReps{} runs per build (Table~\ref{tab:sweep}), gives \ShSweepGemmNbZero\,\%, \ShSweepGemmNbOne\,\%, \ShSweepGemmNbTwo\,\% and \ShSweepGemmNbThree\,\% for \code{dgemm} at $nb = 24$, 40, 80 and 160; the last is not separable from the spread of the runs. The timings of \code{dtrsm} scatter by \ShSweepTrsmRangeTwo{} to \ShSweepTrsmRangeZero\,\% and resolve no difference (Table~\ref{tab:sweep}). At $nb{=}320$ on methane \code{dgemm} changes by \ShPerfCpuGemm\,\%.
 
 \textbf{Profile.} Counted with \code{perf stat} over five runs per build, \code{dgemm} at $nb{=}40$ executes \ShInstrGemm\,\% more user-space instructions with shapes (the count varies by 0.02\,\% between runs): \ShInstrGemmPerTask{} per GEMM task, which has three inputs from other tasks. \code{dtrsm} and \code{dpotrf} at $nb{=}48$ execute \ShInstrTrsm\,\% and \ShInstrPotrf\,\% more. A sampled profile puts the difference where the code says it is: \code{dplasma\_get\_datatype\_from\_info} takes \ShShareDtAfter\,\% of the samples with shapes and \ShShareDtBefore\,\% without.
@@ -194,7 +203,8 @@ One, two, four A100s, guyot (5; 3) & \PerfGpuGN & \PerfGpuGMin{} to \PerfGpuGMax
 \item \textbf{\code{dgeqrf} on one node} is \TriCpuGeqrfStepTwo\,\% slower with shapes in the mean of \TriCpuGeqrfN{} runs ($p=\TriCpuGeqrfPTwo$; \TriCpuGeqrfBoth\,\% against master, $p=\TriCpuGeqrfPBoth$). Its runs fall in two groups 2\,\% apart on every build, so this is not established as a regression, and not excluded: \code{zgeqrf} is one of the files whose output dependencies change order.
 \item \textbf{The per-task cost} was measured for three kernels; for \code{dtrsm} only the instruction count shows it.
 \item \textbf{The count of a receive:} \CovRest{} of the \ShCovTotal{} receives of a precision are covered by reading only. Setting the count to 1 in the shapes of the inputs removes the difference at the cost of longer shapes; a decision for the maintainers.
-\item \textbf{Eight A100s} (Appendix~\ref{sec:gpus}). \code{dgemm} is about 1\,\% slower with the new PaRSEC. On all three builds, registering the matrices with CUDA takes longer than the kernel, and polling costs \code{dgemm} \GwGemmEightTen\,\%; the candidates measured there are emulations, and acting on them is not part of this pull request.
+\item \textbf{Eight A100s} (Appendix~\ref{sec:gpus}). \code{dgemm} is about 1\,\% slower with the new PaRSEC. On all three builds, registering the matrices with CUDA takes longer than the kernel, and polling costs \code{dgemm} \GwGemmEightTen\,\%; the candidates measured there are emulations. The third commit acts on one of them, in a tester; the others are not part of this pull request.
+\item \textbf{The third commit changes a tester only.} A run of \code{testing\_[sd]potrf\_dtd} on two or more GPUs is longer than before, by the registration; only its timed part is faster. An application that uses DTD still has to register its matrices itself. The DTD numbers of Appendix~\ref{sec:gpus} other than Table~\ref{tab:dtdreg} were measured before this commit.
 \item \textbf{Failures that this pull request neither causes nor cures.} \code{dgeqrf} with a GPU aborts on all three builds (issue \#110; \#188 has the fix). On a $2\times2$ process grid, \code{testing\_dgeqrf\_rd} reports a wrong factorization and \code{testing\_dsbrdt} aborts in \code{MPI\_Send} with an invalid datatype, on \upd{} and \shp{} alike (not run on master); the suite runs neither on several ranks.
 \end{itemize}
 
@@ -207,6 +217,7 @@ V100, H100, AMD GPUs; more than two nodes; a fast network & nodes allocated to o
 \code{c}, \code{z} precisions on GPUs, in timings and on two nodes & built, compared as generated code, and run in the non-GPU suite only & same JDF sources as \code{s} and \code{d}\\
 Receives the tests do not reach; matrices in LAPACK storage on several ranks & no test runs them on several ranks; no tester creates such a matrix & a size mismatch aborts the run with a message that names the dependency\\
 Builds without MPI & not built & the new receive rule cannot size a derived datatype without MPI; no DPLASMA JDF file reaches it there (by reading)\\
+Third commit: GPUs on several nodes; HIP & nodes with one GPU each on 1\,GbE; CI builds the HIP code & low: the registration is local to a process, and the loop skips a device that cannot register\\
 Sanitizers; a PaRSEC trace of the GPU runs & not built & a race in PaRSEC's new GPU or DTD code would show here only by chance; no per-task timeline\\
 \bottomrule\end{tabularx}
 \end{table}
@@ -224,7 +235,7 @@ Environment & \code{OMPI\_MCA\_pml=ob1}; \code{OMPI\_MCA\_btl=self,sm} on one no
 Jobs, \mst{} against \upd & CPU: 81090 (\code{cpu.sh}). Four precisions: 81119 (\code{prec.sh}). Two nodes: 81092, 81103 (\code{mn.sh}). Debug: 81096 (\code{dbg.sh}). Repeated \code{dgetrf\_1d\_mpi}: 81099, 81100 (\code{flake.sh}). One A100: 81104 (\code{gpu.sh}), \GpumcJob{} (\code{gpumc.sh}), 81124 (\code{gpuc.sh}). guyot: \GuyotJob{} (\code{gpu.sh}), 81149 (\code{gpuc.sh}).\\
 Jobs, \upd{} against \shp & In \code{shape/scripts/}. CPU: \ShCpuJob{} (\code{cpu.sh}). Small tiles: \ShOvhJob{} (\code{ovh.sh}), sweep \ShSweepJob{} (\code{ovh2.sh}), \code{perf}: \ShPerfJob{} (\code{perfstat.sh}); their \code{dtrsm} runs again in 81210 (\code{fixtrsm.sh}). Four precisions: \ShPrecJob{} (\code{prec.sh}). Debug: \ShDbgJob{} (\code{dbg.sh}). Two nodes: \ShMnJob{} (\code{mn.sh}). Receives exercised: \ShCovJob{} and, with CUDA, \ShCovGpuJob{} (\code{cov.sh}, \code{cov-extra.txt}). One A100: \ShGpumJob{} (\code{gpu.sh}). guyot: \ShGuyotJob{} (\code{gpu.sh}).\\
 Jobs, three builds & Two-node \code{dgemm}: 81175 (\code{slow.sh}, first batch), 81180 (\code{slow3.sh}). One-process \code{dgemm}, two-node \code{dpotrf}: 81179 (\code{slow2.sh}). Every rank under \code{perf}: 81182 (\code{slow5.sh}). methane: 81176 (\code{slowcpu.sh}).\\
-Jobs, one to eight A100s & guyot, in \code{scripts/}. Four arms: 81237 (\code{g8.sh}), more runs of four configurations: 81245 (\code{g8d.sh}). Registration, call graphs, candidates: 81244 (\code{g8c.sh}). Wait after a poll, runtime options: 81247 (\code{g8e.sh}); \mst{} and \upd{} with the wait: 81248 (\code{g8f.sh}). The preloaded library is \code{scripts/proto/cudahook.c}; the DTD tester that registers its matrix is \code{scripts/proto/testing\_dpotrf\_dtd\_pin.c}. Analysis: \code{report/scripts/g8.py}.\\
+Jobs, one to eight A100s & guyot, in \code{scripts/}. Four arms: 81237 (\code{g8.sh}), more runs of four configurations: 81245 (\code{g8d.sh}). Registration, call graphs, candidates: 81244 (\code{g8c.sh}). Wait after a poll, runtime options: 81247 (\code{g8e.sh}); \mst{} and \upd{} with the wait: 81248 (\code{g8f.sh}). The preloaded library is \code{scripts/proto/cudahook.c}; the DTD tester that registers its matrix is \code{scripts/proto/testing\_dpotrf\_dtd\_pin.c}. Analysis: \code{report/scripts/g8.py}. Third commit, in \code{dtd/scripts/}: 81480 (\code{f6.sh}), without GPU 81481 (\code{cpusuite.sh}).\\
 Comparisons & \code{shape/tools/gencmp.py cuda-before-sdcz/src cuda-after-sdcz/src} (generated code; output in \code{shape/logs/gencmp-sdcz.txt}); \code{shape/tools/cmp\_groups.py} with the same arguments (datatype groups); \code{report/scripts/residuals.py} (residual lines). \code{shape/tools/to\_shape.py src/*.jdf} on \code{\SrcAfter} gives the JDF files of \code{\ShSrcAfter}; \code{--check} lists the cases of Table~\ref{tab:map}.\\
 Commands & One line per timed run in the \code{*.csv} files of the two \code{logs/} directories; the command of each configuration is in the job script named above. Example: \code{testing\_dpotrf -c 32 -g 0 -N 30000 -t 320}; two nodes: \code{mpiexec --map-by ppr:2:node:PE=4 --bind-to core testing\_dpotrf -P 2 -c 4 -g 0 -N 12000 -t 320}; one GPU: \code{testing\_dpotrf -c 16 -g 1 -N 40000 -t 1000 -- --mca device\_show\_statistics 1}.\\
 Data and scripts & \ReportLocation\\
@@ -304,10 +315,11 @@ Configuration & $n$ & \upd & \shp & (\%) & \upd & \shp & check & failed\\\midrul
 
 \section{Revision log}
 \begin{itemize}
-\item Revision 1, \ReportDate, evaluated \code{\SrcAfter}: first version, the PaRSEC update alone. Runs on two and four GPUs not yet available.
-\item Revision 2, \ReportDate, evaluated \code{\SrcAfter}: adds guyot, job \GuyotJob{} (two-A100 suite; timings on one, two and four A100s). Text corrected after an independent recomputation from the logs.
-\item Revision 3, \ReportDate, evaluated \code{\ShSrcAfter}: the pull request now also holds the change to shapes (first opened as \#192, closed in favour of this one), and the report covers both commits. New: every measurement of \shp{} against \upd; the runs of three builds side by side (Table~\ref{tab:three}), which replace the reading of the two-node \code{dgemm} difference of revision 2 ($-3.2$\,\% over 10 runs) as a possible slowdown; the \code{-x} check of \code{dgemm} on one, two and four guyot A100s (job 81149), listed as not run in revision 2. Reused: the measurements of \upd{} against \mst{} (the second commit does not change either of those builds).
-\item Revision 4, \ReportDate, evaluated \code{\ShSrcAfter} (unchanged): adds the runs on one to eight guyot A100s with profiles (Appendix~\ref{sec:gpus}; jobs 81237, 81244, 81245, 81247, 81248), among them \code{device\_shift\_completion=1}, listed as not run in revision 3. Nothing else was run again: the pull request did not change.
+\item Revision 1, 20 December 2026, evaluated \code{\SrcAfter}: first version, the PaRSEC update alone. Runs on two and four GPUs not yet available.
+\item Revision 2, 20 December 2026, evaluated \code{\SrcAfter}: adds guyot, job \GuyotJob{} (two-A100 suite; timings on one, two and four A100s). Text corrected after an independent recomputation from the logs.
+\item Revision 3, 20 December 2026, evaluated \code{\ShSrcAfter}: the pull request now also holds the change to shapes (first opened as \#192, closed in favour of this one), and the report covers both commits. New: every measurement of \shp{} against \upd; the runs of three builds side by side (Table~\ref{tab:three}), which replace the reading of the two-node \code{dgemm} difference of revision 2 ($-3.2$\,\% over 10 runs) as a possible slowdown; the \code{-x} check of \code{dgemm} on one, two and four guyot A100s (job 81149), listed as not run in revision 2. Reused: the measurements of \upd{} against \mst{} (the second commit does not change either of those builds).
+\item Revision 4, 20 December 2026, evaluated \code{\ShSrcAfter} (unchanged): adds the runs on one to eight guyot A100s with profiles (Appendix~\ref{sec:gpus}; jobs 81237, 81244, 81245, 81247, 81248), among them \code{device\_shift\_completion=1}, listed as not run in revision 3. Nothing else was run again: the pull request did not change.
+\item Revision 5, \ReportDate, evaluated \code{\DrSrc}: the pull request now also holds the commit of \#193 (closed in favour of this one), cherry-picked without change onto \code{\ShSrcAfter}. New: the third commit in Sections~\ref{sec:design} to~\ref{sec:limits} and Table~\ref{tab:dtdreg}. Run on \code{\DrSrc}: the build, the DTD Cholesky tester on one to eight A100s against \shp{} and \mst, its runs with \code{-x}, the GPU suite on two A100s and the suite without GPU (jobs 81480, 81481). Everything else is reused from revision 4: the commit changes \code{tests/testing\_zpotrf\_dtd.c} only, so no other program is built from different sources.
 \end{itemize}
 
 \end{document}

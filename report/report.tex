@@ -67,7 +67,7 @@ Not run & & A100 at \hd; AMD GPUs; more than two nodes; sanitizers (Table~\ref{t
 \begin{itemize}
 \item \textbf{The count of a receive.} An input from a task is now received with as many elements as arrive; with \code{type\_remote} the count was 1. They agree when the sender packs what the receiver declares: measured for \ShCovDeps{} of the \ShCovTotal{} such dependencies of a precision, checked by reading for the other \CovRest.
 \item \textbf{A fixed cost per task}, \RsInstr\,\% in the instructions of \code{dgemm} with $40{\times}40$ tiles; measurable only with tiles of 80 and less.
-\item \textbf{A100 timings are from an earlier commit.} There, \code{dgemm} on eight A100s was about 1\,\% slower with the new PaRSEC (Appendix~\ref{sec:earlier}).
+\item \textbf{A100 timings are from an earlier commit.} There, \code{dgemm} on eight A100s was 0.5\,\% to 1.1\,\% slower than \mst{} in three comparisons, one of them significant (Section~\ref{sec:limits}).
 \end{itemize}
 
 %% ===================================================================
@@ -194,7 +194,7 @@ Project CI (builds and tests, precision \code{d}) & 10 jobs of 10 & 10 jobs of 1
 \begin{itemize}
 \item \textbf{Conclusion.} \hd{} builds PaRSEC master without deprecation notes for DPLASMA's files, passes the tests that \mst{} passes with the same residuals, and shows no loss at tile sizes of 320 and more on one node and on V100s.
 \item \textbf{Count of a receive.} \CovRest{} of the \ShCovTotal{} receives of a precision are covered by reading only.
-\item \textbf{\code{dgemm} on eight A100s} changed by \GeAllGemmEight\,\% with PaRSEC \code{505a6312} (\GeAllGemmEightN{} runs, $p\GeAllGemmEightP$). This was not measured again with \code{\PNew}.
+\item \textbf{\code{dgemm} on eight A100s}, against \mst{} and with PaRSEC \code{505a6312}: \GeAllGemmEight\,\% with the update alone (\GeAllGemmEightN{} runs, $p\GeAllGemmEightP$), \GeAllGemmEightBoth\,\% with the shapes ($p\GeAllGemmEightBothP$), and \GfUpd\,\% with the update alone in \GfN{} further runs ($p\GfUpdP$). This was not measured again with \code{\PNew}.
 \item \textbf{Failures that this pull request neither causes nor cures.} The seven runs that fail do so on both builds; their causes were not found.
 \begin{itemize}
 \item On a $2{\times}2$ grid, \code{testing\_[dz]geqrf\_rd} reports a wrong factorization, and \code{testing\_dsbrdt} and \code{testing\_zhbrdt} abort in \code{MPI\_Send} with an invalid datatype.
@@ -287,7 +287,7 @@ These measurements belong to revision 5: PaRSEC \code{505a6312}, and \code{f0889
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{On one to eight A100s the PTG kernels ran within about 1\,\% of each other on the three builds; the difference that held is \code{dgemm} on eight GPUs. guyot, eight A100-SXM4-80GB, 16 cores, tiles of 1000. Mean TFlop/s of $n$ runs; option: \shp{} with \code{device\_shift\_completion=1}; sd: of a run, in \%. $^\ast$: $p\le0.05$.}\label{tab:g8}
+\caption{On one to eight A100s the PTG kernels ran within about 1\,\% of each other on the three builds; the one significant difference between builds is \code{dgemm} on eight GPUs with \upd{} (a later job gave \GfUpd\,\%, $p\GfUpdP$). guyot, eight A100-SXM4-80GB, 16 cores, tiles of 1000. Mean TFlop/s of $n$ runs; option: \shp{} with \code{device\_shift\_completion=1}; sd: of a run, in \%. $^\ast$: $p\le0.05$.}\label{tab:g8}
 \footnotesize\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
  & & & & \multicolumn{4}{c}{TFlop/s} & & \multicolumn{4}{c}{change of the mean (\%)}\\\cmidrule(lr){5-8}\cmidrule(l){10-13}

@@ -866,4 +866,4 @@ testing_<kernel> -P
 Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 5A012B8E427AFA0E5F034621744E614B;2322.
  )
-Output written on report.xdv (10 pages, 280336 bytes).
+Output written on report.xdv (10 pages, 282900 bytes).

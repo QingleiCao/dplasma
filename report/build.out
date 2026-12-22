@@ -27,6 +27,6 @@ warning: report.tex:240: Underfull \hbox (badness 2790) in paragraph at lines 24
 warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
-note: Writing `report.pdf` (97.84375 KiB)
+note: Writing `report.pdf` (98.1962890625 KiB)
 note: Writing `report.log` (33.94921875 KiB)
 note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

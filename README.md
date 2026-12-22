@@ -1,20 +1,26 @@
 # Technical report for ICLDisco/dplasma#191
 
-**[report-191.pdf](report-191.pdf)**: revision 5, 21 December 2026.
+**[report-191.pdf](report-191.pdf)**: revision 6, 22 December 2026.
 
 | | |
 |---|---|
 | Pull request | ICLDisco/dplasma#191, branch `QingleiCao:update-parsec-505a6312` |
-| Commits | `f08893e3`: the PaRSEC submodule commit. `cde754a7`: the deprecated dependency properties of 112 JDF files rewritten as `[shape = %{ ... %}]`. `5dfc631e` (evaluated head): `tests/testing_zpotrf_dtd.c` registers its matrix with the devices (first opened as ICLDisco/dplasma#193) |
-| Baseline | ICLDisco/dplasma master `6ed3519e` with its PaRSEC, `301bae27` |
-| PaRSEC after | `505a6312`, the head of ICLDisco/parsec master on 17 December 2026 |
+| Evaluated | `4cbc8396`, with PaRSEC `e444c780` |
+| Baseline | `b32ababb`, the merge base with ICLDisco/dplasma master, with its PaRSEC, `301bae27` |
+| Commits | `ef753dd7`: the PaRSEC submodule. `1af89d60`: the deprecated dependency properties of 112 JDF files rewritten as `[shape = %{ ... %}]`. `b55845b7`: `tests/testing_zpotrf_dtd.c` registers its matrix with the devices. `4cbc8396`: every shape but one spelled as a `SHAPE_*` macro |
 
-The report compares three builds: master, the PaRSEC update (`f08893e3`), and the update with shapes (`cde754a7`). Each commit was measured against the one before it: generated C code (second commit), test suites, printed residuals, and interleaved timings on one node, two nodes, and GPUs. Six configurations ran on all three builds in the same jobs.
+Two CSV files are embedded in the PDF: every timed run relative to the median of master, and the outcome of 226 additional runs on both builds.
 
 ## Layout
 
 - `report-191.pdf`: the report.
-- `report/`: LaTeX sources. `report/build.sh` runs `report/scripts/make_report.py` (master against the update, from `logs/`), then `report/scripts/combine.py`, which runs `shape/report/scripts/make_report.py` (the update against the shapes, from `shape/logs/`), copies its output to `report/gen/shape_*` with every macro prefixed by `Sh`, and writes the table of the three builds; then it builds the PDF with Tectonic. Some numbers of the second generator need the build trees (the count of dependencies left to convert) or `perf`; without them it reuses the cached values in `shape/logs/`.
+- `report/`: LaTeX sources. `report/build6.sh` builds revision 6: `report/scripts/r6.py` writes the numbers, tables, figure and CSV files from the logs of the evaluated commit, and Tectonic compiles. Without those logs it uses the files in `report/gen/`. `report/build.sh` regenerates the tables of earlier commits from `logs/`, `shape/logs/` and `dtd/logs/`.
+- `head6/`: revision 6, master `b32ababb` against `4cbc8396`.
+  - `head6/scripts/`: `build.sh` (the builds), `suite.sh` and `extra.sh` with `env.sh` (suites without GPU, four-rank runs, LAPACK storage with `testing_lap.c`), `cpu.sh`, `mn.sh`, `gpu.sh`, `gpusuite.sh` with `common.sh` (timings and GPU suites), `gen.sh`, `gencmp.sh` (generated code; the comparison tools are in `shape/tools/`), `cmpobj.py`, `cmpobj2.py` (object files before and after the `SHAPE_*` commit).
+  - `head6/data/`: `pr191-performance.csv`, `pr191-checks.csv` (the embedded files), `tests.csv` (status of every GPU test on both builds), `gencmp.txt`, `cmp_groups.txt`. The raw logs, which hold absolute rates, are not published.
+
+The directories below belong to revisions 1 to 5, which compared master `6ed3519e` (PaRSEC `301bae27`), the PaRSEC update `f08893e3` (PaRSEC `505a6312`), the shapes `cde754a7` and the DTD tester `5dfc631e`. Appendix B.3 of the report uses some of their results, labelled as such. Revision 5 itself: commit `abe7a7b7` of this branch.
+
 - `logs/`, `scripts/`: master against the update.
   - `*.csv`: one row per timed or checked run. `cpu` = one node (methane); `mn`, `mnb` = two nodes (a00 + caffeine); `gpum`, `gpumc`, `gpumc2` = one A100 (methane); `gpu`, `gpuc` = guyot.
   - `<tag>/`: the output of each run (`<configuration>-<before|after>-r<repetition>.log`), the suite logs (`ctest-*.log`, and `*.LastTest.log` with the output of passing tests), and `summary.txt`. `before` = master, `after` = `f08893e3`.

@@ -1,8 +1,0 @@
-#+++++ cores detected       : 14
-#+++++ nodes x cores + gpu  : 1 x 14 + 0 (14+0)
-#+++++ thread mode          : THREAD_SERIALIZED
-#+++++ P x Q                : 1 x 1 (1/1)
-#+++++ M x N x K|NRHS       : 9600 x 9600 x 1
-#+++++ MB x NB , IB         : 48 x 48 , 40
-[****] TIME(s)      2.77836 : dgetrf_nopiv	PxQxg=   1 1   0 NB=   48 N=    9600 :     212.275237 gflops - ENQ&PROG&DEST      2.77946 :     212.191509 gflops - ENQ      0.00044 - DEST      0.00066
--- Solution is CORRECT ! 

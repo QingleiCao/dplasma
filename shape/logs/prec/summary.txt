@@ -1,5 +1,0 @@
-# job 81165 host serotonin start 2026-12-20T12:28:02Z cores 14
-build sdcz after rc=0: 188 testing binaries, compiler warnings 32, deprecation notes 7 | 12:31:19
-ctest sdcz cpu after rc=0 | 100% tests passed, 0 tests failed out of 297 | Total Test time (real) = 139.17 sec | 12:33:38
-ctest sdcz cpu before rc=0 | 100% tests passed, 0 tests failed out of 297 | Total Test time (real) = 130.44 sec | 12:35:50
-# end 2026-12-20T12:35:50Z

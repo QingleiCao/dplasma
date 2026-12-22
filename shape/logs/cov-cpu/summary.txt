@@ -1,9 +1,0 @@
-# job 81172 host serotonin start 2026-12-20T12:46:27Z cores 14 mode cpu CUDA_VISIBLE_DEVICES=
-build cpu-cov rc=0: 47 testing binaries | 12:48:56
-ctest rc=0 | 100% tests passed, 0 tests failed out of 72 | Total Test time (real) =  32.04 sec | 12:49:28
-non-GPU suite: 1012280 receives in 140 processes, 275 distinct lines
-extra runs on cpu-cov: 35, failed 0
-extra runs: 884783 receives in 148 processes, 496 distinct lines
-extra runs on cuda-before: 35, failed 0
-extra runs on cuda-after: 35, failed 0
-# end 2026-12-20T12:50:31Z

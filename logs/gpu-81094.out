@@ -1,6 +1,0 @@
-/home/qcao3/dplasma/build-parsec-bump/common.sh: line 19: 1735344 Killed                  timeout -s KILL $to bash -c "$cmd" > $log 2>&1
-/home/qcao3/dplasma/build-parsec-bump/common.sh: line 19: 1735413 Killed                  timeout -s KILL $to bash -c "$cmd" > $log 2>&1
-/home/qcao3/dplasma/build-parsec-bump/common.sh: line 19: 1738387 Killed                  timeout -s KILL $to bash -c "$cmd" > $log 2>&1
-/home/qcao3/dplasma/build-parsec-bump/common.sh: line 19: 1738455 Killed                  timeout -s KILL $to bash -c "$cmd" > $log 2>&1
-/home/qcao3/dplasma/build-parsec-bump/common.sh: line 19: 1741314 Killed                  timeout -s KILL $to bash -c "$cmd" > $log 2>&1
-/home/qcao3/dplasma/build-parsec-bump/common.sh: line 19: 1741389 Killed                  timeout -s KILL $to bash -c "$cmd" > $log 2>&1

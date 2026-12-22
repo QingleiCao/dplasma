@@ -1,3 +1,0 @@
-stage,config,version,rep,time_s,gflops,rc,wall_s,busy_before,correct_lines,bad_lines,first_error
-gpu1,gemm-1g-N10000-check,before,check,...,3945.832044,0,102.2,0.001,4,0,
-gpu1,gemm-1g-N10000-check,after,check,...,3949.369307,0,96.0,0.002,4,0,

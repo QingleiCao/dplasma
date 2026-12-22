@@ -1,6 +1,0 @@
-src f08893e35bc9ed84441a214bad05e02c9b2e1c94
-src-diff 
-parsec 505a63120ae36562766ab744857319d23b59e3eb
-parsec-diff 
-type Debug host serotonin 2026-12-20T12:38:32Z
-build cuda-before-debug OK at 12:40:02: 182 testing binaries, warnings: 931

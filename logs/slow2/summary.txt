@@ -1,6 +1,0 @@
-# job 81179 nodes a00,caffeine start 2026-12-20T13:25:10Z
-# timed gemm-1p-a00-N10000-nb320 done 13:33:55
-# timed gemm-1p-caffeine-N10000-nb320 done 13:42:46
-# sampled gemm-4r-N10000-nb320 done 13:46:12
-# timed potrf-4r-N12000-nb320 done 13:50:01
-# end 2026-12-20T13:50:01Z

@@ -1,5 +1,0 @@
-#!!!!! This test does not have GPU support. GPU disabled.
-#!!!!! This test does not have GPU support. GPU disabled.
-#!!!!! This test does not have GPU support. GPU disabled.
-#!!!!! This test does not have GPU support. GPU disabled.
-[****] TIME(s)      3.16881 : dgetrf_1d	PxQxg=   1 4   0 NB=  320 N=    8000 :     107.706357 gflops - ENQ&PROG&DEST      3.16976 :     107.674072 gflops - ENQ      0.00082 - DEST      0.00013

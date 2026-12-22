@@ -1,2 +1,0 @@
-# job 81149 host guyot start 2026-12-20T10:49:02Z cores 16 CUDA_VISIBLE_DEVICES=0,1,2,3
-# end 2026-12-20T11:06:53Z

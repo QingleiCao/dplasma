@@ -1,5 +1,0 @@
-[1;37;43mW@00000[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
-[1;37;43mW@00001[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
-[1;37;43mW@00002[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
-[1;37;43mW@00003[0m DTD task class 'dgemm' cannot add a chore for unsupported device type 0x4
-[****] TIME(s)      4.47810 : 	PxQ=   2 2   NB=  320 N=    8000 :     228.668203 gflops

@@ -1,4 +1,0 @@
-# job 81118 host methane start 2026-12-20T05:27:30Z cores 16 CUDA_VISIBLE_DEVICES=0 NVIDIA A100-PCIE-40GB, 0 MiB
-bind before: 1x cpu0 1x cpu1 1x cpu2 1x cpu3 1x cpu4 1x cpu5 1x cpu6 1x cpu7 1x cpu18 1x cpu19 1x cpu20 1x cpu21 1x cpu22 1x cpu23 1x cpu24 1x cpu25 1x cpu54 1x cpu55 
-bind after: 1x cpu0 1x cpu1 1x cpu2 1x cpu3 1x cpu4 1x cpu5 1x cpu6 1x cpu7 1x cpu18 1x cpu19 1x cpu20 1x cpu21 1x cpu22 1x cpu23 1x cpu24 1x cpu25 1x cpu57 1x cpu61 
-# end 2026-12-20T05:44:22Z

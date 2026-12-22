@@ -1,8 +1,0 @@
-# started on Sun Dec 20 16:45:43 2026
-
-7403040405,,instructions:u,3848222588,100.00,1.28,insn per cycle
-5775570755,,cycles:u,3848222588,100.00,,
-3956442752,,instructions:k,3848222588,100.00,0.60,insn per cycle
-6613195172,,cycles:k,3848222588,100.00,,
-3776.44,msec,task-clock,3776441744,100.00,1.571,CPUs utilized
-38784,,context-switches,3776441744,100.00,10.270,K/sec

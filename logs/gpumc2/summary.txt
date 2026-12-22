@@ -1,2 +1,0 @@
-# job 81124 host methane start 2026-12-20T05:44:22Z cores 16 CUDA_VISIBLE_DEVICES=0
-# end 2026-12-20T05:47:44Z

@@ -2,31 +2,31 @@
 note: "version 2" Tectonic command-line interface activated
 note: Running TeX ...
 Fontconfig error: Cannot load default config file: File not found
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 2452) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 2790) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-note: Rerunning TeX because "report.out" changed ...
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 2452) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 2790) in paragraph at lines 240--240
-warning: report.tex:240: Underfull \hbox (badness 10000) in paragraph at lines 240--240
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 2452) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 2790) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+note: Rerunning TeX because "report.aux" changed ...
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 2452) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 2790) in paragraph at lines 262--262
+warning: report.tex:262: Underfull \hbox (badness 10000) in paragraph at lines 262--262
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
-note: Writing `report.pdf` (98.8369140625 KiB)
-note: Writing `report.log` (33.94921875 KiB)
+note: Writing `report.pdf` (111.0068359375 KiB)
+note: Writing `report.log` (34.232421875 KiB)
 note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

@@ -1,6 +1,6 @@
 # Technical report for ICLDisco/dplasma#191
 
-**[report-191.pdf](report-191.pdf)**: revision 7, 22 December 2026.
+**[report-191.pdf](report-191.pdf)**: revision 8, 22 December 2026.
 
 | | |
 |---|---|
@@ -14,8 +14,8 @@ Two CSV files are embedded in the PDF: every timed run relative to the median of
 ## Layout
 
 - `report-191.pdf`: the report.
-- `report/`: LaTeX sources. `report/build6.sh` builds revisions 6 and 7: `report/scripts/r6.py` writes the numbers, tables, figure and CSV files from the logs of the evaluated commit, and Tectonic compiles. Without those logs it uses the files in `report/gen/`. `report/build.sh` regenerates the tables of earlier commits from `logs/`, `shape/logs/` and `dtd/logs/`.
-- `head6/`: revisions 6 and 7, master `b32ababb` against `4cbc8396`.
+- `report/`: LaTeX sources. `report/build6.sh` builds revisions 6 to 8: `report/scripts/r6.py` writes the numbers, tables, figure and CSV files from the logs of the evaluated commit, and Tectonic compiles. Without those logs it uses the files in `report/gen/`. `report/build.sh` regenerates the tables of earlier commits from `logs/`, `shape/logs/` and `dtd/logs/`.
+- `head6/`: revisions 6 to 8, master `b32ababb` against `4cbc8396`.
   - `head6/scripts/`: `build.sh` (the builds), `suite.sh` and `extra.sh` with `env.sh` (suites without GPU, four-rank runs, LAPACK storage with `testing_lap.c`), `cpu.sh`, `mn.sh`, `gpu.sh`, `gpusuite.sh` with `common.sh` (timings and GPU suites), `gen.sh`, `gencmp.sh` (generated code; the comparison tools are in `shape/tools/`), `cmpobj.py`, `cmpobj2.py` (object files before and after the `SHAPE_*` commit).
   - `head6/data/`: `pr191-performance.csv`, `pr191-checks.csv` (the embedded files), `tests.csv` (status of every GPU test on both builds), `gencmp.txt`, `cmp_groups.txt`. The raw logs, which hold absolute rates, are not published.
 
